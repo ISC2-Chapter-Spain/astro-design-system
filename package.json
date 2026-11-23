@@ -10,7 +10,9 @@
   "scripts": {
     "develop": "pnpm --filter @isc2-chapter-spain/docs dev",
     "test": "vitest run",
-    "build": "pnpm --filter @isc2-chapter-spain/docs build"
+    "build": "pnpm --filter @isc2-chapter-spain/docs build",
+    "storybook": "storybook dev -p 6006",
+    "storybook:build": "storybook build"
   },
   "dependencies": {
     "@isc2-chapter-spain/ui": "workspace:*"
