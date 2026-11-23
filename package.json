@@ -1,0 +1,32 @@
+{
+  "name": "isc2-chapter-spain-design-system",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "develop": "pnpm --filter @isc2-chapter-spain/docs dev",
+    "test": "vitest run",
+    "build": "pnpm --filter @isc2-chapter-spain/docs build"
+  },
+  "dependencies": {
+    "@isc2-chapter-spain/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.6.8",
+    "@storybook/react-vite": "^10.6.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}
