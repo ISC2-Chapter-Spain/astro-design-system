@@ -1,0 +1,16 @@
+{
+  "$description": "Gate fixture. Proves alias resolution and CSS emit. Not a brand token.",
+  "color": {
+    "$type": "color",
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
+    },
+    "ink": {
+      "$value": "{color.white}"
+    }
+  }
+}
