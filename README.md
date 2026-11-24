@@ -44,9 +44,21 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 
 `pnpm format` writes Biome fixes. Formatting is part of `pnpm lint`, so an unformatted file fails the gate.
 
-Moderate advisories do not fail `security`. A daily scan is a separate workflow and is not part of this gate.
+Moderate advisories do not fail `security`. The recurring dependency scan is separate and is described in Daily scan.
 
 This private repository cannot enable GitHub rulesets on the current plan, so the checks are reported on the pull request and are not a platform-enforced required status. Treat a red gate as a failed review.
+
+## Daily scan
+
+`.github/workflows/daily-vulnerability-scan.yml` is not a merge gate. GitHub runs the `dependency-audit` job every day at 06:15 UTC from `main`. Start it by hand with:
+
+```bash
+gh workflow run daily-vulnerability-scan.yml --ref main
+```
+
+The job writes `audit-report.json`, keeps that artifact for 14 days, and fails when `pnpm audit --audit-level high` finds a high or critical advisory. Moderate findings stay in the report and do not fail the job. The same command is the local check.
+
+This repository has no SAST tool, and GitHub code scanning is not available on the current private plan, so the scan covers dependency advisories only.
 
 ## Storybook
 
