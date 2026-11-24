@@ -192,3 +192,105 @@ This is a proposal, not a change to `packages/ui/components.json`.
 | `primary`      | Unset until [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) | No color values in CSS                                        |
 
 Do not invent semantic names outside the shadcn set (`background`, `foreground`, `primary`, `primary-foreground`, and the rest of that list). `color.text.primary`, `color.action.*`, and similar names are out of scope.
+
+## UI inventory
+
+Each pattern is classified once. None of these components exist in the package yet. A page may use a template; that is containment, not a second classification of the same pattern.
+
+Chapter surfaces covered: homepage header, mission and objectives, events or insights, contact, certification interest, and the public newsletter reading pages. `/ds` demos cover the catalog, a marketing home, the newsletter preview, contact, the quiz, LinkedIn posts, and a PDF sample. Email, LinkedIn, and PDF are separate channels from the website atoms.
+
+### Particles
+
+Layout helpers only. No brand color of their own.
+
+| Pattern        | Role                               |
+| -------------- | ---------------------------------- |
+| Stack          | Vertical or horizontal composition |
+| Spacer         | Fixed gap                          |
+| Divider        | Rule between regions               |
+| VisuallyHidden | Accessible name that is not shown  |
+| Skeleton       | Loading placeholder                |
+
+### Atoms
+
+| Pattern        | Role                                    |
+| -------------- | --------------------------------------- |
+| Button         | Web action                              |
+| Link           | Text or inline navigation               |
+| Badge          | Short status label                      |
+| Input          | Single-line text control                |
+| Label          | Control name                            |
+| Separator      | Visual break                            |
+| Card           | Surface container                       |
+| DropdownMenu   | Action menu                             |
+| NavigationMenu | Site navigation items                   |
+| Tabs           | In-page section switch                  |
+| Sheet          | Overlay panel                           |
+| RadioGroup     | One choice in a radio set               |
+| Checkbox       | Boolean control                         |
+| Textarea       | Multi-line text control                 |
+| Select         | Closed list of options                  |
+| EmailButton    | Email-client action. Not the web Button |
+
+### Molecules
+
+| Pattern       | Role                                |
+| ------------- | ----------------------------------- |
+| ButtonGroup   | Related web actions                 |
+| SearchField   | Label, input, and submit            |
+| ContentCard   | Title, text, and link               |
+| NavDropdown   | Navigation item with a menu         |
+| PromoBar      | Single promotional strip            |
+| InputField    | Label plus input, with error text   |
+| RadioField    | Label plus radio group              |
+| CheckboxField | Label plus checkbox                 |
+| TextareaField | Label plus textarea                 |
+| SelectField   | Label plus select                   |
+| QuizStep      | One step of the certification quiz  |
+| EmailPostCard | One story in a newsletter           |
+| EmailNewsList | List of newsletter stories          |
+| EmailShareRow | Share or social row inside an email |
+
+### Organisms
+
+| Pattern                   | Role                             |
+| ------------------------- | -------------------------------- |
+| SiteHeader                | Chapter site header              |
+| SiteFooter                | Chapter site footer              |
+| HeroBanner                | Homepage introduction            |
+| MissionSection            | Mission and objectives copy      |
+| InsightsOrEventsSection   | Events or article teasers        |
+| ContactForm               | Contact fields and submit        |
+| CertificationInterestQuiz | Multi-step certification quiz    |
+| EmailBrandedHeader        | Email masthead                   |
+| EmailBrandedFooter        | Email footer                     |
+| LinkedInPostSingleImage   | One LinkedIn image post          |
+| LinkedInPostCarouselSlide | One slide of a LinkedIn carousel |
+| PdfCover                  | PDF cover                        |
+| PdfContentSection         | PDF body section                 |
+
+### Templates
+
+| Pattern              | Role                         |
+| -------------------- | ---------------------------- |
+| MarketingPageShell   | Chapter marketing page frame |
+| DocsCatalogShell     | `/ds` catalog frame          |
+| EmailNewsletterShell | Email document frame         |
+| LinkedInPostShell    | LinkedIn post frame          |
+| PdfDocumentShell     | PDF document frame           |
+
+### Pages
+
+`/ds` demos only. Product microcopy for these surfaces is Spanish and English. This inventory is English.
+
+| Pattern                 | Role                                                 |
+| ----------------------- | ---------------------------------------------------- |
+| Home demo               | Chapter homepage demo                                |
+| Docs catalog index      | Catalog entry                                        |
+| Newsletter web preview  | Read a newsletter in the browser. Not the email send |
+| Contact page demo       | Contact page                                         |
+| Certification quiz demo | Quiz page                                            |
+| LinkedIn post gallery   | Gallery of LinkedIn posts                            |
+| Pdf sample document     | Sample PDF page                                      |
+
+Newsletter sending, LinkedIn publishing, and a print-vendor PDF pipeline are out of scope. They are not extra components in this inventory.
