@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **early / Brand audit**. Pull requests and pushes to `main` must pass the lint, test, and security gate.
+Status: **Brand audit recorded; tokens not shipped. Brand pending sign-off.** Pull requests and pushes to `main` must pass the lint, test, and security gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. There are no components and no brand color tokens.
+What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Brand colors are documented in the audit and are not tokens yet.
 
 ## Install
 
@@ -82,9 +82,26 @@ import { packageName } from "@isc2-chapter-spain/ui";
 
 Tailwind is shadcn-ready: `packages/ui/components.json` sets `tailwind.cssVariables` to `true`, style `base-nova`, and base color `neutral`. Those are CLI defaults, not brand decisions. `packages/ui/src/styles/globals.css` imports Tailwind and does not define color values.
 
+## Brand
+
+The audit is [docs/brand-audit.md](docs/brand-audit.md). It is not a sign-off. [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93) is still open.
+
+## Sources
+
+- [ISC2 Brand Guidelines](https://www.isc2.org/-/media/Project/ISC2/Main/Media/policies/ISC2-Brand-Guidelines_v7_82023.pdf) (cover: Version 8, August 2023)
+- [isc2.org](https://www.isc2.org/)
+- [isc2chapter-spain.com](https://www.isc2chapter-spain.com)
+- [Newsletter pages](https://www.isc2chapter-spain.com/newsletter/2024/numero-4) on that site
+
+PDF ISC2 Green is `#3f8e44`. The chapter site theme is `#006852`. Those values are not merged. See [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94).
+
+## Proposed shadcn preset
+
+Proposal only: `style` `new-york`, `baseColor` `neutral`, `cssVariables` `true`. `primary` stays unset until the green conflict is resolved. The seed file still says `base-nova`, which was the CLI default, not this proposal.
+
 ## Tokens
 
-Not defined. Brand and semantic colors are intentionally absent until the brand audit.
+Not defined. The audit records sourced colors. No semantic or primitive tokens are shipped.
 
 ## Components
 
