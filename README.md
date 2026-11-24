@@ -1,6 +1,6 @@
 # @isc2-chapter-spain/ui
 
-Status: **early / Brand audit**
+Status: **early / Brand audit**. Pull requests and pushes to `main` must pass the lint, test, and security gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
@@ -31,6 +31,22 @@ pnpm test
 ```
 
 The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. There are no component tests yet.
+
+## How we test
+
+`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, and `security`.
+
+| Job        | Local command                   | Fails when                             |
+| ---------- | ------------------------------- | -------------------------------------- |
+| `lint`     | `pnpm lint`                     | Biome reports a warning or an error    |
+| `test`     | `pnpm test`                     | The workspace package check fails      |
+| `security` | `pnpm audit --audit-level high` | A high or critical advisory is present |
+
+`pnpm format` writes Biome fixes. Formatting is part of `pnpm lint`, so an unformatted file fails the gate.
+
+Moderate advisories do not fail `security`. A daily scan is a separate workflow and is not part of this gate.
+
+This private repository cannot enable GitHub rulesets on the current plan, so the checks are reported on the pull request and are not a platform-enforced required status. Treat a red gate as a failed review.
 
 ## Storybook
 
