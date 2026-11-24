@@ -1,0 +1,24 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+function SeedStatus() {
+  return (
+    <section className="max-w-prose font-sans">
+      <p className="text-sm">@isc2-chapter-spain/ui</p>
+      <h1 className="text-2xl">Early / Brand audit</h1>
+      <p className="mt-4">
+        No components yet. Storybook is reading package source.
+      </p>
+    </section>
+  );
+}
+
+const meta = {
+  title: "Status/Seed",
+  component: SeedStatus,
+} satisfies Meta<typeof SeedStatus>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
