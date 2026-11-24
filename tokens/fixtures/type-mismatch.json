@@ -1,0 +1,17 @@
+{
+  "space": {
+    "small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    }
+  },
+  "color": {
+    "primary": {
+      "$type": "color",
+      "$value": "{space.small}"
+    }
+  }
+}

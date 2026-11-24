@@ -14,7 +14,10 @@
     "test": "vitest run",
     "build": "pnpm --filter @isc2-chapter-spain/docs build",
     "storybook": "storybook dev -p 6006",
-    "storybook:build": "storybook build"
+    "storybook:build": "storybook build",
+    "tokens:validate": "node scripts/tokens.mjs validate",
+    "tokens:build": "node scripts/tokens.mjs build",
+    "tokens:check": "node scripts/tokens.mjs check"
   },
   "dependencies": {
     "@isc2-chapter-spain/ui": "workspace:*"
@@ -26,12 +29,14 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "ajv": "^8.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^10.6.8",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "yaml": "^2.9.1"
   }
 }

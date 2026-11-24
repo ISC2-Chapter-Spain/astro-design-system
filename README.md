@@ -1,6 +1,6 @@
 # @isc2-chapter-spain/ui
 
-Status: **Brand audit recorded; tokens not shipped. Brand pending sign-off.** Pull requests and pushes to `main` must pass the lint, test, and security gate.
+Status: **Tokens milestone in progress. Brand pending sign-off.** The token tree is valid and empty: no brand colors are shipped. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
@@ -34,13 +34,14 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 
 ## How we test
 
-`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, and `security`.
+`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, and `tokens`.
 
-| Job        | Local command                   | Fails when                             |
-| ---------- | ------------------------------- | -------------------------------------- |
-| `lint`     | `pnpm lint`                     | Biome reports a warning or an error    |
-| `test`     | `pnpm test`                     | The workspace package check fails      |
-| `security` | `pnpm audit --audit-level high` | A high or critical advisory is present |
+| Job        | Local command                   | Fails when                                                                                 |
+| ---------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
+| `lint`     | `pnpm lint`                     | Biome reports a warning or an error                                                        |
+| `test`     | `pnpm test`                     | The workspace package check fails                                                          |
+| `security` | `pnpm audit --audit-level high` | A high or critical advisory is present                                                     |
+| `tokens`   | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted |
 
 `pnpm format` writes Biome fixes. Formatting is part of `pnpm lint`, so an unformatted file fails the gate.
 
@@ -101,7 +102,15 @@ Proposal only: `style` `new-york`, `baseColor` `neutral`, `cssVariables` `true`.
 
 ## Tokens
 
-Not defined. The audit records sourced colors. No semantic or primitive tokens are shipped.
+`pnpm tokens:check` is the local token gate. It validates `tokens/tokens.json` against the vendored DTCG 2025.10 schema (`tokens/schema/format.json`), resolves `{group.token}` aliases, and writes `packages/ui/dist/tokens.theme.css`. `tokens/fixtures/valid-minimal.yaml` must pass. `tokens/fixtures/valid-alias.json` must emit `--color-ink`. The other files in `tokens/fixtures` must be rejected, including a broken alias, a circular alias, a type mismatch, and a color value whose `$type` is only inherited from its group.
+
+```bash
+pnpm tokens:validate
+pnpm tokens:build
+pnpm tokens:check
+```
+
+The source tree is a description with no values. The official schema does not follow aliases or check a value whose `$type` is inherited from its group; this gate does both. `:root` receives one custom property per token. `@theme inline` stays empty until semantic tokens map onto shadcn CSS variables. No brand colors are in the tree.
 
 ## Components
 

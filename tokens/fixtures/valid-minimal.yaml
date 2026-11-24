@@ -1,0 +1,7 @@
+$description: YAML fixture with one inherited dimension. Not a brand token.
+spacing:
+  $type: dimension
+  small:
+    $value:
+      value: 4
+      unit: px
