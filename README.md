@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens milestone in progress. Brand pending sign-off.** Primitive scales are in the tree. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. Semantic tokens are not mapped. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
+Status: **Tokens milestone in progress. Brand pending sign-off.** Semantic colors, type, radius, and spacing alias the primitive scales onto shadcn CSS variables. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Primitive tokens live in `tokens/primitive`. Semantic tokens are not mapped, and brand sign-off is still open.
+What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Primitive tokens live in `tokens/primitive`. Semantic tokens in `tokens/semantic` alias them. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -128,7 +128,52 @@ Shipped primitive paths:
 | `primitive.duration.fast`, `base`, `slow`              | `150ms`, `300ms`, `500ms`. The guidelines print no motion.                                                                                                                                                        |
 | `primitive.easing.linear`, `in`, `out`, `in-out`       | Tailwind's default easings.                                                                                                                                                                                       |
 
-`:root` has one custom property per primitive. `@theme inline` stays empty until semantic tokens map onto shadcn CSS variables. White on `#3f8e44` is 4.07:1, large text only. Semantic contrast pairs are not in this tree. Components do not import primitives.
+`:root` has one custom property per token, plus the shadcn names (`--primary`, `--foreground`, `--radius`, `--font-sans`, `--spacing`). `@theme inline` points Tailwind at those names. `.dark` is emitted and sets nothing: [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open. Components do not import tokens.
+
+`bg-primary` uses `--color-primary`, which is `var(--primary)`, which aliases `primitive.color.brand.500` (`#3f8e44`). `text-primary-foreground` is black. White on that green is 4.07:1, large text only. Black on it is 5.16:1. `bg-destructive` is `primitive.color.red.600` (`#dc2626`); the current shadcn destructive button uses `text-white` on that fill, at 4.83:1. `text-foreground` uses `--color-foreground`.
+
+| Token                                       | CSS variable                   | Utility                           |
+| ------------------------------------------- | ------------------------------ | --------------------------------- |
+| `semantic.color.background`                 | `--background`                 | `bg-background`                   |
+| `semantic.color.foreground`                 | `--foreground`                 | `text-foreground`                 |
+| `semantic.color.card`                       | `--card`                       | `bg-card`                         |
+| `semantic.color.card-foreground`            | `--card-foreground`            | `text-card-foreground`            |
+| `semantic.color.popover`                    | `--popover`                    | `bg-popover`                      |
+| `semantic.color.popover-foreground`         | `--popover-foreground`         | `text-popover-foreground`         |
+| `semantic.color.primary`                    | `--primary`                    | `bg-primary`                      |
+| `semantic.color.primary-foreground`         | `--primary-foreground`         | `text-primary-foreground`         |
+| `semantic.color.secondary`                  | `--secondary`                  | `bg-secondary`                    |
+| `semantic.color.secondary-foreground`       | `--secondary-foreground`       | `text-secondary-foreground`       |
+| `semantic.color.muted`                      | `--muted`                      | `bg-muted`                        |
+| `semantic.color.muted-foreground`           | `--muted-foreground`           | `text-muted-foreground`           |
+| `semantic.color.accent`                     | `--accent`                     | `bg-accent`                       |
+| `semantic.color.accent-foreground`          | `--accent-foreground`          | `text-accent-foreground`          |
+| `semantic.color.destructive`                | `--destructive`                | `bg-destructive`                  |
+| `semantic.color.border`                     | `--border`                     | `border-border`                   |
+| `semantic.color.input`                      | `--input`                      | `border-input`                    |
+| `semantic.color.ring`                       | `--ring`                       | `ring-ring`                       |
+| `semantic.color.chart-1`                    | `--chart-1`                    | `bg-chart-1`                      |
+| `semantic.color.chart-2`                    | `--chart-2`                    | `bg-chart-2`                      |
+| `semantic.color.chart-3`                    | `--chart-3`                    | `bg-chart-3`                      |
+| `semantic.color.chart-4`                    | `--chart-4`                    | `bg-chart-4`                      |
+| `semantic.color.chart-5`                    | `--chart-5`                    | `bg-chart-5`                      |
+| `semantic.color.sidebar`                    | `--sidebar`                    | `bg-sidebar`                      |
+| `semantic.color.sidebar-foreground`         | `--sidebar-foreground`         | `text-sidebar-foreground`         |
+| `semantic.color.sidebar-primary`            | `--sidebar-primary`            | `bg-sidebar-primary`              |
+| `semantic.color.sidebar-primary-foreground` | `--sidebar-primary-foreground` | `text-sidebar-primary-foreground` |
+| `semantic.color.sidebar-accent`             | `--sidebar-accent`             | `bg-sidebar-accent`               |
+| `semantic.color.sidebar-accent-foreground`  | `--sidebar-accent-foreground`  | `text-sidebar-accent-foreground`  |
+| `semantic.color.sidebar-border`             | `--sidebar-border`             | `border-sidebar-border`           |
+| `semantic.color.sidebar-ring`               | `--sidebar-ring`               | `ring-sidebar-ring`               |
+| `semantic.font.sans`                        | `--font-sans`                  | `font-sans`                       |
+| `semantic.font.mono`                        | `--font-mono`                  | `font-mono`                       |
+| `semantic.radius`                           | `--radius`                     | `rounded-lg`                      |
+| `semantic.radius` calc, not a source token  | `--radius-sm`                  | `rounded-sm`                      |
+| `semantic.radius` calc, not a source token  | `--radius-md`                  | `rounded-md`                      |
+| `semantic.radius` calc, not a source token  | `--radius-xl`                  | `rounded-xl`                      |
+| `semantic.spacing`                          | `--spacing`                    | `p-4` is four times this unit     |
+
+`muted-foreground` is `primitive.color.neutral.500`. On white that is 4.74:1. On `muted` (`neutral.100`) it is 4.35:1, so it is not a body-text pair. Focus styling uses `ring` only.
 
 ## Components
 

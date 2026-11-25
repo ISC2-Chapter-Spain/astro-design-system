@@ -1,0 +1,9 @@
+{
+  "semantic": {
+    "spacing": {
+      "$type": "dimension",
+      "$description": "Aliases primitive.space.1 (0.25rem), the Tailwind spacing unit emitted as --spacing.",
+      "$value": "{primitive.space.1}"
+    }
+  }
+}

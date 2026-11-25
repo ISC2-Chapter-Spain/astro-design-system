@@ -1,0 +1,14 @@
+{
+  "semantic": {
+    "font": {
+      "$type": "fontFamily",
+      "$description": "sans and mono alias the primitive families. Tailwind utilities are font-sans and font-mono.",
+      "sans": {
+        "$value": "{primitive.font.family.sans}"
+      },
+      "mono": {
+        "$value": "{primitive.font.family.mono}"
+      }
+    }
+  }
+}

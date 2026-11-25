@@ -1,0 +1,108 @@
+{
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "$description": "Light shadcn color names. primary aliases PDF ISC2 Green at primitive.color.brand.500 (issue #94). White on that green is 4.07:1, so primary-foreground aliases black (5.16:1). destructive aliases primitive.color.red.600; the shadcn destructive button uses white text on that fill (4.83:1). .dark is a stub until issue #95. Focus is the ring token. This group has no color.text, color.action, color.surface, or color.focus names.",
+      "$extensions": {
+        "com.isc2.chapter.spain": {
+          "primaryReview": 94,
+          "darkReview": 95,
+          "dark": "stub"
+        }
+      },
+      "background": {
+        "$value": "{primitive.color.white}"
+      },
+      "foreground": {
+        "$value": "{primitive.color.neutral.950}"
+      },
+      "card": {
+        "$value": "{primitive.color.white}"
+      },
+      "card-foreground": {
+        "$value": "{primitive.color.neutral.950}"
+      },
+      "popover": {
+        "$value": "{primitive.color.white}"
+      },
+      "popover-foreground": {
+        "$value": "{primitive.color.neutral.950}"
+      },
+      "primary": {
+        "$value": "{primitive.color.brand.500}"
+      },
+      "primary-foreground": {
+        "$value": "{primitive.color.black}"
+      },
+      "secondary": {
+        "$value": "{primitive.color.neutral.100}"
+      },
+      "secondary-foreground": {
+        "$value": "{primitive.color.neutral.900}"
+      },
+      "muted": {
+        "$value": "{primitive.color.neutral.100}"
+      },
+      "muted-foreground": {
+        "$value": "{primitive.color.neutral.500}"
+      },
+      "accent": {
+        "$value": "{primitive.color.neutral.100}"
+      },
+      "accent-foreground": {
+        "$value": "{primitive.color.neutral.900}"
+      },
+      "destructive": {
+        "$value": "{primitive.color.red.600}"
+      },
+      "border": {
+        "$value": "{primitive.color.neutral.200}"
+      },
+      "input": {
+        "$value": "{primitive.color.neutral.200}"
+      },
+      "ring": {
+        "$value": "{primitive.color.neutral.400}"
+      },
+      "chart-1": {
+        "$value": "{primitive.color.brand.500}"
+      },
+      "chart-2": {
+        "$value": "{primitive.color.blue.600}"
+      },
+      "chart-3": {
+        "$value": "{primitive.color.amber.600}"
+      },
+      "chart-4": {
+        "$value": "{primitive.color.red.600}"
+      },
+      "chart-5": {
+        "$value": "{primitive.color.neutral.600}"
+      },
+      "sidebar": {
+        "$value": "{primitive.color.neutral.50}"
+      },
+      "sidebar-foreground": {
+        "$value": "{primitive.color.neutral.950}"
+      },
+      "sidebar-primary": {
+        "$value": "{primitive.color.brand.500}"
+      },
+      "sidebar-primary-foreground": {
+        "$value": "{primitive.color.black}"
+      },
+      "sidebar-accent": {
+        "$value": "{primitive.color.neutral.100}"
+      },
+      "sidebar-accent-foreground": {
+        "$value": "{primitive.color.neutral.900}"
+      },
+      "sidebar-border": {
+        "$value": "{primitive.color.neutral.200}"
+      },
+      "sidebar-ring": {
+        "$value": "{primitive.color.neutral.400}"
+      }
+    }
+  }
+}

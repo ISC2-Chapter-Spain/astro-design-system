@@ -1,0 +1,9 @@
+{
+  "semantic": {
+    "radius": {
+      "$type": "dimension",
+      "$description": "Aliases primitive.radius.base and emits --radius. sm, md, and xl are calc() in the theme file and are not source tokens.",
+      "$value": "{primitive.radius.base}"
+    }
+  }
+}
