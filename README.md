@@ -1,6 +1,6 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped; no components yet.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
+Status: **Tokens shipped; no components yet.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
@@ -34,14 +34,15 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 
 ## How we test
 
-`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, and `tokens`.
+`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, and `storybook`. `test` is the unit job. `storybook` runs the static build.
 
-| Job        | Local command                   | Fails when                                                                                 |
-| ---------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
-| `lint`     | `pnpm lint`                     | Biome reports a warning or an error                                                        |
-| `test`     | `pnpm test`                     | The workspace package check fails                                                          |
-| `security` | `pnpm audit --audit-level high` | A high or critical advisory is present                                                     |
-| `tokens`   | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted |
+| Job         | Local command                   | Fails when                                                                                 |
+| ----------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
+| `lint`      | `pnpm lint`                     | Biome reports a warning or an error                                                        |
+| `test`      | `pnpm test`                     | A unit test fails                                                                          |
+| `security`  | `pnpm audit --audit-level high` | A high or critical advisory is present                                                     |
+| `tokens`    | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted |
+| `storybook` | `pnpm storybook:build`          | The static Storybook build fails                                                           |
 
 `pnpm format` writes Biome fixes. Formatting is part of `pnpm lint`, so an unformatted file fails the gate.
 
@@ -67,7 +68,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed` and `Tokens/Extension`. To build the static catalog:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed` and `Tokens/Extension`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
