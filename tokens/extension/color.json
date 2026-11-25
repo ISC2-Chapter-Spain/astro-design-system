@@ -1,0 +1,26 @@
+{
+  "extension": {
+    "color": {
+      "$type": "color",
+      "$description": "Status pairs for later badges. success aliases primitive green 800 with white text (7.13:1). warning aliases primitive amber 600 with black text (6.59:1). info aliases primitive blue 700 with white text (6.70:1). These are not PDF Lime #9AC23C, Marigold #ECC623, or Cornflower #5466AE. .dark does not override them; issue #95 is open.",
+      "success": {
+        "$value": "{primitive.color.green.800}"
+      },
+      "success-foreground": {
+        "$value": "{primitive.color.white}"
+      },
+      "warning": {
+        "$value": "{primitive.color.amber.600}"
+      },
+      "warning-foreground": {
+        "$value": "{primitive.color.black}"
+      },
+      "info": {
+        "$value": "{primitive.color.blue.700}"
+      },
+      "info-foreground": {
+        "$value": "{primitive.color.white}"
+      }
+    }
+  }
+}
