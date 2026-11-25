@@ -1,0 +1,510 @@
+{
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "$description": "Primitive colors. Semantic names are not assigned here. Components must not read this group.",
+      "white": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff"
+        }
+      },
+      "black": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "hex": "#000000"
+        },
+        "$description": "PDF ISC2 Rich Black is #000000."
+      },
+      "brand": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.890196, 0.996078, 0.886275],
+            "hex": "#e3fee2"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.717647, 0.992157, 0.717647],
+            "hex": "#b7fdb7"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.619608, 0.901961, 0.623529],
+            "hex": "#9ee69f"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.498039, 0.772549, 0.501961],
+            "hex": "#7fc580"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.376471, 0.647059, 0.384314],
+            "hex": "#60a562"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.247059, 0.556863, 0.266667],
+            "hex": "#3f8e44"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.184314, 0.454902, 0.203922],
+            "hex": "#2f7434"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.07451, 0.364706, 0.109804],
+            "hex": "#135d1c"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.043137, 0.266667, 0.070588],
+            "hex": "#0b4412"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.019608, 0.188235, 0.039216],
+            "hex": "#05300a"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.003922, 0.113725, 0.011765],
+            "hex": "#011d03"
+          }
+        },
+        "$description": "Step 500 is PDF ISC2 Green #3f8e44, provisional while issue #94 is open. It is not chapter theme #006852, chapter text #274e13, or isc2.org card colors #468145 and #14652B. Other steps keep the OKLCH hue and chroma of #3f8e44, with chroma reduced to stay in sRGB, at lightness 0.97, 0.93, 0.86, 0.76, 0.66, 0.50, 0.42, 0.34, 0.27, and 0.20. Those steps are derived, not sourced swatches. White on #3f8e44 is 4.07:1 (large text only). Black on #3f8e44 is 5.16:1. Semantic pairs are not in this tree.",
+        "$extensions": {
+          "com.isc2.chapter.spain": {
+            "review": 94,
+            "provisional": true,
+            "sourceHex": "#3f8e44"
+          }
+        }
+      },
+      "neutral": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.980392, 0.980392, 0.980392],
+            "hex": "#fafafa"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.960784, 0.960784, 0.960784],
+            "hex": "#f5f5f5"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.898039, 0.898039, 0.898039],
+            "hex": "#e5e5e5"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.831373, 0.831373, 0.831373],
+            "hex": "#d4d4d4"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.639216, 0.639216, 0.639216],
+            "hex": "#a3a3a3"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.45098, 0.45098, 0.45098],
+            "hex": "#737373"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.321569, 0.321569, 0.321569],
+            "hex": "#525252"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.25098, 0.25098, 0.25098],
+            "hex": "#404040"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.14902, 0.14902, 0.14902],
+            "hex": "#262626"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.090196, 0.090196, 0.090196],
+            "hex": "#171717"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.039216, 0.039216, 0.039216],
+            "hex": "#0a0a0a"
+          }
+        },
+        "$description": "Tailwind CSS v3.4.17 neutral scale, the shadcn baseColor named neutral. PDF ISC2 Gray #EBEBEB is not a step."
+      },
+      "green": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.941176, 0.992157, 0.956863],
+            "hex": "#f0fdf4"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.862745, 0.988235, 0.905882],
+            "hex": "#dcfce7"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.733333, 0.968627, 0.815686],
+            "hex": "#bbf7d0"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.52549, 0.937255, 0.67451],
+            "hex": "#86efac"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.290196, 0.870588, 0.501961],
+            "hex": "#4ade80"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.133333, 0.772549, 0.368627],
+            "hex": "#22c55e"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.086275, 0.639216, 0.290196],
+            "hex": "#16a34a"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.082353, 0.501961, 0.239216],
+            "hex": "#15803d"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.086275, 0.396078, 0.203922],
+            "hex": "#166534"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.078431, 0.32549, 0.176471],
+            "hex": "#14532d"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.019608, 0.180392, 0.086275],
+            "hex": "#052e16"
+          }
+        },
+        "$description": "Tailwind CSS v3.4.17 green. Support scale for a later extension. Not the brand ramp and not PDF Lime #9AC23C."
+      },
+      "amber": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [1, 0.984314, 0.921569],
+            "hex": "#fffbeb"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.996078, 0.952941, 0.780392],
+            "hex": "#fef3c7"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.992157, 0.901961, 0.541176],
+            "hex": "#fde68a"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.988235, 0.827451, 0.301961],
+            "hex": "#fcd34d"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.984314, 0.74902, 0.141176],
+            "hex": "#fbbf24"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.960784, 0.619608, 0.043137],
+            "hex": "#f59e0b"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.85098, 0.466667, 0.023529],
+            "hex": "#d97706"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.705882, 0.32549, 0.035294],
+            "hex": "#b45309"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.572549, 0.25098, 0.054902],
+            "hex": "#92400e"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.470588, 0.207843, 0.058824],
+            "hex": "#78350f"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.270588, 0.101961, 0.011765],
+            "hex": "#451a03"
+          }
+        },
+        "$description": "Tailwind CSS v3.4.17 amber. Support scale for a later extension. Not PDF Marigold #ECC623."
+      },
+      "red": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.996078, 0.94902, 0.94902],
+            "hex": "#fef2f2"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.996078, 0.886275, 0.886275],
+            "hex": "#fee2e2"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.996078, 0.792157, 0.792157],
+            "hex": "#fecaca"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.988235, 0.647059, 0.647059],
+            "hex": "#fca5a5"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.972549, 0.443137, 0.443137],
+            "hex": "#f87171"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.937255, 0.266667, 0.266667],
+            "hex": "#ef4444"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.862745, 0.14902, 0.14902],
+            "hex": "#dc2626"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.72549, 0.109804, 0.109804],
+            "hex": "#b91c1c"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.6, 0.105882, 0.105882],
+            "hex": "#991b1b"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.498039, 0.113725, 0.113725],
+            "hex": "#7f1d1d"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.270588, 0.039216, 0.039216],
+            "hex": "#450a0a"
+          }
+        },
+        "$description": "Tailwind CSS v3.4.17 red. Support scale for a later extension. Not a certification color."
+      },
+      "blue": {
+        "50": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.937255, 0.964706, 1],
+            "hex": "#eff6ff"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.858824, 0.917647, 0.996078],
+            "hex": "#dbeafe"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.74902, 0.858824, 0.996078],
+            "hex": "#bfdbfe"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.576471, 0.772549, 0.992157],
+            "hex": "#93c5fd"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.376471, 0.647059, 0.980392],
+            "hex": "#60a5fa"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.231373, 0.509804, 0.964706],
+            "hex": "#3b82f6"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.145098, 0.388235, 0.921569],
+            "hex": "#2563eb"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.113725, 0.305882, 0.847059],
+            "hex": "#1d4ed8"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.117647, 0.25098, 0.686275],
+            "hex": "#1e40af"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.117647, 0.227451, 0.541176],
+            "hex": "#1e3a8a"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.090196, 0.145098, 0.329412],
+            "hex": "#172554"
+          }
+        },
+        "$description": "Tailwind CSS v3.4.17 blue. Support scale for a later extension. Not PDF Cornflower #5466AE or Cobalt #0099d7."
+      }
+    }
+  }
+}

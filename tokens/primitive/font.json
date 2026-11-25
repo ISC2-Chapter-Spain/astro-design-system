@@ -1,0 +1,103 @@
+{
+  "primitive": {
+    "font": {
+      "$description": "Type primitives. The PDF names Open Sans and Arial. It prints no size or line-height scale. The chapter site uses Lato and Roboto; that conflict stays in issue #103.",
+      "family": {
+        "sans": {
+          "$type": "fontFamily",
+          "$description": "PDF brand stack: Open Sans, then Arial. This token does not adopt Lato or Roboto.",
+          "$value": ["Open Sans", "Arial"]
+        },
+        "mono": {
+          "$type": "fontFamily",
+          "$description": "Tailwind CSS default monospace stack. The Brand Guidelines do not name a monospace face.",
+          "$value": [
+            "ui-monospace",
+            "SFMono-Regular",
+            "Menlo",
+            "Monaco",
+            "Consolas",
+            "Liberation Mono",
+            "Courier New",
+            "monospace"
+          ]
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$description": "Tailwind CSS default text sizes from xs through 4xl. Not a scale from the Brand Guidelines.",
+        "xs": {
+          "$value": {
+            "value": 0.75,
+            "unit": "rem"
+          }
+        },
+        "sm": {
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          }
+        },
+        "base": {
+          "$value": {
+            "value": 1,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 1.125,
+            "unit": "rem"
+          }
+        },
+        "xl": {
+          "$value": {
+            "value": 1.25,
+            "unit": "rem"
+          }
+        },
+        "2xl": {
+          "$value": {
+            "value": 1.5,
+            "unit": "rem"
+          }
+        },
+        "3xl": {
+          "$value": {
+            "value": 1.875,
+            "unit": "rem"
+          }
+        },
+        "4xl": {
+          "$value": {
+            "value": 2.25,
+            "unit": "rem"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$description": "PDF Open Sans Regular and Bold. No other weights are named in the guidelines.",
+        "regular": {
+          "$value": 400
+        },
+        "bold": {
+          "$value": 700
+        }
+      },
+      "lineHeight": {
+        "$type": "number",
+        "$description": "Unitless defaults. The Brand Guidelines print no line-height.",
+        "tight": {
+          "$value": 1.25
+        },
+        "normal": {
+          "$value": 1.5
+        },
+        "relaxed": {
+          "$value": 1.75
+        }
+      }
+    }
+  }
+}

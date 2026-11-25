@@ -1,0 +1,14 @@
+{
+  "primitive": {
+    "radius": {
+      "$description": "One base radius. The Brand Guidelines print no radius. 0.5rem is the historical shadcn new-york --radius, used as a structural base. sm, md, and xl are not source tokens.",
+      "base": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      }
+    }
+  }
+}

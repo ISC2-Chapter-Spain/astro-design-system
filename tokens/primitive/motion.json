@@ -1,0 +1,42 @@
+{
+  "primitive": {
+    "duration": {
+      "$type": "duration",
+      "$description": "Structural durations. The Brand Guidelines print no motion.",
+      "fast": {
+        "$value": {
+          "value": 150,
+          "unit": "ms"
+        }
+      },
+      "base": {
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        }
+      },
+      "slow": {
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        }
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$description": "Tailwind CSS default easings. The Brand Guidelines print no easing.",
+      "linear": {
+        "$value": [0, 0, 1, 1]
+      },
+      "in": {
+        "$value": [0.4, 0, 1, 1]
+      },
+      "out": {
+        "$value": [0, 0, 0.2, 1]
+      },
+      "in-out": {
+        "$value": [0.4, 0, 0.2, 1]
+      }
+    }
+  }
+}

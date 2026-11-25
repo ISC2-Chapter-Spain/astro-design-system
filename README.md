@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens milestone in progress. Brand pending sign-off.** The token tree is valid and empty: no brand colors are shipped. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
+Status: **Tokens milestone in progress. Brand pending sign-off.** Primitive scales are in the tree. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. Semantic tokens are not mapped. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Brand colors are documented in the audit and are not tokens yet.
+What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Primitive tokens live in `tokens/primitive`. Semantic tokens are not mapped, and brand sign-off is still open.
 
 ## Install
 
@@ -102,7 +102,7 @@ Proposal only: `style` `new-york`, `baseColor` `neutral`, `cssVariables` `true`.
 
 ## Tokens
 
-`pnpm tokens:check` is the local token gate. It validates `tokens/tokens.json` against the vendored DTCG 2025.10 schema (`tokens/schema/format.json`), resolves `{group.token}` aliases, and writes `packages/ui/dist/tokens.theme.css`. `tokens/fixtures/valid-minimal.yaml` must pass. `tokens/fixtures/valid-alias.json` must emit `--color-ink`. The other files in `tokens/fixtures` must be rejected, including a broken alias, a circular alias, a type mismatch, and a color value whose `$type` is only inherited from its group.
+`pnpm tokens:check` is the local token gate. It validates every JSON document under `tokens/` except `schema/` and `fixtures/` against the vendored DTCG 2025.10 schema (`tokens/schema/format.json`), resolves `{group.token}` aliases, and writes `packages/ui/dist/tokens.theme.css`. `tokens/fixtures/valid-minimal.yaml` must pass. `tokens/fixtures/valid-alias.json` must emit `--color-ink`. The other files in `tokens/fixtures` must be rejected, including a broken alias, a circular alias, a type mismatch, and a color value whose `$type` is only inherited from its group.
 
 ```bash
 pnpm tokens:validate
@@ -110,7 +110,25 @@ pnpm tokens:build
 pnpm tokens:check
 ```
 
-The source tree is a description with no values. The official schema does not follow aliases or check a value whose `$type` is inherited from its group; this gate does both. `:root` receives one custom property per token. `@theme inline` stays empty until semantic tokens map onto shadcn CSS variables. No brand colors are in the tree.
+Shipped primitive paths:
+
+| Path                                                   | What it is                                                                                                                                                                                                        |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `primitive.color.brand.50` … `950`                     | Step `500` is PDF ISC2 Green `#3f8e44`, provisional ([#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)). Other steps are OKLCH derivations of that hex. Chapter `#006852` is not a step. |
+| `primitive.color.neutral.50` … `950`                   | Tailwind CSS v3.4.17 `neutral`, the shadcn `baseColor`. PDF ISC2 Gray `#EBEBEB` is not a step.                                                                                                                    |
+| `primitive.color.green`, `amber`, `red`, `blue`        | The same Tailwind scales, for a later extension. They are not PDF Lime, Marigold, Cornflower, or Cobalt.                                                                                                          |
+| `primitive.color.white`, `primitive.color.black`       | `#ffffff` and PDF Rich Black `#000000`.                                                                                                                                                                           |
+| `primitive.space.1` … `24`                             | Integer keys from the Tailwind spacing scale. The guidelines print no spacing scale.                                                                                                                              |
+| `primitive.font.family.sans`                           | PDF stack: Open Sans, Arial. Lato and Roboto stay in [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103).                                                                                |
+| `primitive.font.family.mono`                           | Tailwind's default monospace stack. The guidelines name no monospace face.                                                                                                                                        |
+| `primitive.font.size.xs` … `4xl`                       | Tailwind text sizes. The guidelines print no type scale.                                                                                                                                                          |
+| `primitive.font.weight.regular`, `bold`                | PDF Regular `400` and Bold `700`.                                                                                                                                                                                 |
+| `primitive.font.lineHeight.tight`, `normal`, `relaxed` | Unitless defaults. The guidelines print no line-height.                                                                                                                                                           |
+| `primitive.radius.base`                                | `0.5rem`. One base. The guidelines print no radius.                                                                                                                                                               |
+| `primitive.duration.fast`, `base`, `slow`              | `150ms`, `300ms`, `500ms`. The guidelines print no motion.                                                                                                                                                        |
+| `primitive.easing.linear`, `in`, `out`, `in-out`       | Tailwind's default easings.                                                                                                                                                                                       |
+
+`:root` has one custom property per primitive. `@theme inline` stays empty until semantic tokens map onto shadcn CSS variables. White on `#3f8e44` is 4.07:1, large text only. Semantic contrast pairs are not in this tree. Components do not import primitives.
 
 ## Components
 
