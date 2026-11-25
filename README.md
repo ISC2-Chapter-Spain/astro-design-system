@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens milestone in progress. Brand pending sign-off.** Semantic colors, type, radius, and spacing alias the primitive scales onto shadcn CSS variables. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
+Status: **Tokens milestone in progress. Brand pending sign-off.** Semantic colors, type, radius, and spacing alias the primitive scales onto shadcn CSS variables. Extension pairs `success`, `warning`, and `info` are registered. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Primitive tokens live in `tokens/primitive`. Semantic tokens in `tokens/semantic` alias them. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Primitive tokens live in `tokens/primitive`. Semantic tokens in `tokens/semantic` alias them. Extension status pairs live in `tokens/extension`. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -67,7 +67,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. The only story is a status page. To build the static catalog:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed` and `Tokens/Extension`. To build the static catalog:
 
 ```bash
 pnpm storybook:build
@@ -174,6 +174,21 @@ Shipped primitive paths:
 | `semantic.spacing`                          | `--spacing`                    | `p-4` is four times this unit     |
 
 `muted-foreground` is `primitive.color.neutral.500`. On white that is 4.74:1. On `muted` (`neutral.100`) it is 4.35:1, so it is not a body-text pair. Focus styling uses `ring` only.
+
+## Extension
+
+Status pairs use the same `name` / `name-foreground` pattern. They alias primitive green, amber, and blue. They are not PDF Lime `#9AC23C`, Marigold `#ECC623`, or Cornflower `#5466AE`. `.dark` does not override them, so a dark page currently shows the same pairs. [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is still open.
+
+| Token                                | CSS variable           | Utility                   | Pair                                                      |
+| ------------------------------------ | ---------------------- | ------------------------- | --------------------------------------------------------- |
+| `extension.color.success`            | `--success`            | `bg-success`              | `primitive.color.green.800` `#166534`, white text, 7.13:1 |
+| `extension.color.success-foreground` | `--success-foreground` | `text-success-foreground` | `primitive.color.white`                                   |
+| `extension.color.warning`            | `--warning`            | `bg-warning`              | `primitive.color.amber.600` `#d97706`, black text, 6.59:1 |
+| `extension.color.warning-foreground` | `--warning-foreground` | `text-warning-foreground` | `primitive.color.black`                                   |
+| `extension.color.info`               | `--info`               | `bg-info`                 | `primitive.color.blue.700` `#1d4ed8`, white text, 6.70:1  |
+| `extension.color.info-foreground`    | `--info-foreground`    | `text-info-foreground`    | `primitive.color.white`                                   |
+
+`Tokens/Extension` in Storybook paints the three fills.
 
 ## Components
 
