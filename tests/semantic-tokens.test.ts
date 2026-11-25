@@ -144,7 +144,7 @@ function contrast(first: string, second: string): number {
 }
 
 function declaration(css: string, name: string): string {
-  const match = css.match(new RegExp(`${name}:\\s*([^;]+);`));
+  const match = css.match(new RegExp(`(?:^|\\n)\\s*${name}:\\s*([^;]+);`));
   expect(match, name).not.toBeNull();
   return match?.[1]?.trim() ?? "";
 }
