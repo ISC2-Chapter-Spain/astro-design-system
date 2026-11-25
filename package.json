@@ -13,8 +13,8 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "build": "pnpm --filter @isc2-chapter-spain/docs build",
-    "storybook": "storybook dev -p 6006",
-    "storybook:build": "storybook build",
+    "storybook": "pnpm tokens:build && storybook dev -p 6006",
+    "storybook:build": "pnpm tokens:build && storybook build",
     "tokens:validate": "node scripts/tokens.mjs validate",
     "tokens:build": "node scripts/tokens.mjs build",
     "tokens:check": "node scripts/tokens.mjs check"

@@ -461,8 +461,10 @@ function serialize(type, value, key) {
 }
 
 function cssAlias(key) {
-  if (key.startsWith("semantic.color.")) {
-    return `--${key.slice("semantic.color.".length)}`;
+  for (const prefix of ["semantic.color.", "extension.color."]) {
+    if (key.startsWith(prefix)) {
+      return `--${key.slice(prefix.length)}`;
+    }
   }
   if (key === "semantic.font.sans") {
     return "--font-sans";
