@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens milestone in progress. Brand pending sign-off.** Semantic colors, type, radius, and spacing alias the primitive scales onto shadcn CSS variables. Extension pairs `success`, `warning`, and `info` are registered. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
+Status: **Tokens shipped; no components yet.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, and tokens gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Primitive tokens live in `tokens/primitive`. Semantic tokens in `tokens/semantic` alias them. Extension status pairs live in `tokens/extension`. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Consumers use `semantic.*` and `extension.*` only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -110,27 +110,13 @@ pnpm tokens:build
 pnpm tokens:check
 ```
 
-Shipped primitive paths:
+Components, apps, and stories use the public contract below. Do not use `primitive.*` from those places.
 
-| Path                                                   | What it is                                                                                                                                                                                                        |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `primitive.color.brand.50` … `950`                     | Step `500` is PDF ISC2 Green `#3f8e44`, provisional ([#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)). Other steps are OKLCH derivations of that hex. Chapter `#006852` is not a step. |
-| `primitive.color.neutral.50` … `950`                   | Tailwind CSS v3.4.17 `neutral`, the shadcn `baseColor`. PDF ISC2 Gray `#EBEBEB` is not a step.                                                                                                                    |
-| `primitive.color.green`, `amber`, `red`, `blue`        | The same Tailwind scales, for a later extension. They are not PDF Lime, Marigold, Cornflower, or Cobalt.                                                                                                          |
-| `primitive.color.white`, `primitive.color.black`       | `#ffffff` and PDF Rich Black `#000000`.                                                                                                                                                                           |
-| `primitive.space.1` … `24`                             | Integer keys from the Tailwind spacing scale. The guidelines print no spacing scale.                                                                                                                              |
-| `primitive.font.family.sans`                           | PDF stack: Open Sans, Arial. Lato and Roboto stay in [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103).                                                                                |
-| `primitive.font.family.mono`                           | Tailwind's default monospace stack. The guidelines name no monospace face.                                                                                                                                        |
-| `primitive.font.size.xs` … `4xl`                       | Tailwind text sizes. The guidelines print no type scale.                                                                                                                                                          |
-| `primitive.font.weight.regular`, `bold`                | PDF Regular `400` and Bold `700`.                                                                                                                                                                                 |
-| `primitive.font.lineHeight.tight`, `normal`, `relaxed` | Unitless defaults. The guidelines print no line-height.                                                                                                                                                           |
-| `primitive.radius.base`                                | `0.5rem`. One base. The guidelines print no radius.                                                                                                                                                               |
-| `primitive.duration.fast`, `base`, `slow`              | `150ms`, `300ms`, `500ms`. The guidelines print no motion.                                                                                                                                                        |
-| `primitive.easing.linear`, `in`, `out`, `in-out`       | Tailwind's default easings.                                                                                                                                                                                       |
+`:root` has one custom property per token, plus the shadcn and extension names. `@theme inline` maps each public name to a Tailwind utility: `--color-primary: var(--primary)` is `bg-primary` and `text-primary`. `.dark` is emitted and sets nothing, so dark mode shows the light values. [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 
-`:root` has one custom property per token, plus the shadcn names (`--primary`, `--foreground`, `--radius`, `--font-sans`, `--spacing`). `@theme inline` points Tailwind at those names. `.dark` is emitted and sets nothing: [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open. Components do not import tokens.
+`bg-primary` aliases `primitive.color.brand.500` (`#3f8e44`). `text-primary-foreground` is black. White on that green is 4.07:1, large text only. Black on it is 5.16:1. `bg-destructive` aliases `primitive.color.red.600` (`#dc2626`). The current shadcn destructive button uses `text-white` on that fill, at 4.83:1. There is no `destructive-foreground` token. `text-foreground` uses `--color-foreground`.
 
-`bg-primary` uses `--color-primary`, which is `var(--primary)`, which aliases `primitive.color.brand.500` (`#3f8e44`). `text-primary-foreground` is black. White on that green is 4.07:1, large text only. Black on it is 5.16:1. `bg-destructive` is `primitive.color.red.600` (`#dc2626`); the current shadcn destructive button uses `text-white` on that fill, at 4.83:1. `text-foreground` uses `--color-foreground`.
+`bg-success` aliases `primitive.color.green.800` (`#166534`) with white text at 7.13:1. `bg-warning` aliases `primitive.color.amber.600` (`#d97706`) with black text at 6.59:1. `bg-info` aliases `primitive.color.blue.700` (`#1d4ed8`) with white text at 6.70:1. Those fills are not PDF Lime `#9AC23C`, Marigold `#ECC623`, or Cornflower `#5466AE`. `Tokens/Extension` paints the three fills.
 
 | Token                                       | CSS variable                   | Utility                           |
 | ------------------------------------------- | ------------------------------ | --------------------------------- |
@@ -172,23 +158,43 @@ Shipped primitive paths:
 | `semantic.radius` calc, not a source token  | `--radius-md`                  | `rounded-md`                      |
 | `semantic.radius` calc, not a source token  | `--radius-xl`                  | `rounded-xl`                      |
 | `semantic.spacing`                          | `--spacing`                    | `p-4` is four times this unit     |
+| `extension.color.success`                   | `--success`                    | `bg-success`                      |
+| `extension.color.success-foreground`        | `--success-foreground`         | `text-success-foreground`         |
+| `extension.color.warning`                   | `--warning`                    | `bg-warning`                      |
+| `extension.color.warning-foreground`        | `--warning-foreground`         | `text-warning-foreground`         |
+| `extension.color.info`                      | `--info`                       | `bg-info`                         |
+| `extension.color.info-foreground`           | `--info-foreground`            | `text-info-foreground`            |
 
-`muted-foreground` is `primitive.color.neutral.500`. On white that is 4.74:1. On `muted` (`neutral.100`) it is 4.35:1, so it is not a body-text pair. Focus styling uses `ring` only.
+`muted-foreground` is `primitive.color.neutral.500`. On white that is 4.74:1. On `muted` (`neutral.100`) it is 4.35:1, so it is not a body-text pair. Focus styling uses `ring` only. `rounded-sm`, `rounded-md`, and `rounded-xl` are `calc()` from `--radius`. They are not source tokens.
 
-## Extension
+## Non-goals
 
-Status pairs use the same `name` / `name-foreground` pattern. They alias primitive green, amber, and blue. They are not PDF Lime `#9AC23C`, Marigold `#ECC623`, or Cornflower `#5466AE`. `.dark` does not override them, so a dark page currently shows the same pairs. [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is still open.
+- No component, app, or story reads `primitive.*`. Primitives stay the source tree.
+- No `color.text.*`, `color.action.*`, `color.surface.*`, `color.focus`, or `component.*` tokens.
+- No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
+- No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
+- No email token subset.
+- No component API. The component folders are empty stubs.
 
-| Token                                | CSS variable           | Utility                   | Pair                                                      |
-| ------------------------------------ | ---------------------- | ------------------------- | --------------------------------------------------------- |
-| `extension.color.success`            | `--success`            | `bg-success`              | `primitive.color.green.800` `#166534`, white text, 7.13:1 |
-| `extension.color.success-foreground` | `--success-foreground` | `text-success-foreground` | `primitive.color.white`                                   |
-| `extension.color.warning`            | `--warning`            | `bg-warning`              | `primitive.color.amber.600` `#d97706`, black text, 6.59:1 |
-| `extension.color.warning-foreground` | `--warning-foreground` | `text-warning-foreground` | `primitive.color.black`                                   |
-| `extension.color.info`               | `--info`               | `bg-info`                 | `primitive.color.blue.700` `#1d4ed8`, white text, 6.70:1  |
-| `extension.color.info-foreground`    | `--info-foreground`    | `text-info-foreground`    | `primitive.color.white`                                   |
+## Source scales
 
-`Tokens/Extension` in Storybook paints the three fills.
+Not the public contract.
+
+| Path                                                   | What it is                                                                                                                                                                                                        |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `primitive.color.brand.50` … `950`                     | Step `500` is PDF ISC2 Green `#3f8e44`, provisional ([#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)). Other steps are OKLCH derivations of that hex. Chapter `#006852` is not a step. |
+| `primitive.color.neutral.50` … `950`                   | Tailwind CSS v3.4.17 `neutral`, the shadcn `baseColor`. PDF ISC2 Gray `#EBEBEB` is not a step.                                                                                                                    |
+| `primitive.color.green`, `amber`, `red`, `blue`        | The same Tailwind scales. Success, warning, and info alias green, amber, and blue. Destructive aliases red. They are not PDF Lime, Marigold, Cornflower, or Cobalt.                                               |
+| `primitive.color.white`, `primitive.color.black`       | `#ffffff` and PDF Rich Black `#000000`.                                                                                                                                                                           |
+| `primitive.space.1` … `24`                             | Integer keys from the Tailwind spacing scale. The guidelines print no spacing scale.                                                                                                                              |
+| `primitive.font.family.sans`                           | PDF stack: Open Sans, Arial. Lato and Roboto stay in [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103).                                                                                |
+| `primitive.font.family.mono`                           | Tailwind's default monospace stack. The guidelines name no monospace face.                                                                                                                                        |
+| `primitive.font.size.xs` … `4xl`                       | Tailwind text sizes. The guidelines print no type scale.                                                                                                                                                          |
+| `primitive.font.weight.regular`, `bold`                | PDF Regular `400` and Bold `700`.                                                                                                                                                                                 |
+| `primitive.font.lineHeight.tight`, `normal`, `relaxed` | Unitless defaults. The guidelines print no line-height.                                                                                                                                                           |
+| `primitive.radius.base`                                | `0.5rem`. One base. The guidelines print no radius.                                                                                                                                                               |
+| `primitive.duration.fast`, `base`, `slow`              | `150ms`, `300ms`, `500ms`. The guidelines print no motion.                                                                                                                                                        |
+| `primitive.easing.linear`, `in`, `out`, `in-out`       | Tailwind's default easings.                                                                                                                                                                                       |
 
 ## Components
 
