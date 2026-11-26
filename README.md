@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack and Spacer particles. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack` and `Spacer` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, and Divider particles. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, and `Divider` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -68,7 +68,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, and `particles/Spacer`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, and `particles/Divider`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -76,10 +76,10 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Stack`, and `Spacer`.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Stack`, `Spacer`, and `Divider`.
 
 ```ts
-import { Spacer, Stack, packageName } from "@isc2-chapter-spain/ui";
+import { Divider, Spacer, Stack, packageName } from "@isc2-chapter-spain/ui";
 ```
 
 Tailwind is shadcn-ready: `packages/ui/components.json` sets `tailwind.cssVariables` to `true`, style `base-nova`, and base color `neutral`. Those are CLI defaults, not brand decisions. `packages/ui/src/styles/globals.css` imports Tailwind and does not define color values.
@@ -175,7 +175,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No atom, molecule, organism, template, or page API. The only shipped particles are `Stack` and `Spacer`.
+- No atom, molecule, organism, template, or page API. The only shipped particles are `Stack`, `Spacer`, and `Divider`.
 
 ## Source scales
 
@@ -218,6 +218,14 @@ import { Stack } from "@isc2-chapter-spain/ui";
 import { Spacer } from "@isc2-chapter-spain/ui";
 
 <Spacer axis="horizontal" size={8} />;
+```
+
+- `Divider` in `packages/ui/src/components/particles/divider`. It draws a decorative rule with the border token. `orientation` is `horizontal` (default) or `vertical`. A horizontal rule is `w-full` with `border-t`. A vertical rule is `h-full` with `border-s`. The color is `var(--border)`. The element is `aria-hidden` and has no separator role.
+
+```tsx
+import { Divider } from "@isc2-chapter-spain/ui";
+
+<Divider />;
 ```
 
 These folders are still stubs:
