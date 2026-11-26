@@ -1,8 +1,15 @@
 /**
- * Public entry. Particles are the only components exported.
+ * Public entry. Particles and the Button atom are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
+
+export type {
+  ButtonProps,
+  ButtonSize,
+  ButtonVariant,
+} from "./components/atoms/button";
+export { Button, buttonVariants } from "./components/atoms/button";
 
 export type {
   DividerOrientation,
