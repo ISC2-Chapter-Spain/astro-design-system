@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button, Link, Badge, Separator, Input, and Label atoms. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, and `Label` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button, Link, Badge, Separator, Input, Label, and Card atoms. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, and `Card` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -82,7 +82,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, and `atoms/Label`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, and `atoms/Card`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -90,12 +90,18 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Badge`, `badgeVariants`, `Button`, `buttonVariants`, `Input`, `inputVariants`, `Label`, `labelVariants`, `Link`, `linkVariants`, `Separator`, `separatorVariants`, `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Badge`, `badgeVariants`, `Button`, `buttonVariants`, `Card`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `cardContentVariants`, `cardDescriptionVariants`, `cardFooterVariants`, `cardHeaderVariants`, `cardTitleVariants`, `cardVariants`, `Input`, `inputVariants`, `Label`, `labelVariants`, `Link`, `linkVariants`, `Separator`, `separatorVariants`, `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ```ts
 import {
   Badge,
   Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Divider,
   Input,
   Label,
@@ -107,6 +113,12 @@ import {
   VisuallyHidden,
   badgeVariants,
   buttonVariants,
+  cardContentVariants,
+  cardDescriptionVariants,
+  cardFooterVariants,
+  cardHeaderVariants,
+  cardTitleVariants,
+  cardVariants,
   inputVariants,
   labelVariants,
   linkVariants,
@@ -208,7 +220,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No molecule, organism, template, or page API. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, and `Label`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+- No molecule, organism, template, or page API. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, and `Card`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -281,6 +293,29 @@ import { Input, Label } from "@isc2-chapter-spain/ui";
 
 <Label htmlFor="email">Email</Label>;
 <Input id="email" placeholder="ada@isc2.org" />;
+```
+
+- `Card` in `packages/ui/src/components/atoms/card`. It groups a title, a description, body text, and actions. The parts are `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`. Every part is a div, so the title is not a heading and the surface is not in the tab order. The fill is the card token and the text is the card-foreground token. The border is the border token. `CardContent` and `CardFooter` use `pt-0` so their padding does not stack on the header. The component does not accept `style`. shadcn Card has no variant enum.
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@isc2-chapter-spain/ui";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Chapter meeting</CardTitle>
+  </CardHeader>
+  <CardContent>Next session is open to members.</CardContent>
+  <CardFooter>
+    <Button type="button">Details</Button>
+  </CardFooter>
+</Card>;
 ```
 
 Particles:
