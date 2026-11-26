@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles and the Button, Link, Badge, and Separator atoms are the only components exported.
+ * Public entry. Particles and the Button, Link, Badge, Separator, and Input atoms are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -12,6 +12,8 @@ export type {
   ButtonVariant,
 } from "./components/atoms/button";
 export { Button, buttonVariants } from "./components/atoms/button";
+export type { InputProps } from "./components/atoms/input";
+export { Input, inputVariants } from "./components/atoms/input";
 export type { LinkProps, LinkVariant } from "./components/atoms/link";
 export { Link, linkVariants } from "./components/atoms/link";
 export type {
