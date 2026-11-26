@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack, Spacer, Divider, and VisuallyHidden particles. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, and `VisuallyHidden` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -68,7 +68,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, and `particles/VisuallyHidden`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, and `particles/Skeleton`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -76,11 +76,12 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Stack`, `Spacer`, `Divider`, and `VisuallyHidden`.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ```ts
 import {
   Divider,
+  Skeleton,
   Spacer,
   Stack,
   VisuallyHidden,
@@ -181,7 +182,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No atom, molecule, organism, template, or page API. The only shipped particles are `Stack`, `Spacer`, `Divider`, and `VisuallyHidden`.
+- No atom, molecule, organism, template, or page API. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -243,6 +244,14 @@ import { VisuallyHidden } from "@isc2-chapter-spain/ui";
   Save
   <VisuallyHidden> the draft</VisuallyHidden>
 </p>;
+```
+
+- `Skeleton` in `packages/ui/src/components/particles/skeleton`. It shows a muted loading placeholder. `size` is `text` (default), `title`, `avatar`, `thumbnail`, or `card`. Those footprints use the spacing scale (`h-4`, `w-24`, `h-8`, `h-12`, `h-24`, `w-full`). `rounded` is `md` by default. The fill is `var(--muted)`. The element is `aria-hidden` by default.
+
+```tsx
+import { Skeleton } from "@isc2-chapter-spain/ui";
+
+<Skeleton size="avatar" rounded="full" />;
 ```
 
 These folders are still stubs:
