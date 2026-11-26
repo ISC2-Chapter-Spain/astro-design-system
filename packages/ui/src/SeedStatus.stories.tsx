@@ -7,7 +7,7 @@ function SeedStatus() {
       <h1 className="text-2xl">Early / Brand audit</h1>
       <p className="mt-4">
         Stack, Spacer, Divider, VisuallyHidden, and Skeleton are the only
-        particles. Storybook is reading package source.
+        particles. Button is the only atom. Storybook is reading package source.
       </p>
     </section>
   );
