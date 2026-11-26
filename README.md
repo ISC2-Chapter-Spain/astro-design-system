@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
+Status: **Tokens shipped. Particles: Stack, Spacer.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack particle. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack` is the only exported component. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack and Spacer particles. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack` and `Spacer` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -68,7 +68,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, and `particles/Stack`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, and `particles/Spacer`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -76,10 +76,10 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName` and `Stack`.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Stack`, and `Spacer`.
 
 ```ts
-import { Stack, packageName } from "@isc2-chapter-spain/ui";
+import { Spacer, Stack, packageName } from "@isc2-chapter-spain/ui";
 ```
 
 Tailwind is shadcn-ready: `packages/ui/components.json` sets `tailwind.cssVariables` to `true`, style `base-nova`, and base color `neutral`. Those are CLI defaults, not brand decisions. `packages/ui/src/styles/globals.css` imports Tailwind and does not define color values.
@@ -175,7 +175,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No atom, molecule, organism, template, or page API. The only shipped particle is `Stack`.
+- No atom, molecule, organism, template, or page API. The only shipped particles are `Stack` and `Spacer`.
 
 ## Source scales
 
@@ -210,6 +210,14 @@ import { Stack } from "@isc2-chapter-spain/ui";
   <span>One</span>
   <span>Two</span>
 </Stack>;
+```
+
+- `Spacer` in `packages/ui/src/components/particles/spacer`. It reserves empty space on one axis or both. `axis` is `vertical` (default), `horizontal`, or `both`. `size` is a spacing-scale step (`1`, `2`, `3`, `4`, `5`, `6`, `8`, `10`, `12`, `16`, `20`, `24`), default `4`. A vertical spacer uses `h-N` and `w-0`. A horizontal spacer uses `w-N` and `h-0`. Both axes use `w-N` and `h-N`. The element is `aria-hidden` by default.
+
+```tsx
+import { Spacer } from "@isc2-chapter-spain/ui";
+
+<Spacer axis="horizontal" size={8} />;
 ```
 
 These folders are still stubs:
