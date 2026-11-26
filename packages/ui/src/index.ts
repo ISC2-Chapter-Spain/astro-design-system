@@ -5,6 +5,12 @@
 export const packageName = "@isc2-chapter-spain/ui" as const;
 
 export type {
+  SpacerAxis,
+  SpacerProps,
+  SpacerSize,
+} from "./components/particles/spacer";
+export { Spacer } from "./components/particles/spacer";
+export type {
   StackDirection,
   StackGap,
   StackProps,
