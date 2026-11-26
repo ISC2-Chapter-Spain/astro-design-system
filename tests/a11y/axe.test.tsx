@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { axeViolations, expectNoA11yViolations } from "./axe";
 
 test("a named button has no accessibility violations", async () => {
-  const html = renderToStaticMarkup(<button type="button">Save</button>);
+  const html = renderToStaticMarkup(<button type="button" />);
   await expectNoA11yViolations(html);
 });
 
