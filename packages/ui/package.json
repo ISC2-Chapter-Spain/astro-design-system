@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "ISC2 Chapter Spain design system. Tokens, the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, and the Button atom.",
+  "description": "ISC2 Chapter Spain design system. Tokens, the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, and the Button and Link atoms.",
   "exports": {
     ".": {
       "types": "./src/index.ts",

@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atom: Button.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button atom. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, and `Button` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button and Link atoms. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, and `Link` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -82,7 +82,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, and `atoms/Button`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, and `atoms/Link`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -90,17 +90,19 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Button`, `buttonVariants`, `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Button`, `buttonVariants`, `Link`, `linkVariants`, `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ```ts
 import {
   Button,
   Divider,
+  Link,
   Skeleton,
   Spacer,
   Stack,
   VisuallyHidden,
   buttonVariants,
+  linkVariants,
   packageName,
 } from "@isc2-chapter-spain/ui";
 ```
@@ -198,7 +200,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No molecule, organism, template, or page API. The only shipped atom is `Button`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+- No molecule, organism, template, or page API. The only shipped atoms are `Button` and `Link`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -230,6 +232,14 @@ Atoms:
 import { Button } from "@isc2-chapter-spain/ui";
 
 <Button type="button">Save</Button>;
+```
+
+- `Link` in `packages/ui/src/components/atoms/link`. It navigates to a URL. The element is an anchor. `variant` is `default` (primary), `muted`, or `foreground`. The underline stays on, so the link is not identified by color alone. The focus ring uses the `ring` token. `asChild` renders the child element instead of an anchor. A `target="_blank"` without `rel` gets `noopener noreferrer`. shadcn has no Link export. Button `variant="link"` stays the quiet button. The component does not accept `style`.
+
+```tsx
+import { Link } from "@isc2-chapter-spain/ui";
+
+<Link href="/ds">Catalog</Link>;
 ```
 
 Particles:
