@@ -7,7 +7,7 @@ import { badgeVariants } from "./types";
 
 function classes(html: string): string[] {
   const match = html.match(/class="([^"]*)"/);
-  return match?.[1]?.split(" ") ?? [];
+  return (match?.[1] ?? "").replaceAll("&amp;", "&").split(" ").filter(Boolean);
 }
 
 const base = [
