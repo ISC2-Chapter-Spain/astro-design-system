@@ -10,6 +10,12 @@ export type {
 } from "./components/particles/divider";
 export { Divider } from "./components/particles/divider";
 export type {
+  SkeletonProps,
+  SkeletonRounded,
+  SkeletonSize,
+} from "./components/particles/skeleton";
+export { Skeleton } from "./components/particles/skeleton";
+export type {
   SpacerAxis,
   SpacerProps,
   SpacerSize,
