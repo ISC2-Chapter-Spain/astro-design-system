@@ -1,0 +1,47 @@
+import type { ComponentPropsWithoutRef } from "react";
+
+/** Text-link colors. The underline is always on, so the cue is not color alone. */
+export const linkVariantNames = ["default", "muted", "foreground"] as const;
+
+export type LinkVariant = (typeof linkVariantNames)[number];
+
+const linkBaseClass = [
+  "inline",
+  "rounded-sm",
+  "underline-offset-4",
+  "transition-colors",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+] as const;
+
+const linkVariantClass: Record<LinkVariant, readonly string[]> = {
+  default: ["text-primary"],
+  muted: ["text-muted-foreground"],
+  foreground: ["text-foreground"],
+};
+
+export type LinkProps = Omit<ComponentPropsWithoutRef<"a">, "style"> & {
+  /** Text color. Defaults to the primary token. */
+  variant?: LinkVariant;
+  /** Render the child element instead of an anchor. The child keeps its own role. */
+  asChild?: boolean;
+  className?: string;
+};
+
+/**
+ * Class string for a link.
+ * Rejects a variant outside the set.
+ */
+export function linkVariants({
+  variant = "default",
+  className,
+}: Pick<LinkProps, "variant" | "className">): string {
+  const variantClass = linkVariantClass[variant];
+  if (!variantClass) {
+    throw new Error(`Link variant ${variant} is not supported.`);
+  }
+  return [...linkBaseClass, ...variantClass, "underline", className]
+    .filter((entry): entry is string => Boolean(entry))
+    .join(" ");
+}
