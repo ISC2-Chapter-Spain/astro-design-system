@@ -21,3 +21,5 @@ export type {
   StackProps,
 } from "./components/particles/stack";
 export { Stack } from "./components/particles/stack";
+export type { VisuallyHiddenProps } from "./components/particles/visually-hidden";
+export { VisuallyHidden } from "./components/particles/visually-hidden";
