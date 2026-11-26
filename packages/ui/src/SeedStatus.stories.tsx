@@ -6,8 +6,8 @@ function SeedStatus() {
       <p className="text-sm">@isc2-chapter-spain/ui</p>
       <h1 className="text-2xl">Early / Brand audit</h1>
       <p className="mt-4">
-        Stack, Spacer, and Divider are the only particles. Storybook is reading
-        package source.
+        Stack, Spacer, Divider, and VisuallyHidden are the only particles.
+        Storybook is reading package source.
       </p>
     </section>
   );
