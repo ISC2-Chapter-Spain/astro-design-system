@@ -19,6 +19,7 @@ test("defaults to a full-width decorative rule in the border token", () => {
   expect(html.startsWith("<div")).toBe(true);
   expect(html).toContain('id="rule"');
   expect(html).toContain('aria-hidden="true"');
+  expect(html).toContain("border-color:var(--border)");
   expect(html).not.toContain("role=");
   expect(classes(html)).toEqual([
     "shrink-0",

@@ -5,6 +5,11 @@
 export const packageName = "@isc2-chapter-spain/ui" as const;
 
 export type {
+  DividerOrientation,
+  DividerProps,
+} from "./components/particles/divider";
+export { Divider } from "./components/particles/divider";
+export type {
   SpacerAxis,
   SpacerProps,
   SpacerSize,
