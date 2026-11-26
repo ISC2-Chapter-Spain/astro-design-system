@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped; no components yet.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
+Status: **Tokens shipped. Particles: Stack.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed: the package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. No components are exported. Consumers use `semantic.*` and `extension.*` only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack particle. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack` is the only exported component. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -68,7 +68,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed` and `Tokens/Extension`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, and `particles/Stack`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -76,10 +76,10 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName` only.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName` and `Stack`.
 
 ```ts
-import { packageName } from "@isc2-chapter-spain/ui";
+import { Stack, packageName } from "@isc2-chapter-spain/ui";
 ```
 
 Tailwind is shadcn-ready: `packages/ui/components.json` sets `tailwind.cssVariables` to `true`, style `base-nova`, and base color `neutral`. Those are CLI defaults, not brand decisions. `packages/ui/src/styles/globals.css` imports Tailwind and does not define color values.
@@ -175,7 +175,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No component API. The component folders are empty stubs.
+- No atom, molecule, organism, template, or page API. The only shipped particle is `Stack`.
 
 ## Source scales
 
@@ -199,9 +199,21 @@ Not the public contract.
 
 ## Components
 
-None. These folders are stubs:
+Particles:
 
-- `packages/ui/src/components/particles`
+- `Stack` in `packages/ui/src/components/particles/stack`. It lays direct children out in a column or a row. `direction` is `column` (default) or `row`. `gap` is a spacing-scale step (`1`, `2`, `3`, `4`, `5`, `6`, `8`, `10`, `12`, `16`, `20`, `24`), default `4`. The class is `gap-N`, N times `--spacing`. Nested stacks keep their own gap. It does not set margins on children.
+
+```tsx
+import { Stack } from "@isc2-chapter-spain/ui";
+
+<Stack direction="row" gap={4}>
+  <span>One</span>
+  <span>Two</span>
+</Stack>;
+```
+
+These folders are still stubs:
+
 - `packages/ui/src/components/atoms`
 - `packages/ui/src/components/molecules`
 - `packages/ui/src/components/organisms`
