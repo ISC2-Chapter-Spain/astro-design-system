@@ -1,6 +1,6 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, and storybook gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
@@ -34,7 +34,7 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 
 ## How we test
 
-`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, and `storybook`. `test` is the unit job. `storybook` runs the static build.
+`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, `storybook`, and `a11y`. `test` is the unit job. `storybook` runs the static build. `a11y` runs axe-core through Vitest.
 
 | Job         | Local command                   | Fails when                                                                                 |
 | ----------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -43,6 +43,20 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 | `security`  | `pnpm audit --audit-level high` | A high or critical advisory is present                                                     |
 | `tokens`    | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted |
 | `storybook` | `pnpm storybook:build`          | The static Storybook build fails                                                           |
+| `a11y`      | `pnpm test:a11y`                | axe-core reports a violation                                                               |
+
+Accessibility cases live in `tests/a11y` and are not part of `pnpm test`. Render the markup with `renderToStaticMarkup`, then pass the HTML to `expectNoA11yViolations` from `tests/a11y/axe.ts`.
+
+```tsx
+import { renderToStaticMarkup } from "react-dom/server";
+import { expectNoA11yViolations } from "./axe";
+
+await expectNoA11yViolations(
+  renderToStaticMarkup(<button type="button">Save</button>),
+);
+```
+
+Page rules stay off because a fragment is not a document: `region`, `landmark-one-main`, and `page-has-heading-one`. `color-contrast` stays off because jsdom does not compute the token colors. An empty button fails `button-name`. A button labeled Save passes.
 
 `pnpm format` writes Biome fixes. Formatting is part of `pnpm lint`, so an unformatted file fails the gate.
 
