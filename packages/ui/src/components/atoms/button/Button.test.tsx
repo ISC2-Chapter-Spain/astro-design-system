@@ -1,0 +1,126 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test } from "vitest";
+import { Button } from "./Button";
+import { buttonVariants } from "./types";
+
+function classes(html: string): string[] {
+  const match = html.match(/class="([^"]*)"/);
+  return match?.[1]?.split(" ") ?? [];
+}
+
+const base = [
+  "inline-flex",
+  "items-center",
+  "justify-center",
+  "gap-2",
+  "whitespace-nowrap",
+  "rounded-md",
+  "text-sm",
+  "font-medium",
+  "transition-colors",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+  "disabled:pointer-events-none",
+  "disabled:opacity-50",
+];
+
+test("defaults to the primary control", () => {
+  expect(buttonVariants({})).toBe(
+    [
+      ...base,
+      "bg-primary",
+      "text-primary-foreground",
+      "hover:bg-primary/90",
+      "h-9",
+      "px-4",
+      "py-2",
+    ].join(" "),
+  );
+  const html = renderToStaticMarkup(<Button id="save">Save</Button>);
+  expect(html.startsWith("<button")).toBe(true);
+  expect(html).toContain('id="save"');
+  expect(html).toContain('data-slot="button"');
+  expect(html).toContain(">Save<");
+  expect(html).not.toContain("style=");
+  expect(classes(html)).toEqual([
+    ...base,
+    "bg-primary",
+    "text-primary-foreground",
+    "hover:bg-primary/90",
+    "h-9",
+    "px-4",
+    "py-2",
+  ]);
+});
+
+test("variants use semantic pairs", () => {
+  expect(buttonVariants({ variant: "destructive" })).toContain(
+    "bg-destructive",
+  );
+  expect(buttonVariants({ variant: "destructive" })).toContain("text-white");
+  expect(buttonVariants({ variant: "outline" })).toContain("border-border");
+  expect(buttonVariants({ variant: "outline" })).toContain("bg-background");
+  expect(buttonVariants({ variant: "secondary" })).toContain("bg-secondary");
+  expect(buttonVariants({ variant: "secondary" })).toContain(
+    "text-secondary-foreground",
+  );
+  expect(buttonVariants({ variant: "ghost" })).toContain("hover:bg-accent");
+  expect(buttonVariants({ variant: "link" })).toContain("text-primary");
+  expect(buttonVariants({ variant: "link" })).not.toContain("bg-primary");
+});
+
+test("sizes stay on the control scale", () => {
+  expect(buttonVariants({ size: "sm" })).toContain("h-8");
+  expect(buttonVariants({ size: "sm" })).toContain("px-3");
+  expect(buttonVariants({ size: "lg" })).toContain("h-10");
+  expect(buttonVariants({ size: "lg" })).toContain("px-8");
+  expect(buttonVariants({ size: "icon" })).toContain("h-9");
+  expect(buttonVariants({ size: "icon" })).toContain("w-9");
+  expect(buttonVariants({ size: "icon" })).not.toContain("px-4");
+});
+
+test("forwards type and disabled, and appends a class name", () => {
+  const html = renderToStaticMarkup(
+    <Button type="submit" disabled className="w-full">
+      Send
+    </Button>,
+  );
+  expect(html).toContain('type="submit"');
+  expect(html).toContain("disabled");
+  expect(classes(html)).toContain("w-full");
+  expect(classes(html)).toContain("disabled:opacity-50");
+});
+
+test("asChild renders the child element", () => {
+  const html = renderToStaticMarkup(
+    <Button asChild>
+      <a href="/ds">Catalog</a>
+    </Button>,
+  );
+  expect(html.startsWith("<a")).toBe(true);
+  expect(html).toContain('href="/ds"');
+  expect(html).toContain('data-slot="button"');
+  expect(html).toContain("bg-primary");
+  expect(html).not.toContain("<button");
+});
+
+test("rejects a variant or size outside the shadcn set", () => {
+  expect(() => buttonVariants({ variant: "success" as "default" })).toThrow(
+    /variant/,
+  );
+  expect(() => buttonVariants({ size: "xl" as "default" })).toThrow(/size/);
+});
+
+test("button source does not use a raw length or a primitive color", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  for (const file of ["types.ts", "Button.tsx"]) {
+    const text = readFileSync(path.join(directory, file), "utf8");
+    expect(text, file).not.toMatch(/\d+px|#[0-9a-fA-F]{3,8}/);
+    expect(text, file).not.toMatch(
+      /primitive\.(color|space|font|radius|duration|easing)|semantic\.(color|font|radius|spacing)/,
+    );
+  }
+});
