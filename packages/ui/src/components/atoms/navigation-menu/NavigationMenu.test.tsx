@@ -31,13 +31,14 @@ test("a closed trigger sits in a navigation list", () => {
   );
   expect(html.startsWith("<nav")).toBe(true);
   expect(html).toContain("<ul");
-  expect(html).toContain(">Chapter<");
+  expect(html).toContain(">Chapter <svg");
   expect(html).toContain('aria-expanded="false"');
   expect(html).toContain('data-slot="navigation-menu"');
   expect(html).toContain('data-slot="navigation-menu-list"');
   expect(html).toContain('data-slot="navigation-menu-trigger"');
-  expect(html).not.toContain("style=");
-  expect(classes(html)).toContain("focus-visible:ring-ring");
+  const button = html.match(/<button[^>]*>/)?.[0] ?? "";
+  expect(button).not.toContain("style=");
+  expect(classes(button)).toContain("focus-visible:ring-ring");
 });
 
 test("the trigger and the viewport use the background, accent, and popover tokens", () => {

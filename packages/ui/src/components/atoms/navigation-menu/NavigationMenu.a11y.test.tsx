@@ -59,6 +59,12 @@ test("a trigger with no accessible name is reported", async () => {
 });
 
 test("opening the menu exposes a named link and escape closes it", async () => {
+  class ResizeObserverStub {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  globalThis.ResizeObserver = ResizeObserverStub;
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -82,7 +88,7 @@ test("opening the menu exposes a named link and escape closes it", async () => {
   }
   flushSync(() => {
     trigger.dispatchEvent(
-      new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
     );
   });
   const link = document.querySelector("a[href='/events']");
