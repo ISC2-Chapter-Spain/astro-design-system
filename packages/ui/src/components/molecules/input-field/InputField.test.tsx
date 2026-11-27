@@ -29,7 +29,7 @@ test("names a text field and shows a hint", () => {
   expect(html).toContain("text-muted-foreground");
   expect(html).toContain("focus-visible:ring-ring");
   expect(html).toContain("w-full");
-  expect(html).not.toContain("aria-invalid");
+  expect(html).not.toContain('aria-invalid="');
   expect(html).not.toContain("style=");
 });
 
