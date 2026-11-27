@@ -8,8 +8,8 @@ function SeedStatus() {
       <p className="mt-4">
         Stack, Spacer, Divider, VisuallyHidden, and Skeleton are the only
         particles. Button, Link, Badge, Separator, Input, Label, Card,
-        DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, and Textarea are
-        the only atoms. Storybook is reading package source.
+        DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and
+        Textarea are the only atoms. Storybook is reading package source.
       </p>
     </section>
   );
