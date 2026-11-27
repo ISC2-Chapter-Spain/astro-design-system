@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button, Link, Badge, Separator, Input, Label, and Card atoms. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, and `Card` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button, Link, Badge, Separator, Input, Label, Card, and DropdownMenu atoms. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, and `DropdownMenu` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -82,7 +82,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, and `atoms/Card`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, `atoms/Card`, and `atoms/DropdownMenu`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -90,7 +90,7 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, `Badge`, `badgeVariants`, `Button`, `buttonVariants`, `Card`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `cardContentVariants`, `cardDescriptionVariants`, `cardFooterVariants`, `cardHeaderVariants`, `cardTitleVariants`, `cardVariants`, `Input`, `inputVariants`, `Label`, `labelVariants`, `Link`, `linkVariants`, `Separator`, `separatorVariants`, `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, the Button, Link, Badge, Separator, Input, Label, and Card atoms, and `DropdownMenu` with its items, labels, separators, and submenus.
 
 ```ts
 import {
@@ -103,6 +103,11 @@ import {
   CardHeader,
   CardTitle,
   Divider,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
   Input,
   Label,
   Link,
@@ -119,6 +124,9 @@ import {
   cardHeaderVariants,
   cardTitleVariants,
   cardVariants,
+  dropdownMenuContentVariants,
+  dropdownMenuItemVariants,
+  dropdownMenuTriggerVariants,
   inputVariants,
   labelVariants,
   linkVariants,
@@ -220,7 +228,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No molecule, organism, template, or page API. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, and `Card`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+- No molecule, organism, template, or page API. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, and `DropdownMenu`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -316,6 +324,27 @@ import {
     <Button type="button">Details</Button>
   </CardFooter>
 </Card>;
+```
+
+- `DropdownMenu` in `packages/ui/src/components/atoms/dropdown-menu`. It opens a list of actions. The parts follow the shadcn menu: trigger, content, item, checkbox item, radio item, label, separator, shortcut, group, portal, submenu, and radio group. The panel uses the popover token and the border token. A focused item uses the accent token and the ring token. A bare trigger has the focus ring. `asChild` keeps the child button and its slot. The menu is closed until the trigger is pressed. Escape closes it. The components do not accept `style`. Open and close motion classes are omitted because this repo has no animation plugin.
+
+```tsx
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@isc2-chapter-spain/ui";
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button type="button">Account</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Profile</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>;
 ```
 
 Particles:
