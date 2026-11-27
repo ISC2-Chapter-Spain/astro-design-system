@@ -40,7 +40,7 @@ test("a radio with no accessible name is reported", async () => {
     </RadioGroup>,
   );
   const violations = await axeViolations(document.body.innerHTML);
-  expect(violations.map((violation) => violation.id)).toContain("label");
+  expect(violations.map((violation) => violation.id)).toContain("button-name");
 });
 
 test("arrow down selects the next radio", async () => {
