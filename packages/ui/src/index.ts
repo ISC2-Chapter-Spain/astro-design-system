@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, and Textarea atoms are the only components exported.
+ * Public entry. Particles and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -82,6 +82,26 @@ export {
   radioGroupItemVariants,
   radioGroupVariants,
 } from "./components/atoms/radio-group";
+export type { SelectPosition, SelectSize } from "./components/atoms/select";
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+  selectContentVariants,
+  selectItemVariants,
+  selectLabelVariants,
+  selectScrollButtonVariants,
+  selectSeparatorVariants,
+  selectTriggerVariants,
+  selectViewportVariants,
+} from "./components/atoms/select";
 export type {
   SeparatorOrientation,
   SeparatorProps,

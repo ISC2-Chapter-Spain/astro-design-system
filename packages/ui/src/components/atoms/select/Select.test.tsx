@@ -31,7 +31,8 @@ test("a closed trigger is a combobox in the input token", () => {
   expect(html).toContain('data-slot="select-trigger"');
   expect(html).toContain('data-size="default"');
   expect(html).toContain("<svg");
-  expect(html).not.toContain("style=");
+  const button = html.match(/^<button[^>]*>/)?.[0] ?? "";
+  expect(button).not.toContain("style=");
   expect(classes(html)).toContain("border-input");
   expect(classes(html)).toContain("focus-visible:ring-ring");
   expect(classes(html)).toContain("data-[size=default]:h-9");

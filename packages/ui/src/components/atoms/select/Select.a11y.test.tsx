@@ -58,7 +58,7 @@ test("opening the list exposes named options and closes on escape", async () => 
   flushSync(() => {
     root.render(
       <Select>
-        <SelectTrigger aria-label="Chapter">
+        <SelectTrigger id="chapter" aria-label="Chapter">
           <SelectValue placeholder="Chapter" />
         </SelectTrigger>
         <SelectContent>
@@ -72,24 +72,53 @@ test("opening the list exposes named options and closes on escape", async () => 
   if (!trigger) {
     throw new Error("Select did not render a trigger.");
   }
+  const element = HTMLElement.prototype;
+  const original = {
+    hasPointerCapture: element.hasPointerCapture,
+    setPointerCapture: element.setPointerCapture,
+    releasePointerCapture: element.releasePointerCapture,
+    scrollIntoView: element.scrollIntoView,
+  };
+  element.hasPointerCapture = () => false;
+  element.setPointerCapture = () => {};
+  element.releasePointerCapture = () => {};
+  element.scrollIntoView = () => {};
   flushSync(() => {
     trigger.dispatchEvent(
-      new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 1,
+        button: 0,
+      }),
     );
+    trigger.dispatchEvent(
+      new PointerEvent("pointerup", {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 1,
+        button: 0,
+      }),
+    );
+    trigger.click();
   });
   const list = document.querySelector("[role='listbox']");
   expect(list).toBeTruthy();
   expect(list?.textContent).toContain("Events");
   expect(list?.textContent).toContain("About");
   expect(list?.querySelectorAll("[role='option']").length).toBe(2);
-  await expectNoA11yViolations(list?.outerHTML ?? "");
+  const openHtml = `${trigger.outerHTML}${list?.outerHTML ?? ""}`;
   flushSync(() => {
-    list?.dispatchEvent(
+    document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
     );
   });
   expect(document.querySelector("[role='listbox']")).toBeNull();
-  document.body.innerHTML = "";
+  element.hasPointerCapture = original.hasPointerCapture;
+  element.setPointerCapture = original.setPointerCapture;
+  element.releasePointerCapture = original.releasePointerCapture;
+  element.scrollIntoView = original.scrollIntoView;
+  await expectNoA11yViolations(openHtml);
 });
 
 test("a disabled trigger stays disabled and is not focused", async () => {
