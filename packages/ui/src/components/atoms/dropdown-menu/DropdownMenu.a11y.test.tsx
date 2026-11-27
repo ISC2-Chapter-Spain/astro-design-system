@@ -85,6 +85,5 @@ test("opening the menu exposes named items and returns focus on escape", async (
     );
   });
   expect(document.querySelector("[role='menu']")).toBeNull();
-  root.unmount();
-  host.remove();
+  document.body.innerHTML = "";
 });

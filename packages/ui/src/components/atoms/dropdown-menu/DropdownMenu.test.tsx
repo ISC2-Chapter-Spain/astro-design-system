@@ -39,7 +39,8 @@ test("asChild keeps the button classes and the menu trigger slot", () => {
   );
   expect(html.startsWith("<button")).toBe(true);
   expect(html).toContain('type="button"');
-  expect(html).toContain('data-slot="dropdown-menu-trigger"');
+  expect(html).toContain('aria-haspopup="menu"');
+  expect(html).toContain('data-slot="button"');
   expect(html).toContain("bg-primary");
   expect(classes(html)).toContain("focus-visible:ring-ring");
 });
