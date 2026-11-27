@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "ISC2 Chapter Spain design system. Tokens, the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, and NavigationMenu atoms.",
+  "description": "ISC2 Chapter Spain design system. Tokens, the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, and Tabs atoms.",
   "exports": {
     ".": {
       "types": "./src/index.ts",
@@ -19,6 +19,7 @@
     "@radix-ui/react-navigation-menu": "^1.4.1",
     "@radix-ui/react-separator": "^1.2.0",
     "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-tabs": "^1.2.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
