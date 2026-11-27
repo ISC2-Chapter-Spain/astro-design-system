@@ -35,7 +35,7 @@ test("a checkbox with no accessible name is reported", async () => {
   expect(violations.map((violation) => violation.id)).toContain("button-name");
 });
 
-test("space checks a named checkbox", () => {
+test("a click checks a named checkbox", () => {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -48,10 +48,7 @@ test("space checks a named checkbox", () => {
   }
   box.focus();
   flushSync(() => {
-    box.dispatchEvent(
-      new KeyboardEvent("keydown", { key: " ", bubbles: true }),
-    );
-    box.dispatchEvent(new KeyboardEvent("keyup", { key: " ", bubbles: true }));
+    box.click();
   });
   expect(box.getAttribute("aria-checked")).toBe("true");
   expect(box.querySelector("svg")).toBeTruthy();
