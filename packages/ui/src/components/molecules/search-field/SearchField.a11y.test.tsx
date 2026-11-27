@@ -1,3 +1,5 @@
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
@@ -21,7 +23,7 @@ test("a labeled search can be focused and has no axe violations", async () => {
   );
   const input = form.querySelector("input");
   const button = form.querySelector("button");
-  expect(form.getAttribute("role")).toBe("search");
+  expect(form.tagName).toBe("SEARCH");
   expect(input?.getAttribute("aria-label")).toBeNull();
   expect(input?.labels?.[0]?.textContent).toBe("Search");
   expect(button?.textContent).toBe("Search");
@@ -30,6 +32,35 @@ test("a labeled search can be focused and has no axe violations", async () => {
   input?.focus();
   expect(document.activeElement).toBe(input);
   await expectNoA11yViolations(form.outerHTML);
+});
+
+test("submit reports the query", () => {
+  const queries: string[] = [];
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(
+      <SearchField
+        id="chapter-search"
+        label="Search"
+        submitLabel="Search"
+        onSearch={(query) => {
+          queries.push(query);
+        }}
+      />,
+    );
+  });
+  const input = host.querySelector("input");
+  const form = host.querySelector("form");
+  if (!input || !form) {
+    throw new Error("Search field did not render.");
+  }
+  input.value = "Madrid";
+  flushSync(() => {
+    form.requestSubmit();
+  });
+  expect(queries).toEqual(["Madrid"]);
 });
 
 test("a submit control with no name is reported", async () => {
