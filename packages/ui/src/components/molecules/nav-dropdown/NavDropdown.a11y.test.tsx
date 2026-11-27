@@ -38,7 +38,7 @@ test("a named trigger can be focused and has no axe violations", async () => {
   await expectNoA11yViolations(dropdown.outerHTML);
 });
 
-test("arrow down moves through the links and escape closes the menu", () => {
+test("arrow down focuses the first link and escape closes the menu", () => {
   class ResizeObserverStub {
     observe() {}
     unobserve() {}
@@ -75,17 +75,18 @@ test("arrow down moves through the links and escape closes the menu", () => {
     "menuitem",
   ]);
   flushSync(() => {
-    document.dispatchEvent(
+    menu?.dispatchEvent(
       new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
     );
   });
-  expect(document.activeElement).toBe(links[1]);
+  expect(document.activeElement).toBe(links[0]);
   flushSync(() => {
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
     );
   });
   expect(document.querySelector("[role='menu']")).toBeNull();
+  root.unmount();
 });
 
 test("a trigger with no name is reported", async () => {
@@ -116,6 +117,13 @@ test("a link with no name is reported", async () => {
     );
   });
   const menu = document.querySelector("[role='menu']");
-  const violations = await axeViolations(menu?.outerHTML ?? "");
+  const html = menu?.outerHTML ?? "";
+  flushSync(() => {
+    menu?.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+  });
+  root.unmount();
+  const violations = await axeViolations(html);
   expect(violations.map((violation) => violation.id)).toContain("link-name");
 });

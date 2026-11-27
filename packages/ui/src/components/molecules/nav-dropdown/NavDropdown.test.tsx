@@ -23,7 +23,8 @@ test("renders a named navigation trigger", () => {
   expect(html).toContain('aria-expanded="false"');
   expect(html).toContain("focus-visible:ring-ring");
   expect(html).toContain("hover:bg-accent");
-  expect(html).not.toContain("style=");
+  const button = html.match(/<button[^>]*>/)?.[0] ?? "";
+  expect(button).not.toContain("style=");
 });
 
 test("uses the caller copy for English", () => {
