@@ -1,7 +1,7 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import {
   axeViolations,
   expectNoA11yViolations,
@@ -68,11 +68,14 @@ test("arrow right selects the next tab and shows its panel", async () => {
   if (!events) {
     throw new Error("Tabs did not render a selected tab.");
   }
+  vi.useFakeTimers();
+  events.dispatchEvent(
+    new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+  );
   flushSync(() => {
-    events.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
-    );
+    vi.runAllTimers();
   });
+  vi.useRealTimers();
   const about = [...host.querySelectorAll("[role='tab']")].find(
     (tab) => tab.textContent === "About",
   );
