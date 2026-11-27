@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, and Tabs atoms. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, and `Tabs` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, and Textarea atoms. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, and `Textarea` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -82,7 +82,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, `atoms/Card`, `atoms/DropdownMenu`, `atoms/NavigationMenu`, `atoms/RadioGroup`, `atoms/Sheet`, and `atoms/Tabs`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, `atoms/Card`, `atoms/DropdownMenu`, `atoms/NavigationMenu`, `atoms/RadioGroup`, `atoms/Sheet`, `atoms/Tabs`, and `atoms/Textarea`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -90,7 +90,7 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, the Button, Link, Badge, Separator, Input, Label, and Card atoms, `DropdownMenu` with its items, labels, separators, and submenus, `NavigationMenu` with its list, triggers, links, and panel, `RadioGroup` with its items, `Sheet` with its panel, title, and close control, and `Tabs` with its list, triggers, and panels.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, the Button, Link, Badge, Separator, Input, Label, and Card atoms, `DropdownMenu` with its items, labels, separators, and submenus, `NavigationMenu` with its list, triggers, links, and panel, `RadioGroup` with its items, `Sheet` with its panel, title, and close control, `Tabs` with its list, triggers, and panels, and `Textarea` for a multiline value.
 
 ```ts
 import {
@@ -131,6 +131,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Textarea,
   VisuallyHidden,
   badgeVariants,
   buttonVariants,
@@ -154,6 +155,7 @@ import {
   sheetContentVariants,
   tabsListVariants,
   tabsTriggerVariants,
+  textareaVariants,
 } from "@isc2-chapter-spain/ui";
 ```
 
@@ -250,7 +252,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No molecule, organism, template, or page API. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, and `Tabs`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+- No molecule, organism, template, or page API. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, and `Textarea`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -444,6 +446,15 @@ import {
   </TabsList>
   <TabsContent value="events">Next session is open to members.</TabsContent>
 </Tabs>;
+```
+
+- `Textarea` in `packages/ui/src/components/atoms/textarea`. It collects a multiline value. The element is a native textarea. `rows` is forwarded. The border is the input token. Placeholder text uses `muted-foreground`. The minimum height is `min-h-16` on the spacing scale. The focus ring uses the `ring` token. `disabled` fades the field and removes it from the tab order. `aria-invalid` turns the border destructive. The field needs an accessible name from the caller. The component does not accept `style`. shadcn Textarea has no variant enum.
+
+```tsx
+import { Label, Textarea } from "@isc2-chapter-spain/ui";
+
+<Label htmlFor="note">Note</Label>;
+<Textarea id="note" placeholder="The chapter meets in Madrid." />;
 ```
 
 Particles:
