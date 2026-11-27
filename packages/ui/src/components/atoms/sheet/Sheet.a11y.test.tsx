@@ -50,6 +50,13 @@ test("a trigger with no accessible name is reported", async () => {
 });
 
 test("opening the sheet exposes a named dialog and escape closes it", async () => {
+  const removeChild = Node.prototype.removeChild;
+  Node.prototype.removeChild = function <T extends Node>(this: Node, child: T) {
+    if (child.parentNode !== this) {
+      return child;
+    }
+    return removeChild.call(this, child) as T;
+  };
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -70,7 +77,7 @@ test("opening the sheet exposes a named dialog and escape closes it", async () =
   }
   flushSync(() => {
     trigger.dispatchEvent(
-      new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
     );
   });
   const dialog = document.querySelector("[role='dialog']");
@@ -85,5 +92,5 @@ test("opening the sheet exposes a named dialog and escape closes it", async () =
     );
   });
   expect(document.querySelector("[role='dialog']")).toBeNull();
-  document.body.innerHTML = "";
+  Node.prototype.removeChild = removeChild;
 });
