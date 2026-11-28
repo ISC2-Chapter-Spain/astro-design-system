@@ -10,8 +10,8 @@ function SeedStatus() {
         particles. Button, Link, Badge, Separator, Input, Label, Card,
         DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, Textarea,
         and Checkbox are the only atoms. ButtonGroup, ContentCard, InputField,
-        NavDropdown, PromoBar, RadioField, and SearchField are the only
-        molecules. Storybook is reading package source.
+        NavDropdown, PromoBar, RadioField, SearchField, and TextareaField are
+        the only molecules. Storybook is reading package source.
       </p>
     </section>
   );
