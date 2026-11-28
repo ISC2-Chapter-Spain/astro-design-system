@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "ISC2 Chapter Spain design system. Tokens, the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, Textarea, and Checkbox atoms, and the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, and the SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, and ContactForm organisms.",
+  "description": "ISC2 Chapter Spain design system. Tokens, the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, and the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, Textarea, and Checkbox atoms, and the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, and the SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, and CertificationInterestQuiz organisms.",
   "exports": {
     ".": {
       "types": "./src/index.ts",
