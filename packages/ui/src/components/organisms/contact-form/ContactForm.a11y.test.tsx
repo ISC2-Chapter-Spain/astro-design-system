@@ -55,6 +55,12 @@ test("a submit control with no accessible name is reported", async () => {
 });
 
 test("submit reports the values and does not navigate", () => {
+  class ResizeObserverStub {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  globalThis.ResizeObserver = ResizeObserverStub;
   const onSubmit = vi.fn();
   const host = document.createElement("div");
   document.body.append(host);
