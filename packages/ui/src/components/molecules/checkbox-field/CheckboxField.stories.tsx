@@ -1,0 +1,79 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { CheckboxField, type CheckboxFieldProps } from "./CheckboxField";
+
+/**
+ * CheckboxField records one boolean choice under a label.
+ * The label, the hint, and the error come from the caller.
+ */
+const meta = {
+  title: "molecules/CheckboxField",
+  component: CheckboxField,
+  tags: ["autodocs"],
+} satisfies Meta<typeof CheckboxField>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+function ValueDemo(props: CheckboxFieldProps) {
+  const [checked, setChecked] = useState(props.checked ?? false);
+  return (
+    <div>
+      <CheckboxField
+        {...props}
+        checked={checked}
+        onCheckedChange={(next) => {
+          setChecked(next);
+        }}
+      />
+      <p className="mt-2 text-sm text-foreground">
+        {checked ? props.label : ""}
+      </p>
+    </div>
+  );
+}
+
+/** Spanish consent field with a hint. */
+export const Default: Story = {
+  args: {
+    id: "consentimiento",
+    name: "consentimiento",
+    label: "Acepto el código de conducta.",
+    hint: "Puedes retirarlo cuando quieras.",
+  },
+  render: (args) => <ValueDemo {...args} />,
+};
+
+/** English consent field with the same hint. */
+export const English: Story = {
+  args: {
+    id: "consent",
+    name: "consent",
+    label: "I accept the code of conduct.",
+    hint: "You can withdraw it at any time.",
+  },
+  render: (args) => <ValueDemo {...args} />,
+};
+
+/** Spanish consent field that failed validation. */
+export const Invalid: Story = {
+  args: {
+    id: "consentimiento-error",
+    name: "consentimiento",
+    label: "Acepto el código de conducta.",
+    error: "El consentimiento es obligatorio.",
+  },
+  render: (args) => <ValueDemo {...args} />,
+};
+
+/** A consent field that cannot be changed. */
+export const Disabled: Story = {
+  args: {
+    id: "consentimiento-disabled",
+    label: "Acepto el código de conducta.",
+    hint: "Puedes retirarlo cuando quieras.",
+    defaultChecked: true,
+    disabled: true,
+  },
+};
