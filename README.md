@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, RadioField, SearchField, SelectField, TextareaField.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, TextareaField.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, and Checkbox atoms, and the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, RadioField, SearchField, SelectField, and TextareaField molecules. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`, `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `RadioField`, `SearchField`, `SelectField`, and `TextareaField` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, and Checkbox atoms, and the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`, `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, and `TextareaField` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -82,7 +82,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, `atoms/Card`, `atoms/DropdownMenu`, `atoms/NavigationMenu`, `atoms/RadioGroup`, `atoms/Sheet`, `atoms/Tabs`, `atoms/Textarea`, `atoms/Select`, `atoms/Checkbox`, `molecules/ButtonGroup`, `molecules/CheckboxField`, `molecules/ContentCard`, `molecules/InputField`, `molecules/NavDropdown`, `molecules/PromoBar`, `molecules/RadioField`, `molecules/SearchField`, `molecules/SelectField`, and `molecules/TextareaField`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, `atoms/Card`, `atoms/DropdownMenu`, `atoms/NavigationMenu`, `atoms/RadioGroup`, `atoms/Sheet`, `atoms/Tabs`, `atoms/Textarea`, `atoms/Select`, `atoms/Checkbox`, `molecules/ButtonGroup`, `molecules/CheckboxField`, `molecules/ContentCard`, `molecules/InputField`, `molecules/NavDropdown`, `molecules/PromoBar`, `molecules/QuizStep`, `molecules/RadioField`, `molecules/SearchField`, `molecules/SelectField`, and `molecules/TextareaField`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -90,7 +90,7 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, the Button, Link, Badge, Separator, Input, Label, and Card atoms, `DropdownMenu` with its items, labels, separators, and submenus, `NavigationMenu` with its list, triggers, links, and panel, `RadioGroup` with its items, `Sheet` with its panel, title, and close control, `Tabs` with its list, triggers, and panels, `Textarea` for a multiline value, `Select` with its trigger, value, and options, `Checkbox` for a boolean value, `ButtonGroup` for related actions, `CheckboxField` for a consent choice, `ContentCard` for an insight or event, `InputField` for a labeled form value, `NavDropdown` for a navigation item with a menu, `PromoBar` for a registration strip, `RadioField` for a labeled choice, `SearchField` for a chapter query, `SelectField` for one value from a list, and `TextareaField` for a multiline value.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, the Button, Link, Badge, Separator, Input, Label, and Card atoms, `DropdownMenu` with its items, labels, separators, and submenus, `NavigationMenu` with its list, triggers, links, and panel, `RadioGroup` with its items, `Sheet` with its panel, title, and close control, `Tabs` with its list, triggers, and panels, `Textarea` for a multiline value, `Select` with its trigger, value, and options, `Checkbox` for a boolean value, `ButtonGroup` for related actions, `CheckboxField` for a consent choice, `ContentCard` for an insight or event, `InputField` for a labeled form value, `NavDropdown` for a navigation item with a menu, `PromoBar` for a registration strip, `QuizStep` for one quiz question, `RadioField` for a labeled choice, `SearchField` for a chapter query, `SelectField` for one value from a list, and `TextareaField` for a multiline value.
 
 ```ts
 import {
@@ -109,6 +109,7 @@ import {
   InputField,
   NavDropdown,
   PromoBar,
+  QuizStep,
   RadioField,
   Divider,
   DropdownMenu,
@@ -172,6 +173,7 @@ import {
   navigationMenuTriggerStyle,
   packageName,
   promoBarVariants,
+  quizStepVariants,
   radioGroupItemVariants,
   radioGroupVariants,
   radioFieldVariants,
@@ -282,7 +284,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No organism, template, or page API. The only shipped molecules are `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `RadioField`, `SearchField`, `SelectField`, and `TextareaField`. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, and `Checkbox`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+- No organism, template, or page API. The only shipped molecules are `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, and `TextareaField`. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, and `Checkbox`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -599,6 +601,24 @@ import { PromoBar } from "@isc2-chapter-spain/ui";
   linkLabel="Details"
   href="/events/madrid"
   actionLabel="Register"
+/>;
+```
+
+- `QuizStep` in `packages/ui/src/components/molecules/quiz-step`. It shows one quiz question and a continue button. It composes `RadioField` and `Button`. The question, each choice, the hint, the error, and the button text come from the caller, so the same step can show Spanish or English. Continue stays off until a choice exists. The button is `type="button"`, so the step does not submit a surrounding form. The hint uses the muted text color. An error sets `aria-invalid` on the question, describes it, and uses the destructive text color. `disabled` fades the choices and the button and removes them from the tab order. The component does not accept `style`. It does not score the answer or move to another step.
+
+```tsx
+import { QuizStep } from "@isc2-chapter-spain/ui";
+
+<QuizStep
+  id="format"
+  name="format"
+  question="How do you want to attend?"
+  hint="Choose one option."
+  actionLabel="Next"
+  options={[
+    { value: "in-person", label: "In person" },
+    { value: "online", label: "Online" },
+  ]}
 />;
 ```
 
