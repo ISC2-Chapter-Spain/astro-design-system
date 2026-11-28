@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, and the ButtonGroup, ContentCard, InputField, NavDropdown, PromoBar, RadioField, SearchField, SelectField, and TextareaField molecules are the only components exported.
+ * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, and the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, RadioField, SearchField, SelectField, and TextareaField molecules are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -153,6 +153,11 @@ export {
   ButtonGroup,
   buttonGroupVariants,
 } from "./components/molecules/button-group";
+export type { CheckboxFieldProps } from "./components/molecules/checkbox-field";
+export {
+  CheckboxField,
+  checkboxFieldVariants,
+} from "./components/molecules/checkbox-field";
 export type { ContentCardProps } from "./components/molecules/content-card";
 export {
   ContentCard,
