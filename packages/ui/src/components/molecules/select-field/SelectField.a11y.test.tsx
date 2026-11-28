@@ -127,7 +127,8 @@ test("opening the list chooses a value and closes on escape", async () => {
   expect(list?.textContent).toContain("In person");
   expect(list?.textContent).toContain("Online");
   const option = list?.querySelectorAll("[role='option']")[1];
-  const openHtml = `${trigger.outerHTML}${list?.outerHTML ?? ""}`;
+  const field = host.querySelector("[data-slot='select-field']");
+  const openHtml = `${field?.outerHTML ?? ""}${list?.outerHTML ?? ""}`;
   flushSync(() => {
     option?.dispatchEvent(
       new PointerEvent("pointerup", {

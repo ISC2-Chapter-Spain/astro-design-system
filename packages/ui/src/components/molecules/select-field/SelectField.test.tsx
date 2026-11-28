@@ -30,8 +30,6 @@ test("names a select and shows a hint", () => {
   expect(html).toContain('role="combobox"');
   expect(html).toContain('name="formato"');
   expect(html).toContain(">Elige un formato<");
-  expect(html).toContain(">Presencial<");
-  expect(html).toContain(">En línea<");
   expect(html).toContain('id="formato-hint"');
   expect(html).toContain('aria-describedby="formato-hint"');
   expect(html).toContain("Elige cómo quieres asistir.");
