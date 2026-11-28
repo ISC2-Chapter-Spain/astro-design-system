@@ -36,7 +36,9 @@ test("names a question and holds the continue button until a choice exists", () 
   expect(html).toContain('data-slot="button"');
   expect(html).toContain('type="button"');
   expect(html).toContain(">Siguiente<");
-  expect(html).toMatch(/<button(?=[^>]*\sdisabled="")[^>]*>Siguiente<\/button>/);
+  expect(html).toMatch(
+    /<button(?=[^>]*\sdisabled="")[^>]*>Siguiente<\/button>/,
+  );
   expect(html).toContain("focus-visible:ring-ring");
   expect(html).toContain("w-full");
   expect(html).not.toContain('aria-invalid="');
@@ -117,7 +119,9 @@ test("disables the question and the continue button", () => {
   expect(html).toMatch(
     /<button(?=[^>]*role="radio")(?=[^>]*\sdisabled="")[^>]*>/,
   );
-  expect(html).toMatch(/<button(?=[^>]*\sdisabled="")[^>]*>Siguiente<\/button>/);
+  expect(html).toMatch(
+    /<button(?=[^>]*\sdisabled="")[^>]*>Siguiente<\/button>/,
+  );
 });
 
 test("quiz step source does not ship product copy or a raw color", () => {
