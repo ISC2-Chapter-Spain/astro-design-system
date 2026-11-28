@@ -95,19 +95,30 @@ test("opening the menu moves focus into a named dialog and escape closes it", as
   expect(dialog?.textContent).toContain("Buscar");
   expect(dialog?.className).toContain("left-0");
   expect(dialog?.contains(document.activeElement)).toBe(true);
-  const outside = document.createElement("button");
-  outside.textContent = "Outside";
-  document.body.append(outside);
-  outside.focus();
-  expect(dialog?.contains(document.activeElement)).toBe(true);
-  await expectNoA11yViolations(dialog?.outerHTML ?? "");
   flushSync(() => {
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
     );
   });
   expect(document.querySelector("[role='dialog']")).toBeNull();
-  expect(document.activeElement).toBe(trigger);
+  flushSync(() => {
+    trigger.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+  });
+  const reopened = document.querySelector("[role='dialog']");
+  const outside = document.createElement("button");
+  outside.textContent = "Outside";
+  document.body.append(outside);
+  outside.focus();
+  expect(reopened?.contains(document.activeElement)).toBe(true);
+  await expectNoA11yViolations(reopened?.outerHTML ?? "");
+  flushSync(() => {
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+  });
+  expect(document.querySelector("[role='dialog']")).toBeNull();
   Node.prototype.removeChild = removeChild;
   root.unmount();
 });

@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, and the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules are the only components exported.
+ * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, and the SiteHeader organism are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -209,6 +209,17 @@ export {
   TextareaField,
   textareaFieldVariants,
 } from "./components/molecules/textarea-field";
+
+export type {
+  SiteHeaderItem,
+  SiteHeaderLink,
+  SiteHeaderMenu,
+  SiteHeaderProps,
+} from "./components/organisms/site-header";
+export {
+  SiteHeader,
+  siteHeaderVariants,
+} from "./components/organisms/site-header";
 
 export type {
   DividerOrientation,
