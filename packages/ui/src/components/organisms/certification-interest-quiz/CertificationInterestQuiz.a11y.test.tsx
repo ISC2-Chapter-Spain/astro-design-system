@@ -49,22 +49,16 @@ const chapter = {
 };
 
 function choose(root: ParentNode, label: string) {
-  const radio = [...root.querySelectorAll("[role='radio']")].find((entry) =>
-    entry.getAttribute("aria-labelledby")
-      ? document.getElementById(entry.getAttribute("aria-labelledby") ?? "")
-          ?.textContent === label
-      : entry.closest("div")?.textContent?.includes(label),
+  const name = [...root.querySelectorAll("label")].find(
+    (entry) => entry.textContent === label,
   );
-  const target =
-    radio ??
-    [...root.querySelectorAll("label")].find(
-      (entry) => entry.textContent === label,
-    );
-  if (!target) {
+  const id = name?.getAttribute("for");
+  const radio = id ? document.getElementById(id) : null;
+  if (!radio) {
     throw new Error(`Quiz did not render ${label}.`);
   }
   flushSync(() => {
-    target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    radio.click();
   });
 }
 
@@ -116,7 +110,7 @@ test("finishing the steps reports the answers and moves focus", () => {
       <CertificationInterestQuiz {...chapter} onComplete={onComplete} />,
     );
   });
-  expect(document.activeElement).not.toHaveAttribute("role", "radio");
+  expect(document.activeElement?.getAttribute("role")).not.toBe("radio");
   choose(host, "Menos de un año");
   press(host, "Siguiente");
   expect(host.textContent).toContain("¿Qué buscas?");

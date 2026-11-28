@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, and the ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms are the only components exported.
+ * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, and the CertificationInterestQuiz, ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -209,6 +209,15 @@ export {
   TextareaField,
   textareaFieldVariants,
 } from "./components/molecules/textarea-field";
+export type {
+  CertificationInterestAnswer,
+  CertificationInterestQuizProps,
+  CertificationInterestStep,
+} from "./components/organisms/certification-interest-quiz";
+export {
+  CertificationInterestQuiz,
+  certificationInterestQuizVariants,
+} from "./components/organisms/certification-interest-quiz";
 export type {
   ContactFormErrors,
   ContactFormProps,
