@@ -12,7 +12,7 @@ function SeedStatus() {
         and Checkbox are the only atoms. ButtonGroup, CheckboxField,
         ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField,
         SearchField, SelectField, and TextareaField are the only molecules.
-        Storybook is reading package source.
+        SiteHeader is the only organism. Storybook is reading package source.
       </p>
     </section>
   );
