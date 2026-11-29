@@ -14,7 +14,9 @@ function SeedStatus() {
         SearchField, SelectField, and TextareaField are the only molecules.
         SiteHeader, SiteFooter, HeroBanner, MissionSection,
         InsightsOrEventsSection, ContactForm, and CertificationInterestQuiz are
-        the only organisms. Storybook is reading package source.
+        the only organisms. MarketingPageShell is the only template, and
+        templates have no automated tests by design. Storybook is reading
+        package source.
       </p>
     </section>
   );
