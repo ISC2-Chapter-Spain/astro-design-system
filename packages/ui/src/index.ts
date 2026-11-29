@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, and the DocsCatalogShell, EmailNewsletterShell, and MarketingPageShell templates are the only components exported.
+ * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, and the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, and MarketingPageShell templates are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -302,6 +302,11 @@ export {
   EmailNewsletterShell,
   emailNewsletterShellVariants,
 } from "./components/templates/email-newsletter-shell";
+export type { LinkedInPostShellProps } from "./components/templates/linked-in-post-shell";
+export {
+  LinkedInPostShell,
+  linkedInPostShellVariants,
+} from "./components/templates/linked-in-post-shell";
 export type { MarketingPageShellProps } from "./components/templates/marketing-page-shell";
 export {
   MarketingPageShell,
