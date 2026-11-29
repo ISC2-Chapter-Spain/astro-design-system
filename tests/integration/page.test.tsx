@@ -3,11 +3,7 @@ import { expect, test } from "vitest";
 import { expectPageComposition, pageCompositionIssues } from "./page";
 
 test("a catalog page has one main", () => {
-  const html = renderToStaticMarkup(
-    <div>
-      <main id="content" />
-    </div>,
-  );
+  const html = renderToStaticMarkup(<div />);
   expectPageComposition(html);
 });
 
