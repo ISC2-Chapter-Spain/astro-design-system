@@ -19,7 +19,8 @@
     "storybook:build": "pnpm tokens:build && storybook build",
     "tokens:validate": "node scripts/tokens.mjs validate",
     "tokens:build": "node scripts/tokens.mjs build",
-    "tokens:check": "node scripts/tokens.mjs check"
+    "tokens:check": "node scripts/tokens.mjs check",
+    "email:check": "node scripts/email.mjs check"
   },
   "dependencies": {
     "@isc2-chapter-spain/ui": "workspace:*"
