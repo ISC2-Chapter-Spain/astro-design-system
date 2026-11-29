@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the DocsCatalogIndex, HomeDemo, and NewsletterWebPreview pages are the only components exported.
+ * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the ContactPageDemo, DocsCatalogIndex, HomeDemo, and NewsletterWebPreview pages are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -267,6 +267,16 @@ export {
   SiteHeader,
   siteHeaderVariants,
 } from "./components/organisms/site-header";
+export type {
+  ContactPageDemoCopy,
+  ContactPageDemoLocale,
+  ContactPageDemoProps,
+  ContactPageDemoTopic,
+} from "./components/pages/contact-page-demo";
+export {
+  ContactPageDemo,
+  contactPageDemoCopy,
+} from "./components/pages/contact-page-demo";
 export type {
   DocsCatalogIndexCopy,
   DocsCatalogIndexLocale,
