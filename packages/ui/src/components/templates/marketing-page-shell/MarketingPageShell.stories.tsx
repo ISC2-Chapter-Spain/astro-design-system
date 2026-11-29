@@ -9,6 +9,7 @@ const meta = {
   title: "templates/MarketingPageShell",
   component: MarketingPageShell,
   tags: ["autodocs"],
+  parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof MarketingPageShell>;
 
 export default meta;
