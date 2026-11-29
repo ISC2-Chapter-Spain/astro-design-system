@@ -101,7 +101,7 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
   },
   en: {
     wordmark: "ISC2 Chapter Spain",
-    homeHref: "/ds/home?lang=en",
+    homeHref: "/ds/home/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
     items: [
@@ -153,7 +153,7 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       {
         label: "Chapter",
         links: [
-          { label: "Home", href: "/ds/home?lang=en" },
+          { label: "Home", href: "/ds/home/en" },
           { label: "Contact", href: "#contact" },
         ],
       },

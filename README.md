@@ -26,11 +26,12 @@ The Astro app runs at [http://localhost:4321/ds](http://localhost:4321/ds). `bas
 
 ## Demos
 
-| Demo      | Route                                       |
-| --------- | ------------------------------------------- |
-| Home demo | [`/ds/home`](http://localhost:4321/ds/home) |
+| Demo               | Route                                             |
+| ------------------ | ------------------------------------------------- |
+| Home demo          | [`/ds/home`](http://localhost:4321/ds/home)       |
+| Home demo, English | [`/ds/home/en`](http://localhost:4321/ds/home/en) |
 
-Spanish is the default fixture. [`/ds/home?lang=en`](http://localhost:4321/ds/home?lang=en) shows the English fixture. Storybook shows the same page as `pages/HomeDemo`.
+Spanish is the default fixture. Storybook shows the same page as `pages/HomeDemo`.
 
 ## Test
 
