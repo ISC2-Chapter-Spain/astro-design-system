@@ -1,2 +1,4 @@
 @import "@isc2-chapter-spain/ui/styles.css";
+@import "../../../packages/ui/dist/tokens.theme.css";
 @source "../**/*.{astro,html,js,jsx,ts,tsx}";
+@source "../../../packages/ui/src/**/*.{ts,tsx}";

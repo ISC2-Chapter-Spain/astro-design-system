@@ -1,0 +1,11 @@
+---
+import { HomeDemo } from "@isc2-chapter-spain/ui";
+import Layout from "../layouts/Base.astro";
+
+const locale = Astro.url.searchParams.get("lang") === "en" ? "en" : "es";
+const title = locale === "en" ? "Home demo" : "Inicio";
+---
+
+<Layout title={title} lang={locale}>
+  <HomeDemo locale={locale} client:load />
+</Layout>

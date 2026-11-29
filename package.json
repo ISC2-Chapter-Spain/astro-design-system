@@ -8,13 +8,13 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "develop": "pnpm --filter @isc2-chapter-spain/docs dev",
+    "develop": "pnpm tokens:build && pnpm --filter @isc2-chapter-spain/docs dev",
     "lint": "biome check --error-on-warnings .",
     "format": "biome check --write .",
     "test": "vitest run",
     "test:a11y": "vitest run --config vitest.a11y.config.ts",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "build": "pnpm --filter @isc2-chapter-spain/docs build",
+    "build": "pnpm tokens:build && pnpm --filter @isc2-chapter-spain/docs build",
     "storybook": "pnpm tokens:build && storybook dev -p 6006",
     "storybook:build": "pnpm tokens:build && storybook build",
     "tokens:validate": "node scripts/tokens.mjs validate",
