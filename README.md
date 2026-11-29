@@ -53,16 +53,16 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 
 `.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, `storybook`, `a11y`, `integration`, and `email`. `test` is the unit job. `storybook` runs the static build. `a11y` runs axe-core through Vitest. `integration` runs page composition checks through Vitest. `email` lints newsletter HTML fixtures and does not send mail.
 
-| Job           | Local command                   | Fails when                                                                                 |
-| ------------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
-| `lint`        | `pnpm lint`                     | Biome reports a warning or an error                                                        |
-| `test`        | `pnpm test`                     | A unit test fails                                                                          |
-| `security`    | `pnpm audit --audit-level high` | A high or critical advisory is present                                                     |
-| `tokens`      | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted |
-| `storybook`   | `pnpm storybook:build`          | The static Storybook build fails                                                           |
-| `a11y`        | `pnpm test:a11y`                | axe-core reports a violation                                                               |
-| `integration` | `pnpm test:integration`         | A page composition lacks one main                                                          |
-| `email`       | `pnpm email:check`              | A fixture is unbalanced, contains a send marker, or a `broken-` fixture is accepted        |
+| Job           | Local command                   | Fails when                                                                                        |
+| ------------- | ------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `lint`        | `pnpm lint`                     | Biome reports a warning or an error                                                               |
+| `test`        | `pnpm test`                     | A unit test fails                                                                                 |
+| `security`    | `pnpm audit --audit-level high` | A high or critical advisory is present                                                            |
+| `tokens`      | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted        |
+| `storybook`   | `pnpm storybook:build`          | The static Storybook build fails                                                                  |
+| `a11y`        | `pnpm test:a11y`                | axe-core reports a violation                                                                      |
+| `integration` | `pnpm test:integration`         | A page composition lacks one main                                                                 |
+| `email`       | `pnpm email:check`              | A fixture is unbalanced, uses web-only CSS, leaves the subset, or a `broken-` fixture is accepted |
 
 The shared axe helper lives in `tests/a11y` and is not part of `pnpm test`. An atom adds `*.a11y.test.tsx` beside the component. That file runs in the `a11y` job only. Render the markup with `renderToStaticMarkup`, then pass the HTML to `expectNoA11yViolations` from `tests/a11y/axe.ts`.
 
@@ -94,7 +94,7 @@ expectPageComposition(
 
 A catalog page has one `main`. A page with no main, or with two, fails the check.
 
-`pnpm email:check` is the local email gate. It reads every HTML file in `emails/fixtures` and does not send mail. A file must be a balanced presentation table, with no `script`, no `form`, and no `smtp:` marker. `emails/fixtures/valid-newsletter.html` must pass. A file named `broken-*` must be rejected. `emails/fixtures/broken-unclosed-table.html` is rejected for an unclosed table. Biome ignores `emails/fixtures/broken-*.html`, so that fixture does not fail `lint`. Later email tasks add fixtures in the same folder.
+`pnpm email:check` is the local email gate. It reads every HTML file in `emails/fixtures` and does not send mail. A file must be a balanced presentation table, with no `script`, no `form`, no `smtp:` marker, no `box-shadow`, no `var(`, and no `calc(`. Hex colors and `font-family` values must match `emails/subset.json`. `emails/fixtures/valid-newsletter.html` must pass. A file named `broken-*` must be rejected. `emails/fixtures/broken-unclosed-table.html` is rejected for an unclosed table. Biome ignores `emails/fixtures/broken-*.html`, so that fixture does not fail `lint`. Later email tasks add fixtures in the same folder. The subset map is covered by `tests/email-tokens.test.ts` in the unit job.
 
 ```bash
 pnpm email:check
@@ -348,13 +348,38 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 
 `muted-foreground` is `primitive.color.neutral.500`. On white that is 4.74:1. On `muted` (`neutral.100`) it is 4.35:1, so it is not a body-text pair. Focus styling uses `ring` only. `rounded-sm`, `rounded-md`, and `rounded-xl` are `calc()` from `--radius`. They are not source tokens.
 
+## Email tokens
+
+`emails/subset.json` is the inline email subset. Fixtures and later email blocks use CSS literals from that file. They do not import the web theme or custom properties. The map is a subset of the semantic colors and spacing, not a second token tree.
+
+| Name                 | CSS property       | Value               | Source                              |
+| -------------------- | ------------------ | ------------------- | ----------------------------------- |
+| `background`         | `background-color` | `#ffffff`           | `semantic.color.background`         |
+| `foreground`         | `color`            | `#0a0a0a`           | `semantic.color.foreground`         |
+| `primary`            | `background-color` | `#3f8e44`           | `semantic.color.primary`            |
+| `primary-foreground` | `color`            | `#000000`           | `semantic.color.primary-foreground` |
+| `border`             | `border-color`     | `#e5e5e5`           | `semantic.color.border`             |
+| `muted`              | `background-color` | `#f5f5f5`           | `semantic.color.muted`              |
+| `font.family`        | `font-family`      | `Arial, sans-serif` | `primitive.font.family.sans`        |
+| `spacing.1`          | padding / margin   | `4px`               | `primitive.space.1`                 |
+| `spacing.2`          | padding / margin   | `8px`               | `primitive.space.2`                 |
+| `spacing.4`          | padding / margin   | `16px`              | `primitive.space.4`                 |
+| `spacing.6`          | padding / margin   | `24px`              | `primitive.space.6`                 |
+| `radius.base`        | `border-radius`    | `0`                 | email clients; web radius stays     |
+
+Primary follows PDF ISC2 Green `#3f8e44` while [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) is open. The chapter site green `#006852` is recorded under `unresolved.primary.alternate` and is not a mapped color. Black on `#3f8e44` is 5.16:1. Foreground on background and foreground on muted clear AA for normal text.
+
+The email family is `Arial, sans-serif`. Open Sans stays on the web stack. Mail clients that lack Open Sans already fall back to Arial; the subset uses that fallback as the only face.
+
+Unsupported in email fixtures: `box-shadow`, `var(`, and `calc(`. The web theme keeps shadows and custom properties. Email fixtures do not.
+
 ## Non-goals
 
 - No component, app, or story reads `primitive.*`. Primitives stay the source tree.
 - No `color.text.*`, `color.action.*`, `color.surface.*`, `color.focus`, or `component.*` tokens.
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
-- No email token subset.
+- No full web token dump into email. The email map is the subset in `emails/subset.json`.
 - The only shipped pages are `HomeDemo`, at `/ds/home`, `DocsCatalogIndex`, at `/ds`, `NewsletterWebPreview`, at `/ds/newsletter`, `ContactPageDemo`, at `/ds/contact`, and `CertificationQuizDemo`, at `/ds/quiz`. The only shipped templates are `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `MarketingPageShell`, and `PdfDocumentShell`, and templates have no automated tests by design. The only shipped organisms are `SiteHeader`, `SiteFooter`, `HeroBanner`, `MissionSection`, `InsightsOrEventsSection`, `ContactForm`, and `CertificationInterestQuiz`. The only shipped molecules are `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, and `TextareaField`. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, and `Checkbox`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
