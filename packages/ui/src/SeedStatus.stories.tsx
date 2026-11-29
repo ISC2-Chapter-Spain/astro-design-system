@@ -15,9 +15,9 @@ function SeedStatus() {
         SiteHeader, SiteFooter, HeroBanner, MissionSection,
         InsightsOrEventsSection, ContactForm, and CertificationInterestQuiz are
         the only organisms. DocsCatalogShell, EmailNewsletterShell,
-        LinkedInPostShell, and MarketingPageShell are the only templates, and
-        templates have no automated tests by design. Storybook is reading
-        package source.
+        LinkedInPostShell, MarketingPageShell, and PdfDocumentShell are the only
+        templates, and templates have no automated tests by design. Storybook is
+        reading package source.
       </p>
     </section>
   );
