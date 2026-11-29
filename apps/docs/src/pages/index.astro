@@ -1,14 +1,8 @@
 ---
-import { packageName } from "@isc2-chapter-spain/ui";
+import { DocsCatalogIndex } from "@isc2-chapter-spain/ui";
 import Layout from "../layouts/Base.astro";
 ---
 
-<Layout title="ISC2 Chapter Spain design system">
-  <main class="mx-auto max-w-prose p-8 font-sans">
-    <p class="text-sm">{packageName}</p>
-    <h1 class="text-3xl">Early / Brand audit</h1>
-    <p class="mt-4">
-      Catalog seed. <a href={`${import.meta.env.BASE_URL}home`}>Home demo</a>
-    </p>
-  </main>
+<Layout title="Catálogo" lang="es">
+  <DocsCatalogIndex locale="es" client:load />
 </Layout>
