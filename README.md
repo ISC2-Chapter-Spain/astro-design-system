@@ -1,10 +1,10 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, TextareaField. Organisms: SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, CertificationInterestQuiz. Templates: MarketingPageShell, DocsCatalogShell.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, TextareaField. Organisms: SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, CertificationInterestQuiz. Templates: MarketingPageShell, DocsCatalogShell, EmailNewsletterShell.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
-What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, and Checkbox atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, and the SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, and CertificationInterestQuiz organisms, and the MarketingPageShell and DocsCatalogShell templates. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`, `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`, `SiteHeader`, `SiteFooter`, `HeroBanner`, `MissionSection`, and `InsightsOrEventsSection`, and `ContactForm`, and `CertificationInterestQuiz`, and `MarketingPageShell`, and `DocsCatalogShell` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
+What exists today is a workspace seed plus the Stack, Spacer, Divider, VisuallyHidden, and Skeleton particles, the Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, and Checkbox atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, and the SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, and CertificationInterestQuiz organisms, and the MarketingPageShell, DocsCatalogShell, and EmailNewsletterShell templates. The package name resolves, Tailwind is ready for shadcn CSS variables, and Storybook can boot. `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, `Skeleton`, `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`, `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`, `SiteHeader`, `SiteFooter`, `HeroBanner`, `MissionSection`, and `InsightsOrEventsSection`, and `ContactForm`, and `CertificationInterestQuiz`, and `MarketingPageShell`, and `DocsCatalogShell`, and `EmailNewsletterShell` are the only exported components. Consumers use `semantic.*` and `extension.*` utilities only. Primitives are the source tree. Brand sign-off is still open, and dark aliases are not.
 
 ## Install
 
@@ -82,7 +82,7 @@ This repository has no SAST tool, and GitHub code scanning is not available on t
 pnpm storybook
 ```
 
-Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, `atoms/Card`, `atoms/DropdownMenu`, `atoms/NavigationMenu`, `atoms/RadioGroup`, `atoms/Sheet`, `atoms/Tabs`, `atoms/Textarea`, `atoms/Select`, `atoms/Checkbox`, `molecules/ButtonGroup`, `molecules/CheckboxField`, `molecules/ContentCard`, `molecules/InputField`, `molecules/NavDropdown`, `molecules/PromoBar`, `molecules/QuizStep`, `molecules/RadioField`, `molecules/SearchField`, `molecules/SelectField`, `molecules/TextareaField`, `organisms/SiteHeader`, `organisms/SiteFooter`, `organisms/HeroBanner`, `organisms/MissionSection`, `organisms/InsightsOrEventsSection`, and `organisms/ContactForm`, and `organisms/CertificationInterestQuiz`, and `templates/MarketingPageShell`, and `templates/DocsCatalogShell`. The pull request gate runs the static build:
+Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. Stories today are `Status/Seed`, `Tokens/Extension`, `particles/Stack`, `particles/Spacer`, `particles/Divider`, `particles/VisuallyHidden`, `particles/Skeleton`, `atoms/Button`, `atoms/Link`, `atoms/Badge`, `atoms/Separator`, `atoms/Input`, `atoms/Label`, `atoms/Card`, `atoms/DropdownMenu`, `atoms/NavigationMenu`, `atoms/RadioGroup`, `atoms/Sheet`, `atoms/Tabs`, `atoms/Textarea`, `atoms/Select`, `atoms/Checkbox`, `molecules/ButtonGroup`, `molecules/CheckboxField`, `molecules/ContentCard`, `molecules/InputField`, `molecules/NavDropdown`, `molecules/PromoBar`, `molecules/QuizStep`, `molecules/RadioField`, `molecules/SearchField`, `molecules/SelectField`, `molecules/TextareaField`, `organisms/SiteHeader`, `organisms/SiteFooter`, `organisms/HeroBanner`, `organisms/MissionSection`, `organisms/InsightsOrEventsSection`, and `organisms/ContactForm`, and `organisms/CertificationInterestQuiz`, and `templates/MarketingPageShell`, and `templates/DocsCatalogShell`, and `templates/EmailNewsletterShell`. The pull request gate runs the static build:
 
 ```bash
 pnpm storybook:build
@@ -90,7 +90,7 @@ pnpm storybook:build
 
 ## Package
 
-`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, the Button, Link, Badge, Separator, Input, Label, and Card atoms, `DropdownMenu` with its items, labels, separators, and submenus, `NavigationMenu` with its list, triggers, links, and panel, `RadioGroup` with its items, `Sheet` with its panel, title, and close control, `Tabs` with its list, triggers, and panels, `Textarea` for a multiline value, `Select` with its trigger, value, and options, `Checkbox` for a boolean value, `ButtonGroup` for related actions, `CheckboxField` for a consent choice, `ContentCard` for an insight or event, `InputField` for a labeled form value, `NavDropdown` for a navigation item with a menu, `PromoBar` for a registration strip, `QuizStep` for one quiz question, `RadioField` for a labeled choice, `SearchField` for a chapter query, `SelectField` for one value from a list, `TextareaField` for a multiline value, `SiteHeader` for the chapter header, `SiteFooter` for the chapter footer, `HeroBanner` for the homepage introduction, `MissionSection` for the mission and its objectives, and `InsightsOrEventsSection` for events or article teasers, and `ContactForm` for the contact message, and `CertificationInterestQuiz` for a certification interest quiz, and `MarketingPageShell` for a marketing page frame, and `DocsCatalogShell` for the `/ds` catalog. Templates have no automated tests by design.
+`@isc2-chapter-spain/ui` is a private workspace package (`packages/ui`). Its public entry exports `packageName`, the Button, Link, Badge, Separator, Input, Label, and Card atoms, `DropdownMenu` with its items, labels, separators, and submenus, `NavigationMenu` with its list, triggers, links, and panel, `RadioGroup` with its items, `Sheet` with its panel, title, and close control, `Tabs` with its list, triggers, and panels, `Textarea` for a multiline value, `Select` with its trigger, value, and options, `Checkbox` for a boolean value, `ButtonGroup` for related actions, `CheckboxField` for a consent choice, `ContentCard` for an insight or event, `InputField` for a labeled form value, `NavDropdown` for a navigation item with a menu, `PromoBar` for a registration strip, `QuizStep` for one quiz question, `RadioField` for a labeled choice, `SearchField` for a chapter query, `SelectField` for one value from a list, `TextareaField` for a multiline value, `SiteHeader` for the chapter header, `SiteFooter` for the chapter footer, `HeroBanner` for the homepage introduction, `MissionSection` for the mission and its objectives, and `InsightsOrEventsSection` for events or article teasers, and `ContactForm` for the contact message, and `CertificationInterestQuiz` for a certification interest quiz, and `MarketingPageShell` for a marketing page frame, and `DocsCatalogShell` for the `/ds` catalog, and `EmailNewsletterShell` for a newsletter document. Templates have no automated tests by design.
 
 ```ts
 import {
@@ -148,6 +148,7 @@ import {
   SiteFooter,
   SiteHeader,
   DocsCatalogShell,
+  EmailNewsletterShell,
   MarketingPageShell,
   Skeleton,
   Spacer,
@@ -198,6 +199,7 @@ import {
   heroBannerVariants,
   insightsOrEventsSectionVariants,
   docsCatalogShellVariants,
+  emailNewsletterShellVariants,
   marketingPageShellVariants,
   missionSectionVariants,
   siteFooterVariants,
@@ -302,7 +304,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 - No certification palette. PDF Lime, Marigold, and Cornflower are not general UI colors.
 - No dark values. `.dark` stays empty while [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is open.
 - No email token subset.
-- No page API. The only shipped templates are `DocsCatalogShell` and `MarketingPageShell`, and templates have no automated tests by design. The only shipped organisms are `SiteHeader`, `SiteFooter`, `HeroBanner`, `MissionSection`, `InsightsOrEventsSection`, `ContactForm`, and `CertificationInterestQuiz`. The only shipped molecules are `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, and `TextareaField`. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, and `Checkbox`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
+- No page API. The only shipped templates are `DocsCatalogShell`, `EmailNewsletterShell`, and `MarketingPageShell`, and templates have no automated tests by design. The only shipped organisms are `SiteHeader`, `SiteFooter`, `HeroBanner`, `MissionSection`, `InsightsOrEventsSection`, `ContactForm`, and `CertificationInterestQuiz`. The only shipped molecules are `ButtonGroup`, `CheckboxField`, `ContentCard`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, and `TextareaField`. The only shipped atoms are `Button`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, and `Checkbox`. The only shipped particles are `Stack`, `Spacer`, `Divider`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -873,6 +875,14 @@ import { MarketingPageShell } from "@isc2-chapter-spain/ui";
 import { DocsCatalogShell } from "@isc2-chapter-spain/ui";
 
 <DocsCatalogShell id="catalog" mainId="content" />;
+```
+
+- `EmailNewsletterShell` in `packages/ui/src/components/templates/email-newsletter-shell`. It frames a newsletter. The root is a presentation table, and a centered inner table holds the rows. The inner table is `max-w-xl` and full width below that cap. Header and footer render only when the caller passes them. The shell always renders the body cell. `mainId` lets a skip link target that cell. The surface is the background token, and the type is the sans stack, so Arial remains when a mail client has no Open Sans. The component does not accept `style` and does not use a shadow. It does not send the newsletter and it does not ship newsletter copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
+
+```tsx
+import { EmailNewsletterShell } from "@isc2-chapter-spain/ui";
+
+<EmailNewsletterShell id="newsletter" mainId="content" />;
 ```
 
 Particles:
