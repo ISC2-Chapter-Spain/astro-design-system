@@ -20,7 +20,7 @@ test("the spanish contact page is one page with the contact form", () => {
   expect(html).toContain("Nombre");
   expect(html).toContain("Enviar");
   expect(html).toContain('href="/ds/contact"');
-  expect(html).not.toContain("role=\"status\"");
+  expect(html).not.toContain('role="status"');
 });
 
 test("the english contact page uses the english fixture", () => {
@@ -63,7 +63,7 @@ test("submit keeps the message in the demo", () => {
   flushSync(() => {
     name.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  const form = host.querySelector("form");
+  const form = host.querySelector('[data-slot="contact-form"] form');
   const event = new Event("submit", { bubbles: true, cancelable: true });
   flushSync(() => {
     form?.dispatchEvent(event);
