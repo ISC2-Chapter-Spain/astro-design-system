@@ -32,3 +32,20 @@ export async function expectNoA11yViolations(html: string): Promise<void> {
   const violations = await axeViolations(html);
   expect(violations, formatAxeViolations(violations)).toEqual([]);
 }
+
+/**
+ * A catalog page is a document, so landmark and heading rules stay on.
+ * `color-contrast` stays off because jsdom does not compute token colors.
+ */
+const pageRules: axe.RunOptions["rules"] = {
+  "color-contrast": { enabled: false },
+};
+
+export async function expectNoPageA11yViolations(html: string): Promise<void> {
+  document.body.innerHTML = html;
+  const results = await axe.run(document, { rules: pageRules });
+  document.body.innerHTML = "";
+  expect(results.violations, formatAxeViolations(results.violations)).toEqual(
+    [],
+  );
+}
