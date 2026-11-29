@@ -1,6 +1,6 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, TextareaField. Organisms: SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, CertificationInterestQuiz. Templates: MarketingPageShell, DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, PdfDocumentShell.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, and a11y gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, TextareaField. Organisms: SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, CertificationInterestQuiz. Templates: MarketingPageShell, DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, PdfDocumentShell.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, a11y, and integration gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
@@ -34,16 +34,17 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 
 ## How we test
 
-`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, `storybook`, and `a11y`. `test` is the unit job. `storybook` runs the static build. `a11y` runs axe-core through Vitest.
+`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, `storybook`, `a11y`, and `integration`. `test` is the unit job. `storybook` runs the static build. `a11y` runs axe-core through Vitest. `integration` runs page composition checks through Vitest.
 
-| Job         | Local command                   | Fails when                                                                                 |
-| ----------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
-| `lint`      | `pnpm lint`                     | Biome reports a warning or an error                                                        |
-| `test`      | `pnpm test`                     | A unit test fails                                                                          |
-| `security`  | `pnpm audit --audit-level high` | A high or critical advisory is present                                                     |
-| `tokens`    | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted |
-| `storybook` | `pnpm storybook:build`          | The static Storybook build fails                                                           |
-| `a11y`      | `pnpm test:a11y`                | axe-core reports a violation                                                               |
+| Job           | Local command                   | Fails when                                                                                 |
+| ------------- | ------------------------------- | ------------------------------------------------------------------------------------------ |
+| `lint`        | `pnpm lint`                     | Biome reports a warning or an error                                                        |
+| `test`        | `pnpm test`                     | A unit test fails                                                                          |
+| `security`    | `pnpm audit --audit-level high` | A high or critical advisory is present                                                     |
+| `tokens`      | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted |
+| `storybook`   | `pnpm storybook:build`          | The static Storybook build fails                                                           |
+| `a11y`        | `pnpm test:a11y`                | axe-core reports a violation                                                               |
+| `integration` | `pnpm test:integration`         | A page composition lacks one main                                                          |
 
 The shared axe helper lives in `tests/a11y` and is not part of `pnpm test`. An atom adds `*.a11y.test.tsx` beside the component. That file runs in the `a11y` job only. Render the markup with `renderToStaticMarkup`, then pass the HTML to `expectNoA11yViolations` from `tests/a11y/axe.ts`.
 
@@ -57,6 +58,23 @@ await expectNoA11yViolations(
 ```
 
 Page rules stay off because a fragment is not a document: `region`, `landmark-one-main`, and `page-has-heading-one`. `color-contrast` stays off because jsdom does not compute the token colors. An empty button fails `button-name`. A button labeled Save passes.
+
+The page composition helper lives in `tests/integration` and is not part of `pnpm test` or `pnpm test:a11y`. A page under `/ds` adds `*.integration.test.tsx` beside the page in `apps/docs/src` or `packages/ui/src`, or a file in `tests/integration`. That file runs in the `integration` job only. Render the page with `renderToStaticMarkup`, then pass the HTML to `expectPageComposition` from `tests/integration/page.ts`.
+
+```tsx
+import { renderToStaticMarkup } from "react-dom/server";
+import { expectPageComposition } from "./page";
+
+expectPageComposition(
+  renderToStaticMarkup(
+    <div>
+      <main id="content" />
+    </div>,
+  ),
+);
+```
+
+A catalog page has one `main`. A page with no main, or with two, fails the check.
 
 `pnpm format` writes Biome fixes. Formatting is part of `pnpm lint`, so an unformatted file fails the gate.
 
