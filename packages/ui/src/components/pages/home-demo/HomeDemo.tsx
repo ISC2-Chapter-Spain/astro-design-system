@@ -1,0 +1,74 @@
+import { HeroBanner } from "../../organisms/hero-banner";
+import { InsightsOrEventsSection } from "../../organisms/insights-or-events-section";
+import { MissionSection } from "../../organisms/mission-section";
+import { SiteFooter } from "../../organisms/site-footer";
+import { SiteHeader } from "../../organisms/site-header";
+import { MarketingPageShell } from "../../templates/marketing-page-shell";
+import { type HomeDemoLocale, homeDemoCopy } from "./copy";
+
+export type HomeDemoProps = {
+  /** Fixture language. Spanish is the chapter default. */
+  locale?: HomeDemoLocale;
+};
+
+/**
+ * Composes the chapter homepage from the marketing shell.
+ * Spanish and English copy live in the fixtures. The page does not load a CMS.
+ */
+export function HomeDemo({ locale = "es" }: HomeDemoProps) {
+  const copy = homeDemoCopy[locale];
+  if (!copy) {
+    throw new Error(`HomeDemo locale ${locale} is not supported.`);
+  }
+  return (
+    <MarketingPageShell
+      id="home"
+      mainId="content"
+      header={
+        <SiteHeader
+          homeHref={copy.homeHref}
+          wordmark={copy.wordmark}
+          skipLabel={copy.skipLabel}
+          skipHref="#content"
+          navLabel={copy.navLabel}
+          items={copy.items}
+          searchLabel={copy.searchLabel}
+          searchSubmitLabel={copy.searchSubmitLabel}
+          searchPlaceholder={copy.searchPlaceholder}
+          menuLabel={copy.menuLabel}
+          menuTitle={copy.menuTitle}
+        />
+      }
+      main={
+        <>
+          <HeroBanner
+            id="hero"
+            title={copy.heroTitle}
+            description={copy.heroDescription}
+            actionLabel={copy.heroAction}
+            secondaryLabel={copy.heroSecondary}
+          />
+          <MissionSection
+            id="mission"
+            title={copy.missionTitle}
+            description={copy.missionDescription}
+            objectives={copy.objectives}
+            actionLabel={copy.missionAction}
+          />
+          <InsightsOrEventsSection
+            id="agenda"
+            title={copy.insightsTitle}
+            items={copy.insights}
+          />
+        </>
+      }
+      footer={
+        <SiteFooter
+          label={copy.footerLabel}
+          groups={copy.groups}
+          legal={copy.legal}
+        />
+      }
+    />
+  );
+}
