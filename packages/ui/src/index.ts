@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, EmailBrandedHeader, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, and NewsletterWebPreview pages are the only components exported.
+ * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, EmailBrandedFooter, EmailBrandedHeader, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, and NewsletterWebPreview pages are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -239,6 +239,22 @@ export {
   ContactForm,
   contactFormVariants,
 } from "./components/organisms/contact-form";
+export type { EmailBrandedFooterProps } from "./components/organisms/email-branded-footer";
+export {
+  EmailBrandedFooter,
+  emailBrandedFooterCellStyle,
+  emailBrandedFooterFontFamily,
+  emailBrandedFooterForeground,
+  emailBrandedFooterLegalStyle,
+  emailBrandedFooterLinkRowStyle,
+  emailBrandedFooterLinkStyle,
+  emailBrandedFooterLogoLinkStyle,
+  emailBrandedFooterLogoStyle,
+  emailBrandedFooterMuted,
+  emailBrandedFooterPad,
+  emailBrandedFooterRadius,
+  emailBrandedFooterRowGap,
+} from "./components/organisms/email-branded-footer";
 export type { EmailBrandedHeaderProps } from "./components/organisms/email-branded-header";
 export {
   EmailBrandedHeader,

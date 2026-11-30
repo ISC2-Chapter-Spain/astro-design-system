@@ -57,9 +57,7 @@ test("renders a table-safe footer with logo, unsubscribe, and web version slots"
     'href="https://www.isc2chapter-spain.com/unsubscribe"',
   );
   expect(html).toContain(">Cancelar suscripción<");
-  expect(html).toContain(
-    'href="https://www.isc2chapter-spain.com/newsletter"',
-  );
+  expect(html).toContain('href="https://www.isc2chapter-spain.com/newsletter"');
   expect(html).toContain(">Ver en el navegador<");
   expect(html).toContain(">ISC2 Chapter Spain. Madrid.<");
   expect(html).toContain(`bgcolor="${map.color.muted.value}"`);
