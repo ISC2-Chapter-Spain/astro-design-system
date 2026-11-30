@@ -4,10 +4,7 @@ import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { EmailShareRow } from "./EmailShareRow";
-import {
-  emailShareRowCellStyle,
-  emailShareRowTitleStyle,
-} from "./types";
+import { emailShareRowCellStyle, emailShareRowTitleStyle } from "./types";
 
 const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
