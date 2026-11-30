@@ -10,6 +10,7 @@ test("composes LinkedInPostShell with a single image and brand slots", () => {
   const html = renderToStaticMarkup(
     <LinkedInPostSingleImage
       id="post"
+      homeHref="https://www.isc2chapter-spain.com"
       imageSrc={imageSrc}
       imageAlt="Chapter meetup in Madrid"
       logoSrc={logoSrc}
@@ -23,6 +24,7 @@ test("composes LinkedInPostShell with a single image and brand slots", () => {
   expect(html).toContain('data-slot="linked-in-post-shell-media"');
   expect(html).toContain('data-slot="linked-in-post-shell-safe"');
   expect(html).toContain('id="post"');
+  expect(html).toContain('href="https://www.isc2chapter-spain.com"');
   expect(html).toContain(`src="${imageSrc}"`);
   expect(html).toContain('alt="Chapter meetup in Madrid"');
   expect(html).toContain(`src="${logoSrc}"`);
@@ -41,6 +43,7 @@ test("composes LinkedInPostShell with a single image and brand slots", () => {
 test("omits the description when it is absent", () => {
   const html = renderToStaticMarkup(
     <LinkedInPostSingleImage
+      homeHref="https://www.isc2chapter-spain.com"
       imageSrc={imageSrc}
       imageAlt="Chapter meetup"
       logoSrc={logoSrc}
@@ -56,7 +59,7 @@ test("omits the description when it is absent", () => {
 test("variants keep the export frame width", () => {
   expect(linkedInPostSingleImageVariants()).toContain("w-full");
   expect(linkedInPostSingleImageVariants()).toContain("max-w-xl");
-  expect(
-    linkedInPostSingleImageVariants({ className: "ring-1" }),
-  ).toContain("ring-1");
+  expect(linkedInPostSingleImageVariants({ className: "ring-1" })).toContain(
+    "ring-1",
+  );
 });

@@ -23,6 +23,7 @@ function mount(node: React.ReactNode): HTMLElement {
 test("named media and logo have no axe violations", async () => {
   const root = mount(
     <LinkedInPostSingleImage
+      homeHref="https://www.isc2chapter-spain.com"
       imageSrc={imageSrc}
       imageAlt="Chapter meetup in Madrid"
       logoSrc={logoSrc}
@@ -32,17 +33,25 @@ test("named media and logo have no axe violations", async () => {
     />,
   );
   expect(root.getAttribute("data-slot")).toBe("linked-in-post-single-image");
-  expect(root.querySelector('[data-slot="linked-in-post-shell"]')).not.toBeNull();
+  expect(
+    root.querySelector('[data-slot="linked-in-post-shell"]'),
+  ).not.toBeNull();
   const images = root.querySelectorAll("img");
   expect(images.length).toBe(2);
   expect(images[0]?.getAttribute("alt")).toBe("Chapter meetup in Madrid");
   expect(images[1]?.getAttribute("alt")).toBe("ISC2 Chapter Spain");
+  const home = root.querySelector(
+    '[data-slot="linked-in-post-single-image-home"]',
+  );
+  home?.focus();
+  expect(document.activeElement).toBe(home);
   await expectNoA11yViolations(root.outerHTML);
 });
 
 test("a logo with no accessible name is reported", async () => {
   mount(
     <LinkedInPostSingleImage
+      homeHref="https://www.isc2chapter-spain.com"
       imageSrc={imageSrc}
       imageAlt="Chapter meetup"
       logoSrc={logoSrc}
@@ -55,5 +64,5 @@ test("a logo with no accessible name is reported", async () => {
   );
   expect(logo?.getAttribute("alt")).toBe("");
   const violations = await axeViolations(document.body.innerHTML);
-  expect(violations.map((violation) => violation.id)).toContain("image-alt");
+  expect(violations.map((violation) => violation.id)).toContain("link-name");
 });
