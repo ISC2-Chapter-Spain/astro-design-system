@@ -63,7 +63,7 @@ test("omits the description when it is absent", () => {
 test("variants keep the export frame width", () => {
   expect(linkedInPostCarouselSlideVariants()).toContain("w-full");
   expect(linkedInPostCarouselSlideVariants()).toContain("max-w-xl");
-  expect(
-    linkedInPostCarouselSlideVariants({ className: "ring-1" }),
-  ).toContain("ring-1");
+  expect(linkedInPostCarouselSlideVariants({ className: "ring-1" })).toContain(
+    "ring-1",
+  );
 });

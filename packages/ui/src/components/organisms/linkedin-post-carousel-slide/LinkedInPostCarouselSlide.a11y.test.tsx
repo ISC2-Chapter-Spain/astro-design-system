@@ -33,10 +33,10 @@ test("named media and logo have no axe violations", async () => {
       description="Únete al siguiente evento del capítulo en Madrid."
     />,
   );
-  expect(root.getAttribute("data-slot")).toBe(
-    "linked-in-post-carousel-slide",
-  );
-  expect(root.querySelector('[data-slot="linked-in-post-shell"]')).not.toBeNull();
+  expect(root.getAttribute("data-slot")).toBe("linked-in-post-carousel-slide");
+  expect(
+    root.querySelector('[data-slot="linked-in-post-shell"]'),
+  ).not.toBeNull();
   const images = root.querySelectorAll("img");
   expect(images.length).toBe(2);
   expect(images[0]?.getAttribute("alt")).toBe("Chapter meetup slide");
