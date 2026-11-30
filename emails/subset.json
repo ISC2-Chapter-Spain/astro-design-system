@@ -1,0 +1,79 @@
+{
+  "$description": "Inline email subset. Values are CSS literals. primary follows semantic.color.primary, PDF ISC2 Green #3f8e44, while issue #94 is open. The chapter site green is recorded under unresolved and is not a color value. box-shadow, custom properties, and calc() are unsupported. Open Sans is not an email font; the family is Arial, then sans-serif.",
+  "color": {
+    "background": {
+      "property": "background-color",
+      "value": "#ffffff",
+      "source": "semantic.color.background"
+    },
+    "foreground": {
+      "property": "color",
+      "value": "#0a0a0a",
+      "source": "semantic.color.foreground"
+    },
+    "primary": {
+      "property": "background-color",
+      "value": "#3f8e44",
+      "source": "semantic.color.primary"
+    },
+    "primary-foreground": {
+      "property": "color",
+      "value": "#000000",
+      "source": "semantic.color.primary-foreground"
+    },
+    "border": {
+      "property": "border-color",
+      "value": "#e5e5e5",
+      "source": "semantic.color.border"
+    },
+    "muted": {
+      "property": "background-color",
+      "value": "#f5f5f5",
+      "source": "semantic.color.muted"
+    }
+  },
+  "font": {
+    "family": {
+      "property": "font-family",
+      "value": "Arial, sans-serif",
+      "source": "primitive.font.family.sans"
+    }
+  },
+  "spacing": {
+    "1": {
+      "property": "padding",
+      "value": "4px",
+      "source": "primitive.space.1"
+    },
+    "2": {
+      "property": "padding",
+      "value": "8px",
+      "source": "primitive.space.2"
+    },
+    "4": {
+      "property": "padding",
+      "value": "16px",
+      "source": "primitive.space.4"
+    },
+    "6": {
+      "property": "padding",
+      "value": "24px",
+      "source": "primitive.space.6"
+    }
+  },
+  "radius": {
+    "base": {
+      "property": "border-radius",
+      "value": "0",
+      "source": "semantic.radius"
+    }
+  },
+  "unsupported": ["box-shadow", "var(", "calc("],
+  "unresolved": {
+    "primary": {
+      "mapped": "#3f8e44",
+      "alternate": "#006852",
+      "issue": 94
+    }
+  }
+}
