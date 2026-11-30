@@ -20,7 +20,8 @@
     "tokens:validate": "node scripts/tokens.mjs validate",
     "tokens:build": "node scripts/tokens.mjs build",
     "tokens:check": "node scripts/tokens.mjs check",
-    "email:check": "node scripts/email.mjs check"
+    "email:check": "node scripts/email.mjs check",
+    "linkedin:check": "node scripts/linkedin.mjs check"
   },
   "dependencies": {
     "@isc2-chapter-spain/ui": "workspace:*"
