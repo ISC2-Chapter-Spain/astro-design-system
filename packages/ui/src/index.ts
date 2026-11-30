@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, and NewsletterWebPreview pages are the only components exported.
+ * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, HeroBanner, InsightsOrEventsSection, MissionSection, SiteHeader, and SiteFooter organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, and NewsletterWebPreview pages are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -59,6 +59,18 @@ export {
   dropdownMenuSubTriggerVariants,
   dropdownMenuTriggerVariants,
 } from "./components/atoms/dropdown-menu";
+export type { EmailButtonProps } from "./components/atoms/email-button";
+export {
+  EmailButton,
+  emailButtonCellStyle,
+  emailButtonFontFamily,
+  emailButtonLinkStyle,
+  emailButtonPadX,
+  emailButtonPadY,
+  emailButtonPrimary,
+  emailButtonPrimaryForeground,
+  emailButtonRadius,
+} from "./components/atoms/email-button";
 export type { InputProps } from "./components/atoms/input";
 export { Input, inputVariants } from "./components/atoms/input";
 export type { LabelProps } from "./components/atoms/label";

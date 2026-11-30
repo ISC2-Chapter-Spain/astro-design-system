@@ -104,10 +104,15 @@ test("email button source stays on the subset and bans web-only css", () => {
     "#14652b",
     "#ebebeb",
   ];
+  const types = readFileSync(path.join(directory, "types.ts"), "utf8");
+  expect(types).toContain(map.color.primary.value);
+  expect(types).toContain(map.color["primary-foreground"].value);
+  expect(types).toContain(map.font.family.value);
+  expect(types).toContain(map.spacing["4"].value);
+  expect(types).toContain(map.spacing["6"].value);
+  expect(types).toContain(map.radius.base.value);
   for (const file of ["types.ts", "EmailButton.tsx"]) {
     const text = readFileSync(path.join(directory, file), "utf8");
-    expect(text, file).toContain(map.color.primary.value);
-    expect(text, file).toContain(map.color["primary-foreground"].value);
     expect(text, file).not.toMatch(/box-shadow|var\(|calc\(/);
     expect(text, file).not.toMatch(
       /primitive\.(color|space|font|radius)|semantic\.(color|font|radius|spacing)/,
