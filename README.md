@@ -38,8 +38,8 @@ The Astro app runs at [http://localhost:4321/ds](http://localhost:4321/ds). `bas
 | Contact page demo, English       | [`/ds/contact/en`](http://localhost:4321/ds/contact/en)       |
 | Certification quiz demo          | [`/ds/quiz`](http://localhost:4321/ds/quiz)                   |
 | Certification quiz demo, English | [`/ds/quiz/en`](http://localhost:4321/ds/quiz/en)             |
-| LinkedIn post gallery              | [`/ds/linkedin`](http://localhost:4321/ds/linkedin)           |
-| LinkedIn post gallery, English     | [`/ds/linkedin/en`](http://localhost:4321/ds/linkedin/en)     |
+| LinkedIn post gallery            | [`/ds/linkedin`](http://localhost:4321/ds/linkedin)           |
+| LinkedIn post gallery, English   | [`/ds/linkedin/en`](http://localhost:4321/ds/linkedin/en)     |
 
 Spanish is the default fixture. Storybook shows the same pages as `pages/DocsCatalogIndex`, `pages/HomeDemo`, `pages/NewsletterWebPreview`, `pages/ContactPageDemo`, `pages/CertificationQuizDemo`, and `pages/LinkedInPostGallery`.
 

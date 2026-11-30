@@ -53,7 +53,9 @@ export function LinkedInPostGallery({
             <h1 className="font-sans text-2xl text-foreground">
               {copy.pageTitle}
             </h1>
-            <p className="max-w-prose font-sans text-foreground">{copy.intro}</p>
+            <p className="max-w-prose font-sans text-foreground">
+              {copy.intro}
+            </p>
           </div>
           <section
             id="single-image"
