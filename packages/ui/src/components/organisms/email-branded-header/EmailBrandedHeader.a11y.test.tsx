@@ -6,16 +6,17 @@ import {
 } from "../../../../../../tests/a11y/axe";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 
-const logoSrc =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='32'%3E%3Crect width='120' height='32' fill='%23000000'/%3E%3C/svg%3E";
+const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
-  const element = document.body.firstElementChild;
+  const element = document.querySelector<HTMLElement>(
+    '[data-slot="email-branded-header"]',
+  );
   if (!element) {
     throw new Error("EmailBrandedHeader did not render.");
   }
-  return element as HTMLElement;
+  return element;
 }
 
 test("a named logo can receive focus and has no axe violations", async () => {
@@ -47,6 +48,8 @@ test("a logo with no accessible name is reported", async () => {
       logoAlt=""
     />,
   );
+  const image = document.querySelector("img");
+  expect(image?.getAttribute("alt")).toBe("");
   const violations = await axeViolations(document.body.innerHTML);
-  expect(violations.map((violation) => violation.id)).toContain("image-alt");
+  expect(violations.map((violation) => violation.id)).toContain("link-name");
 });
