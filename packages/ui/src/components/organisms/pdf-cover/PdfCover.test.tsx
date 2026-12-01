@@ -10,6 +10,7 @@ test("composes PdfDocumentShell with cover brand slots", () => {
     <PdfCover
       id="document"
       bodyId="content"
+      homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
       logoAlt="ISC2 Chapter Spain"
       title="Informe anual"
@@ -24,6 +25,7 @@ test("composes PdfDocumentShell with cover brand slots", () => {
   expect(html).toContain('data-slot="pdf-document-shell-footer"');
   expect(html).toContain('id="document"');
   expect(html).toContain('id="content"');
+  expect(html).toContain('href="https://www.isc2chapter-spain.com"');
   expect(html).toContain(`src="${logoSrc}"`);
   expect(html).toContain('alt="ISC2 Chapter Spain"');
   expect(html).toContain(">Informe anual<");
@@ -41,6 +43,7 @@ test("composes PdfDocumentShell with cover brand slots", () => {
 test("omits the date footer when the date is absent", () => {
   const html = renderToStaticMarkup(
     <PdfCover
+      homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
       logoAlt="ISC2 Chapter Spain"
       title="Annual report"
