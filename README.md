@@ -1,6 +1,6 @@
 # @isc2-chapter-spain/ui
 
-Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, EmailButton, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, TextareaField. Organisms: SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, CertificationInterestQuiz, EmailBrandedHeader, EmailBrandedFooter, LinkedInPostSingleImage, LinkedInPostCarouselSlide. Templates: MarketingPageShell, DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, PdfDocumentShell. Pages: HomeDemo, DocsCatalogIndex, NewsletterWebPreview, ContactPageDemo, CertificationQuizDemo, LinkedInPostGallery.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, a11y, integration, email, and linkedin gate.
+Status: **Tokens shipped. Particles: Stack, Spacer, Divider, VisuallyHidden, Skeleton. Atoms: Button, EmailButton, Link, Badge, Separator, Input, Label, Card, DropdownMenu, NavigationMenu, RadioGroup, Sheet, Tabs, Textarea, Select, Checkbox. Molecules: ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, InputField, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, TextareaField. Organisms: SiteHeader, SiteFooter, HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, CertificationInterestQuiz, EmailBrandedHeader, EmailBrandedFooter, LinkedInPostSingleImage, LinkedInPostCarouselSlide. Templates: MarketingPageShell, DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, PdfDocumentShell. Pages: HomeDemo, DocsCatalogIndex, NewsletterWebPreview, ContactPageDemo, CertificationQuizDemo, LinkedInPostGallery.** Brand sign-off is still open. `primitive.color.brand.500` is PDF `#3f8e44` and is provisional. `.dark` is a stub. Pull requests and pushes to `main` must pass the lint, test, security, tokens, storybook, a11y, integration, email, linkedin, and pdf gate.
 
 Private design system for [ISC2 Chapter Spain](https://www.isc2chapter-spain.com). The catalog is served at `/ds`. Nothing in this repo is published to npm.
 
@@ -53,19 +53,20 @@ The suite is a seed check: `@isc2-chapter-spain/ui` resolves in the workspace. T
 
 ## How we test
 
-`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, `storybook`, `a11y`, `integration`, `email`, and `linkedin`. `test` is the unit job. `storybook` runs the static build. `a11y` runs axe-core through Vitest. `integration` runs page composition checks through Vitest. `email` lints newsletter HTML fixtures and does not send mail. `linkedin` lints LinkedIn post fixtures and does not call LinkedIn APIs.
+`.github/workflows/pr-gate.yml` runs on pull requests and on pushes to `main`. The jobs are `lint`, `test`, `security`, `tokens`, `storybook`, `a11y`, `integration`, `email`, `linkedin`, and `pdf`. `test` is the unit job. `storybook` runs the static build. `a11y` runs axe-core through Vitest. `integration` runs page composition checks through Vitest. `email` lints newsletter HTML fixtures and does not send mail. `linkedin` lints LinkedIn post fixtures and does not call LinkedIn APIs. `pdf` lints print-CSS HTML fixtures, writes a sample artifact, and does not call a print vendor.
 
-| Job           | Local command                   | Fails when                                                                                        |
-| ------------- | ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `lint`        | `pnpm lint`                     | Biome reports a warning or an error                                                               |
-| `test`        | `pnpm test`                     | A unit test fails                                                                                 |
-| `security`    | `pnpm audit --audit-level high` | A high or critical advisory is present                                                            |
-| `tokens`      | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted        |
-| `storybook`   | `pnpm storybook:build`          | The static Storybook build fails                                                                  |
-| `a11y`        | `pnpm test:a11y`                | axe-core reports a violation                                                                      |
-| `integration` | `pnpm test:integration`         | A page composition lacks one main                                                                 |
-| `email`       | `pnpm email:check`              | A fixture is unbalanced, uses web-only CSS, leaves the subset, or a `broken-` fixture is accepted |
-| `linkedin`    | `pnpm linkedin:check`           | A fixture lacks the post shell, carries OAuth or API markers, or a `broken-` fixture is accepted  |
+| Job           | Local command                   | Fails when                                                                                                                                              |
+| ------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lint`        | `pnpm lint`                     | Biome reports a warning or an error                                                                                                                     |
+| `test`        | `pnpm test`                     | A unit test fails                                                                                                                                       |
+| `security`    | `pnpm audit --audit-level high` | A high or critical advisory is present                                                                                                                  |
+| `tokens`      | `pnpm tokens:check`             | The token tree, an alias, or the theme emit fails, or the broken-alias fixture is accepted                                                              |
+| `storybook`   | `pnpm storybook:build`          | The static Storybook build fails                                                                                                                        |
+| `a11y`        | `pnpm test:a11y`                | axe-core reports a violation                                                                                                                            |
+| `integration` | `pnpm test:integration`         | A page composition lacks one main                                                                                                                       |
+| `email`       | `pnpm email:check`              | A fixture is unbalanced, uses web-only CSS, leaves the subset, or a `broken-` fixture is accepted                                                       |
+| `linkedin`    | `pnpm linkedin:check`           | A fixture lacks the post shell, carries OAuth or API markers, or a `broken-` fixture is accepted                                                        |
+| `pdf`         | `pnpm pdf:check`                | A fixture lacks the document shell or `@media print`, carries a print vendor marker, a `broken-` fixture is accepted, or the sample artifact is missing |
 
 The shared axe helper lives in `tests/a11y` and is not part of `pnpm test`. An atom adds `*.a11y.test.tsx` beside the component. That file runs in the `a11y` job only. Render the markup with `renderToStaticMarkup`, then pass the HTML to `expectNoA11yViolations` from `tests/a11y/axe.ts`.
 
@@ -107,6 +108,12 @@ pnpm email:check
 
 ```bash
 pnpm linkedin:check
+```
+
+`pnpm pdf:check` is the local PDF gate. It confirms the `templates/PdfDocumentShell` Storybook story, then reads every HTML file in `pdf/fixtures`. It does not call a print vendor and it has no print-shop credentials. A valid fixture must expose `data-slot="pdf-document-shell"` and `@media print`, and must not contain DocRaptor, PrintNode, Prince API hosts, or print API key markers. `pdf/fixtures/valid-document.html` must pass. A file named `broken-*` must be rejected. `pdf/fixtures/broken-missing-shell.html` is rejected for a missing shell slot. On success the checker writes `pdf/out/sample-document.html`, and the `pdf` job asserts that file. Biome ignores `pdf/fixtures/broken-*.html`, so that fixture does not fail `lint`. Later PDF tasks add fixtures in the same folder. Binary PDF rendering and react-pdf stay under [#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99).
+
+```bash
+pnpm pdf:check
 ```
 
 `pnpm format` writes Biome fixes. Formatting is part of `pnpm lint`, so an unformatted file fails the gate.
