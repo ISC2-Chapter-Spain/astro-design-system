@@ -1,14 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
-  chapterMarkLogoSrc,
+  chapterSpainLockupLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { LinkedInPostSingleImage } from "./LinkedInPostSingleImage";
 import { linkedInPostSingleImageVariants } from "./types";
 
 const imageSrc = "https://www.isc2chapter-spain.com/meetup.png";
-const logoSrc = chapterMarkLogoSrc;
+const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 test("composes LinkedInPostShell with a single image and brand slots", () => {

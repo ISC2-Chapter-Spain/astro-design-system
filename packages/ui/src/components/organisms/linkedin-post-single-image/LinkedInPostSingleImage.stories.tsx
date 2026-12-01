@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
-  chapterMarkLogoSrc,
+  chapterSpainLockupLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { LinkedInPostSingleImage } from "./LinkedInPostSingleImage";
 
 const imageSrc =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Crect width='640' height='640' fill='%233f8e44'/%3E%3C/svg%3E";
-const logoSrc = chapterMarkLogoSrc;
+const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 /**
