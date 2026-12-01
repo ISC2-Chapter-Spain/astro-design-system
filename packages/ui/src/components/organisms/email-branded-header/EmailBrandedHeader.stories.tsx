@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
-  chapterSpainLockupLogoSrc,
+  chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 
-const logoSrc = chapterSpainLockupLogoSrc;
+const logoSrc = chapterSpainLockupOnDarkLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 /**

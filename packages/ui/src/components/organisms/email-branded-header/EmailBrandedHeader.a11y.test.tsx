@@ -5,12 +5,12 @@ import {
   expectNoA11yViolations,
 } from "../../../../../../tests/a11y/axe";
 import {
-  chapterSpainLockupLogoSrc,
+  chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 
-const logoSrc = chapterSpainLockupLogoSrc;
+const logoSrc = chapterSpainLockupOnDarkLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {

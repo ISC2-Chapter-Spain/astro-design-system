@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
-  chapterSpainLockupLogoSrc,
+  chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
@@ -19,7 +19,7 @@ const root = path.resolve(
   "../../../../../../",
 );
 
-const logoSrc = chapterSpainLockupLogoSrc;
+const logoSrc = chapterSpainLockupOnDarkLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 type EmailSubset = {
