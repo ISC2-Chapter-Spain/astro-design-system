@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { PdfCover } from "./PdfCover";
 
-const logoSrc =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Crect width='160' height='40' fill='%23000000'/%3E%3Ctext x='12' y='26' fill='%23ffffff' font-family='Arial, sans-serif' font-size='16'%3EISC2%3C/text%3E%3C/svg%3E";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 /**
  * PdfCover composes a cover page on PdfDocumentShell.
@@ -24,7 +28,7 @@ export const Default: Story = {
   args: {
     homeHref: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     title: "Informe anual",
     subtitle: "Capítulo de España",
     date: "2026",
@@ -36,7 +40,7 @@ export const English: Story = {
   args: {
     homeHref: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     title: "Annual report",
     subtitle: "ISC2 Chapter Spain",
     date: "2026",
@@ -48,7 +52,7 @@ export const WithoutDate: Story = {
   args: {
     homeHref: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     title: "Informe anual",
     subtitle: "Capítulo de España",
   },
@@ -60,7 +64,7 @@ export const Letter: Story = {
     format: "letter",
     homeHref: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     title: "Annual report",
     subtitle: "ISC2 Chapter Spain",
     date: "2026",

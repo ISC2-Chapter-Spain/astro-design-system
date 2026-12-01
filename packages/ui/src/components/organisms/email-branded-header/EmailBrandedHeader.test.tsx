@@ -3,6 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import {
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 import {
   emailBrandedHeaderCellStyle,
@@ -15,7 +19,8 @@ const root = path.resolve(
   "../../../../../../",
 );
 
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupOnDarkLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 type EmailSubset = {
   color: Record<string, { value: string }>;
@@ -38,7 +43,7 @@ test("renders a table-safe masthead with a named logo", () => {
       id="masthead"
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       title="Boletín"
     />,
   );
@@ -70,7 +75,7 @@ test("omits the title row when the title is absent", () => {
     <EmailBrandedHeader
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
     />,
   );
   expect(html).toContain('alt="ISC2 Chapter Spain"');
@@ -86,7 +91,8 @@ test("style helpers match the email subset", () => {
     borderRadius: map.radius.base.value,
   });
   expect(emailBrandedHeaderLinkStyle()).toEqual({
-    display: "inline-block",
+    display: "block",
+    width: "100%",
     textDecoration: "none",
     borderRadius: map.radius.base.value,
   });

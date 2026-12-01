@@ -4,10 +4,15 @@ import {
   axeViolations,
   expectNoA11yViolations,
 } from "../../../../../../tests/a11y/axe";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { LinkedInPostCarouselSlide } from "./LinkedInPostCarouselSlide";
 
 const imageSrc = "https://www.isc2chapter-spain.com/slide.png";
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
@@ -27,7 +32,7 @@ test("named media and logo have no axe violations", async () => {
       imageSrc={imageSrc}
       imageAlt="Chapter meetup slide"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       slideLabel="1 / 3"
       title="Próximo encuentro"
       description="Únete al siguiente evento del capítulo en Madrid."
@@ -40,7 +45,7 @@ test("named media and logo have no axe violations", async () => {
   const images = root.querySelectorAll("img");
   expect(images.length).toBe(2);
   expect(images[0]?.getAttribute("alt")).toBe("Chapter meetup slide");
-  expect(images[1]?.getAttribute("alt")).toBe("ISC2 Chapter Spain");
+  expect(images[1]?.getAttribute("alt")).toBe(logoAlt);
   const home = root.querySelector(
     '[data-slot="linked-in-post-carousel-slide-home"]',
   );

@@ -4,9 +4,14 @@ import {
   axeViolations,
   expectNoA11yViolations,
 } from "../../../../../../tests/a11y/axe";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { EmailBrandedFooter } from "./EmailBrandedFooter";
 
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
@@ -24,7 +29,7 @@ test("named links and logo can receive focus and have no axe violations", async 
     <EmailBrandedFooter
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
       unsubscribeLabel="Cancelar suscripción"
       webVersionHref="https://www.isc2chapter-spain.com/newsletter"

@@ -1,10 +1,15 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { LinkedInPostSingleImage } from "./LinkedInPostSingleImage";
 import { linkedInPostSingleImageVariants } from "./types";
 
 const imageSrc = "https://www.isc2chapter-spain.com/meetup.png";
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 test("composes LinkedInPostShell with a single image and brand slots", () => {
   const html = renderToStaticMarkup(
@@ -14,7 +19,7 @@ test("composes LinkedInPostShell with a single image and brand slots", () => {
       imageSrc={imageSrc}
       imageAlt="Chapter meetup in Madrid"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       title="Próximo encuentro"
       description="Únete al siguiente evento del capítulo en Madrid."
     />,
@@ -28,7 +33,7 @@ test("composes LinkedInPostShell with a single image and brand slots", () => {
   expect(html).toContain(`src="${imageSrc}"`);
   expect(html).toContain('alt="Chapter meetup in Madrid"');
   expect(html).toContain(`src="${logoSrc}"`);
-  expect(html).toContain('alt="ISC2 Chapter Spain"');
+  expect(html).toContain(`alt="${logoAlt}"`);
   expect(html).toContain(">Próximo encuentro<");
   expect(html).toContain(">Únete al siguiente evento del capítulo en Madrid.<");
   expect(html).toContain("aspect-square");
@@ -47,7 +52,7 @@ test("omits the description when it is absent", () => {
       imageSrc={imageSrc}
       imageAlt="Chapter meetup"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       title="Next meetup"
     />,
   );

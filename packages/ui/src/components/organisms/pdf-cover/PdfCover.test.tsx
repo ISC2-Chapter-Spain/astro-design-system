@@ -1,9 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { PdfCover } from "./PdfCover";
 import { pdfCoverVariants } from "./types";
 
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 test("composes PdfDocumentShell with cover brand slots", () => {
   const html = renderToStaticMarkup(
@@ -12,7 +17,7 @@ test("composes PdfDocumentShell with cover brand slots", () => {
       bodyId="content"
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       title="Informe anual"
       subtitle="Capítulo de España"
       date="2026"
@@ -27,7 +32,7 @@ test("composes PdfDocumentShell with cover brand slots", () => {
   expect(html).toContain('id="content"');
   expect(html).toContain('href="https://www.isc2chapter-spain.com"');
   expect(html).toContain(`src="${logoSrc}"`);
-  expect(html).toContain('alt="ISC2 Chapter Spain"');
+  expect(html).toContain(`alt="${logoAlt}"`);
   expect(html).toContain(">Informe anual<");
   expect(html).toContain(">Capítulo de España<");
   expect(html).toContain(">2026<");
@@ -45,7 +50,7 @@ test("omits the date footer when the date is absent", () => {
     <PdfCover
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       title="Annual report"
       subtitle="ISC2 Chapter Spain"
     />,
