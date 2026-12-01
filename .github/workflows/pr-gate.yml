@@ -223,3 +223,24 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Public exports contract
         run: pnpm exports:check
+
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: SemVer preprod dry-run
+        run: pnpm release:check
+      - name: Assert dry-run artifact
+        run: test -f release/out/dry-run.json
