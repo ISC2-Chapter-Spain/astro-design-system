@@ -3,6 +3,7 @@ dist/
 .astro/
 storybook-static/
 coverage/
+pdf/out/
 *.log
 .env
 .env.*

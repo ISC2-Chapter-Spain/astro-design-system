@@ -11,7 +11,8 @@
       "**",
       "!tokens/schema",
       "!emails/fixtures/broken-*.html",
-      "!linkedin/fixtures/broken-*.html"
+      "!linkedin/fixtures/broken-*.html",
+      "!pdf/fixtures/broken-*.html"
     ]
   },
   "formatter": {

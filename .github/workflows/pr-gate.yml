@@ -183,3 +183,24 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: LinkedIn fixtures
         run: pnpm linkedin:check
+
+  pdf:
+    name: pdf
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: PDF print-CSS fixtures
+        run: pnpm pdf:check
+      - name: Assert sample print fixture artifact
+        run: test -f pdf/out/sample-document.html
