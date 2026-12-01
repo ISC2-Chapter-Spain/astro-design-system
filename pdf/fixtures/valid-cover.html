@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Portada</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #0a0a0a;
+        background: #ffffff;
+      }
+      [data-slot="pdf-document-shell"] {
+        width: 100%;
+        max-width: 36rem;
+        aspect-ratio: 210 / 297;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        [data-slot="pdf-document-shell"] {
+          max-width: none;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article data-slot="pdf-cover">
+      <div data-slot="pdf-document-shell" id="document">
+        <div data-slot="pdf-document-shell-header">
+          <a data-slot="pdf-cover-home" href="https://www.isc2chapter-spain.com">
+            <img
+              data-slot="pdf-cover-logo"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Crect width='160' height='40' fill='%23000000'/%3E%3C/svg%3E"
+              alt="ISC2 Chapter Spain"
+            />
+          </a>
+        </div>
+        <div data-slot="pdf-document-shell-body" id="content">
+          <h1>Informe anual</h1>
+          <p>Capítulo de España</p>
+        </div>
+        <div data-slot="pdf-document-shell-footer">
+          <p data-slot="pdf-cover-date">2026</p>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>
