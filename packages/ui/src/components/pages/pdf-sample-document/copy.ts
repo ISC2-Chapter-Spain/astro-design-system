@@ -1,0 +1,126 @@
+import type { SiteFooterGroup } from "../../organisms/site-footer";
+import type { SiteHeaderItem } from "../../organisms/site-header";
+
+export type PdfSampleDocumentLocale = "es" | "en";
+
+export type PdfSampleDocumentCopy = {
+  wordmark: string;
+  homeHref: string;
+  skipLabel: string;
+  navLabel: string;
+  items: readonly SiteHeaderItem[];
+  searchLabel: string;
+  searchSubmitLabel: string;
+  searchPlaceholder: string;
+  menuLabel: string;
+  menuTitle: string;
+  pageTitle: string;
+  intro: string;
+  coverHeading: string;
+  contentHeading: string;
+  homeLink: string;
+  logoSrc: string;
+  logoAlt: string;
+  coverTitle: string;
+  coverSubtitle: string;
+  coverDate: string;
+  contentHeaderLabel: string;
+  contentSectionHeading: string;
+  contentBody: string;
+  contentBullets: readonly string[];
+  contentPageLabel: string;
+  footerLabel: string;
+  groups: readonly SiteFooterGroup[];
+  legal: string;
+};
+
+const logoSrc =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Crect width='160' height='40' fill='%23000000'/%3E%3Ctext x='12' y='26' fill='%23ffffff' font-family='Arial, sans-serif' font-size='16'%3EISC2%3C/text%3E%3C/svg%3E";
+
+export const pdfSampleDocumentCopy: Record<
+  PdfSampleDocumentLocale,
+  PdfSampleDocumentCopy
+> = {
+  es: {
+    wordmark: "ISC2 Chapter Spain",
+    homeHref: "/ds/pdf",
+    skipLabel: "Saltar al contenido",
+    navLabel: "Principal",
+    items: [
+      { label: "Portada", href: "#cover" },
+      { label: "Contenido", href: "#content-section" },
+    ],
+    searchLabel: "Buscar",
+    searchSubmitLabel: "Buscar",
+    searchPlaceholder: "Documento",
+    menuLabel: "Menú",
+    menuTitle: "PDF",
+    pageTitle: "Documento PDF",
+    intro: "Demo de plantillas. No se envía a una imprenta.",
+    coverHeading: "Portada",
+    contentHeading: "Contenido",
+    homeLink: "https://www.isc2chapter-spain.com",
+    logoSrc,
+    logoAlt: "ISC2 Chapter Spain",
+    coverTitle: "Informe anual",
+    coverSubtitle: "Capítulo de España",
+    coverDate: "2026",
+    contentHeaderLabel: "ISC2 Chapter Spain",
+    contentSectionHeading: "Misión",
+    contentBody: "El capítulo reúne a profesionales de la ciberseguridad.",
+    contentBullets: ["Formación", "Comunidad"],
+    contentPageLabel: "2",
+    footerLabel: "Pie",
+    groups: [
+      {
+        label: "Capítulo",
+        links: [
+          { label: "PDF", href: "/ds/pdf" },
+          { label: "Catálogo", href: "/ds" },
+        ],
+      },
+    ],
+    legal: "Capítulo de España",
+  },
+  en: {
+    wordmark: "ISC2 Chapter Spain",
+    homeHref: "/ds/pdf/en",
+    skipLabel: "Skip to content",
+    navLabel: "Main",
+    items: [
+      { label: "Cover", href: "#cover" },
+      { label: "Content", href: "#content-section" },
+    ],
+    searchLabel: "Search",
+    searchSubmitLabel: "Search",
+    searchPlaceholder: "Document",
+    menuLabel: "Menu",
+    menuTitle: "PDF",
+    pageTitle: "PDF document",
+    intro: "Template demos. Nothing is sent to a print shop.",
+    coverHeading: "Cover",
+    contentHeading: "Content",
+    homeLink: "https://www.isc2chapter-spain.com",
+    logoSrc,
+    logoAlt: "ISC2 Chapter Spain",
+    coverTitle: "Annual report",
+    coverSubtitle: "ISC2 Chapter Spain",
+    coverDate: "2026",
+    contentHeaderLabel: "ISC2 Chapter Spain",
+    contentSectionHeading: "Mission",
+    contentBody: "The chapter brings cybersecurity professionals together.",
+    contentBullets: ["Training", "Community"],
+    contentPageLabel: "2",
+    footerLabel: "Footer",
+    groups: [
+      {
+        label: "Chapter",
+        links: [
+          { label: "PDF", href: "/ds/pdf/en" },
+          { label: "Catalog", href: "/ds/en" },
+        ],
+      },
+    ],
+    legal: "ISC2 Chapter Spain",
+  },
+};
