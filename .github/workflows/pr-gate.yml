@@ -204,3 +204,22 @@ jobs:
         run: pnpm pdf:check
       - name: Assert sample print fixture artifact
         run: test -f pdf/out/sample-document.html
+
+  exports:
+    name: exports
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Public exports contract
+        run: pnpm exports:check
