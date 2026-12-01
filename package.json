@@ -23,7 +23,8 @@
     "email:check": "node scripts/email.mjs check",
     "linkedin:check": "node scripts/linkedin.mjs check",
     "pdf:check": "node scripts/pdf.mjs check",
-    "exports:check": "pnpm tokens:build && node scripts/exports.mjs check"
+    "exports:check": "pnpm tokens:build && node scripts/exports.mjs check",
+    "release:check": "node scripts/release.mjs check"
   },
   "dependencies": {
     "@isc2-chapter-spain/ui": "workspace:*"
