@@ -51,7 +51,8 @@ export function emailBrandedFooterCellStyle(): CSSProperties {
 /** Inline styles for the logo link. */
 export function emailBrandedFooterLogoLinkStyle(): CSSProperties {
   return {
-    display: "inline-block",
+    display: "block",
+    width: "100%",
     textDecoration: "none",
     borderRadius: emailBrandedFooterRadius,
   };

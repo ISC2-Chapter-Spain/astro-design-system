@@ -91,7 +91,8 @@ test("style helpers match the email subset", () => {
     borderRadius: map.radius.base.value,
   });
   expect(emailBrandedHeaderLinkStyle()).toEqual({
-    display: "inline-block",
+    display: "block",
+    width: "100%",
     textDecoration: "none",
     borderRadius: map.radius.base.value,
   });

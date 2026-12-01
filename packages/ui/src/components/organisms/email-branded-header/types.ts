@@ -43,7 +43,8 @@ export function emailBrandedHeaderCellStyle(): CSSProperties {
 /** Inline styles for the logo link. */
 export function emailBrandedHeaderLinkStyle(): CSSProperties {
   return {
-    display: "inline-block",
+    display: "block",
+    width: "100%",
     textDecoration: "none",
     borderRadius: emailBrandedHeaderRadius,
   };

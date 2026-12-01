@@ -42,6 +42,7 @@ export function EmailBrandedFooter({
           >
             <table
               role="presentation"
+              width="100%"
               cellPadding={0}
               cellSpacing={0}
               border={0}
