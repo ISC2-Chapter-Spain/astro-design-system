@@ -3,6 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { EmailBrandedFooter } from "./EmailBrandedFooter";
 import {
   emailBrandedFooterCellStyle,
@@ -15,7 +19,8 @@ const root = path.resolve(
   "../../../../../../",
 );
 
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 type EmailSubset = {
   color: Record<string, { value: string }>;
@@ -38,7 +43,7 @@ test("renders a table-safe footer with logo, unsubscribe, and web version slots"
       id="foot"
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
       unsubscribeLabel="Cancelar suscripción"
       webVersionHref="https://www.isc2chapter-spain.com/newsletter"
@@ -80,7 +85,7 @@ test("omits the legal row when legal is absent", () => {
     <EmailBrandedFooter
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
       unsubscribeLabel="Unsubscribe"
       webVersionHref="https://www.isc2chapter-spain.com/newsletter"
