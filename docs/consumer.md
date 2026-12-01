@@ -12,7 +12,7 @@ This guide is for engineers on [isc2chapter-spain.com](https://www.isc2chapter-s
 
 ## Install
 
-The package is **private**. It is not published to the public npm registry. Prefer a private registry (GitHub Packages) once the SemVer preprod release lands. Until then, install from this private GitHub repository with a credential that can read the repo — never commit the credential.
+The package is **private**. It is not published to the public npm registry. Prefer a private registry (GitHub Packages) once a `0.y.z` preprod version is actually published. The repo ships a SemVer dry-run (`pnpm release:check`) for `0.1.0` with `release_maturity: preprod` — that plan does not publish. Until a package is published, install from this private GitHub repository with a credential that can read the repo — never commit the credential.
 
 ### Private registry (preferred when a version is published)
 
@@ -37,7 +37,7 @@ Requires Node.js `>=22.23.4`.
 
 ### Until a published version exists
 
-Keep the chapter site on a private GitHub dependency that can read `ISC2-Chapter-Spain/astro-design-system`, or develop against this monorepo’s `workspace:*` link. Versioned GitHub Packages install is the contract for production once [#91](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/91) ships a `0.y.z` dry-run.
+Keep the chapter site on a private GitHub dependency that can read `ISC2-Chapter-Spain/astro-design-system`, or develop against this monorepo’s `workspace:*` link. Versioned GitHub Packages install is the contract once a human publishes a `0.y.z` build after the dry-run plan in [CHANGELOG.md](../CHANGELOG.md) / `pnpm release:check`.
 
 ## Theme and CSS
 
@@ -138,4 +138,4 @@ Link the catalog from the chapter site when you want a living preview. Local dev
 
 ## Next step
 
-SemVer `0.y.z` release and changelog dry-run: [#91](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/91). Public exports contract: [README Package](../README.md#package) and `pnpm exports:check`.
+SemVer `0.y.z` preprod policy and dry-run: [README Versioning](../README.md#versioning), [CHANGELOG.md](../CHANGELOG.md), and `pnpm release:check`. Public exports contract: [README Package](../README.md#package) and `pnpm exports:check`.
