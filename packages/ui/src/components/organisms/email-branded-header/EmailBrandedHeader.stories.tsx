@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 
-const logoSrc =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Crect width='160' height='40' fill='%23000000'/%3E%3Ctext x='12' y='26' fill='%23ffffff' font-family='Arial, sans-serif' font-size='16'%3EISC2%3C/text%3E%3C/svg%3E";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 /**
  * EmailBrandedHeader is a table-safe newsletter masthead with a logo slot.
@@ -23,7 +27,7 @@ export const Default: Story = {
   args: {
     homeHref: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     title: "Boletín",
   },
 };
@@ -33,7 +37,7 @@ export const English: Story = {
   args: {
     homeHref: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     title: "Newsletter",
   },
 };
@@ -43,6 +47,6 @@ export const LogoOnly: Story = {
   args: {
     homeHref: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
   },
 };

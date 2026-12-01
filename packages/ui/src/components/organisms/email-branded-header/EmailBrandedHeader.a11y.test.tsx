@@ -4,9 +4,14 @@ import {
   axeViolations,
   expectNoA11yViolations,
 } from "../../../../../../tests/a11y/axe";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
@@ -24,7 +29,7 @@ test("a named logo can receive focus and has no axe violations", async () => {
     <EmailBrandedHeader
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       title="Boletín"
     />,
   );
