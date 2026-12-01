@@ -24,7 +24,9 @@ test("composes PdfDocumentShell with heading, body, and bullets", () => {
   expect(html).toContain('id="content"');
   expect(html).toContain(">ISC2 Chapter Spain<");
   expect(html).toContain(">Misión<");
-  expect(html).toContain(">El capítulo reúne a profesionales de la ciberseguridad.<");
+  expect(html).toContain(
+    ">El capítulo reúne a profesionales de la ciberseguridad.<",
+  );
   expect(html).toContain(">Formación<");
   expect(html).toContain(">Comunidad<");
   expect(html).toContain(">2<");
@@ -58,5 +60,7 @@ test("omits header, bullets, and footer when they are absent", () => {
 test("variants keep the content page width", () => {
   expect(pdfContentSectionVariants()).toContain("w-full");
   expect(pdfContentSectionVariants()).toContain("max-w-xl");
-  expect(pdfContentSectionVariants({ className: "ring-1" })).toContain("ring-1");
+  expect(pdfContentSectionVariants({ className: "ring-1" })).toContain(
+    "ring-1",
+  );
 });
