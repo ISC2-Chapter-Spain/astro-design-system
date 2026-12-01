@@ -4,9 +4,14 @@ import {
   axeViolations,
   expectNoA11yViolations,
 } from "../../../../../../tests/a11y/axe";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { PdfCover } from "./PdfCover";
 
-const logoSrc = "https://www.isc2chapter-spain.com/logo.png";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
@@ -24,7 +29,7 @@ test("named logo and cover title have no axe violations", async () => {
     <PdfCover
       homeHref="https://www.isc2chapter-spain.com"
       logoSrc={logoSrc}
-      logoAlt="ISC2 Chapter Spain"
+      logoAlt={logoAlt}
       title="Informe anual"
       subtitle="Capítulo de España"
       date="2026"
@@ -34,7 +39,7 @@ test("named logo and cover title have no axe violations", async () => {
   expect(root.querySelector('[data-slot="pdf-document-shell"]')).not.toBeNull();
   expect(root.querySelectorAll("h1").length).toBe(1);
   const logo = root.querySelector('[data-slot="pdf-cover-logo"]');
-  expect(logo?.getAttribute("alt")).toBe("ISC2 Chapter Spain");
+  expect(logo?.getAttribute("alt")).toBe(logoAlt);
   const home = root.querySelector('[data-slot="pdf-cover-home"]');
   home?.focus();
   expect(document.activeElement).toBe(home);

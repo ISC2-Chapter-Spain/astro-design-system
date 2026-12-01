@@ -1,3 +1,7 @@
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import type { SiteFooterGroup } from "../../organisms/site-footer";
 import type { SiteHeaderItem } from "../../organisms/site-header";
 
@@ -34,8 +38,8 @@ export type PdfSampleDocumentCopy = {
   legal: string;
 };
 
-const logoSrc =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Crect width='160' height='40' fill='%23000000'/%3E%3Ctext x='12' y='26' fill='%23ffffff' font-family='Arial, sans-serif' font-size='16'%3EISC2%3C/text%3E%3C/svg%3E";
+const logoSrc = chapterSpainLockupLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 export const pdfSampleDocumentCopy: Record<
   PdfSampleDocumentLocale,
@@ -61,7 +65,7 @@ export const pdfSampleDocumentCopy: Record<
     contentHeading: "Contenido",
     homeLink: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     coverTitle: "Informe anual",
     coverSubtitle: "Capítulo de España",
     coverDate: "2026",
@@ -102,7 +106,7 @@ export const pdfSampleDocumentCopy: Record<
     contentHeading: "Content",
     homeLink: "https://www.isc2chapter-spain.com",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     coverTitle: "Annual report",
     coverSubtitle: "ISC2 Chapter Spain",
     coverDate: "2026",
