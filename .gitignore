@@ -4,6 +4,7 @@ dist/
 storybook-static/
 coverage/
 pdf/out/
+release/out/
 *.log
 .env
 .env.*

@@ -1,0 +1,169 @@
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { publicExportKeys } from "./exports.mjs";
+
+const repoRoot = path.resolve(import.meta.dirname, "..");
+const packagePath = path.join(repoRoot, "packages/ui/package.json");
+const changelogPath = path.join(repoRoot, "CHANGELOG.md");
+const outDir = path.join(repoRoot, "release/out");
+const artifactPath = path.join(outDir, "dry-run.json");
+
+/** Preprod maturity marker required on the ui package. */
+export const releaseMaturity = "preprod";
+
+/** SemVer 0.y.z only — 1.y.z needs an explicit promotion outside this dry-run. */
+export const preprodVersionPattern = /^0\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+
+const secretRejection =
+  /\b(ghp_|github_pat_|npm_[A-Za-z0-9]{20,}|NODE_AUTH_TOKEN\s*=\s*\S+|Bearer\s+[A-Za-z0-9._-]+)\b/i;
+
+function fail(message) {
+  console.error(message);
+  process.exit(1);
+}
+
+function relative(file) {
+  return path.relative(repoRoot, file);
+}
+
+/**
+ * Validate preprod versioning fields on the ui package.
+ * Returns human-readable issues. An empty array means the contract holds.
+ */
+export function releasePackageIssues(pkg) {
+  const issues = [];
+  if (pkg.name !== "@isc2-chapter-spain/ui") {
+    issues.push("name must be @isc2-chapter-spain/ui");
+  }
+  if (
+    typeof pkg.version !== "string" ||
+    !preprodVersionPattern.test(pkg.version)
+  ) {
+    issues.push("version must be SemVer 0.y.z (preprod)");
+  }
+  if (pkg.release_maturity !== releaseMaturity) {
+    issues.push(`release_maturity must be "${releaseMaturity}"`);
+  }
+  return issues;
+}
+
+/**
+ * Validate CHANGELOG.md covers the version and public exports, with no secrets.
+ */
+export function releaseChangelogIssues(changelog, { version, exportKeys }) {
+  const issues = [];
+  if (typeof changelog !== "string" || changelog.trim().length === 0) {
+    return ["CHANGELOG.md is empty"];
+  }
+  if (secretRejection.test(changelog)) {
+    issues.push("CHANGELOG.md must not contain secrets or auth tokens");
+  }
+  if (
+    !changelog.includes(`## [${version}]`) &&
+    !changelog.includes(`## ${version}`)
+  ) {
+    issues.push(`CHANGELOG.md must document version ${version}`);
+  }
+  for (const key of exportKeys) {
+    const needle = key === "." ? "`@isc2-chapter-spain/ui`" : `\`${key}\``;
+    const alt = key === "." ? "`.`" : key;
+    if (
+      !changelog.includes(needle) &&
+      !changelog.includes(alt) &&
+      !changelog.includes(key)
+    ) {
+      issues.push(`CHANGELOG.md must mention export ${key}`);
+    }
+  }
+  return issues;
+}
+
+/**
+ * Build the dry-run tag/publish plan. Does not create tags or publish.
+ */
+export function buildDryRunPlan(pkg) {
+  const version = pkg.version;
+  return {
+    package: pkg.name,
+    version,
+    release_maturity: pkg.release_maturity,
+    tag: `${pkg.name}@${version}`,
+    git_tag: `ui-v${version}`,
+    registry: "https://npm.pkg.github.com",
+    publish: false,
+    force_push_main: false,
+    exports: [...publicExportKeys],
+    notes:
+      "Dry-run only. No git tag created. No package published. Publish tokens stay in Actions secrets. 1.y.z requires explicit promotion.",
+  };
+}
+
+async function fileExists(file) {
+  try {
+    await access(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function check() {
+  let pkg;
+  try {
+    pkg = JSON.parse(await readFile(packagePath, "utf8"));
+  } catch {
+    fail(`${relative(packagePath)} is missing`);
+  }
+
+  const packageIssues = releasePackageIssues(pkg);
+  if (packageIssues.length > 0) {
+    for (const issue of packageIssues) {
+      console.error(issue);
+    }
+    process.exit(1);
+  }
+
+  if (!(await fileExists(changelogPath))) {
+    fail(`${relative(changelogPath)} is missing`);
+  }
+  const changelog = await readFile(changelogPath, "utf8");
+  const changelogIssues = releaseChangelogIssues(changelog, {
+    version: pkg.version,
+    exportKeys: publicExportKeys,
+  });
+  if (changelogIssues.length > 0) {
+    for (const issue of changelogIssues) {
+      console.error(issue);
+    }
+    process.exit(1);
+  }
+
+  const plan = buildDryRunPlan(pkg);
+  await mkdir(outDir, { recursive: true });
+  await writeFile(artifactPath, `${JSON.stringify(plan, null, 2)}\n`);
+  console.log(`tag plan ${plan.tag}`);
+  console.log(`git tag plan ${plan.git_tag}`);
+  console.log(`publish ${plan.publish}`);
+  console.log(`${relative(artifactPath)} written`);
+  console.log(`${relative(packagePath)} release dry-run passed`);
+}
+
+const entry = process.argv[1];
+const invoked =
+  typeof entry === "string" &&
+  (path.resolve(entry) === fileURLToPath(import.meta.url) ||
+    pathToFileURL(path.resolve(entry)).href === import.meta.url);
+
+if (invoked) {
+  const command = process.argv[2];
+  if (command === "check") {
+    check().catch((error) => {
+      console.error(error);
+      process.exit(1);
+    });
+  } else {
+    console.error("usage: node scripts/release.mjs check");
+    process.exit(2);
+  }
+}
