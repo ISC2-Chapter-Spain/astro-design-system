@@ -5,13 +5,13 @@ import {
   expectNoA11yViolations,
 } from "../../../../../../tests/a11y/axe";
 import {
-  chapterMarkLogoSrc,
+  chapterSpainLockupLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { LinkedInPostCarouselSlide } from "./LinkedInPostCarouselSlide";
 
 const imageSrc = "https://www.isc2chapter-spain.com/slide.png";
-const logoSrc = chapterMarkLogoSrc;
+const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {

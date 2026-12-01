@@ -1,14 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
-  chapterMarkLogoSrc,
+  chapterSpainLockupLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { LinkedInPostCarouselSlide } from "./LinkedInPostCarouselSlide";
 import { linkedInPostCarouselSlideVariants } from "./types";
 
 const imageSrc = "https://www.isc2chapter-spain.com/slide.png";
-const logoSrc = chapterMarkLogoSrc;
+const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 test("composes LinkedInPostShell as one carousel slide with brand slots", () => {
