@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contenido</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #0a0a0a;
+        background: #ffffff;
+      }
+      [data-slot="pdf-document-shell"] {
+        width: 100%;
+        max-width: 36rem;
+        aspect-ratio: 210 / 297;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        [data-slot="pdf-document-shell"] {
+          max-width: none;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article data-slot="pdf-content-section">
+      <div data-slot="pdf-document-shell" id="document">
+        <div data-slot="pdf-document-shell-header">
+          <p data-slot="pdf-content-section-header">ISC2 Chapter Spain</p>
+        </div>
+        <div data-slot="pdf-document-shell-body" id="content">
+          <h1>Misión</h1>
+          <div data-slot="pdf-content-section-body">
+            <p>El capítulo reúne a profesionales de la ciberseguridad.</p>
+          </div>
+          <ul data-slot="pdf-content-section-bullets">
+            <li>Formación</li>
+            <li>Comunidad</li>
+          </ul>
+        </div>
+        <div data-slot="pdf-document-shell-footer">
+          <p data-slot="pdf-content-section-page">2</p>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>
