@@ -1,3 +1,7 @@
+import {
+  chapterMarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import type { SiteFooterGroup } from "../../organisms/site-footer";
 import type { SiteHeaderItem } from "../../organisms/site-header";
 
@@ -35,8 +39,8 @@ export type LinkedInPostGalleryCopy = {
 
 const imageSrc =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Crect width='640' height='640' fill='%233f8e44'/%3E%3C/svg%3E";
-const logoSrc =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Crect width='160' height='40' fill='%23000000'/%3E%3Ctext x='12' y='26' fill='%23ffffff' font-family='Arial, sans-serif' font-size='16'%3EISC2%3C/text%3E%3C/svg%3E";
+const logoSrc = chapterMarkLogoSrc;
+const logoAlt = chapterSpainLogoAlt;
 
 export const linkedInPostGalleryCopy: Record<
   LinkedInPostGalleryLocale,
@@ -64,7 +68,7 @@ export const linkedInPostGalleryCopy: Record<
     imageSrc,
     imageAlt: "Encuentro del capítulo en Madrid",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     singleTitle: "Próximo encuentro",
     singleDescription: "Únete al siguiente evento del capítulo en Madrid.",
     slideLabel: "1 / 3",
@@ -104,7 +108,7 @@ export const linkedInPostGalleryCopy: Record<
     imageSrc,
     imageAlt: "Chapter meetup in Madrid",
     logoSrc,
-    logoAlt: "ISC2 Chapter Spain",
+    logoAlt,
     singleTitle: "Next meetup",
     singleDescription: "Join the next chapter event in Madrid.",
     slideLabel: "1 / 3",
