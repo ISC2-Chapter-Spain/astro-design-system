@@ -16,6 +16,8 @@ pnpm install
 
 `pnpm install` is the install command. There is no `install` package script, because npm and pnpm treat that name as a lifecycle hook.
 
+Chapter-site engineers installing `@isc2-chapter-spain/ui` outside this monorepo: see [docs/consumer.md](docs/consumer.md) (private registry auth without embedding tokens, theme CSS imports, `SiteHeader` example, `/ds` demos, es/en copy ownership).
+
 ## Develop
 
 ```bash
