@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./Button";
+import { buttonSizeNames, buttonVariantNames } from "./types";
 
 /**
  * Button triggers an action.
@@ -9,11 +10,48 @@ const meta = {
   title: "atoms/Button",
   component: Button,
   tags: ["autodocs"],
+  args: {
+    children: "Save",
+    variant: "default",
+    size: "default",
+    disabled: false,
+  },
+  argTypes: {
+    variant: {
+      control: "select",
+      options: [...buttonVariantNames],
+      description: "shadcn button variant",
+    },
+    size: {
+      control: "select",
+      options: [...buttonSizeNames],
+      description: "Button footprint",
+    },
+    disabled: {
+      control: "boolean",
+      description: "Disable the control",
+    },
+    children: {
+      control: "text",
+      description: "Button label",
+    },
+    className: { table: { disable: true } },
+    asChild: { table: { disable: true } },
+  },
+  // Re-enable a simple string `children` knob; keep other global hides.
+  parameters: {
+    controls: {
+      exclude: /^(className|asChild|ref|dangerouslySetInnerHTML|on[A-Z].*)$/,
+    },
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** Args-driven playground for Controls. Gallery stories below stay render-only. */
+export const Playground: Story = {};
 
 /** Primary fill with primary-foreground text. */
 export const Default: Story = {
