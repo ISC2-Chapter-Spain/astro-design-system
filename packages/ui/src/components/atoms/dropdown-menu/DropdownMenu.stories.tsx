@@ -8,6 +8,15 @@ import {
   DropdownMenuTrigger,
 } from "./DropdownMenu";
 
+/** Playground knobs map to fixture trigger/items as simple strings. */
+type DropdownMenuPlaygroundArgs = {
+  triggerLabel: string;
+  firstItemLabel: string;
+  secondItemLabel: string;
+  thirdItemLabel: string;
+  disableSecondItem: boolean;
+};
+
 /**
  * DropdownMenu opens a list of actions.
  * The trigger is a button. The panel uses the popover token. Items use the accent token when focused.
@@ -16,11 +25,76 @@ const meta = {
   title: "atoms/DropdownMenu",
   component: DropdownMenu,
   tags: ["autodocs"],
-} satisfies Meta<typeof DropdownMenu>;
+  args: {
+    triggerLabel: "Account",
+    firstItemLabel: "Profile",
+    secondItemLabel: "Settings",
+    thirdItemLabel: "Log out",
+    disableSecondItem: false,
+  },
+  argTypes: {
+    triggerLabel: {
+      control: "text",
+      description: "Trigger button label",
+    },
+    firstItemLabel: {
+      control: "text",
+      description: "First menu item label",
+    },
+    secondItemLabel: {
+      control: "text",
+      description: "Second menu item label",
+    },
+    thirdItemLabel: {
+      control: "text",
+      description: "Third menu item label (after separator)",
+    },
+    disableSecondItem: {
+      control: "boolean",
+      description: "Disable the second menu item",
+    },
+  },
+  parameters: {
+    controls: {
+      include: [
+        "triggerLabel",
+        "firstItemLabel",
+        "secondItemLabel",
+        "thirdItemLabel",
+        "disableSecondItem",
+      ],
+    },
+  },
+} satisfies Meta<DropdownMenuPlaygroundArgs>;
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<DropdownMenuPlaygroundArgs>;
+
+/** Args-driven playground for Controls. Gallery stories below stay render-only. */
+export const Playground: Story = {
+  render: ({
+    triggerLabel,
+    firstItemLabel,
+    secondItemLabel,
+    thirdItemLabel,
+    disableSecondItem,
+  }) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button">{triggerLabel}</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>{firstItemLabel}</DropdownMenuItem>
+        <DropdownMenuItem disabled={disableSecondItem}>
+          {secondItemLabel}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>{thirdItemLabel}</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+};
 
 /** Account actions. The trigger keeps the button role. */
 export const Default: Story = {
