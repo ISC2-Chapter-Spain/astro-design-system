@@ -24,7 +24,8 @@
     "linkedin:check": "node scripts/linkedin.mjs check",
     "pdf:check": "node scripts/pdf.mjs check",
     "exports:check": "pnpm tokens:build && node scripts/exports.mjs check",
-    "release:check": "node scripts/release.mjs check"
+    "release:check": "node scripts/release.mjs check",
+    "release:prepare-publish": "node scripts/release.mjs prepare-publish"
   },
   "dependencies": {
     "@isc2-chapter-spain/ui": "workspace:*"

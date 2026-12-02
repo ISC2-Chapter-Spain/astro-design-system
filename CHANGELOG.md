@@ -25,4 +25,4 @@ Primitive token JSON under `tokens/` is not a public export.
 ### Notes
 
 - Maturity: `preprod` only — `1.y.z` needs an explicit promotion
-- Publish dry-run plans a GitHub Packages tag; this changelog does not publish the package
+- First publish target for GitHub Packages (`https://npm.pkg.github.com`); merge to `main` with this version tags `ui-v0.1.0` and runs `pnpm publish` when the tag is new

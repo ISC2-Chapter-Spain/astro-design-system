@@ -12,9 +12,9 @@ This guide is for engineers on [isc2chapter-spain.com](https://www.isc2chapter-s
 
 ## Install
 
-The package is **private**. It is not published to the public npm registry. Prefer a private registry (GitHub Packages) once a `0.y.z` preprod version is actually published. The repo ships a SemVer dry-run (`pnpm release:check`) for `0.1.0` with `release_maturity: preprod` — that plan does not publish. Until a package is published, install from this private GitHub repository with a credential that can read the repo — never commit the credential.
+The package is **org-private** on **GitHub Packages** (npm-compatible). It is not published to the public npmjs.org registry. Merges to `main` that introduce a new `packages/ui` SemVer publish that version when the matching `CHANGELOG.md` section is present (see [README Versioning](../README.md#versioning) and [ADR 0001](adr/0001-release-publish-on-main.md)). Requires Node.js `>=22.23.4`.
 
-### Private registry (preferred when a version is published)
+### GitHub Packages (supported install)
 
 In the chapter site project:
 
@@ -22,7 +22,7 @@ In the chapter site project:
 pnpm add @isc2-chapter-spain/ui
 ```
 
-Point the package manager at GitHub Packages for the `@isc2-chapter-spain` scope. Use an org or machine token with `read:packages` (and repo read if the package is tied to this repository). Put the token in the environment or a local user `.npmrc`, not in the application repo.
+Point the package manager at GitHub Packages for the `@isc2-chapter-spain` scope. Use an org or machine token with `read:packages` (and repo read if the package visibility requires it). Put the token in the environment or a local user `.npmrc`, not in the application repo.
 
 Example **local** `.npmrc` shape (no secrets in git):
 
@@ -33,11 +33,15 @@ Example **local** `.npmrc` shape (no secrets in git):
 
 Set `NODE_AUTH_TOKEN` in CI secrets or your shell. Do not paste a personal access token into docs, commits, or the chapter site source tree.
 
-Requires Node.js `>=22.23.4`.
+Pin a published version once it appears on the registry, for example:
 
-### Until a published version exists
+```bash
+pnpm add @isc2-chapter-spain/ui@0.1.0
+```
 
-Keep the chapter site on a private GitHub dependency that can read `ISC2-Chapter-Spain/astro-design-system`, or develop against this monorepo’s `workspace:*` link. Versioned GitHub Packages install is the contract once a human publishes a `0.y.z` build after the dry-run plan in [CHANGELOG.md](../CHANGELOG.md) / `pnpm release:check`.
+### Workspace / git fallback
+
+For local monorepo work, keep using `workspace:*`. If you need a pre-publish tree, install from the private GitHub repository with a credential that can read `ISC2-Chapter-Spain/astro-design-system` — never commit that credential. Prefer the versioned GitHub Packages install for chapter-site CI once a `0.y.z` build is published.
 
 ## Theme and CSS
 
@@ -138,4 +142,4 @@ Link the catalog from the chapter site when you want a living preview. Local dev
 
 ## Next step
 
-SemVer `0.y.z` preprod policy and dry-run: [README Versioning](../README.md#versioning), [CHANGELOG.md](../CHANGELOG.md), and `pnpm release:check`. Public exports contract: [README Package](../README.md#package) and `pnpm exports:check`.
+SemVer `0.y.z` preprod publish on merge: [README Versioning](../README.md#versioning), [CHANGELOG.md](../CHANGELOG.md), `pnpm release:check`, and [ADR 0001](adr/0001-release-publish-on-main.md). Public exports contract: [README Package](../README.md#package) and `pnpm exports:check`.

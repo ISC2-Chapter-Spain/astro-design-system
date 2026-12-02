@@ -12,6 +12,9 @@ concurrency:
   group: pr-gate-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Publish runs only on main after every gate job is green.
+# Version bumps and CHANGELOG sections land on the releasing PR; this job
+# tags + publishes when ui-vX.Y.Z is new. Fork PRs never publish.
 jobs:
   lint:
     name: lint
@@ -244,3 +247,93 @@ jobs:
         run: pnpm release:check
       - name: Assert dry-run artifact
         run: test -f release/out/dry-run.json
+
+  publish:
+    name: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs:
+      - lint
+      - test
+      - a11y
+      - integration
+      - storybook
+      - security
+      - tokens
+      - email
+      - linkedin
+      - pdf
+      - exports
+      - release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: "@isc2-chapter-spain"
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build token theme for theme.css export
+        run: pnpm tokens:build
+      - name: Detect existing version tag
+        id: tag
+        run: |
+          VERSION="$(node -p "require('./packages/ui/package.json').version")"
+          GIT_TAG="ui-v${VERSION}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "git_tag=${GIT_TAG}" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/${GIT_TAG}" >/dev/null 2>&1; then
+            echo "exists=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prepare publish plan
+        env:
+          RELEASE_GIT_TAG_EXISTS: ${{ steps.tag.outputs.exists }}
+        run: pnpm release:prepare-publish
+      - name: Assert publish plan artifact
+        run: test -f release/out/publish-plan.json
+      - name: Skip when version already tagged
+        id: skip
+        run: |
+          SKIP="$(node -p "JSON.parse(require('fs').readFileSync('release/out/publish-plan.json','utf8')).skip === true ? '1' : '0'")"
+          echo "skip=${SKIP}" >> "$GITHUB_OUTPUT"
+          if [ "$SKIP" = "1" ]; then
+            echo "Version ${{ steps.tag.outputs.version }} already tagged; skipping publish."
+          fi
+      - name: Publish to GitHub Packages
+        if: steps.skip.outputs.skip != '1'
+        working-directory: packages/ui
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN || github.token }}
+        run: pnpm publish --no-git-checks --access restricted
+      - name: Create git tag and GitHub Release
+        if: steps.skip.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          GIT_TAG="${{ steps.tag.outputs.git_tag }}"
+          VERSION="${{ steps.tag.outputs.version }}"
+          BODY_FILE="$(mktemp)"
+          node -e "
+            const fs = require('fs');
+            const plan = JSON.parse(fs.readFileSync('release/out/publish-plan.json', 'utf8'));
+            fs.writeFileSync(process.argv[1], plan.changelog_body + '\n');
+          " "$BODY_FILE"
+          git tag "$GIT_TAG"
+          git push origin "refs/tags/${GIT_TAG}"
+          gh release create "$GIT_TAG" \
+            --title "@isc2-chapter-spain/ui@${VERSION}" \
+            --notes-file "$BODY_FILE"

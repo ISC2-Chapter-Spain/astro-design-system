@@ -8,12 +8,16 @@ const packagePath = path.join(repoRoot, "packages/ui/package.json");
 const changelogPath = path.join(repoRoot, "CHANGELOG.md");
 const outDir = path.join(repoRoot, "release/out");
 const artifactPath = path.join(outDir, "dry-run.json");
+const publishPlanPath = path.join(outDir, "publish-plan.json");
 
 /** Preprod maturity marker required on the ui package. */
 export const releaseMaturity = "preprod";
 
-/** SemVer 0.y.z only — 1.y.z needs an explicit promotion outside this dry-run. */
+/** SemVer 0.y.z only — 1.y.z needs an explicit promotion outside this gate. */
 export const preprodVersionPattern = /^0\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+
+/** Org npm-compatible registry for @isc2-chapter-spain (GitHub Packages). */
+export const registryUrl = "https://npm.pkg.github.com";
 
 const secretRejection =
   /\b(ghp_|github_pat_|npm_[A-Za-z0-9]{20,}|NODE_AUTH_TOKEN\s*=\s*\S+|Bearer\s+[A-Za-z0-9._-]+)\b/i;
@@ -25,6 +29,10 @@ function fail(message) {
 
 function relative(file) {
   return path.relative(repoRoot, file);
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /**
@@ -44,6 +52,17 @@ export function releasePackageIssues(pkg) {
   }
   if (pkg.release_maturity !== releaseMaturity) {
     issues.push(`release_maturity must be "${releaseMaturity}"`);
+  }
+  if (pkg.private === true) {
+    issues.push(
+      'packages/ui must not set "private": true (publishable via publishConfig)',
+    );
+  }
+  const publishRegistry = pkg.publishConfig?.registry;
+  if (publishRegistry !== registryUrl) {
+    issues.push(
+      `publishConfig.registry must be "${registryUrl}" (GitHub Packages)`,
+    );
   }
   return issues;
 }
@@ -80,23 +99,63 @@ export function releaseChangelogIssues(changelog, { version, exportKeys }) {
 }
 
 /**
- * Build the dry-run tag/publish plan. Does not create tags or publish.
+ * Extract the CHANGELOG.md body for one version heading (without the heading).
+ * Returns null when the section is missing.
  */
-export function buildDryRunPlan(pkg) {
+export function extractChangelogSection(changelog, version) {
+  if (typeof changelog !== "string" || typeof version !== "string") {
+    return null;
+  }
+  const heading = new RegExp(
+    `^## (?:\\[${escapeRegExp(version)}\\]|${escapeRegExp(version)})[^\\n]*\\n`,
+    "m",
+  );
+  const match = heading.exec(changelog);
+  if (!match) {
+    return null;
+  }
+  const start = match.index + match[0].length;
+  const rest = changelog.slice(start);
+  const nextHeading = /^## /m.exec(rest);
+  const body = (nextHeading ? rest.slice(0, nextHeading.index) : rest).trim();
+  return body.length > 0 ? body : null;
+}
+
+/**
+ * Build the tag/publish plan shape used by the PR dry-run and the main publish job.
+ * Does not create tags or publish by itself.
+ */
+export function buildReleasePlan(pkg, { publish }) {
   const version = pkg.version;
+  const willPublish = publish === true;
   return {
     package: pkg.name,
     version,
     release_maturity: pkg.release_maturity,
     tag: `${pkg.name}@${version}`,
     git_tag: `ui-v${version}`,
-    registry: "https://npm.pkg.github.com",
-    publish: false,
+    registry: registryUrl,
+    publish: willPublish,
     force_push_main: false,
     exports: [...publicExportKeys],
-    notes:
-      "Dry-run only. No git tag created. No package published. Publish tokens stay in Actions secrets. 1.y.z requires explicit promotion.",
+    notes: willPublish
+      ? "Publish plan for main. Creates git tag + GitHub Release and runs pnpm publish when the version tag is new. Tokens stay in Actions secrets. 1.y.z requires explicit promotion."
+      : "Dry-run only. No git tag created. No package published. Publish tokens stay in Actions secrets. 1.y.z requires explicit promotion.",
   };
+}
+
+/**
+ * Dry-run plan written by `pnpm release:check` on PRs (publish: false).
+ */
+export function buildDryRunPlan(pkg) {
+  return buildReleasePlan(pkg, { publish: false });
+}
+
+/**
+ * Whether the publish job should no-op because this version was already released.
+ */
+export function shouldSkipPublish({ gitTagExists }) {
+  return gitTagExists === true;
 }
 
 async function fileExists(file) {
@@ -108,7 +167,7 @@ async function fileExists(file) {
   }
 }
 
-async function check() {
+async function loadValidatedPackageAndChangelog() {
   let pkg;
   try {
     pkg = JSON.parse(await readFile(packagePath, "utf8"));
@@ -139,6 +198,18 @@ async function check() {
     process.exit(1);
   }
 
+  const section = extractChangelogSection(changelog, pkg.version);
+  if (!section) {
+    fail(
+      `CHANGELOG.md must include a non-empty section for version ${pkg.version}`,
+    );
+  }
+
+  return { pkg, changelog, section };
+}
+
+async function check() {
+  const { pkg } = await loadValidatedPackageAndChangelog();
   const plan = buildDryRunPlan(pkg);
   await mkdir(outDir, { recursive: true });
   await writeFile(artifactPath, `${JSON.stringify(plan, null, 2)}\n`);
@@ -147,6 +218,30 @@ async function check() {
   console.log(`publish ${plan.publish}`);
   console.log(`${relative(artifactPath)} written`);
   console.log(`${relative(packagePath)} release dry-run passed`);
+}
+
+/**
+ * Write a publish plan for the main workflow. Sets skip when RELEASE_GIT_TAG_EXISTS=1.
+ */
+async function preparePublish() {
+  const { pkg, section } = await loadValidatedPackageAndChangelog();
+  const gitTagExists = process.env.RELEASE_GIT_TAG_EXISTS === "1";
+  const skip = shouldSkipPublish({ gitTagExists });
+  const plan = {
+    ...buildReleasePlan(pkg, { publish: !skip }),
+    skip,
+    changelog_body: section,
+  };
+  await mkdir(outDir, { recursive: true });
+  await writeFile(publishPlanPath, `${JSON.stringify(plan, null, 2)}\n`);
+  console.log(`tag plan ${plan.tag}`);
+  console.log(`git tag plan ${plan.git_tag}`);
+  console.log(`publish ${plan.publish}`);
+  console.log(`skip ${plan.skip}`);
+  console.log(`${relative(publishPlanPath)} written`);
+  if (skip) {
+    console.log(`version ${pkg.version} already tagged; publish skipped`);
+  }
 }
 
 const entry = process.argv[1];
@@ -162,8 +257,13 @@ if (invoked) {
       console.error(error);
       process.exit(1);
     });
+  } else if (command === "prepare-publish") {
+    preparePublish().catch((error) => {
+      console.error(error);
+      process.exit(1);
+    });
   } else {
-    console.error("usage: node scripts/release.mjs check");
+    console.error("usage: node scripts/release.mjs check|prepare-publish");
     process.exit(2);
   }
 }
