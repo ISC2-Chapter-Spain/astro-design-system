@@ -10,11 +10,42 @@ const meta = {
   title: "atoms/Label",
   component: Label,
   tags: ["autodocs"],
+  args: {
+    children: "Email",
+    htmlFor: "playground-email",
+  },
+  argTypes: {
+    children: {
+      control: "text",
+      description: "Visible label text",
+    },
+    htmlFor: {
+      control: "text",
+      description: "id of the associated control",
+    },
+    className: { table: { disable: true } },
+  },
+  // Re-enable a simple string `children` knob; keep other global hides.
+  parameters: {
+    controls: {
+      exclude: /^(className|asChild|ref|dangerouslySetInnerHTML|on[A-Z].*)$/,
+    },
+  },
 } satisfies Meta<typeof Label>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** Args-driven playground for Controls. Gallery stories below stay render-only. */
+export const Playground: Story = {
+  render: (args) => (
+    <div className="flex w-64 flex-col gap-2">
+      <Label {...args} />
+      <Input id={args.htmlFor} placeholder="ada@isc2.org" />
+    </div>
+  ),
+};
 
 /** A label above an email field. Clicking the label focuses the field. */
 export const Default: Story = {
