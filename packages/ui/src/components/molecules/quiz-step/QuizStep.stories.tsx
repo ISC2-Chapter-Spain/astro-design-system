@@ -1,6 +1,29 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { QuizStep, type QuizStepProps } from "./QuizStep";
+import type { QuizStepOption } from "./types";
+
+const spanishFormats: readonly QuizStepOption[] = [
+  { value: "presencial", label: "Presencial" },
+  { value: "online", label: "En línea" },
+];
+
+const englishFormats: readonly QuizStepOption[] = [
+  { value: "in-person", label: "In person" },
+  { value: "online", label: "Online" },
+];
+
+const fixtureValues = ["presencial", "online"] as const;
+
+/** Playground knobs; options stay a fixed fixture. */
+type QuizStepPlaygroundArgs = {
+  question: string;
+  hint: string;
+  error: string;
+  actionLabel: string;
+  defaultValue: (typeof fixtureValues)[number];
+  disabled: boolean;
+};
 
 /**
  * QuizStep shows one quiz question and a continue button.
@@ -10,21 +33,79 @@ const meta = {
   title: "molecules/QuizStep",
   component: QuizStep,
   tags: ["autodocs"],
-} satisfies Meta<typeof QuizStep>;
+  args: {
+    question: "¿Cómo prefieres asistir?",
+    hint: "Elige una opción.",
+    error: "",
+    actionLabel: "Siguiente",
+    defaultValue: "presencial",
+    disabled: false,
+  },
+  argTypes: {
+    question: {
+      control: "text",
+      description: "Question text",
+    },
+    hint: {
+      control: "text",
+      description: "Extra guidance (empty hides the hint)",
+    },
+    error: {
+      control: "text",
+      description: "Validation message (empty hides the error)",
+    },
+    actionLabel: {
+      control: "text",
+      description: "Continue button text",
+    },
+    defaultValue: {
+      control: "select",
+      options: [...fixtureValues],
+      description:
+        "Initially selected fixture value (remounts when Controls change)",
+    },
+    disabled: {
+      control: "boolean",
+      description: "Disable the question",
+    },
+  },
+  parameters: {
+    controls: {
+      include: [
+        "question",
+        "hint",
+        "error",
+        "actionLabel",
+        "defaultValue",
+        "disabled",
+      ],
+    },
+  },
+} satisfies Meta<QuizStepPlaygroundArgs>;
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<QuizStepPlaygroundArgs>;
 
-const spanishFormats = [
-  { value: "presencial", label: "Presencial" },
-  { value: "online", label: "En línea" },
-];
-
-const englishFormats = [
-  { value: "in-person", label: "In person" },
-  { value: "online", label: "Online" },
-];
+/**
+ * Args-driven playground for Controls.
+ * Remount when defaultValue changes so the select knob applies.
+ */
+export const Playground: Story = {
+  render: ({ question, hint, error, actionLabel, defaultValue, disabled }) => (
+    <QuizStep
+      key={defaultValue}
+      name="formato"
+      question={question}
+      hint={hint || undefined}
+      error={error || undefined}
+      actionLabel={actionLabel}
+      defaultValue={defaultValue}
+      disabled={disabled}
+      options={spanishFormats}
+    />
+  ),
+};
 
 function ValueDemo(props: QuizStepProps) {
   const [value, setValue] = useState(props.value ?? "");
@@ -53,52 +134,57 @@ function ValueDemo(props: QuizStepProps) {
 
 /** Spanish attendance question. Continue stays off until a choice exists. */
 export const Default: Story = {
-  args: {
-    id: "formato",
-    name: "formato",
-    question: "¿Cómo prefieres asistir?",
-    hint: "Elige una opción.",
-    actionLabel: "Siguiente",
-    options: spanishFormats,
-  },
-  render: (args) => <ValueDemo {...args} />,
+  render: () => (
+    <ValueDemo
+      id="formato"
+      name="formato"
+      question="¿Cómo prefieres asistir?"
+      hint="Elige una opción."
+      actionLabel="Siguiente"
+      options={spanishFormats}
+    />
+  ),
 };
 
 /** English attendance question with the same choices. */
 export const English: Story = {
-  args: {
-    id: "format",
-    name: "format",
-    question: "How do you want to attend?",
-    hint: "Choose one option.",
-    actionLabel: "Next",
-    options: englishFormats,
-  },
-  render: (args) => <ValueDemo {...args} />,
+  render: () => (
+    <ValueDemo
+      id="format"
+      name="format"
+      question="How do you want to attend?"
+      hint="Choose one option."
+      actionLabel="Next"
+      options={englishFormats}
+    />
+  ),
 };
 
 /** Spanish question that failed validation. Continue stays off. */
 export const Invalid: Story = {
-  args: {
-    id: "formato-error",
-    name: "formato",
-    question: "¿Cómo prefieres asistir?",
-    error: "Elige un formato.",
-    actionLabel: "Siguiente",
-    options: spanishFormats,
-  },
-  render: (args) => <ValueDemo {...args} />,
+  render: () => (
+    <ValueDemo
+      id="formato-error"
+      name="formato"
+      question="¿Cómo prefieres asistir?"
+      error="Elige un formato."
+      actionLabel="Siguiente"
+      options={spanishFormats}
+    />
+  ),
 };
 
 /** A question that cannot be changed. */
 export const Disabled: Story = {
-  args: {
-    id: "formato-disabled",
-    question: "¿Cómo prefieres asistir?",
-    hint: "Elige una opción.",
-    actionLabel: "Siguiente",
-    options: spanishFormats,
-    defaultValue: "presencial",
-    disabled: true,
-  },
+  render: () => (
+    <QuizStep
+      id="formato-disabled"
+      question="¿Cómo prefieres asistir?"
+      hint="Elige una opción."
+      actionLabel="Siguiente"
+      options={spanishFormats}
+      defaultValue="presencial"
+      disabled
+    />
+  ),
 };
