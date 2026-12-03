@@ -10,11 +10,50 @@ const meta = {
   title: "molecules/PromoBar",
   component: PromoBar,
   tags: ["autodocs"],
+  args: {
+    label: "Registro",
+    message: "La inscripción al encuentro de Madrid está abierta.",
+    linkLabel: "Detalles",
+    href: "#detalles",
+    actionLabel: "Regístrate",
+  },
+  argTypes: {
+    label: {
+      control: "text",
+      description: "Accessible name for the strip",
+    },
+    message: {
+      control: "text",
+      description: "Promotional sentence",
+    },
+    linkLabel: {
+      control: "text",
+      description: "Text of the detail link",
+    },
+    href: {
+      control: "text",
+      description: "Destination of the detail link",
+    },
+    actionLabel: {
+      control: "text",
+      description: "Text of the register action",
+    },
+    onAction: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
+  parameters: {
+    controls: {
+      include: ["label", "message", "linkLabel", "href", "actionLabel"],
+    },
+  },
 } satisfies Meta<typeof PromoBar>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** Args-driven playground for Controls. Galleries below keep their own fixtures. */
+export const Playground: Story = {};
 
 function ActionDemo(props: PromoBarProps) {
   const [registered, setRegistered] = useState("");
