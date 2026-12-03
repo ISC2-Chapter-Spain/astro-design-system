@@ -10,11 +10,70 @@ const meta = {
   title: "molecules/CheckboxField",
   component: CheckboxField,
   tags: ["autodocs"],
+  args: {
+    name: "consentimiento",
+    label: "Acepto el código de conducta.",
+    hint: "Puedes retirarlo cuando quieras.",
+    error: "",
+    defaultChecked: false,
+    disabled: false,
+  },
+  argTypes: {
+    label: {
+      control: "text",
+      description: "Accessible name for the choice",
+    },
+    hint: {
+      control: "text",
+      description: "Extra guidance (empty hides the hint)",
+    },
+    error: {
+      control: "text",
+      description: "Validation message (empty hides the error)",
+    },
+    name: {
+      control: "text",
+      description: "Native checkbox name",
+    },
+    defaultChecked: {
+      control: "boolean",
+      description: "Initial checked state (remounts when Controls change)",
+    },
+    disabled: {
+      control: "boolean",
+      description: "Disable the control",
+    },
+    checked: { table: { disable: true } },
+    onCheckedChange: { table: { disable: true } },
+    id: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
+  parameters: {
+    controls: {
+      include: ["label", "hint", "error", "name", "defaultChecked", "disabled"],
+    },
+  },
 } satisfies Meta<typeof CheckboxField>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/**
+ * Args-driven playground for Controls.
+ * Remount when defaultChecked changes so the knob applies; click still toggles locally.
+ */
+export const Playground: Story = {
+  render: ({ hint, error, defaultChecked, ...args }) => (
+    <CheckboxField
+      key={String(defaultChecked)}
+      {...args}
+      defaultChecked={defaultChecked}
+      hint={hint || undefined}
+      error={error || undefined}
+    />
+  ),
+};
 
 function ValueDemo(props: CheckboxFieldProps) {
   const [checked, setChecked] = useState(props.checked ?? false);
