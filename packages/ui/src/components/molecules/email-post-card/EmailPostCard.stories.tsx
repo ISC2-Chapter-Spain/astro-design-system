@@ -12,11 +12,54 @@ const meta = {
   title: "molecules/EmailPostCard",
   component: EmailPostCard,
   tags: ["autodocs"],
+  args: {
+    imageSrc,
+    imageAlt: "Encuentro del capítulo",
+    title: "Próximo encuentro",
+    excerpt: "Únete al siguiente evento del capítulo en Madrid.",
+    href: "https://www.isc2chapter-spain.com/events",
+    ctaLabel: "Leer más",
+  },
+  argTypes: {
+    imageSrc: {
+      control: "text",
+      description: "Story image source URL",
+    },
+    imageAlt: {
+      control: "text",
+      description: "Meaningful alt for the story image",
+    },
+    title: {
+      control: "text",
+      description: "Story title",
+    },
+    excerpt: {
+      control: "text",
+      description: "Short excerpt under the title",
+    },
+    href: {
+      control: "text",
+      description: "Destination for the image link and the CTA",
+    },
+    ctaLabel: {
+      control: "text",
+      description: "CTA label",
+    },
+    id: { table: { disable: true } },
+  },
+  parameters: {
+    controls: {
+      include: ["imageSrc", "imageAlt", "title", "excerpt", "href", "ctaLabel"],
+    },
+  },
 } satisfies Meta<typeof EmailPostCard>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** Args-driven playground for Controls. Galleries below keep their own fixtures. */
+export const Playground: Story = {};
 
 /** Spanish story card with a named image and CTA. */
 export const Default: Story = {
