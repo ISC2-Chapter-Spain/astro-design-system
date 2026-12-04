@@ -16,11 +16,48 @@ const meta = {
   title: "organisms/EmailBrandedHeader",
   component: EmailBrandedHeader,
   tags: ["autodocs"],
+  args: {
+    homeHref: "https://www.isc2chapter-spain.com",
+    logoSrc,
+    logoAlt,
+    title: "Boletín",
+  },
+  argTypes: {
+    homeHref: {
+      control: "text",
+      description: "Home destination for the logo",
+    },
+    logoSrc: {
+      control: "text",
+      description: "Logo image source URL",
+    },
+    logoAlt: {
+      control: "text",
+      description: "Meaningful alt for the logo",
+    },
+    title: {
+      control: "text",
+      description: "Optional chapter title under the logo (empty hides it)",
+    },
+    id: { table: { disable: true } },
+  },
+  parameters: {
+    controls: {
+      include: ["homeHref", "logoSrc", "logoAlt", "title"],
+    },
+  },
 } satisfies Meta<typeof EmailBrandedHeader>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** Args-driven playground for Controls. Galleries below keep their own fixtures. */
+export const Playground: Story = {
+  render: ({ title, ...args }) => (
+    <EmailBrandedHeader {...args} title={title || undefined} />
+  ),
+};
 
 /** Spanish masthead with a named logo and title. */
 export const Default: Story = {
