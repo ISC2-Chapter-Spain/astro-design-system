@@ -20,6 +20,25 @@ function SlotMark() {
   return <div className="min-h-16 w-full bg-muted" />;
 }
 
+/**
+ * Composition-only playground.
+ * Slot props are ReactNode fixtures, so Controls are intentionally disabled.
+ */
+export const Playground: Story = {
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => (
+    <EmailNewsletterShell
+      id="newsletter"
+      mainId="content"
+      header={<SlotMark />}
+      main={<SlotMark />}
+      footer={<SlotMark />}
+    />
+  ),
+};
+
 /** Header, main, and footer with no words in them. */
 export const Empty: Story = {
   render: () => (
