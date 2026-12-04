@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CertificationQuizDemo } from "./CertificationQuizDemo";
+import type { CertificationQuizDemoLocale } from "./copy";
+
+const localeOptions = [
+  "es",
+  "en",
+] as const satisfies readonly CertificationQuizDemoLocale[];
 
 /**
  * CertificationQuizDemo composes the sample quiz in Spanish or English.
@@ -9,7 +15,22 @@ const meta = {
   title: "pages/CertificationQuizDemo",
   component: CertificationQuizDemo,
   tags: ["autodocs"],
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    controls: {
+      include: ["locale"],
+    },
+  },
+  args: {
+    locale: "es",
+  },
+  argTypes: {
+    locale: {
+      control: "select",
+      options: [...localeOptions],
+      description: "Fixture language. Spanish is the chapter default.",
+    },
+  },
 } satisfies Meta<typeof CertificationQuizDemo>;
 
 export default meta;
