@@ -10,11 +10,86 @@ const meta = {
   title: "molecules/TextareaField",
   component: TextareaField,
   tags: ["autodocs"],
+  args: {
+    name: "mensaje",
+    label: "Mensaje",
+    hint: "Cuéntanos en qué podemos ayudarte.",
+    error: "",
+    placeholder: "Hola, capítulo",
+    rows: 4,
+    defaultValue: "",
+    disabled: false,
+  },
+  argTypes: {
+    label: {
+      control: "text",
+      description: "Accessible name for the field",
+    },
+    hint: {
+      control: "text",
+      description: "Extra guidance (empty hides the hint)",
+    },
+    error: {
+      control: "text",
+      description: "Validation message (empty hides the error)",
+    },
+    placeholder: {
+      control: "text",
+      description: "Placeholder text",
+    },
+    rows: {
+      control: { type: "number", min: 1, max: 20, step: 1 },
+      description: "Visible line count",
+    },
+    defaultValue: {
+      control: "text",
+      description: "Initial value (remounts when Controls change)",
+    },
+    disabled: {
+      control: "boolean",
+      description: "Disable the field",
+    },
+    value: { table: { disable: true } },
+    onValueChange: { table: { disable: true } },
+    id: { table: { disable: true } },
+    name: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
+  parameters: {
+    controls: {
+      include: [
+        "label",
+        "hint",
+        "error",
+        "placeholder",
+        "rows",
+        "defaultValue",
+        "disabled",
+      ],
+    },
+  },
 } satisfies Meta<typeof TextareaField>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/**
+ * Args-driven playground for Controls.
+ * Remount when defaultValue or rows change so those knobs apply.
+ */
+export const Playground: Story = {
+  render: ({ hint, error, defaultValue, rows, ...args }) => (
+    <TextareaField
+      key={`${String(defaultValue)}-${String(rows)}`}
+      {...args}
+      rows={rows}
+      defaultValue={defaultValue}
+      hint={hint || undefined}
+      error={error || undefined}
+    />
+  ),
+};
 
 function ValueDemo(props: TextareaFieldProps) {
   const [value, setValue] = useState(props.value ?? "");
