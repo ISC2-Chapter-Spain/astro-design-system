@@ -24,6 +24,19 @@ function SafeMark() {
   return <div className="h-full w-full bg-background" />;
 }
 
+/**
+ * Composition-only playground.
+ * Slot props are ReactNode fixtures, so Controls are intentionally disabled.
+ */
+export const Playground: Story = {
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => (
+    <LinkedInPostShell id="post" media={<MediaMark />} safe={<SafeMark />} />
+  ),
+};
+
 /** Media and inset with no words in them. */
 export const Empty: Story = {
   render: () => (
