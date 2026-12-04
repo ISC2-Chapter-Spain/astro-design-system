@@ -10,11 +10,51 @@ const meta = {
   title: "organisms/HeroBanner",
   component: HeroBanner,
   tags: ["autodocs"],
+  args: {
+    title: "Capítulo de España",
+    description: "Formación y comunidad.",
+    actionLabel: "Ver eventos",
+    secondaryLabel: "Contacto",
+  },
+  argTypes: {
+    title: {
+      control: "text",
+      description: "Banner title",
+    },
+    description: {
+      control: "text",
+      description: "Supporting text",
+    },
+    actionLabel: {
+      control: "text",
+      description: "Primary action text",
+    },
+    secondaryLabel: {
+      control: "text",
+      description: "Second action text (empty hides it)",
+    },
+    onAction: { table: { disable: true } },
+    onSecondary: { table: { disable: true } },
+    id: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
+  parameters: {
+    controls: {
+      include: ["title", "description", "actionLabel", "secondaryLabel"],
+    },
+  },
 } satisfies Meta<typeof HeroBanner>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** Args-driven playground for Controls. Galleries below keep their own fixtures. */
+export const Playground: Story = {
+  render: ({ secondaryLabel, ...args }) => (
+    <HeroBanner {...args} secondaryLabel={secondaryLabel || undefined} />
+  ),
+};
 
 function ActionDemo(props: HeroBannerProps) {
   const [pressed, setPressed] = useState("");
