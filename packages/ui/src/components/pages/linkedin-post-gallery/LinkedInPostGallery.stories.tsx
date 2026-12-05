@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { LinkedInPostGalleryLocale } from "./copy";
 import { LinkedInPostGallery } from "./LinkedInPostGallery";
+
+const localeOptions = [
+  "es",
+  "en",
+] as const satisfies readonly LinkedInPostGalleryLocale[];
 
 /**
  * LinkedInPostGallery shows SingleImage and CarouselSlide demos in /ds.
@@ -9,7 +15,22 @@ const meta = {
   title: "pages/LinkedInPostGallery",
   component: LinkedInPostGallery,
   tags: ["autodocs"],
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    controls: {
+      include: ["locale"],
+    },
+  },
+  args: {
+    locale: "es",
+  },
+  argTypes: {
+    locale: {
+      control: "select",
+      options: [...localeOptions],
+      description: "Fixture language. Spanish is the chapter default.",
+    },
+  },
 } satisfies Meta<typeof LinkedInPostGallery>;
 
 export default meta;
