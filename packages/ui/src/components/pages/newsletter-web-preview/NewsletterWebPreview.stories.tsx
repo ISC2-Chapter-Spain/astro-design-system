@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { NewsletterWebPreviewLocale } from "./copy";
 import { NewsletterWebPreview } from "./NewsletterWebPreview";
+
+const localeOptions = [
+  "es",
+  "en",
+] as const satisfies readonly NewsletterWebPreviewLocale[];
 
 /**
  * NewsletterWebPreview shows one newsletter in the browser, in Spanish or English.
@@ -9,7 +15,22 @@ const meta = {
   title: "pages/NewsletterWebPreview",
   component: NewsletterWebPreview,
   tags: ["autodocs"],
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    controls: {
+      include: ["locale"],
+    },
+  },
+  args: {
+    locale: "es",
+  },
+  argTypes: {
+    locale: {
+      control: "select",
+      options: [...localeOptions],
+      description: "Fixture language. Spanish is the chapter default.",
+    },
+  },
 } satisfies Meta<typeof NewsletterWebPreview>;
 
 export default meta;
