@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { HomeDemoLocale } from "./copy";
 import { HomeDemo } from "./HomeDemo";
+
+const localeOptions = ["es", "en"] as const satisfies readonly HomeDemoLocale[];
 
 /**
  * HomeDemo composes the chapter homepage in Spanish or English.
@@ -9,7 +12,22 @@ const meta = {
   title: "pages/HomeDemo",
   component: HomeDemo,
   tags: ["autodocs"],
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    controls: {
+      include: ["locale"],
+    },
+  },
+  args: {
+    locale: "es",
+  },
+  argTypes: {
+    locale: {
+      control: "select",
+      options: [...localeOptions],
+      description: "Fixture language. Spanish is the chapter default.",
+    },
+  },
 } satisfies Meta<typeof HomeDemo>;
 
 export default meta;
