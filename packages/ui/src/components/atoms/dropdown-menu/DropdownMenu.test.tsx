@@ -45,6 +45,47 @@ test("asChild keeps the button classes and the menu trigger slot", () => {
   expect(classes(html)).toContain("focus-visible:ring-ring");
 });
 
+test("the default trigger shows one decorative caret", () => {
+  const html = renderToStaticMarkup(
+    <DropdownMenu>
+      <DropdownMenuTrigger>Account</DropdownMenuTrigger>
+    </DropdownMenu>,
+  );
+  const marks = html.match(/<svg/g) ?? [];
+  expect(marks).toHaveLength(1);
+  const caret = html.match(/<svg[^>]*>/)?.[0] ?? "";
+  expect(caret).toContain('aria-hidden="true"');
+  expect(caret).toContain('data-slot="dropdown-menu-caret"');
+  expect(html).toContain(">Account");
+});
+
+test("the caret adds no text to the trigger label", () => {
+  const html = renderToStaticMarkup(
+    <DropdownMenu>
+      <DropdownMenuTrigger>Account</DropdownMenuTrigger>
+    </DropdownMenu>,
+  );
+  const inner = html.match(/<button[^>]*>(.*)<\/button>/s)?.[1] ?? "";
+  expect(inner).toContain("<svg");
+  expect(inner.replace(/<[^>]*>/g, "").trim()).toBe("Account");
+});
+
+test("asChild keeps the caller element and still shows one caret", () => {
+  const html = renderToStaticMarkup(
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button">Account</Button>
+      </DropdownMenuTrigger>
+    </DropdownMenu>,
+  );
+  expect(html.startsWith("<button")).toBe(true);
+  expect(html).toContain('data-slot="button"');
+  expect(html).toContain(">Account");
+  const marks = html.match(/<svg/g) ?? [];
+  expect(marks).toHaveLength(1);
+  expect(html).toContain('data-slot="dropdown-menu-caret"');
+});
+
 test("content and items use the popover and accent tokens", () => {
   const content = dropdownMenuContentVariants({}).split(" ");
   expect(content).toContain("bg-popover");
