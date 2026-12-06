@@ -21,6 +21,9 @@ importers:
       '@storybook/addon-docs':
         specifier: ^10.6.8
         version: 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.8(@types/react@19.3.0)(react@19.3.1))
+      '@storybook/addon-themes':
+        specifier: ^10.6.10
+        version: 10.6.10(storybook@10.6.8(@types/react@19.3.0)(react@19.3.1))
       '@storybook/react-vite':
         specifier: ^10.6.8
         version: 10.6.8(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.8(@types/react@19.3.0)(react@19.3.1))(typescript@7.0.2)(vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1792,6 +1795,11 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  '@storybook/addon-themes@10.6.10':
+    resolution: {integrity: sha512-Kcb1oGlEkqESTqy8SORXl160osZhCgb7lj1zT+7Ngn/QQ1kmzcgSYbs872N7LYdeWZT9GuMHBumgOswQXhDmcg==}
+    peerDependencies:
+      storybook: ^10.6.10
 
   '@storybook/builder-vite@10.6.8':
     resolution: {integrity: sha512-prL9t88RSzN3uk8Kzx5LnkqIODhRbwKa0PMryTlIEcew1J1hAiXcCNCJTDM5uhKjTO8s4OSBsCozVozdd+C2TQ==}
@@ -4908,6 +4916,11 @@ snapshots:
       '@types/react': 19.3.0
     transitivePeerDependencies:
       - '@types/react-dom'
+
+  '@storybook/addon-themes@10.6.10(storybook@10.6.8(@types/react@19.3.0)(react@19.3.1))':
+    dependencies:
+      storybook: 10.6.8(@types/react@19.3.0)(react@19.3.1)
+      ts-dedent: 2.3.0
 
   '@storybook/builder-vite@10.6.8(storybook@10.6.8(@types/react@19.3.0)(react@19.3.1))(vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
