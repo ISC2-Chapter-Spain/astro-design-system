@@ -11,6 +11,7 @@ export {
 export {
   navigationMenuContentVariants,
   navigationMenuIndicatorVariants,
+  navigationMenuItemLinkStyle,
   navigationMenuListVariants,
   navigationMenuTriggerStyle,
   navigationMenuVariants,

@@ -51,9 +51,31 @@ const navigationMenuTriggerClass = [
 const navigationMenuContentClass = [
   "left-0",
   "top-0",
+  "flex",
   "w-full",
+  "flex-col",
+  "gap-1",
+  "p-2",
   "md:absolute",
   "md:w-auto",
+  "md:min-w-40",
+] as const;
+
+const navigationMenuItemLinkClass = [
+  "rounded-sm",
+  "px-3",
+  "py-2",
+  "text-sm",
+  "font-medium",
+  "transition-colors",
+  "hover:bg-accent",
+  "hover:text-accent-foreground",
+  "focus:bg-accent",
+  "focus:text-accent-foreground",
+  "focus:outline-none",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
 ] as const;
 
 const navigationMenuViewportClass = [
@@ -112,6 +134,15 @@ export function navigationMenuListVariants({
  */
 export function navigationMenuTriggerStyle(className?: string): string {
   return join(navigationMenuTriggerClass, className);
+}
+
+/**
+ * Class string for a link inside an open panel.
+ * The display utility stays out: the panel stacks the link as a flex item, and a
+ * row link composes this with the trigger style without two display utilities.
+ */
+export function navigationMenuItemLinkStyle(className?: string): string {
+  return join(navigationMenuItemLinkClass, className);
 }
 
 /** Class string for the panel that opens under a trigger. */
