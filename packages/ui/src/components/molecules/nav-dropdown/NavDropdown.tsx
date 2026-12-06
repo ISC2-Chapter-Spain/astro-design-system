@@ -12,26 +12,10 @@ import {
 import { navigationMenuTriggerStyle } from "../../atoms/navigation-menu/types";
 import { type NavDropdownProps, navDropdownVariants } from "./types";
 
-function ChevronMark() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="relative ml-1 h-3 w-3"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
 /**
  * A chapter navigation item that opens a menu of links.
  * The trigger and each link come from the caller.
+ * The caret comes from `DropdownMenuTrigger`, so this molecule does not add one.
  */
 export function NavDropdown({ label, items, className }: NavDropdownProps) {
   return (
@@ -48,7 +32,6 @@ export function NavDropdown({ label, items, className }: NavDropdownProps) {
                 type="button"
               >
                 {label}
-                <ChevronMark />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 {items.map((item, index) => (

@@ -19,7 +19,8 @@ type DropdownMenuPlaygroundArgs = {
 
 /**
  * DropdownMenu opens a list of actions.
- * The trigger is a button. The panel uses the popover token. Items use the accent token when focused.
+ * The trigger is a button with a decorative caret, so it does not read as a plain button.
+ * The panel uses the popover token. Items use the accent token when focused.
  */
 const meta = {
   title: "atoms/DropdownMenu",
@@ -96,7 +97,7 @@ export const Playground: Story = {
   ),
 };
 
-/** Account actions. The trigger keeps the button role. */
+/** Account actions. The trigger keeps the button role and shows the menu caret. */
 export const Default: Story = {
   render: () => (
     <DropdownMenu>

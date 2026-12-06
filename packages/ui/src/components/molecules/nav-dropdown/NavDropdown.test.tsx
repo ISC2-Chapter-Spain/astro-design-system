@@ -27,6 +27,13 @@ test("renders a named navigation trigger", () => {
   expect(button).not.toContain("style=");
 });
 
+test("shows exactly one disclosure caret", () => {
+  const html = renderToStaticMarkup(<NavDropdown {...events} />);
+  const marks = html.match(/<svg/g) ?? [];
+  expect(marks).toHaveLength(1);
+  expect(html).toContain('data-slot="dropdown-menu-caret"');
+});
+
 test("uses the caller copy for English", () => {
   const html = renderToStaticMarkup(
     <NavDropdown

@@ -15,7 +15,8 @@ import {
   SubTrigger,
   Trigger,
 } from "@radix-ui/react-dropdown-menu";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { cloneElement, isValidElement } from "react";
 import {
   dropdownMenuCheckedItemVariants,
   dropdownMenuContentVariants,
@@ -37,9 +38,14 @@ export function DropdownMenu(props: ComponentPropsWithoutRef<typeof Root>) {
   return <Root {...props} />;
 }
 
+/**
+ * The trigger is a menu opener, so it ships a caret. The mark is decorative:
+ * it is hidden from assistive tech and the accessible name stays the label.
+ */
 export function DropdownMenuTrigger({
   className,
   asChild = false,
+  children,
   ...rest
 }: Omit<ComponentPropsWithoutRef<typeof Trigger>, "style">) {
   return (
@@ -50,7 +56,35 @@ export function DropdownMenuTrigger({
       className={
         asChild ? className : dropdownMenuTriggerVariants({ className })
       }
-    />
+    >
+      {withDisclosureCaret(children, asChild)}
+    </Trigger>
+  );
+}
+
+/**
+ * Appends the caret to the trigger.
+ * When the atom owns the element it renders the mark next to the children.
+ * With `asChild` the trigger renders the caller element, and a slot takes a
+ * single child, so the mark joins that element's own children instead.
+ */
+function withDisclosureCaret(children: ReactNode, asChild: boolean): ReactNode {
+  if (!asChild) {
+    return (
+      <>
+        {children}
+        <DisclosureCaret />
+      </>
+    );
+  }
+  if (!isValidElement<{ children?: ReactNode }>(children)) {
+    return children;
+  }
+  return cloneElement(
+    children,
+    undefined,
+    children.props.children,
+    <DisclosureCaret />,
   );
 }
 
@@ -251,6 +285,24 @@ function RadioMark() {
       className="h-2 w-2 fill-current"
     >
       <circle cx="12" cy="12" r="6" />
+    </svg>
+  );
+}
+
+function DisclosureCaret() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      data-slot="dropdown-menu-caret"
+      className="ml-1 h-3 w-3 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }
