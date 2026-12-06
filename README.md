@@ -656,7 +656,7 @@ import { Label, RadioGroup, RadioGroupItem } from "@isc2-chapter-spain/ui";
 </RadioGroup>;
 ```
 
-- `Tabs` in `packages/ui/src/components/atoms/tabs`. It switches between panels. The parts follow the shadcn tabs: root, list, trigger, and content. The list uses the muted token. The selected tab uses the background and foreground tokens. The focus ring uses the ring token. Arrow keys move the selection. A disabled trigger stays in the list. The components do not accept `style`. The inactive panel is not mounted.
+- `Tabs` in `packages/ui/src/components/atoms/tabs`. It switches between panels. The parts follow the shadcn tabs: root, list, trigger, and content. The list fills the parent width and the triggers share that width equally. A label longer than its share wraps inside the trigger, so the strip never grows or shrinks with the copy and no label is truncated, clipped, or moved into a `title`. The list has no fixed height: it grows with a wrapped label. The list uses the muted token. The selected tab uses the background and foreground tokens. The focus ring uses the ring token. Arrow keys move the selection. A disabled trigger stays in the list. The components do not accept `style`. The inactive panel is not mounted.
 
 ```tsx
 import {
