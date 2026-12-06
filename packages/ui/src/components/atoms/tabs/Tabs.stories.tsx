@@ -88,6 +88,29 @@ export const Default: Story = {
   ),
 };
 
+/**
+ * The list fills the parent and a long label wraps inside its trigger.
+ * The parent is narrow on purpose so the wrap happens at any viewport.
+ */
+export const LongLabel: Story = {
+  render: () => (
+    <div className="max-w-xs">
+      <Tabs defaultValue="events">
+        <TabsList>
+          <TabsTrigger value="events">
+            Certification interest and chapter events
+          </TabsTrigger>
+          <TabsTrigger value="about">About</TabsTrigger>
+        </TabsList>
+        <TabsContent value="events">
+          Next session is open to members.
+        </TabsContent>
+        <TabsContent value="about">The chapter meets in Madrid.</TabsContent>
+      </Tabs>
+    </div>
+  ),
+};
+
 /** Archive stays in the list and does not take selection. */
 export const Disabled: Story = {
   render: () => (
