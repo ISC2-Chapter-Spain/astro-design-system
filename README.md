@@ -883,7 +883,7 @@ import { RadioField } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-- `SearchField` in `packages/ui/src/components/molecules/search-field`. It collects a chapter query. The element is a search landmark around a form. It composes `Label`, `Input`, and `Button`. The label, the placeholder, and the submit text come from the caller, so the same field can show Spanish or English. The input type is `search` and the default name is `q`. Submit calls `onSearch` with the current query and does not navigate. `disabled` fades the input and the button and removes them from the tab order. The component does not accept `style`. It does not call a backend.
+- `SearchField` in `packages/ui/src/components/molecules/search-field`. It collects a chapter query. The element is a search landmark around a form. It composes `Label`, `Input`, and `Button`. The label, the placeholder, and the submit text come from the caller, so the same field can show Spanish or English. The label stays in the accessibility tree and is clipped from sight, so the field has an accessible name without a visible caption above the input, and the placeholder plus the submit button are the visible affordances. The input type is `search` and the default name is `q`. Submit calls `onSearch` with the current query and does not navigate. `disabled` fades the input and the button and removes them from the tab order. The component does not accept `style`. It does not call a backend.
 
 ```tsx
 import { SearchField } from "@isc2-chapter-spain/ui";

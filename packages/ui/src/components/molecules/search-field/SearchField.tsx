@@ -4,6 +4,7 @@ import { Button } from "../../atoms/button";
 import { Input } from "../../atoms/input";
 import { Label } from "../../atoms/label";
 import { Stack } from "../../particles/stack";
+import { VisuallyHidden } from "../../particles/visually-hidden";
 import { type SearchFieldProps, searchFieldVariants } from "./types";
 
 /**
@@ -40,7 +41,9 @@ export function SearchField({
     >
       <form onSubmit={handleSubmit}>
         <Stack gap={2}>
-          <Label htmlFor={fieldId}>{label}</Label>
+          <VisuallyHidden>
+            <Label htmlFor={fieldId}>{label}</Label>
+          </VisuallyHidden>
           <Stack direction="row" gap={2}>
             <Input
               id={fieldId}
