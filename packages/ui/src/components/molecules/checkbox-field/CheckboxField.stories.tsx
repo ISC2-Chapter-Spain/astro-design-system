@@ -75,21 +75,20 @@ export const Playground: Story = {
   ),
 };
 
+/**
+ * Controlled checked fixture; the checkbox and its label show the state and the
+ * story renders nothing else under the field.
+ */
 function ValueDemo(props: CheckboxFieldProps) {
   const [checked, setChecked] = useState(props.checked ?? false);
   return (
-    <div>
-      <CheckboxField
-        {...props}
-        checked={checked}
-        onCheckedChange={(next) => {
-          setChecked(next);
-        }}
-      />
-      <p className="mt-2 text-sm text-foreground">
-        {checked ? props.label : ""}
-      </p>
-    </div>
+    <CheckboxField
+      {...props}
+      checked={checked}
+      onCheckedChange={(next) => {
+        setChecked(next);
+      }}
+    />
   );
 }
 
