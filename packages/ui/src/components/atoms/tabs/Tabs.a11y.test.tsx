@@ -84,3 +84,23 @@ test("arrow right selects the next tab and shows its panel", async () => {
   await expectNoA11yViolations(host.innerHTML);
   document.body.innerHTML = "";
 });
+
+test("a wrapped long label keeps its full name and stays focusable", async () => {
+  const label = "Certification interest and chapter events";
+  const root = mount(
+    <Tabs defaultValue="long">
+      <TabsList>
+        <TabsTrigger value="long">{label}</TabsTrigger>
+        <TabsTrigger value="about">About</TabsTrigger>
+      </TabsList>
+      <TabsContent value="long">Madrid</TabsContent>
+    </Tabs>,
+  );
+  const selected = root.querySelector("[aria-selected='true']");
+  expect(selected?.textContent).toBe(label);
+  expect(selected?.className).toContain("min-w-0");
+  expect(selected?.className).not.toContain("whitespace-nowrap");
+  (selected as HTMLElement).focus();
+  expect(document.activeElement).toBe(selected);
+  await expectNoA11yViolations(root.outerHTML);
+});
