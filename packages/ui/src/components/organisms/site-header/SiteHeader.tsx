@@ -50,7 +50,7 @@ export function SiteHeader({
       >
         {skipLabel}
       </Link>
-      <Stack direction="row" gap={4} className="items-center">
+      <Stack direction="row" gap={4} className="flex-wrap items-center">
         <Link href={homeHref} variant="foreground" className="shrink-0">
           {wordmark}
         </Link>

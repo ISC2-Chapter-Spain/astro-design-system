@@ -64,6 +64,15 @@ test("names the chapter header, the nav, the search, and the menu", () => {
   expect(menu).not.toContain("style=");
 });
 
+test("wraps the desktop row instead of letting the nav cover the search", () => {
+  const html = renderToStaticMarkup(<SiteHeader {...chapter} />);
+  const row = html.match(/<div class="([^"]*flex-row[^"]*)">/);
+  expect(row).not.toBeNull();
+  const classes = row?.[1]?.split(" ") ?? [];
+  expect(classes).toContain("flex-wrap");
+  expect(classes).toContain("items-center");
+});
+
 test("renders the same header in English", () => {
   const html = renderToStaticMarkup(
     <SiteHeader
