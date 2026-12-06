@@ -7,7 +7,10 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "./NavigationMenu";
-import { navigationMenuTriggerStyle } from "./types";
+import {
+  navigationMenuItemLinkStyle,
+  navigationMenuTriggerStyle,
+} from "./types";
 
 /** Playground knobs map to fixture trigger/links as simple strings. */
 type NavigationMenuPlaygroundArgs = {
@@ -102,10 +105,16 @@ export const Playground: Story = {
         <NavigationMenuItem>
           <NavigationMenuTrigger>{triggerLabel}</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuLink href={firstLinkHref}>
+            <NavigationMenuLink
+              className={navigationMenuItemLinkStyle()}
+              href={firstLinkHref}
+            >
               {firstLinkLabel}
             </NavigationMenuLink>
-            <NavigationMenuLink href={secondLinkHref}>
+            <NavigationMenuLink
+              className={navigationMenuItemLinkStyle()}
+              href={secondLinkHref}
+            >
               {secondLinkLabel}
             </NavigationMenuLink>
           </NavigationMenuContent>
@@ -131,8 +140,18 @@ export const Default: Story = {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Chapter</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <NavigationMenuLink href="/events">Events</NavigationMenuLink>
-            <NavigationMenuLink href="/about">About</NavigationMenuLink>
+            <NavigationMenuLink
+              className={navigationMenuItemLinkStyle()}
+              href="/events"
+            >
+              Events
+            </NavigationMenuLink>
+            <NavigationMenuLink
+              className={navigationMenuItemLinkStyle()}
+              href="/about"
+            >
+              About
+            </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>

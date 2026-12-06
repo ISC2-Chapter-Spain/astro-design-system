@@ -14,6 +14,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "./NavigationMenu";
+import { navigationMenuItemLinkStyle } from "./types";
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
@@ -100,5 +101,62 @@ test("opening the menu exposes a named link and escape closes it", async () => {
     );
   });
   expect(document.querySelector("a[href='/events']")).toBeNull();
+  document.body.innerHTML = "";
+});
+
+test("the open panel exposes every destination as its own named link", async () => {
+  class ResizeObserverStub {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  globalThis.ResizeObserver = ResizeObserverStub;
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Chapter</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink
+                className={navigationMenuItemLinkStyle()}
+                href="/events"
+              >
+                Events
+              </NavigationMenuLink>
+              <NavigationMenuLink
+                className={navigationMenuItemLinkStyle()}
+                href="/about"
+              >
+                About
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>,
+    );
+  });
+  const trigger = host.querySelector("button");
+  if (!trigger) {
+    throw new Error("Navigation menu did not render a trigger.");
+  }
+  flushSync(() => {
+    trigger.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+  });
+  const links = [...document.querySelectorAll("a")];
+  expect(links.map((link) => link.textContent)).toEqual(["Events", "About"]);
+  expect(links[0]).not.toBe(links[1]);
+  for (const link of links) {
+    expect(link.className).toContain("px-3");
+  }
+  await expectNoA11yViolations(host.innerHTML);
+  flushSync(() => {
+    root.unmount();
+  });
   document.body.innerHTML = "";
 });

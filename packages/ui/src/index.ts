@@ -88,6 +88,7 @@ export {
   NavigationMenuViewport,
   navigationMenuContentVariants,
   navigationMenuIndicatorVariants,
+  navigationMenuItemLinkStyle,
   navigationMenuListVariants,
   navigationMenuTriggerStyle,
   navigationMenuVariants,
