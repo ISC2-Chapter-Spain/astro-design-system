@@ -161,6 +161,8 @@ pnpm storybook
 
 Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stories from `packages/ui/src`. `pnpm storybook` builds the token CSS first. The Accessibility addon panel (`@storybook/addon-a11y`) shows axe-core violations, passes, and incomplete results for each story while you review in the browser — the Vitest `a11y` CI job remains the merge gate.
 
+The toolbar carries a Theme switch (`@storybook/addon-themes`) with `light` and `dark`. It toggles the `.dark` class the generated theme already emits, on the preview document root, and it defaults to `light`; the choice lives in Storybook globals, so a URL such as `iframe.html?globals=theme:dark` reproduces it and a reload keeps it. Dark is scaffolding for now: `packages/ui/dist/tokens.theme.css` declares an empty `.dark` block while dark semantic aliases stay open in [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95), so selecting dark adds the class and changes no color until that issue lands.
+
 ### Controls
 
 The Controls panel is for chapter volunteers and designers who explore components without editing TypeScript. Pick the input shape least likely to accept an invalid value (“ojo de buen cubero”):
