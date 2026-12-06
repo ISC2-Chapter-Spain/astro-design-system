@@ -91,19 +91,20 @@ export const Playground: Story = {
   ),
 };
 
+/**
+ * Controlled value fixture; the textarea shows what was typed and the story
+ * renders nothing else under the field.
+ */
 function ValueDemo(props: TextareaFieldProps) {
   const [value, setValue] = useState(props.value ?? "");
   return (
-    <div>
-      <TextareaField
-        {...props}
-        value={value}
-        onValueChange={(next) => {
-          setValue(next);
-        }}
-      />
-      <p className="mt-2 text-sm text-foreground">{value}</p>
-    </div>
+    <TextareaField
+      {...props}
+      value={value}
+      onValueChange={(next) => {
+        setValue(next);
+      }}
+    />
   );
 }
 
