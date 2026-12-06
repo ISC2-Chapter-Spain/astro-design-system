@@ -106,19 +106,20 @@ export const Playground: Story = {
   ),
 };
 
+/**
+ * Controlled value fixture; the input shows what was typed and the story
+ * renders nothing else under the field.
+ */
 function ValueDemo(props: InputFieldProps) {
   const [value, setValue] = useState(props.value ?? "");
   return (
-    <div>
-      <InputField
-        {...props}
-        value={value}
-        onValueChange={(next) => {
-          setValue(next);
-        }}
-      />
-      <p className="mt-2 text-sm text-foreground">{value}</p>
-    </div>
+    <InputField
+      {...props}
+      value={value}
+      onValueChange={(next) => {
+        setValue(next);
+      }}
+    />
   );
 }
 
