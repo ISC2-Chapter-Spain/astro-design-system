@@ -432,11 +432,6 @@ export {
   pdfSampleDocumentCopy,
 } from "./components/pages/pdf-sample-document";
 export type {
-  DividerOrientation,
-  DividerProps,
-} from "./components/particles/divider";
-export { Divider } from "./components/particles/divider";
-export type {
   SkeletonProps,
   SkeletonRounded,
   SkeletonSize,
