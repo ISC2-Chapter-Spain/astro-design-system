@@ -26,6 +26,7 @@ test("a labeled search can be focused and has no axe violations", async () => {
   expect(form.tagName).toBe("SEARCH");
   expect(input?.getAttribute("aria-label")).toBeNull();
   expect(input?.labels?.[0]?.textContent).toBe("Search");
+  expect(input?.labels?.[0]?.closest(".sr-only")).not.toBeNull();
   expect(button?.textContent).toBe("Search");
   expect(input?.className).toContain("focus-visible:ring-ring");
   expect(button?.className).toContain("focus-visible:ring-ring");

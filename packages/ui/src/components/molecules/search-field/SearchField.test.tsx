@@ -47,6 +47,20 @@ test("uses the caller copy for English", () => {
   expect(html).not.toContain("Buscar");
 });
 
+test("clips the label from sight while keeping it associated with the input", () => {
+  const html = renderToStaticMarkup(
+    <SearchField
+      id="chapter-search"
+      label="Buscar"
+      placeholder="Eventos"
+      submitLabel="Buscar"
+    />,
+  );
+  expect(html).toMatch(
+    /<span class="sr-only">\s*<label[^>]*for="chapter-search"[^>]*>Buscar<\/label>/,
+  );
+});
+
 test("disables the input and the button together", () => {
   const html = renderToStaticMarkup(
     <SearchField
