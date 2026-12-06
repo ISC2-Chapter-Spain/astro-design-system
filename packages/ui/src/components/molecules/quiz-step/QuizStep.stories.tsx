@@ -107,28 +107,25 @@ export const Playground: Story = {
   ),
 };
 
+/**
+ * Controlled selection fixture; the radio control shows the choice and the
+ * action is a button, so the story renders nothing else under the step.
+ */
 function ValueDemo(props: QuizStepProps) {
   const [value, setValue] = useState(props.value ?? "");
-  const [continued, setContinued] = useState("");
-  const selected =
-    props.options.find((option) => option.value === value)?.label ?? "";
-  const continuedLabel =
-    props.options.find((option) => option.value === continued)?.label ?? "";
+  // Continue is recorded but not painted: the step has no result line to show.
+  const [, setContinued] = useState("");
   return (
-    <div>
-      <QuizStep
-        {...props}
-        value={value}
-        onValueChange={(next) => {
-          setValue(next);
-        }}
-        onContinue={(next) => {
-          setContinued(next);
-        }}
-      />
-      <p className="mt-2 text-sm text-foreground">{selected}</p>
-      <p className="mt-2 text-sm text-foreground">{continuedLabel}</p>
-    </div>
+    <QuizStep
+      {...props}
+      value={value}
+      onValueChange={(next) => {
+        setValue(next);
+      }}
+      onContinue={(next) => {
+        setContinued(next);
+      }}
+    />
   );
 }
 
