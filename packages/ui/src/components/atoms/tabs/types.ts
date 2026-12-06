@@ -1,6 +1,6 @@
 const tabsListClass = [
-  "inline-flex",
-  "h-9",
+  "flex",
+  "w-full",
   "items-center",
   "justify-center",
   "rounded-lg",
@@ -11,9 +11,12 @@ const tabsListClass = [
 
 const tabsTriggerClass = [
   "inline-flex",
+  "flex-1",
+  "min-w-0",
   "items-center",
   "justify-center",
-  "whitespace-nowrap",
+  "wrap-break-word",
+  "text-center",
   "rounded-md",
   "px-3",
   "py-1",
@@ -51,13 +54,14 @@ function join(base: readonly string[], className: string | undefined): string {
     .join(" ");
 }
 
-/** Class string for the tab list. The fill is the muted token. */
+/** Class string for the tab list. It fills the parent width. */
 export function tabsListVariants({ className }: TabsClassProps = {}): string {
   return join(tabsListClass, className);
 }
 
 /**
  * Class string for a tab.
+ * The triggers share the list width and a long label wraps.
  * The selected tab uses the background and foreground tokens.
  */
 export function tabsTriggerVariants({

@@ -41,13 +41,45 @@ test("the list and the active trigger use the muted and background tokens", () =
   const list = tabsListVariants({}).split(" ");
   expect(list).toContain("bg-muted");
   expect(list).toContain("text-muted-foreground");
-  expect(list).toContain("h-9");
+  expect(list).toContain("p-1");
 
   const trigger = tabsTriggerVariants({}).split(" ");
   expect(trigger).toContain("data-[state=active]:bg-background");
   expect(trigger).toContain("data-[state=active]:text-foreground");
   expect(trigger).toContain("focus-visible:ring-ring");
   expect(trigger).toContain("disabled:opacity-50");
+});
+
+test("the list fills its parent instead of sizing to its labels", () => {
+  const list = tabsListVariants({}).split(" ");
+  expect(list).toContain("flex");
+  expect(list).toContain("w-full");
+  expect(list).not.toContain("inline-flex");
+  expect(list.filter((entry) => /^h-/.test(entry))).toEqual([]);
+});
+
+test("the triggers share the list width and wrap a long label", () => {
+  const trigger = tabsTriggerVariants({}).split(" ");
+  expect(trigger).toContain("flex-1");
+  expect(trigger).toContain("min-w-0");
+  expect(trigger).toContain("text-center");
+  expect(trigger).not.toContain("whitespace-nowrap");
+  expect(trigger).not.toContain("truncate");
+  expect(trigger).not.toContain("text-ellipsis");
+});
+
+test("a long label keeps its full name inside the wrapped trigger", () => {
+  const label = "Certification interest and chapter events for members";
+  const html = renderToStaticMarkup(
+    <Tabs defaultValue="long">
+      <TabsList>
+        <TabsTrigger value="long">{label}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="long">Madrid</TabsContent>
+    </Tabs>,
+  );
+  expect(html).toContain(`>${label}<`);
+  expect(html).not.toContain("title=");
 });
 
 test("a disabled trigger stays disabled", () => {
