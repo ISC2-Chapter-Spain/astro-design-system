@@ -207,7 +207,6 @@ Layout helpers only. No brand color of their own.
 | -------------- | ---------------------------------- |
 | Stack          | Vertical or horizontal composition |
 | Spacer         | Fixed gap                          |
-| Divider        | Rule between regions               |
 | VisuallyHidden | Accessible name that is not shown  |
 | Skeleton       | Loading placeholder                |
 
