@@ -109,21 +109,20 @@ export const Playground: Story = {
   ),
 };
 
+/**
+ * Controlled selection fixture; the trigger shows the chosen label and the
+ * story renders nothing else under the field.
+ */
 function ValueDemo(props: SelectFieldProps) {
   const [value, setValue] = useState(props.value ?? "");
-  const selected =
-    props.options.find((option) => option.value === value)?.label ?? value;
   return (
-    <div>
-      <SelectField
-        {...props}
-        value={value}
-        onValueChange={(next) => {
-          setValue(next);
-        }}
-      />
-      <p className="mt-2 text-sm text-foreground">{selected}</p>
-    </div>
+    <SelectField
+      {...props}
+      value={value}
+      onValueChange={(next) => {
+        setValue(next);
+      }}
+    />
   );
 }
 
