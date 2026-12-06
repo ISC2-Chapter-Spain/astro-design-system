@@ -98,20 +98,19 @@ export const Playground: Story = {
   ),
 };
 
+/**
+ * Controlled choice fixture; the selected radio shows the answer and the story
+ * renders nothing else under the group.
+ */
 function ChoiceDemo(props: RadioFieldProps) {
   const [value, setValue] = useState(props.value ?? props.defaultValue ?? "");
-  const chosen =
-    props.options.find((option) => option.value === value)?.label ?? "";
   return (
-    <div>
-      <RadioField
-        {...props}
-        defaultValue={undefined}
-        value={value}
-        onValueChange={setValue}
-      />
-      <p className="mt-2 text-sm text-foreground">{chosen}</p>
-    </div>
+    <RadioField
+      {...props}
+      defaultValue={undefined}
+      value={value}
+      onValueChange={setValue}
+    />
   );
 }
 
