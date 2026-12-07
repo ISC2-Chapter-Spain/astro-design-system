@@ -169,6 +169,10 @@ The manager chrome — sidebar, toolbar, panels, and the Docs pages — carries 
 
 Two open issues move the chrome later: the primary green is provisional while [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) stays open, so a primary change has to be mirrored in `.storybook/theme.ts`; and the manager base stays `light` because [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) leaves the dark aliases as a stub, so there are no dark surfaces to read yet.
 
+### Docs-only pages
+
+`docs/**/*.mdx` is a second stories glob: a page titled by its `<Meta title="Documentation/…">` block shows up in the sidebar next to component stories without being attached to one, which is how guides like the brand audit or the consumer install can be read in the catalog. The convention is one source of truth per guide — the canonical `docs/<name>.md` stays what reviewers read in a diff, and `docs/<name>.mdx` is the catalog view that mirrors it. Storybook compiles only MDX, so a `.md` guide that should be readable in the catalog needs that view; `../docs/**/*.mdx` is the only glob for docs-only pages, so a guide never grows a second home. `docs/storybook-pages.mdx` is both the first page and the how-to, and `tests/storybook-docs-mdx.test.ts` fails when the glob, the page, or this note drifts.
+
 ### Controls
 
 The Controls panel is for chapter volunteers and designers who explore components without editing TypeScript. Pick the input shape least likely to accept an invalid value (“ojo de buen cubero”):
