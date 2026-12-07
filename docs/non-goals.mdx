@@ -1,0 +1,88 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Non-goals" />
+
+# Non-goals
+
+The fastest way to be disappointed by this package is to expect it to be a CMS, an
+email sender, a social publisher, or a print engine. It is none of those. It is a
+component library plus a Storybook catalog, and this page lists what it deliberately
+leaves to somebody else.
+
+Each boundary below is the one the README publishes under "Non-goals"; the gates in
+the last section are what keep it from drifting.
+
+| You might expect | What actually happens |
+| --- | --- |
+| Newsletters get sent | The email components produce table-safe HTML. Somebody's ESP or mailer sends it. `email:check` validates fixtures and does not send mail. |
+| Posts get published to LinkedIn | Post surfaces are HTML a human pastes. There is no OAuth and no API call; the gate does not call LinkedIn APIs. |
+| PDFs get rendered by a vendor | Print-CSS HTML is the deliverable. There is no vendor integration and no renderer; the gate does not call a print vendor. |
+| A CMS, a database, or an admin backoffice | None. Every value arrives as a prop; nothing here stores or fetches content. |
+| The chapter site gets rewritten | Only the parts ship. Routes, data, and copy stay in the consuming application. |
+| The language gets chosen for you | No Spanish or English copy ships. Labels, titles, and hrefs come from the caller, so the same control serves either language. |
+
+## Token and API boundaries
+
+- No component, app, or story reads `primitive.*`. Primitives stay the source tree.
+- No `color.text.*`, `color.action.*`, `color.surface.*`, `color.focus`, or
+  `component.*` tokens exist. Adding one is a decision, not a convenience.
+- No certification palette. PDF Lime, Marigold, and Cornflower are not general UI
+  colors.
+- No dark values. `.dark` stays empty while #95 is open.
+- No full web token dump into email. The email map is the subset in
+  `emails/subset.json`, and `documentation-email-tokens--docs` explains why.
+
+## What the catalog ships
+
+Seven demo pages, five shells, and a component inventory in four tiers — 13 organisms,
+14 molecules, 16 atoms, 4 particles — and nothing else. The demo routes
+are exactly:
+
+| Route | Demo |
+| --- | --- |
+| `/ds` | `DocsCatalogIndex` |
+| `/ds/home` | `HomeDemo` |
+| `/ds/newsletter` | `NewsletterWebPreview` |
+| `/ds/contact` | `ContactPageDemo` |
+| `/ds/quiz` | `CertificationQuizDemo` |
+| `/ds/linkedin` | `LinkedInPostGallery` |
+| `/ds/pdf` | `PdfSampleDocument` |
+
+The shells are `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`,
+`MarketingPageShell`, and `PdfDocumentShell`. Templates have no automated tests by
+design; every other layer is covered. The README inventories the shipped organisms,
+molecules, atoms, and particles name by name; this page does not keep a second copy
+of those lists.
+
+## The gates that keep this honest
+
+Three local checks enforce the no-send, no-API, no-vendor line by reading the
+fixtures those surfaces produce:
+
+```bash
+pnpm email:check
+pnpm linkedin:check
+pnpm pdf:check
+```
+
+Each one fails on a missing slot or a forbidden construct, and none of them has a
+credential to leak.
+
+## When you need one of these
+
+If you need sending, publishing, or rendering, that is a new integration in your
+application, not a missing feature here. If you think an existing component already
+crosses one of these lines, that is a bug worth reporting.
+
+## Where to go next
+
+- `documentation-introduction--docs` — what the catalog is and how to read it.
+- `documentation-consumer-guide--docs` — install, authentication, first render.
+- `documentation-email-tokens--docs` — what the email subset does and does not carry.
+
+## About this page
+
+Every boundary here is quoted from the README "Non-goals" section, and
+`tests/storybook-non-goals-page.test.ts` fails when a token family, a palette name,
+a demo route, an issue number, or one of the three gate claims stops matching it.
+This page never adds a non-goal the README does not publish.
