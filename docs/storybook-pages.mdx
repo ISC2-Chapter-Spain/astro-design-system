@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Storybook pages" />
+
+# Storybook pages
+
+Storybook reads documentation pages from `docs/**/*.mdx`. A page appears in the sidebar under the `title` its `<Meta>` block names, and it can sit next to component stories without being attached to one.
+
+## Adding a page
+
+1. Put the canonical guide in `docs/<name>.md`. That Markdown file stays the source of truth in git, and it is what reviewers read in a diff.
+2. Add `docs/<name>.mdx` as the catalog view. It carries a `<Meta title="Documentation/<Name>" />` block and the content a reader needs in Storybook.
+3. Run `pnpm storybook` and the page shows up in the sidebar; `pnpm storybook:build` covers it in the `storybook` CI job.
+
+Plain GitHub Markdown is not a docs page: Storybook only compiles `.mdx`, so a `.md` guide that should be readable in the catalog needs its MDX view. Keep the two aligned instead of growing a second long-term home: when the guide changes, the `.md` changes and the `.mdx` follows.
+
+## What not to put in a page
+
+No tokens, credentials, or registry secrets. `docs/consumer.md` explains the private-registry setup without committing a password, and its Storybook view keeps that rule.

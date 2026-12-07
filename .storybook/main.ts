@@ -3,7 +3,10 @@ import tailwindcss from "@tailwindcss/vite";
 import { mergeConfig } from "vite";
 
 const config: StorybookConfig = {
-  stories: ["../packages/ui/src/**/*.stories.@(ts|tsx|mdx)"],
+  stories: [
+    "../packages/ui/src/**/*.stories.@(ts|tsx|mdx)",
+    "../docs/**/*.mdx",
+  ],
   addons: [
     "@storybook/addon-docs",
     "@storybook/addon-a11y",
