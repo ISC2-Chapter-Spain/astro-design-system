@@ -1,5 +1,17 @@
-import type { Preview } from "@storybook/react-vite";
+import { withThemeByClassName } from "@storybook/addon-themes";
+import type { Preview, ReactRenderer } from "@storybook/react-vite";
 import "./preview.css";
+
+/**
+ * The theme toolbar toggles the `.dark` class the generated theme already emits.
+ * The class is empty until #95 ships dark aliases, so selecting dark is
+ * scaffolding: it proves the toggle, not a palette.
+ */
+const themeDecorator = withThemeByClassName<ReactRenderer>({
+  themes: { light: "", dark: "dark" },
+  defaultTheme: "light",
+  parentSelector: "html",
+});
 
 /**
  * Global Controls defaults for non-technical play.
@@ -7,6 +19,7 @@ import "./preview.css";
  * Policy: README Storybook → Controls.
  */
 const preview: Preview = {
+  decorators: [themeDecorator],
   parameters: {
     layout: "centered",
     controls: {
