@@ -163,6 +163,12 @@ Storybook runs at [http://localhost:6006](http://localhost:6006) and loads stori
 
 The toolbar carries a Theme switch (`@storybook/addon-themes`) with `light` and `dark`. It toggles the `.dark` class the generated theme already emits, on the preview document root, and it defaults to `light`; the choice lives in Storybook globals, so a URL such as `iframe.html?globals=theme:dark` reproduces it and a reload keeps it. Dark is scaffolding for now: `packages/ui/dist/tokens.theme.css` declares an empty `.dark` block while dark semantic aliases stay open in [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95), so selecting dark adds the class and changes no color until that issue lands.
 
+### Manager chrome
+
+The manager chrome — sidebar, toolbar, panels, and the Docs pages — carries a Storybook theme built in `.storybook/theme.ts` from the same light values the preview uses: primary `#3f8e44`, background, muted, border, foreground, and the `Open Sans` stack. It is a mapped approximation, not the tokens themselves: the manager runs outside the preview iframe and cannot read `tokens.theme.css`, so each value is copied and `tests/storybook-manager-theme.test.ts` fails when it drifts from the generated theme. The preview stays the source of truth — a story renders the real CSS variables.
+
+Two open issues move the chrome later: the primary green is provisional while [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) stays open, so a primary change has to be mirrored in `.storybook/theme.ts`; and the manager base stays `light` because [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) leaves the dark aliases as a stub, so there are no dark surfaces to read yet.
+
 ### Controls
 
 The Controls panel is for chapter volunteers and designers who explore components without editing TypeScript. Pick the input shape least likely to accept an invalid value (“ojo de buen cubero”):

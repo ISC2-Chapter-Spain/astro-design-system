@@ -1,6 +1,7 @@
 import { withThemeByClassName } from "@storybook/addon-themes";
 import type { Preview, ReactRenderer } from "@storybook/react-vite";
 import "./preview.css";
+import { managerTheme } from "./theme";
 
 /**
  * The theme toolbar toggles the `.dark` class the generated theme already emits.
@@ -22,6 +23,9 @@ const preview: Preview = {
   decorators: [themeDecorator],
   parameters: {
     layout: "centered",
+    // Docs chrome uses the manager theme so the documentation pages do not
+    // fall back to the stock Storybook light skin. See `./theme.ts`.
+    docs: { theme: managerTheme },
     controls: {
       // Hide props that invite invalid or unsafe play. Stories may re-enable
       // a simple string `children` / label via local argTypes when useful.
