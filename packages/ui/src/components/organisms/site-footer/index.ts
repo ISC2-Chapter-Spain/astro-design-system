@@ -3,5 +3,6 @@ export type {
   SiteFooterGroup,
   SiteFooterLink,
   SiteFooterProps,
+  SiteFooterSocialLink,
 } from "./types";
 export { siteFooterVariants } from "./types";

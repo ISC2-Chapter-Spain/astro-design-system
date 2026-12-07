@@ -25,34 +25,75 @@ const chapter = {
   legal: "Capítulo de España",
 } as const;
 
-test("names the footer and each link group", () => {
-  const html = renderToStaticMarkup(<SiteFooter {...chapter} />);
+const appleTouchIcon =
+  "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+
+const full = {
+  ...chapter,
+  tagline: "Un mundo ciberseguro",
+  logoSrc: appleTouchIcon,
+  logoAlt: "ISC2 Capítulo de España",
+  logoHref: "/",
+  sitemap: { label: "Mapa del sitio", href: "/mapa" },
+  socialLinks: [
+    { label: "LinkedIn", href: "/social/linkedin", iconSrc: appleTouchIcon },
+    { label: "YouTube", href: "/social/youtube", iconSrc: appleTouchIcon },
+  ],
+} as const;
+
+test("wears the dark band, the brand lockup, the tagline and the disclosure groups", () => {
+  const html = renderToStaticMarkup(<SiteFooter {...full} />);
   expect(html).toContain('data-slot="site-footer"');
   expect(html).toMatch(
-    /<footer(?=[^>]*aria-label="Pie")(?=[^>]*w-full)(?=[^>]*border-t)(?=[^>]*border-border)(?=[^>]*bg-background)[^>]*>/,
+    /<footer(?=[^>]*aria-label="Pie")(?=[^>]*w-full)(?=[^>]*bg-foreground)(?=[^>]*text-background)[^>]*>/,
   );
-  expect(html).toContain("flex-wrap");
+  expect(html).toMatch(
+    /<a(?=[^>]*href="\/")(?=[^>]*focus-visible:ring-background)[^>]*>\s*<img/,
+  );
+  expect(html).toMatch(
+    /<img(?=[^>]*data-slot="site-footer-logo")(?=[^>]*alt="ISC2 Capítulo de España")(?=[^>]*h-10)(?=[^>]*w-auto)[^>]*\/>/,
+  );
+  expect(html).toContain(">Un mundo ciberseguro<");
+});
+
+test("keeps every group a navigation landmark with an open disclosure", () => {
+  const html = renderToStaticMarkup(<SiteFooter {...full} />);
+  expect(html.match(/<nav /g)?.length).toBe(2);
   expect(html).toContain('aria-label="Capítulo"');
   expect(html).toContain('aria-label="Legal"');
-  expect(html.match(/<nav /g)?.length).toBe(2);
-  expect(html).toContain('data-slot="link"');
+  expect(html.match(/<details[^>]*open=""/g)?.length).toBe(2);
+  expect(html.match(/<summary /g)?.length).toBe(2);
+  expect(html).toMatch(/<summary[^>]*>.*?<span>Capítulo<\/span>/);
   expect(html).toMatch(
-    /<a(?=[^>]*href="\/")(?=[^>]*text-foreground)[^>]*>Inicio<\/a>/,
+    /<a(?=[^>]*href="\/contacto")(?=[^>]*text-background)(?=[^>]*underline)(?=[^>]*focus-visible:ring-background)[^>]*>Contacto<\/a>/,
   );
-  expect(html).toMatch(/<a(?=[^>]*href="\/contacto")[^>]*>Contacto<\/a>/);
-  expect(html).toMatch(/<a(?=[^>]*href="\/privacidad")[^>]*>Privacidad<\/a>/);
   expect(html).toMatch(/<a(?=[^>]*href="\/aviso")[^>]*>Aviso legal<\/a>/);
-  expect(html).toContain("focus-visible:ring-ring");
-  expect(html).toContain('data-slot="separator"');
-  expect(html).toContain('role="none"');
-  expect(html).toContain("bg-border");
-  expect(html).toContain("text-muted-foreground");
+});
+
+test("separates the groups band from the legal band and closes with social links", () => {
+  const html = renderToStaticMarkup(<SiteFooter {...full} />);
+  expect(html).toContain("border-y");
+  expect(html).toContain("border-background/20");
   expect(html).toContain(">Capítulo de España<");
-  const footer = html.match(/<footer[^>]*>/)?.[0] ?? "";
-  expect(footer).not.toContain("style=");
-  const rule =
-    html.match(/<div(?=[^>]*data-slot="separator")[^>]*>/)?.[0] ?? "";
-  expect(rule).not.toContain("style=");
+  expect(html).toMatch(/<a(?=[^>]*href="\/mapa")[^>]*>Mapa del sitio<\/a>/);
+  expect(html.match(/<li>/g)?.length).toBe(6);
+  expect(html).toMatch(
+    /<a(?=[^>]*href="\/social\/linkedin")(?=[^>]*aria-label="LinkedIn")[^>]*>\s*<img(?=[^>]*data-slot="site-footer-social-icon")(?=[^>]*alt="")[^>]*\/>/,
+  );
+  expect(html).toContain('aria-label="YouTube"');
+  expect(html).not.toContain("style=");
+});
+
+test("renders only the required slots when the caller omits the optional ones", () => {
+  const html = renderToStaticMarkup(<SiteFooter {...chapter} />);
+  expect(html).not.toContain("<img");
+  expect(html).not.toContain('data-slot="site-footer-logo"');
+  expect(html).not.toContain('data-slot="site-footer-social-icon"');
+  expect(html.match(/<ul /g)?.length).toBe(2);
+  expect(html.match(/<a /g)?.length).toBe(4);
+  expect(html).toContain('aria-label="Capítulo"');
+  expect(html).toContain(">Capítulo de España<");
+  expect(html.match(/<details[^>]*open=""/g)?.length).toBe(2);
 });
 
 test("renders the same footer in English", () => {
@@ -73,6 +114,7 @@ test("renders the same footer in English", () => {
         },
       ]}
       legal="ISC2 Chapter Spain"
+      tagline="A safe and secure cyber world"
     />,
   );
   expect(html).toContain('aria-label="Footer"');
@@ -82,6 +124,7 @@ test("renders the same footer in English", () => {
   expect(html).toContain(">Contact</a>");
   expect(html).toContain(">Privacy</a>");
   expect(html).toContain(">ISC2 Chapter Spain<");
+  expect(html).toContain(">A safe and secure cyber world<");
   expect(html).not.toContain("Pie");
   expect(html).not.toContain("Capítulo");
   expect(html).not.toContain("Inicio");
