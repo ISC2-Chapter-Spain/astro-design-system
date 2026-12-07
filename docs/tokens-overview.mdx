@@ -1,0 +1,127 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Tokens" />
+
+# Tokens overview
+
+Components and apps never write a color, a radius, or a spacing step. They read a
+semantic name, and the token pipeline turns that name into a CSS custom property
+and a Tailwind utility. This page explains that path once, so a color change has
+one place to land.
+
+## Where tokens come from
+
+The source of truth is the committed `tokens/` tree. Each document follows the
+vendored DTCG 2025.10 schema, and three groups build on each other:
+
+| Group       | What it holds                                   | Example                        |
+| ----------- | ----------------------------------------------- | ------------------------------ |
+| `primitive` | Raw scales: color, font, space, radius, motion  | `primitive.color.brand.500`    |
+| `semantic`  | Roles that components read                      | `semantic.color.primary`       |
+| `extension` | Extra fills for status messaging                | `extension.color.success`      |
+
+`pnpm tokens:check` is the local gate. It validates every document against the
+schema, resolves `{group.token}` aliases, and writes the public stylesheet at
+`packages/ui/dist/tokens.theme.css`. That file is generated: edit `tokens/`,
+never the CSS.
+
+```bash
+pnpm tokens:validate
+pnpm tokens:build
+pnpm tokens:check
+```
+
+## The three layers the stylesheet emits
+
+1. `:root` carries one custom property per token, prefixed by its group:
+   `semantic.color.primary` becomes `--semantic-color-primary`, and
+   `primitive.color.brand.500` becomes `--primitive-color-brand-500`.
+2. The shadcn-compatible names sit next to them, so existing component code keeps
+   working: `--primary`, `--background`, `--border`, `--ring`.
+3. `@theme inline` maps those names to Tailwind utilities: `--color-primary:
+   var(--primary)` is what makes `bg-primary` and `text-primary` exist. `inline`
+   means the utility resolves the variable at the point of use, so a component
+   never carries a baked hex.
+
+## The roles components read
+
+| Token                                  | Custom property                | Utility                    |
+| -------------------------------------- | ------------------------------ | -------------------------- |
+| `semantic.color.background`            | `--semantic-color-background`  | `bg-background`            |
+| `semantic.color.foreground`            | `--semantic-color-foreground`  | `text-foreground`          |
+| `semantic.color.card`                  | `--semantic-color-card`        | `bg-card`                  |
+| `semantic.color.card-foreground`       | `--semantic-color-card-foreground` | `text-card-foreground` |
+| `semantic.color.muted`                 | `--semantic-color-muted`       | `bg-muted`                 |
+| `semantic.color.muted-foreground`      | `--semantic-color-muted-foreground` | `text-muted-foreground` |
+| `semantic.color.border`                | `--semantic-color-border`      | `border-border`            |
+| `semantic.color.input`                 | `--semantic-color-input`       | `border-input`             |
+| `semantic.color.ring`                  | `--semantic-color-ring`        | `ring-ring`                |
+| `semantic.color.primary`               | `--semantic-color-primary`     | `bg-primary`               |
+| `semantic.color.primary-foreground`    | `--semantic-color-primary-foreground` | `text-primary-foreground` |
+| `semantic.color.secondary`             | `--semantic-color-secondary`   | `bg-secondary`             |
+| `semantic.color.accent`                | `--semantic-color-accent`      | `bg-accent`                |
+| `semantic.color.destructive`           | `--semantic-color-destructive` | `bg-destructive`           |
+| `semantic.color.sidebar`               | `--semantic-color-sidebar`     | `bg-sidebar`               |
+| `semantic.color.sidebar-foreground`    | `--semantic-color-sidebar-foreground` | `text-sidebar-foreground` |
+| `extension.color.success`              | `--extension-color-success`    | `bg-success`               |
+| `extension.color.success-foreground`   | `--extension-color-success-foreground` | `text-success-foreground` |
+| `extension.color.warning`              | `--extension-color-warning`    | `bg-warning`               |
+| `extension.color.warning-foreground`   | `--extension-color-warning-foreground` | `text-warning-foreground` |
+| `extension.color.info`                 | `--extension-color-info`       | `bg-info`                  |
+| `extension.color.info-foreground`      | `--extension-color-info-foreground` | `text-info-foreground` |
+
+Focus styling uses `ring` only. The three `extension` fills are status messaging,
+not brand accents.
+
+Radius, spacing, and type work the same way. `primitive.radius.base` is `0.5rem`
+and reaches components as `--semantic-radius`, `--radius`, and `rounded-lg`.
+`--radius-sm`, `--radius-md`, and `--radius-xl` are `calc()` steps around it, not
+source tokens. `primitive.space.1` is `0.25rem` and reaches them as
+`--semantic-spacing`, `--spacing`, where `p-4` is four times the unit. Families
+come through `--font-sans` ([Open Sans](https://fonts.google.com/specimen/Open+Sans),
+then Arial) and `--font-mono`.
+
+## What is still open
+
+`.dark` is emitted and empty, so dark mode renders the light values unchanged.
+[#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is the
+issue that decides the aliases, and until it lands the Storybook theme toolbar
+only changes the manager chrome, not the canvas.
+
+`bg-primary` is `primitive.color.brand.500`, `#3f8e44`, the PDF ISC2 Green. White
+on it is 4.07:1, so it is large text only; black on it is 5.16:1, which is why
+`primary-foreground` is black. The chapter-site green is not a step in that scale,
+and the choice between the two is recorded in
+[#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94).
+
+## Contrast pairs the theme relies on
+
+| Pair                                   | Ratio  | Verdict                  |
+| -------------------------------------- | ------ | ------------------------ |
+| `muted-foreground` on `background`     | 4.74:1 | AA for body text         |
+| `muted-foreground` on `muted`          | 4.35:1 | below AA, not body text  |
+| white on `destructive`                 | 4.83:1 | AA for body text         |
+| white on `success`                     | 7.13:1 | AAA for body text        |
+| black on `warning`                     | 6.59:1 | AA for body text         |
+| white on `info`                        | 6.70:1 | AA for body text         |
+
+Re-check the pair before you reuse a fill for text. A ratio here describes the
+token pair, not the component that composes it.
+
+## Where to go next
+
+- `README.md`, section Tokens, is the canonical narrative: the token table, the
+  alias rationale, and the contrast audit.
+- The `Tokens/Extension` story paints the three status fills next to the shadcn
+  destructive button.
+- `documentation-consumer-guide--docs` explains how a consuming app installs the
+  stylesheet.
+- `documentation-brand-audit--docs` covers the source brands these tokens come
+  from.
+
+## About this page
+
+This page is derived from `README.md` and the committed `tokens/` tree; it is not
+a second source of truth. `tests/storybook-tokens-page.test.ts` fails when a
+command, a custom property, a hex, or a contrast ratio here stops matching what
+ships.
