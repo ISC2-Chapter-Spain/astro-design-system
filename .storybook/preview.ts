@@ -26,6 +26,17 @@ const preview: Preview = {
     // Docs chrome uses the manager theme so the documentation pages do not
     // fall back to the stock Storybook light skin. See `./theme.ts`.
     docs: { theme: managerTheme },
+    options: {
+      // Getting started leads the Documentation group; the pages after it keep a
+      // deliberate reading order instead of falling back to alphabetical.
+      // Unlisted groups (particles, atoms, molecules, …) stay alphabetical.
+      storySort: {
+        order: [
+          "Documentation",
+          ["Introduction", "Consumer guide", "Brand audit", "Storybook pages"],
+        ],
+      },
+    },
     controls: {
       // Hide props that invite invalid or unsafe play. Stories may re-enable
       // a simple string `children` / label via local argTypes when useful.
