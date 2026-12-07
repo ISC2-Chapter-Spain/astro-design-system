@@ -1,0 +1,99 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Versioning and changelog" />
+
+# Versioning and changelog
+
+`@isc2-chapter-spain/ui` is at `0.1.0` with `release_maturity: preprod`. Both values
+are read from `packages/ui/package.json`, so the number you see here is the number
+the package publishes. This page explains what that number promises, and what it
+deliberately does not.
+
+## What `0.y.z` means here
+
+The package follows SemVer `0.y.z` while `release_maturity` stays `preprod`.
+
+| Range | What may land in it |
+| --- | --- |
+| `0.y.0` (minor) | New surface, changed behavior, and breaking changes. The `0.x` window is when the contract is still moving. |
+| `0.y.z` (patch) | Fixes. Nothing the changelog calls breaking. |
+| `1.y.z` | Nothing, until an explicit promotion decision. No release in this line exists. |
+
+Two consequences for a consumer:
+
+- A minor bump is the one to read. Under `0.y.z` it is allowed to break you, so
+  upgrading `0.y.0` → `0.(y+1).0` is a decision, not a chore.
+- `^0.1.0` resolves to `>=0.1.0 <0.2.0`. A caret already refuses minor bumps under
+  `0.x`, so the range you would reach for by habit gives you the protection you
+  want — but it also means a fix you want can sit one minor away.
+
+`1.y.z` needs a promotion that nobody has made. Do not plan around it.
+
+## Where the history lives
+
+`CHANGELOG.md` is the living record of the shipped public surface, and the only
+one. Each release appends a `## [x.y.z]` section; the section for the current
+release is `[0.1.0]`, dated, and grouped as:
+
+- **Public exports** — the three entrypoints (`.`, `./styles.css`, `./theme.css`)
+  and the note that primitive token JSON is not public.
+- **Added** — the tokens theme, the shipped component families, and the email,
+  LinkedIn, and PDF print shells as presentational surfaces.
+- **Notes** — maturity, and what the first publish to GitHub Packages does.
+
+That section is also what the GitHub Release notes are built from, so reading it
+here and reading it on the release page gives you the same text. This page
+summarises; `CHANGELOG.md` is the source of truth and is never duplicated here
+entry by entry.
+
+## How a release happens
+
+1. On the releasing PR, bump `packages/ui/package.json` `version` and add the
+   matching `## [x.y.z]` section to `CHANGELOG.md`. `pnpm release:check` must pass
+   before merge.
+2. After merge to `main`, once every PR-gate job is green, the `publish` job builds
+   the token theme, publishes to GitHub Packages, pushes the tag `ui-v<version>`,
+   and creates the GitHub Release. If that tag already exists, publish is skipped
+   rather than republished.
+3. Authentication is a repository secret or the workflow token with
+   `packages: write`. Forks never publish.
+
+## The dry run is not a publish
+
+`pnpm release:check` is a plan, not a release. It writes
+`release/out/dry-run.json` and stops there.
+
+| Field | Value on a dry run | What it means |
+| --- | --- | --- |
+| `publish: false` | `false` | No publish, no tag push, no GitHub Release. |
+| `force_push_main: false` | `false` | The main branch is never force-pushed, by this script or the job. |
+| `git_tag` | `ui-v<version>` | The tag the publish job would create. A dry run only names it. |
+
+```bash
+pnpm release:check
+```
+
+Running it locally tells you whether the bump and the changelog section agree with
+the manifest. It cannot publish anything: the publish path lives in the workflow
+that runs after merge.
+
+## What this page does not cover
+
+Installing the package and authenticating against GitHub Packages belong to
+`documentation-consumer-guide--docs`. That page owns the token setup; this one
+never shows one, and nothing added here should.
+
+## Where to go next
+
+- `documentation-consumer-guide--docs` — install, authentication, first render.
+- `documentation-package-and-exports--docs` — the three entrypoints and the deep
+  imports the map refuses.
+- `CHANGELOG.md` — the shipped history, in full.
+
+## About this page
+
+Derived from `packages/ui/package.json`, `CHANGELOG.md`, `scripts/release.mjs`, and
+the README versioning section; it is not a second source of truth.
+`tests/storybook-versioning-page.test.ts` fails when the version, the maturity, a
+quoted release number, the dry-run fields, or a `pnpm` command here stops matching
+those files.
