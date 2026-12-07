@@ -1,0 +1,82 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Package and exports" />
+
+# Package and exports
+
+The package this catalog documents is `@isc2-chapter-spain/ui`. It is a workspace
+package at `packages/ui`, published to GitHub Packages with restricted access, and
+it exposes exactly three things. If you remember one rule from this page, make it
+those three: everything else is internal, even when it happens to be on disk.
+
+## The three public entrypoints
+
+| Entrypoint | Resolves to |
+| --- | --- |
+| `@isc2-chapter-spain/ui` | `./src/index.ts` |
+| `@isc2-chapter-spain/ui/styles.css` | `./src/styles/globals.css` |
+| `@isc2-chapter-spain/ui/theme.css` | `./dist/tokens.theme.css` |
+
+The first gives components and types. The second is the Tailwind entry. The third
+is the generated token theme — the file `pnpm tokens:build` writes, which is why
+the exports check rebuilds it before reading anything.
+
+## What is not a public entrypoint
+
+| Deep path | Why it is refused |
+| --- | --- |
+| `./src/components` | A component file is an implementation detail; the entry re-exports what is supported. |
+| `./tokens` | Primitive and semantic JSON stay the source tree, not a shipped API. |
+| `./primitive` | Primitives are referenced through semantic tokens, never imported directly. |
+
+The exports map does not contain these keys, so an import of `./src/tokens` stops
+at resolution. That matters because the published tarball does ship the whole
+`src` directory: the path exists after install, and it still is not a contract.
+Deep-importing works until the day a file moves, and the move is not a breaking
+change the package promised to avoid.
+
+`scripts/exports.mjs` holds the same list as `forbiddenExportKeys`, so a key cannot
+be quietly added to the map without the gate noticing.
+
+## What ships
+
+The `files` allowlist decides the tarball: `src`, `dist`, and `components.json`.
+Two consequences worth knowing before you rely on a path:
+
+- `src` ships whole, so an internal module is present even though it is not
+  exported. Presence is not support.
+- The only entry in `sideEffects` is `**/*.css`, so a bundler may drop untouched
+  JavaScript and must keep the stylesheets the entry imports.
+
+## How it is enforced
+
+`pnpm exports:check` builds the theme, reads `packages/ui/package.json`, and fails
+on an unexpected export key, a target file that does not exist, or a `files`
+allowlist that omits `src` or `dist`. `tests/exports.test.ts` pins the same
+contract in the unit job, so a local run catches it before CI.
+
+```bash
+pnpm exports:check
+```
+
+## What this page does not cover
+
+Installing the package, authenticating against GitHub Packages, and wiring the two
+stylesheets into an application belong to `documentation-consumer-guide--docs`.
+This page never shows a registry token, and neither should anything you add to it.
+
+## Where to go next
+
+- `documentation-consumer-guide--docs` — install, authentication, and the first
+  render.
+- `documentation-tokens--docs` — how `theme.css` is generated and what it emits.
+- Component stories — what the root entry actually exports, one component at a
+  time.
+
+## About this page
+
+This page is derived from `packages/ui/package.json`, `scripts/exports.mjs`, and
+`README.md`; it is not a second source of truth.
+`tests/storybook-package-exports-page.test.ts` fails when an entrypoint, a target
+file, a forbidden key, a `files` entry, or the `sideEffects` claim here stops
+matching the manifest and the gate.
