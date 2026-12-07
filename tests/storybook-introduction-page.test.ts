@@ -19,6 +19,19 @@ function shellCommands(source: string): string[] {
     .filter((command) => command.length > 0 && !command.startsWith("#"));
 }
 
+function arrayAt(source: string, from: number): string {
+  const start = source.indexOf("[", from);
+  let depth = 0;
+  for (let i = start; i < source.length; i += 1) {
+    if (source[i] === "[") depth += 1;
+    else if (source[i] === "]") {
+      depth -= 1;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  throw new Error("unbalanced array in source");
+}
+
 describe("introduction docs page", () => {
   it("exists and titles itself under the documentation group", () => {
     expect(page).toMatch(/<Meta\s+title="Documentation\/Introduction"/);
@@ -56,10 +69,26 @@ describe("introduction docs page", () => {
   });
 
   it("sits first among the documentation pages", () => {
-    expect(previewSource).toContain("storySort");
-    expect(previewSource).toMatch(
-      /order:\s*\[\s*"Documentation",\s*\[\s*"Introduction",\s*"Consumer guide",/,
+    const sortAt = previewSource.indexOf("storySort");
+    expect(sortAt).toBeGreaterThan(-1);
+    expect(
+      JSON.parse(
+        arrayAt(previewSource, sortAt).replaceAll(/,\s*([\]}])/g, "$1"),
+      ),
+    ).toEqual([
+      "Documentation",
+      ["Introduction", "Consumer guide", "Brand audit", "Storybook pages"],
+    ]);
+  });
+
+  it("adds no other sidebar option, so no story outside Documentation reorders", () => {
+    const optionsAt = previewSource.indexOf("options:");
+    expect(optionsAt).toBeGreaterThan(-1);
+    const block = previewSource.slice(
+      optionsAt,
+      optionsAt + previewSource.slice(optionsAt).indexOf("storySort"),
     );
+    expect(block.match(/^\s+([a-zA-Z]+):/gm) ?? []).toEqual([]);
   });
 
   it("carries no credential", () => {
