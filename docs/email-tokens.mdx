@@ -1,0 +1,106 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Email tokens" />
+
+# Email tokens
+
+Email is the one surface where the web theme does not reach. The stylesheet is
+generated from `tokens/`, but a newsletter cannot carry custom properties, a
+shadow, or a `calc()` step through the mail clients this chapter targets. Email
+blocks therefore read a small map of CSS literals called the inline subset, and
+that map is `emails/subset.json`.
+
+## What email cannot use
+
+This is the part that breaks builds, so it comes first. The subset declares three
+unsupported constructs, and `scripts/email.mjs` rejects every fixture that
+contains one:
+
+| Construct       | Why it is refused                                                          | Validator message                |
+| --------------- | -------------------------------------------------------------------------- | -------------------------------- |
+| `box-shadow`    | Clients strip it, so the design would silently lose its depth               | "box-shadow is not allowed"      |
+| `var(`          | Custom properties are not reliable in email; the value must be literal      | "custom property is not allowed" |
+| `calc(`         | No consistent support across clients, so the computed size would differ     | "calc is not allowed"            |
+
+A color or a font that is not in the subset is refused too, with
+"color is outside the email subset" and "font is outside the email subset". There
+is no fallback: the fixture fails instead of degrading.
+
+## The inline subset
+
+Every value below is a CSS literal. The source column names the web token it
+mirrors, which is how the two surfaces stay aligned without sharing a file.
+
+| Name                 | CSS property       | Value               | Source                              |
+| -------------------- | ------------------ | ------------------- | ----------------------------------- |
+| `background`         | `background-color` | `#ffffff`           | `semantic.color.background`         |
+| `foreground`         | `color`            | `#0a0a0a`           | `semantic.color.foreground`         |
+| `primary`            | `background-color` | `#3f8e44`           | `semantic.color.primary`            |
+| `primary-foreground` | `color`            | `#000000`           | `semantic.color.primary-foreground` |
+| `border`             | `border-color`     | `#e5e5e5`           | `semantic.color.border`             |
+| `muted`              | `background-color` | `#f5f5f5`           | `semantic.color.muted`              |
+| `font.family`        | `font-family`      | `Arial, sans-serif` | `primitive.font.family.sans`        |
+| `spacing.1`          | `padding and margin` | `4px`               | `primitive.space.1`                 |
+| `spacing.2`          | `padding and margin` | `8px`               | `primitive.space.2`                 |
+| `spacing.4`          | `padding and margin` | `16px`              | `primitive.space.4`                 |
+| `spacing.6`          | `padding and margin` | `24px`              | `primitive.space.6`                 |
+| `radius.base`        | `border-radius`    | `0`                 | `semantic.radius`                   |
+
+The family is Arial, then sans-serif. Open Sans stays on the web stack: a client
+that lacks it already falls back to Arial, so the subset uses that fallback as the
+only face. The corner is `0` everywhere; email corners are square by decision, not
+by omission.
+
+`primary` is the same ISC2 green the web theme uses, `#3f8e44`. Black text on it is
+5.16:1; white text on it is 4.07:1, which is large text only, and that is why
+`primary-foreground` is black. The chapter-site green `#006852` is recorded as the
+unresolved alternate and is not a mapped value.
+
+## How it relates to the web theme
+
+- One direction only: the subset names a web token as its source and copies the
+  literal. Nothing in `tokens/` reads the email subset, and no email file imports
+  the web stylesheet.
+- The subset is a map, not a second token tree. Adding a value means adding it to
+  `emails/subset.json` first, then to the web tokens if it does not exist there.
+- The web theme keeps what email drops: shadows, custom properties, `calc()`
+  steps, and Open Sans.
+
+## How it is enforced
+
+`pnpm email:check` validates every fixture in `emails/fixtures/` against the
+subset: it looks for a presentation table, rejects a script, a form, or an SMTP
+URL, and fails on any color or font outside the map.
+
+```bash
+pnpm email:check
+```
+
+## Where to see it
+
+The components that build these fixtures have stories, so a reviewer can compare a
+rendered block with the literal it ships:
+
+- `atoms/EmailButton` — the table-safe call to action.
+- `molecules/EmailNewsList`, `molecules/EmailPostCard`, `molecules/EmailShareRow` —
+  the newsletter list, story card, and share row.
+- `organisms/EmailBrandedHeader`, `organisms/EmailBrandedFooter` — the masthead and
+  the closing block.
+
+The static demos are `emails/fixtures/valid-email-button.html`,
+`valid-email-branded-header.html`, `valid-email-branded-footer.html`,
+`valid-email-post-card.html`, `valid-email-news-list.html`, and
+`valid-email-share-row.html`.
+
+## Where to go next
+
+- `README.md`, section Email tokens, is the canonical table and the rationale.
+- `documentation-tokens--docs` explains the web theme the subset mirrors.
+- `documentation-brand-audit--docs` covers where `#3f8e44` came from.
+
+## About this page
+
+This page is derived from `README.md` and `emails/subset.json`; it is not a second
+source of truth. `tests/storybook-email-tokens-page.test.ts` fails when a hex, a
+spacing step, a source token, an unsupported construct, or a validator message
+here stops matching the subset and the validator.
