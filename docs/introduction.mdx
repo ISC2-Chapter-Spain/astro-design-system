@@ -1,0 +1,80 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documentation/Introduction" />
+
+# Getting started
+
+`@isc2-chapter-spain/ui` is the private design system for
+[ISC2 Chapter Spain](https://www.isc2chapter-spain.com). It ships the tokens,
+components, templates, and page demos the chapter site is built from, at SemVer
+`0.1.0` with `release_maturity: preprod`. Brand sign-off is still open, so the
+primary green is provisional.
+
+This catalog is the workshop where those pieces are reviewed one at a time. It is
+not the chapter site, and nothing here is published to public npm.
+
+## Two places to look at the same design system
+
+| Surface | What it is for | Runs at |
+| --- | --- | --- |
+| Storybook | One component or one page in isolation, with Controls and the axe-core panel | `http://localhost:6006` |
+| `/ds` demos | The pages composed the way they will ship, in Spanish by default and mirrored under `/en` | `http://localhost:4321/ds` |
+
+Start in Storybook when the question is "does this component behave", and in
+`/ds` when the question is "does this page hold together".
+
+## Open the catalog
+
+```bash
+pnpm install
+pnpm storybook
+```
+
+Storybook runs at `http://localhost:6006` and loads stories from
+`packages/ui/src`. The toolbar carries a Theme switch: `light` and `dark`, where
+dark only adds the `.dark` class today because the dark aliases are still a stub
+in [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95).
+The Accessibility panel shows axe-core violations, passes, and incomplete results
+while you browse; the CI `a11y` job stays the merge gate.
+
+## Open the demos
+
+```bash
+pnpm develop
+```
+
+The Astro app runs at `http://localhost:4321/ds`, with `base` set to `/ds` so the
+same build can be hosted on the chapter site later. A few routes to orient
+yourself:
+
+| Demo | Route |
+| --- | --- |
+| Docs catalog index | [`/ds`](http://localhost:4321/ds) |
+| Home demo | [`/ds/home`](http://localhost:4321/ds/home) |
+| Newsletter web preview | [`/ds/newsletter`](http://localhost:4321/ds/newsletter) |
+| LinkedIn post gallery | [`/ds/linkedin`](http://localhost:4321/ds/linkedin) |
+| PDF sample document | [`/ds/pdf`](http://localhost:4321/ds/pdf) |
+
+Every route above also exists under `/en`. The demo fixtures and the stories are
+the same components; `/ds` shows pages, stories show the parts.
+
+## Where to go next
+
+- [Consumer guide](/?path=/docs/documentation-consumer-guide--docs) — installing
+  `@isc2-chapter-spain/ui` outside this monorepo, private registry auth without
+  embedding tokens, the two CSS entrypoints, a `SiteHeader` example, and who owns
+  the es/en copy.
+- [Brand audit](/?path=/docs/documentation-brand-audit--docs) — the palette taken
+  from the PDF, the conflicts between sources, the type stack, and the WCAG check.
+- [Storybook pages](/?path=/docs/documentation-storybook-pages--docs) — how these
+  documentation pages are wired, if you want to add one.
+- Component stories live under `particles/`, `atoms/`, `molecules/`, `organisms/`,
+  `templates/`, and `pages/` in the sidebar, with `Status/Seed` and
+  `Tokens/Extension` for the seed check and the token utilities.
+
+## About this page
+
+Derived from `README.md` sections Install, Develop, Demos, and Storybook.
+`README.md` is canonical for every command and route: this page mirrors them
+rather than owning a third copy, and `tests/storybook-introduction-page.test.ts`
+fails when a command or route quoted here no longer exists there.
