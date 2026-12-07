@@ -44,8 +44,26 @@ describe("brand audit docs page", () => {
     expect(page).toMatch(/not signed off/i);
   });
 
+  it("keeps the sourced links the audit cites", () => {
+    expect(page).toContain(
+      "https://www.isc2.org/-/media/Project/ISC2/Main/Media/policies/ISC2-Brand-Guidelines_v7_82023.pdf",
+    );
+    expect(page).toContain("https://www.isc2.org/");
+    expect(page).toContain("https://www.isc2chapter-spain.com");
+    expect(page).toContain("/newsletter/2024/numero-4");
+  });
+
   it("compiles docs MDX with GFM so the audit tables render", () => {
     expect(mainSource).toContain('from "remark-gfm"');
     expect(mainSource).toContain("remarkPlugins: [remarkGfm]");
+  });
+
+  it("keeps remark-gfm a root dev dependency of a private package", () => {
+    const root = JSON.parse(readFileSync("package.json", "utf8"));
+    expect(root.devDependencies?.["remark-gfm"]).toBeDefined();
+    expect(root.dependencies?.["remark-gfm"]).toBeUndefined();
+    expect(root.private).toBe(true);
+    const ui = readFileSync("packages/ui/package.json", "utf8");
+    expect(ui).not.toContain("remark-gfm");
   });
 });
