@@ -8,7 +8,17 @@ What exists today is a workspace seed plus the Stack, Spacer, VisuallyHidden, an
 
 ## Install
 
-Requires Node.js `>=22.23.4` (see `.nvmrc`) and pnpm `11.18.0`.
+Node has two separate claims here, and they are not the same number. The floor is `>=22.23.4`: `engines.node` in `package.json` records it because Astro 7 and its integrations declare that minimum. The pin is `24`: `.nvmrc` holds it, and it is the toolchain dev and CI run. `.nvmrc` does not set the floor.
+
+When the running Node is below the floor or is not the pin, switch to the pin:
+
+```bash
+nvm install && nvm use
+```
+
+`pnpm develop`, `pnpm storybook`, `pnpm storybook:build`, `pnpm test`, and `pnpm build` run `node scripts/node-version.mjs` first. It exits 1 and names the floor, the pin, and that remedy when the running Node is below the floor or is not the pin, and prints nothing on Node `24`.
+
+pnpm `11.18.0` is the package manager.
 
 ```bash
 pnpm install

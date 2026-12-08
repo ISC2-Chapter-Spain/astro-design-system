@@ -12,7 +12,7 @@ This guide is for engineers on [isc2chapter-spain.com](https://www.isc2chapter-s
 
 ## Install
 
-The package is **org-private** on **GitHub Packages** (npm-compatible). It is not published to the public npmjs.org registry. Merges to `main` that introduce a new `packages/ui` SemVer publish that version when the matching `CHANGELOG.md` section is present (see [README Versioning](../README.md#versioning) and [ADR 0001](adr/0001-release-publish-on-main.md)). Requires Node.js `>=22.23.4`.
+The package is **org-private** on **GitHub Packages** (npm-compatible). It is not published to the public npmjs.org registry. Merges to `main` that introduce a new `packages/ui` SemVer publish that version when the matching `CHANGELOG.md` section is present (see [README Versioning](../README.md#versioning) and [ADR 0001](adr/0001-release-publish-on-main.md)). Requires Node.js `>=22.23.4`, the floor this package and Astro 7 declare. The `.nvmrc` pin `24` in the design-system repository is a different thing: it is the toolchain dev and CI run there, not the floor. If your Node is below the floor, or does not match your own pin, run `nvm install && nvm use`.
 
 ### GitHub Packages (supported install)
 
