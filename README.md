@@ -970,13 +970,17 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-- `SiteFooter` in `packages/ui/src/components/organisms/site-footer`. It is the chapter footer. The element is a contentinfo landmark. It composes `Link` and `Separator`. The footer name, each group name, each destination, and the legal line come from the caller, so the same footer can show Spanish or English. Each group is its own navigation landmark. The links keep their underline and focus ring. The groups wrap onto another line when the row runs out of room. A separator in the border token sits between the groups and the legal line. The legal line uses the muted text color. The component does not accept `style`. It does not ship a cookie banner or a newsletter form.
+- `SiteFooter` in `packages/ui/src/components/organisms/site-footer`. It is the chapter footer, laid out like the official ISC2 footer. The element is a contentinfo landmark. The band is dark because it swaps the foreground and background tokens, so no dark alias is involved and `.dark` stays a stub. Three bands stack: the brand lockup, then the tagline beside the accordion groups, then the legal line with an optional sitemap and the social icon links. The footer name, each group name, each destination, each tagline, the legal line, and every asset URL come from the caller, so the same footer can show Spanish or English and ship no corporate link or Sitecore CDN asset of its own. Every slot except `label`, `groups`, and `legal` is optional, so a caller that passes only those three gets the groups and the legal line. Each group is its own navigation landmark and discloses with a native `details`, open by default, so the footer never hides its own navigation from a first paint or a crawler; the summary keeps a focus ring in the background token. The links are plain anchors with the underline and focus ring in the background token, because `Link` colors every variant for a light surface. A brand lockup renders only when `logoSrc` is set; `logoHref` wraps it in a link, and a missing `logoAlt` makes it decorative instead of unnamed. A social link is named by `label` and its art is decorative. The rules between bands use the background token at reduced opacity. The bands stack and the groups fold into a single column below the medium breakpoint. The component does not accept `style`. It does not ship a cookie banner, a newsletter form, or a language switcher.
 
 ```tsx
 import { SiteFooter } from "@isc2-chapter-spain/ui";
 
 <SiteFooter
   label="Footer"
+  logoSrc="/brand/lockup-on-dark.svg"
+  logoAlt="ISC2 Chapter Spain"
+  logoHref="/"
+  tagline="A safe and secure cyber world"
   groups={[
     {
       label: "Chapter",
@@ -991,6 +995,14 @@ import { SiteFooter } from "@isc2-chapter-spain/ui";
     },
   ]}
   legal="ISC2 Chapter Spain"
+  sitemap={{ label: "Sitemap", href: "/sitemap" }}
+  socialLinks={[
+    {
+      label: "LinkedIn",
+      href: "/social/linkedin",
+      iconSrc: "/brand/linkedin.svg",
+    },
+  ]}
 />;
 ```
 

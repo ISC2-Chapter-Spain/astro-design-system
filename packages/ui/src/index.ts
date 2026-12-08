@@ -354,6 +354,7 @@ export type {
   SiteFooterGroup,
   SiteFooterLink,
   SiteFooterProps,
+  SiteFooterSocialLink,
 } from "./components/organisms/site-footer";
 export {
   SiteFooter,

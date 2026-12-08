@@ -15,6 +15,9 @@ function mount(node: React.ReactNode): HTMLElement {
   return element as HTMLElement;
 }
 
+const icon =
+  "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+
 const chapter = {
   label: "Pie",
   groups: [
@@ -34,6 +37,12 @@ const chapter = {
     },
   ],
   legal: "Capítulo de España",
+  tagline: "Un mundo ciberseguro",
+  logoSrc: icon,
+  logoAlt: "ISC2 Capítulo de España",
+  logoHref: "/",
+  sitemap: { label: "Mapa del sitio", href: "/mapa" },
+  socialLinks: [{ label: "LinkedIn", href: "/social/linkedin", iconSrc: icon }],
 };
 
 test("a named footer can receive focus and has no axe violations", async () => {
@@ -46,11 +55,36 @@ test("a named footer can receive focus and has no axe violations", async () => {
     "Capítulo",
     "Legal",
   ]);
+  const disclosures = [...footer.querySelectorAll("details")];
+  expect(disclosures.map((detail) => detail.hasAttribute("open"))).toEqual([
+    true,
+    true,
+  ]);
+  expect(
+    [...footer.querySelectorAll("summary")].map(
+      (summary) => summary.textContent,
+    ),
+  ).toEqual(["Capítulo", "Legal"]);
   const contact = footer.querySelector('a[href="/contacto"]');
   expect(contact?.textContent).toBe("Contacto");
   (contact as HTMLElement | null)?.focus();
   expect(document.activeElement).toBe(contact);
+  const logo = footer.querySelector('img[data-slot="site-footer-logo"]');
+  expect(logo?.getAttribute("alt")).toBe("ISC2 Capítulo de España");
+  const social = footer.querySelector('a[href="/social/linkedin"]');
+  expect(social?.getAttribute("aria-label")).toBe("LinkedIn");
   await expectNoA11yViolations(footer.outerHTML);
+});
+
+test("a footer without the optional slots has no axe violations", async () => {
+  mount(
+    <SiteFooter
+      label="Pie"
+      groups={chapter.groups}
+      legal="Capítulo de España"
+    />,
+  );
+  await expectNoA11yViolations(document.body.innerHTML);
 });
 
 test("a link with no accessible name is reported", async () => {
