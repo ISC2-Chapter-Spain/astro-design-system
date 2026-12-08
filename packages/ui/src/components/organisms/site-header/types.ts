@@ -23,10 +23,20 @@ export type SiteHeaderMenu = {
 export type SiteHeaderItem = SiteHeaderLink | SiteHeaderMenu;
 
 export type SiteHeaderProps = {
-  /** Home destination for the wordmark. */
+  /** Home destination for the brand lockup. */
   homeHref: string;
-  /** Chapter name shown as the wordmark. The caller supplies the language. */
-  wordmark: string;
+  /**
+   * Chapter name shown as the wordmark when no logo source is set. It also
+   * names the home link of a logo that carries no alt text.
+   */
+  wordmark?: string;
+  /** Image source of the chapter logo, supplied by the caller. */
+  logoSrc?: string;
+  /**
+   * Alt text of the logo. Omit it for a decorative logo; the home link then
+   * takes the wordmark as its name.
+   */
+  logoAlt?: string;
   /** Skip link text. The caller supplies the language. */
   skipLabel: string;
   /** Target of the skip link, including the hash. */
@@ -41,9 +51,14 @@ export type SiteHeaderProps = {
   searchPlaceholder?: string;
   /** Called with the current query when search is submitted. */
   onSearch?: (query: string) => void;
-  /** Mobile menu button text. The caller supplies the language. */
+  /**
+   * Accessible name of the search icon that opens the search panel on narrow
+   * viewports. Falls back to the search label.
+   */
+  searchTriggerLabel?: string;
+  /** Accessible name of the navigation toggle. The caller supplies the language. */
   menuLabel: string;
-  /** Title of the mobile panel. The caller supplies the language. */
+  /** Title of the mobile menu panel. The caller supplies the language. */
   menuTitle: string;
   className?: string;
 };
@@ -56,3 +71,46 @@ export function siteHeaderVariants({
     .filter((entry): entry is string => Boolean(entry))
     .join(" ");
 }
+
+const brandLinkClass = [
+  "inline-flex",
+  "shrink-0",
+  "items-center",
+  "rounded-sm",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+] as const;
+
+const logoClass = ["h-7", "w-auto"] as const;
+
+const iconClass = ["size-5"] as const;
+
+const mobileControlsClass = [
+  "ml-auto",
+  "flex",
+  "items-center",
+  "gap-1",
+  "md:hidden",
+] as const;
+
+/** Class string for the home link around the logo. */
+export function siteHeaderBrandVariants({
+  className,
+}: {
+  className?: string;
+} = {}): string {
+  return [...brandLinkClass, className]
+    .filter((entry): entry is string => Boolean(entry))
+    .join(" ");
+}
+
+/** Class string for the logo image. */
+export const siteHeaderLogoClass: string = logoClass.join(" ");
+
+/** Class string for the mobile icon glyphs. */
+export const siteHeaderIconClass: string = iconClass.join(" ");
+
+/** Class string for the row of mobile icon controls. */
+export const siteHeaderMobileControlsClass: string =
+  mobileControlsClass.join(" ");

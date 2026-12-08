@@ -10,7 +10,10 @@ import { SiteHeader } from "./SiteHeader";
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
-  const element = document.body.firstElementChild;
+  // The server renderer hoists an image preload ahead of the header.
+  const element = document.body.querySelector(
+    'header[data-slot="site-header"]',
+  );
   if (!element) {
     throw new Error("Site header did not render.");
   }
@@ -19,7 +22,8 @@ function mount(node: React.ReactNode): HTMLElement {
 
 const chapter = {
   homeHref: "/",
-  wordmark: "ISC2 Chapter Spain",
+  logoSrc: "/brand/chapter-lockup.svg",
+  logoAlt: "ISC2 Chapter Spain",
   skipLabel: "Saltar al contenido",
   skipHref: "#contenido",
   navLabel: "Principal",
@@ -40,6 +44,40 @@ const chapter = {
   menuTitle: "Capítulo",
 };
 
+function mountInteractive(node: React.ReactNode) {
+  const removeChild = Node.prototype.removeChild;
+  Node.prototype.removeChild = function <T extends Node>(this: Node, child: T) {
+    if (child.parentNode !== this) {
+      return child;
+    }
+    return removeChild.call(this, child) as T;
+  };
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(node);
+  });
+  return {
+    host,
+    root,
+    restore: () => {
+      Node.prototype.removeChild = removeChild;
+      root.unmount();
+    },
+  };
+}
+
+function triggerByName(host: HTMLElement, name: string): HTMLButtonElement {
+  const trigger = [...host.querySelectorAll("button")].find(
+    (button) => button.getAttribute("aria-label") === name,
+  );
+  if (!trigger) {
+    throw new Error(`Site header did not render the ${name} trigger.`);
+  }
+  return trigger;
+}
+
 test("a named header can receive focus and has no axe violations", async () => {
   const header = mount(<SiteHeader {...chapter} />);
   expect(header.tagName).toBe("HEADER");
@@ -56,32 +94,21 @@ test("a named header can receive focus and has no axe violations", async () => {
   await expectNoA11yViolations(header.outerHTML);
 });
 
-test("a menu button with no accessible name is reported", async () => {
+test("a logo link without a name is reported", async () => {
+  mount(<SiteHeader {...chapter} logoAlt={undefined} wordmark={undefined} />);
+  const violations = await axeViolations(document.body.innerHTML);
+  expect(violations.map((violation) => violation.id)).toContain("link-name");
+});
+
+test("an icon control with no accessible name is reported", async () => {
   mount(<SiteHeader {...chapter} menuLabel="" />);
   const violations = await axeViolations(document.body.innerHTML);
   expect(violations.map((violation) => violation.id)).toContain("button-name");
 });
 
 test("opening the menu moves focus into a named dialog and escape closes it", async () => {
-  const removeChild = Node.prototype.removeChild;
-  Node.prototype.removeChild = function <T extends Node>(this: Node, child: T) {
-    if (child.parentNode !== this) {
-      return child;
-    }
-    return removeChild.call(this, child) as T;
-  };
-  const host = document.createElement("div");
-  document.body.append(host);
-  const root = createRoot(host);
-  flushSync(() => {
-    root.render(<SiteHeader {...chapter} />);
-  });
-  const trigger = [...host.querySelectorAll("button")].find((button) =>
-    button.textContent?.includes("Menú"),
-  );
-  if (!trigger) {
-    throw new Error("Site header did not render a menu button.");
-  }
+  const { host, restore } = mountInteractive(<SiteHeader {...chapter} />);
+  const trigger = triggerByName(host, "Menú");
   flushSync(() => {
     trigger.dispatchEvent(
       new MouseEvent("click", { bubbles: true, cancelable: true }),
@@ -92,9 +119,9 @@ test("opening the menu moves focus into a named dialog and escape closes it", as
   expect(dialog?.textContent).toContain("Inicio");
   expect(dialog?.textContent).toContain("Próximos");
   expect(dialog?.textContent).toContain("Archivo");
-  expect(dialog?.textContent).toContain("Buscar");
   expect(dialog?.className).toContain("left-0");
   expect(dialog?.contains(document.activeElement)).toBe(true);
+  expect(dialog?.querySelector("[data-slot='search-field']")).toBeNull();
   flushSync(() => {
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
@@ -119,6 +146,30 @@ test("opening the menu moves focus into a named dialog and escape closes it", as
     );
   });
   expect(document.querySelector("[role='dialog']")).toBeNull();
-  Node.prototype.removeChild = removeChild;
-  root.unmount();
+  restore();
+});
+
+test("the search icon opens a named panel holding the search field", async () => {
+  const { host, restore } = mountInteractive(<SiteHeader {...chapter} />);
+  const trigger = triggerByName(host, "Buscar");
+  flushSync(() => {
+    trigger.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+  });
+  const dialog = document.querySelector("[role='dialog']");
+  expect(dialog?.textContent).toContain("Buscar");
+  const field = dialog?.querySelector("[data-slot='search-field']");
+  expect(field).not.toBeNull();
+  expect(field?.querySelector('input[type="search"]')).not.toBeNull();
+  expect(field?.querySelector("label")?.textContent).toBe("Buscar");
+  expect(dialog?.contains(document.activeElement)).toBe(true);
+  await expectNoA11yViolations(dialog?.outerHTML ?? "");
+  flushSync(() => {
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+  });
+  expect(document.querySelector("[role='dialog']")).toBeNull();
+  restore();
 });
