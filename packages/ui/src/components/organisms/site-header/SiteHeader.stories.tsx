@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { SiteHeader, type SiteHeaderProps } from "./SiteHeader";
 import type { SiteHeaderItem } from "./types";
 
@@ -12,6 +16,7 @@ const spanishItems: readonly SiteHeaderItem[] = [
       { label: "Archivo", href: "#archivo" },
     ],
   },
+  { label: "Contacto", href: "#contacto" },
 ];
 
 const englishItems: readonly SiteHeaderItem[] = [
@@ -23,25 +28,32 @@ const englishItems: readonly SiteHeaderItem[] = [
       { label: "Archive", href: "#archive" },
     ],
   },
+  { label: "Contact", href: "#contact" },
 ];
 
 /** Playground knobs; navigation items stay a fixed fixture. */
 type SiteHeaderPlaygroundArgs = {
   homeHref: string;
   skipHref: string;
+  logoSrc: string;
+  logoAlt: string;
   wordmark: string;
   skipLabel: string;
   navLabel: string;
   searchLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
+  searchTriggerLabel: string;
   menuLabel: string;
   menuTitle: string;
 };
 
 /**
- * SiteHeader is the chapter header: wordmark, navigation, search, and a mobile menu.
- * Every label comes from the caller.
+ * SiteHeader is the chapter header: the brand lockup, the navigation row, and the
+ * search. On narrow viewports the search field and the navigation row give way to
+ * an icon search control and an icon menu toggle; use the Storybook viewport
+ * toolbar to see them.
+ * The logo source, every label, and every destination come from the caller.
  */
 const meta = {
   title: "organisms/SiteHeader",
@@ -49,28 +61,39 @@ const meta = {
   tags: ["autodocs"],
   args: {
     homeHref: "#inicio",
-    wordmark: "ISC2 Chapter Spain",
+    logoSrc: chapterSpainLockupLogoSrc,
+    logoAlt: chapterSpainLogoAlt,
+    wordmark: chapterSpainLogoAlt,
     skipLabel: "Saltar al contenido",
     skipHref: "#contenido",
     navLabel: "Principal",
     searchLabel: "Buscar",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Certificaciones",
-    menuLabel: "Menú",
+    searchTriggerLabel: "Abrir búsqueda",
+    menuLabel: "Abrir menú",
     menuTitle: "Capítulo",
   },
   argTypes: {
     homeHref: {
       control: "text",
-      description: "Home destination for the wordmark",
+      description: "Home destination for the brand lockup",
     },
     skipHref: {
       control: "text",
       description: "Target of the skip link, including the hash",
     },
+    logoSrc: {
+      control: "text",
+      description: "Logo image source (empty falls back to the wordmark)",
+    },
+    logoAlt: {
+      control: "text",
+      description: "Logo alt text (empty makes the logo decorative)",
+    },
     wordmark: {
       control: "text",
-      description: "Chapter name shown as the wordmark",
+      description: "Chapter name used when no logo source is set",
     },
     skipLabel: {
       control: "text",
@@ -92,13 +115,17 @@ const meta = {
       control: "text",
       description: "Search placeholder (empty hides it)",
     },
+    searchTriggerLabel: {
+      control: "text",
+      description: "Accessible name of the narrow-viewport search icon",
+    },
     menuLabel: {
       control: "text",
-      description: "Mobile menu button text",
+      description: "Accessible name of the narrow-viewport menu icon",
     },
     menuTitle: {
       control: "text",
-      description: "Title of the mobile panel",
+      description: "Title of the narrow-viewport menu panel",
     },
   },
   parameters: {
@@ -106,12 +133,15 @@ const meta = {
       include: [
         "homeHref",
         "skipHref",
+        "logoSrc",
+        "logoAlt",
         "wordmark",
         "skipLabel",
         "navLabel",
         "searchLabel",
         "searchSubmitLabel",
         "searchPlaceholder",
+        "searchTriggerLabel",
         "menuLabel",
         "menuTitle",
       ],
@@ -125,9 +155,11 @@ type Story = StoryObj<SiteHeaderPlaygroundArgs>;
 
 /** Args-driven playground for Controls. Galleries below keep their own fixtures. */
 export const Playground: Story = {
-  render: ({ searchPlaceholder, ...args }) => (
+  render: ({ searchPlaceholder, logoSrc, logoAlt, ...args }) => (
     <SiteHeader
       {...args}
+      logoSrc={logoSrc || undefined}
+      logoAlt={logoAlt || undefined}
       searchPlaceholder={searchPlaceholder || undefined}
       items={spanishItems}
     />
@@ -152,12 +184,13 @@ function HeaderDemo(props: SiteHeaderProps) {
   );
 }
 
-/** Spanish chapter header. Search prints the query under the header. */
+/** Spanish chapter header with the chapter lockup. Search prints the query. */
 export const Default: Story = {
   render: () => (
     <HeaderDemo
       homeHref="#inicio"
-      wordmark="ISC2 Chapter Spain"
+      logoSrc={chapterSpainLockupLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
       skipLabel="Saltar al contenido"
       skipHref="#contenido"
       navLabel="Principal"
@@ -165,7 +198,8 @@ export const Default: Story = {
       searchLabel="Buscar"
       searchSubmitLabel="Buscar"
       searchPlaceholder="Certificaciones"
-      menuLabel="Menú"
+      searchTriggerLabel="Abrir búsqueda"
+      menuLabel="Abrir menú"
       menuTitle="Capítulo"
     />
   ),
@@ -176,7 +210,8 @@ export const English: Story = {
   render: () => (
     <HeaderDemo
       homeHref="#home"
-      wordmark="ISC2 Chapter Spain"
+      logoSrc={chapterSpainLockupLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
       skipLabel="Skip to content"
       skipHref="#content"
       navLabel="Main"
@@ -184,8 +219,28 @@ export const English: Story = {
       searchLabel="Search"
       searchSubmitLabel="Search"
       searchPlaceholder="Certifications"
-      menuLabel="Menu"
+      searchTriggerLabel="Open search"
+      menuLabel="Open menu"
       menuTitle="Chapter"
+    />
+  ),
+};
+
+/** The wordmark fallback: the same header without a logo source. */
+export const WordmarkFallback: Story = {
+  render: () => (
+    <SiteHeader
+      homeHref="#inicio"
+      wordmark={chapterSpainLogoAlt}
+      skipLabel="Saltar al contenido"
+      skipHref="#contenido"
+      navLabel="Principal"
+      items={spanishItems}
+      searchLabel="Buscar"
+      searchSubmitLabel="Buscar"
+      searchTriggerLabel="Abrir búsqueda"
+      menuLabel="Abrir menú"
+      menuTitle="Capítulo"
     />
   ),
 };
