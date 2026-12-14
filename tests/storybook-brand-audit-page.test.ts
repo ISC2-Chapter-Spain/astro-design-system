@@ -13,6 +13,25 @@ function headings(source: string): string[] {
     .map((line) => line.replace(/^#+\s+/, "").trim());
 }
 
+function tableShapes(source: string): string[] {
+  const tables: string[][] = [];
+  let current: string[] | null = null;
+  for (const line of source.split("\n")) {
+    if (line.startsWith("|")) {
+      current ??= [];
+      current.push(line);
+    } else if (current) {
+      tables.push(current);
+      current = null;
+    }
+  }
+  if (current) tables.push(current);
+  return tables.map(
+    (table) =>
+      `${table[0].replace(/\s+/g, " ").trim()} :: ${table.length - 2} rows`,
+  );
+}
+
 function hexValues(source: string): string[] {
   const matches = source.match(/#[0-9a-fA-F]{6}\b/g) ?? [];
   return [...new Set(matches.map((hex) => hex.toLowerCase()))];
@@ -36,6 +55,20 @@ describe("brand audit docs page", () => {
     const pageHexes = new Set(hexValues(page));
     const missing = hexValues(canonical).filter((hex) => !pageHexes.has(hex));
     expect(missing).toEqual([]);
+  });
+
+  it("renders every hex literal through the Hex component", () => {
+    expect(page).toContain('import { Hex } from "./components/Hex"');
+    expect(page).not.toMatch(/`#[0-9a-fA-F]{6}`/);
+    const withoutComponent = page.replace(
+      /<Hex value="#[0-9a-fA-F]{6}" \/>/g,
+      "",
+    );
+    expect(withoutComponent.match(/#[0-9a-fA-F]{6}\b/g) ?? []).toEqual([]);
+  });
+
+  it("keeps every table row of the audit in order", () => {
+    expect(tableShapes(page)).toEqual(tableShapes(canonical));
   });
 
   it("names the canonical file and the sign-off status", () => {
