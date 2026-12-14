@@ -69,9 +69,11 @@ pnpm tokens:check
 | `extension.color.warning-foreground`   | `--extension-color-warning-foreground` | `text-warning-foreground` |
 | `extension.color.info`                 | `--extension-color-info`       | `bg-info`                  |
 | `extension.color.info-foreground`      | `--extension-color-info-foreground` | `text-info-foreground` |
+| `extension.color.brand-on-dark`        | `--extension-color-brand-on-dark` | `text-brand-on-dark`   |
 
-Focus styling uses `ring` only. The three `extension` fills are status messaging,
-not brand accents.
+Focus styling uses `ring` only. The three status fills are status messaging, not
+brand accents. `brand-on-dark` is a heading colour for dark surfaces: `#008c6e`,
+4.69:1 on `neutral.950`, and it is not overridden by `.dark` yet.
 
 Radius, spacing, and type work the same way. `primitive.radius.base` is `0.5rem`
 and reaches components as `--semantic-radius`, `--radius`, and `rounded-lg`.

@@ -115,6 +115,26 @@ test("extension pairs alias primitive green, amber, and blue", () => {
   }
 });
 
+const brandOnDark = {
+  primitive: "primitive.color.brand.550",
+  band: "primitive.color.neutral.950",
+  hex: "#008c6e",
+} as const;
+
+test("brand-on-dark aliases brand 550 and clears AA on the dark band", () => {
+  const tree = loadTree();
+  expect(at(tree, "extension.color.brand-on-dark").$value).toBe(
+    `{${brandOnDark.primitive}}`,
+  );
+  expect(hexOf(tree, brandOnDark.primitive)).toBe(brandOnDark.hex);
+  expect(
+    contrast(hexOf(tree, brandOnDark.primitive), hexOf(tree, brandOnDark.band)),
+  ).toBeGreaterThanOrEqual(4.5);
+  const description = at(tree, "extension.color").$description as string;
+  expect(description).toContain("#95");
+  expect(description).toContain("brand-on-dark");
+});
+
 test("theme build emits the three pairs and does not fill .dark", () => {
   execSync("node scripts/tokens.mjs build", { cwd: root, stdio: "pipe" });
   const css = readFileSync(
@@ -132,6 +152,8 @@ test("theme build emits the three pairs and does not fill .dark", () => {
       `--color-${name}-foreground: var(--${name}-foreground);`,
     );
   }
+  expect(declaration(css, "--brand-on-dark")).toBe(brandOnDark.hex);
+  expect(css).toContain("--color-brand-on-dark: var(--brand-on-dark);");
   const dark = css.match(/\.dark \{([\s\S]*?)\n\}/);
   expect(dark?.[1] ?? "").not.toMatch(/--[a-z0-9-]+\s*:/);
   const emitted = css.toLowerCase();

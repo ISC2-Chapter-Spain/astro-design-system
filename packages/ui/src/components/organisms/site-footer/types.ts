@@ -70,7 +70,7 @@ const siteFooterGroupLabelClass = [
   "justify-between",
   "gap-3",
   "text-lg",
-  "text-background",
+  "text-brand-on-dark",
   "focus-visible:outline-none",
   "focus-visible:ring-2",
   "focus-visible:ring-background",
