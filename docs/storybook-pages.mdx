@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { Hex } from "./components/Hex";
 
 <Meta title="Documentation/Storybook pages" />
 
@@ -17,3 +18,9 @@ Plain GitHub Markdown is not a docs page: Storybook only compiles `.mdx`, so a `
 ## What not to put in a page
 
 No tokens, credentials, or registry secrets. `docs/consumer.md` explains the private-registry setup without committing a password, and its Storybook view keeps that rule.
+
+## Shared MDX components
+
+`docs/components/` holds the components a page imports directly, with no extra Storybook addon:
+
+- `Hex` (`docs/components/Hex.ts`) renders a six-digit hex literal underlined in that literal colour, for example <Hex value="#9AC23C" />. The visible text stays the literal, so it selects, copies and searches as text. The painted text colour is the literal only while it clears WCAG AA 4.5:1 against the white docs canvas; below that the component darkens the text just enough to reach AA and leaves the underline in the untouched literal colour. The pair (literal, text colour, contrast ratio) comes from the pure `resolveHexColor` in `docs/components/hex-color.ts`, which rejects anything that is not a six-digit hex literal with a named `HexColorError`. A literal as close to the canvas as `#ffffff` also draws a 1px neutral rule under its underline, because its own underline would be invisible.
