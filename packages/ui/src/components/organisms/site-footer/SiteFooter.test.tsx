@@ -65,9 +65,18 @@ test("keeps every group a navigation landmark with an open disclosure", () => {
   expect(html.match(/<summary /g)?.length).toBe(2);
   expect(html).toMatch(/<summary[^>]*>.*?<span>Capítulo<\/span>/);
   expect(html).toMatch(
-    /<a(?=[^>]*href="\/contacto")(?=[^>]*text-background)(?=[^>]*underline)(?=[^>]*focus-visible:ring-background)[^>]*>Contacto<\/a>/,
+    /<a(?=[^>]*href="\/contacto")(?=[^>]*text-background)(?=[^>]*hover:text-background\/80)(?![^>]*underline)(?=[^>]*focus-visible:ring-background)[^>]*>Contacto<\/a>/,
   );
   expect(html).toMatch(/<a(?=[^>]*href="\/aviso")[^>]*>Aviso legal<\/a>/);
+});
+
+test("leaves every footer link without an underline", () => {
+  const html = renderToStaticMarkup(<SiteFooter {...full} />);
+  const anchors = [...html.matchAll(/<a [^>]*>/g)].map((match) => match[0]);
+  expect(anchors.length).toBe(8);
+  for (const anchor of anchors) {
+    expect(anchor).not.toContain("underline");
+  }
 });
 
 test("separates the groups band from the legal band and closes with social links", () => {
