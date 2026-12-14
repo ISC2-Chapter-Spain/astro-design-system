@@ -16,6 +16,7 @@ export function SearchField({
   id,
   name = "q",
   label,
+  regionLabel,
   submitLabel,
   placeholder,
   defaultValue,
@@ -36,6 +37,7 @@ export function SearchField({
 
   return (
     <search
+      aria-label={regionLabel}
       data-slot="search-field"
       className={searchFieldVariants({ className })}
     >
