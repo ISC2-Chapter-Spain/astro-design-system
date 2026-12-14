@@ -100,8 +100,6 @@ const siteFooterGroupLinksClass = [
 const siteFooterLinkClass = [
   "inline",
   "rounded-sm",
-  "underline",
-  "underline-offset-4",
   "transition-colors",
   "text-background",
   "hover:text-background/80",
