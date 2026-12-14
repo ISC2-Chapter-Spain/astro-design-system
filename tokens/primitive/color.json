@@ -61,6 +61,14 @@
             "hex": "#3f8e44"
           }
         },
+        "550": {
+          "$description": "Tint of brand 500 kept at the chapter hue 167 degrees for dark surfaces: 4.69:1 on neutral 950 #0a0a0a, so 18px text clears AA. It is not PDF ISC2 Green #3f8e44, which issue #94 still decides, and not the chapter theme #006852, which reaches only 2.92:1 there.",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.0, 0.54902, 0.431373],
+            "hex": "#008c6e"
+          }
+        },
         "600": {
           "$value": {
             "colorSpace": "srgb",
@@ -96,7 +104,7 @@
             "hex": "#011d03"
           }
         },
-        "$description": "Step 500 is PDF ISC2 Green #3f8e44, provisional while issue #94 is open. It is not chapter theme #006852, chapter text #274e13, or isc2.org card colors #468145 and #14652B. Other steps keep the OKLCH hue and chroma of #3f8e44, with chroma reduced to stay in sRGB, at lightness 0.97, 0.93, 0.86, 0.76, 0.66, 0.50, 0.42, 0.34, 0.27, and 0.20. Those steps are derived, not sourced swatches. White on #3f8e44 is 4.07:1 (large text only). Black on #3f8e44 is 5.16:1. Semantic pairs are not in this tree.",
+        "$description": "Step 500 is PDF ISC2 Green #3f8e44, provisional while issue #94 is open. It is not chapter theme #006852, chapter text #274e13, or isc2.org card colors #468145 and #14652B. Step 550 is the exception: a tint of step 500 kept at the chapter hue for dark surfaces. Every other step keeps the OKLCH hue and chroma of #3f8e44, with chroma reduced to stay in sRGB, at lightness 0.97, 0.93, 0.86, 0.76, 0.66, 0.50, 0.42, 0.34, 0.27, and 0.20. Those steps are derived, not sourced swatches. White on #3f8e44 is 4.07:1 (large text only). Black on #3f8e44 is 5.16:1. Semantic pairs are not in this tree.",
         "$extensions": {
           "com.isc2.chapter.spain": {
             "review": 94,

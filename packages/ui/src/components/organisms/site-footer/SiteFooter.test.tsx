@@ -133,6 +133,18 @@ test("renders the same footer in English", () => {
   expect(html).not.toContain("Aviso");
 });
 
+test("group headings wear the brand-on-dark token, not the background token", () => {
+  const html = renderToStaticMarkup(<SiteFooter {...chapter} />);
+  const headings = [...html.matchAll(/<summary[^>]*class="([^"]*)"/g)].map(
+    (match) => match[1].split(/\s+/),
+  );
+  expect(headings.length).toBe(chapter.groups.length);
+  for (const names of headings) {
+    expect(names).toContain("text-brand-on-dark");
+    expect(names).not.toContain("text-background");
+  }
+});
+
 test("site footer source does not ship product copy or a raw color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of ["types.ts", "SiteFooter.tsx"]) {
