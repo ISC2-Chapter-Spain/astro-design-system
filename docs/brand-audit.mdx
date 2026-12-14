@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { Hex } from "./components/Hex";
 
 <Meta title="Documentation/Brand audit" />
 
@@ -57,17 +58,17 @@ The PDF names ISC2 Green, ISC2 Gray, and ISC2 Rich Black as the primary brand co
 
 | Name | Hex | RGB in the PDF | Other print values in the PDF |
 | --- | --- | --- | --- |
-| ISC2 Green | `#3f8e44` | 63, 142, 68 | CMYK 78, 22, 99, 7. Pantone 2426 C / 2426 U |
-| ISC2 Gray | `#EBEBEB` | 235, 235, 235 | CMYK 0, 0, 0, 8. Described as 8% Rich Black |
-| ISC2 Rich Black | `#000000` | 0, 0, 0 | CMYK 76, 65, 66, 90. Pantone 419 C / Black 6 U |
+| ISC2 Green | <Hex value="#3f8e44" /> | 63, 142, 68 | CMYK 78, 22, 99, 7. Pantone 2426 C / 2426 U |
+| ISC2 Gray | <Hex value="#EBEBEB" /> | 235, 235, 235 | CMYK 0, 0, 0, 8. Described as 8% Rich Black |
+| ISC2 Rich Black | <Hex value="#000000" /> | 0, 0, 0 | CMYK 76, 65, 66, 90. Pantone 419 C / Black 6 U |
 
 Related dark colors on the same PDF pages, not labeled as the three primaries:
 
 | Name | Hex | RGB in the PDF |
 | --- | --- | --- |
-| Dark Green | `#242e21` | 36, 46, 33 |
-| Dark Blue | `#152932` | 21, 41, 50 |
-| Dark Gray | `#33333a` | 51, 51, 58 |
+| Dark Green | <Hex value="#242e21" /> | 36, 46, 33 |
+| Dark Blue | <Hex value="#152932" /> | 21, 41, 50 |
+| Dark Gray | <Hex value="#33333a" /> | 51, 51, 58 |
 
 ### PDF secondary accents
 
@@ -75,10 +76,10 @@ The PDF says Lime, Cornflower, and Marigold are accents, not replacements for th
 
 | Name | Hex | RGB in the PDF |
 | --- | --- | --- |
-| Lime | `#9AC23C` | 154, 194, 60 |
-| Cornflower | `#5466AE` | 84, 102, 174 |
-| Marigold | `#ECC623` | 236, 198, 35 |
-| Steel | `#88C0C1` | 136, 192, 193 |
+| Lime | <Hex value="#9AC23C" /> | 154, 194, 60 |
+| Cornflower | <Hex value="#5466AE" /> | 84, 102, 174 |
+| Marigold | <Hex value="#ECC623" /> | 236, 198, 35 |
+| Steel | <Hex value="#88C0C1" /> | 136, 192, 193 |
 
 Steel is named in the PDF accessibility diagram and in the certification pages. It is not listed in the sentence that defines the three secondary accents.
 
@@ -88,32 +89,32 @@ Each color is assigned to one certification and “should only be used in market
 
 | Certification | Name in the PDF | Hex |
 | --- | --- | --- |
-| CISSP | ISC2 Green | `#3f8e44` |
-| CC | Lime | `#9AC23C` |
-| SSCP | Tangerine | `#F07133` |
-| CSSLP | Marigold | `#ECC623` |
-| CCSP | Cobalt | `#0099d7` |
-| CGRC | Cornflower | `#5466AE` |
-| HCISSP | Azalea | `#C64588` |
+| CISSP | ISC2 Green | <Hex value="#3f8e44" /> |
+| CC | Lime | <Hex value="#9AC23C" /> |
+| SSCP | Tangerine | <Hex value="#F07133" /> |
+| CSSLP | Marigold | <Hex value="#ECC623" /> |
+| CCSP | Cobalt | <Hex value="#0099d7" /> |
+| CGRC | Cornflower | <Hex value="#5466AE" /> |
+| HCISSP | Azalea | <Hex value="#C64588" /> |
 
-The PDF also shows five colors “for future certification branding only” that “should never be used for anything else within the brand”: `#66205A`, `#C52A33`, `#C7A9D0`, `#279595`, `#F7A685`. They are not assigned to a current certification in the extract.
+The PDF also shows five colors “for future certification branding only” that “should never be used for anything else within the brand”: <Hex value="#66205A" />, <Hex value="#C52A33" />, <Hex value="#C7A9D0" />, <Hex value="#279595" />, <Hex value="#F7A685" />. They are not assigned to a current certification in the extract.
 
 ### Chapter site and newsletter pages
 
-Observed CSS on the chapter homepage. `rgba(0, 104, 82, 1)` is the same 8-bit color as `#006852`. The hex is that conversion, not a second published swatch.
+Observed CSS on the chapter homepage. `rgba(0, 104, 82, 1)` is the same 8-bit color as <Hex value="#006852" />. The hex is that conversion, not a second published swatch.
 
 | Observed use | Value |
 | --- | --- |
-| Region background and several theme fills | `rgba(0, 104, 82, 1)` / `#006852` |
-| Visited link | `rgba(0, 83, 66, 1)` / `#005342` |
-| One bold line (“¡Juntos, podemos marcar la…”) | `#274e13`, Lato 700 |
-| Some body text, including the objectives list | `#212529`, Roboto |
-| Other body text | `rgba(33, 33, 33, 1)` / `#212121` |
+| Region background and several theme fills | `rgba(0, 104, 82, 1)` / <Hex value="#006852" /> |
+| Visited link | `rgba(0, 83, 66, 1)` / <Hex value="#005342" /> |
+| One bold line (“¡Juntos, podemos marcar la…”) | <Hex value="#274e13" />, Lato 700 |
+| Some body text, including the objectives list | <Hex value="#212529" />, Roboto |
+| Other body text | `rgba(33, 33, 33, 1)` / <Hex value="#212121" /> |
 | Text on the green regions | `rgba(255, 255, 255, 1)` |
 
-The newsletter page uses the same site theme fill, `rgba(0, 104, 82, 1)`. `#3f8e44` does not appear in the fetched homepage or newsletter HTML.
+The newsletter page uses the same site theme fill, `rgba(0, 104, 82, 1)`. <Hex value="#3f8e44" /> does not appear in the fetched homepage or newsletter HTML.
 
-`#2867b2` appears only on the Google Sites LinkedIn social-link icon. It is not recorded as a chapter brand color.
+<Hex value="#2867b2" /> appears only on the Google Sites LinkedIn social-link icon. It is not recorded as a chapter brand color.
 
 ### isc2.org homepage cards
 
@@ -121,17 +122,17 @@ These are background colors in the live homepage JSON, with the heading stored n
 
 | Heading | Background | Foreground in the JSON |
 | --- | --- | --- |
-| Start your career with Certified in Cybersecurity | `#9AC23C` | `#000` |
-| Cybersecurity Leadership | `#468145` | `#FFF` |
-| Security Operations | `#EF6B2A` | `#FFF` |
-| Cloud Security | `#007FAD` | `#FFF` |
-| Governance, Risk and Compliance | `#5466AE` | `#FFF` |
-| Software Security | `#EEBE36` | `#FFF` |
-| Security Architecture | `#02987A` | `#FFF` |
-| Security Engineering | `#98A726` | `#FFF` |
-| Security Management | `#14652B` | `#FFF` |
+| Start your career with Certified in Cybersecurity | <Hex value="#9AC23C" /> | `#000` |
+| Cybersecurity Leadership | <Hex value="#468145" /> | `#FFF` |
+| Security Operations | <Hex value="#EF6B2A" /> | `#FFF` |
+| Cloud Security | <Hex value="#007FAD" /> | `#FFF` |
+| Governance, Risk and Compliance | <Hex value="#5466AE" /> | `#FFF` |
+| Software Security | <Hex value="#EEBE36" /> | `#FFF` |
+| Security Architecture | <Hex value="#02987A" /> | `#FFF` |
+| Security Engineering | <Hex value="#98A726" /> | `#FFF` |
+| Security Management | <Hex value="#14652B" /> | `#FFF` |
 
-`#9AC23C` and `#5466AE` match the PDF. The other seven do not match a PDF hex recorded above. `#468145` is not `#3f8e44`. `#EEBE36` is not `#ECC623`. `#EF6B2A` is not `#F07133`. `#007FAD` is not `#0099d7`.
+<Hex value="#9AC23C" /> and <Hex value="#5466AE" /> match the PDF. The other seven do not match a PDF hex recorded above. <Hex value="#468145" /> is not <Hex value="#3f8e44" />. <Hex value="#EEBE36" /> is not <Hex value="#ECC623" />. <Hex value="#EF6B2A" /> is not <Hex value="#F07133" />. <Hex value="#007FAD" /> is not <Hex value="#0099d7" />.
 
 ## Conflicts
 
@@ -139,7 +140,7 @@ These are not resolved here.
 
 | Topic | Values in the sources | Review |
 | --- | --- | --- |
-| Primary green | PDF `#3f8e44`. Chapter theme `#006852`. Chapter text `#274e13`. Live site cards `#468145` and `#14652B`. | [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) |
+| Primary green | PDF <Hex value="#3f8e44" />. Chapter theme <Hex value="#006852" />. Chapter text <Hex value="#274e13" />. Live site cards <Hex value="#468145" /> and <Hex value="#14652B" />. | [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) |
 | Type family | PDF: Open Sans, Arial when Open Sans is unavailable. Chapter site: Lato, with Roboto on some body text. | [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103) |
 | Certification and domain colors | PDF certification hexes versus the live isc2.org card hexes above. | [#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96) |
 | Product dark theme | PDF specifies logo and text surfaces, including Rich Black. It does not specify a product dark theme. | [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) |
@@ -171,18 +172,18 @@ Ratios below were calculated from the sourced hex values. The PDF does not print
 
 | Pair | Ratio | Against WCAG 2.1 AA |
 | --- | --- | --- |
-| `#ffffff` on `#3f8e44` | 4.07:1 | Large text only |
-| `#000000` on `#3f8e44` | 5.16:1 | Body text |
-| `#ffffff` on `#000000` | 21:1 | Body text |
-| `#000000` on `#EBEBEB` | 17.62:1 | Body text |
-| `#ffffff` on `#EBEBEB` | 1.19:1 | Fails |
-| `#000000` on `#9AC23C` | 10.16:1 | Body text |
-| `#ffffff` on `#9AC23C` | 2.07:1 | Fails |
-| `#000000` on `#ECC623` | 12.67:1 | Body text |
-| `#ffffff` on `#ECC623` | 1.66:1 | Fails |
-| `#ffffff` on `#5466AE` | 5.40:1 | Body text |
-| `#ffffff` on `#006852` | 6.77:1 | Body text |
-| `#000000` on `#006852` | 3.10:1 | Large text only |
+| <Hex value="#ffffff" /> on <Hex value="#3f8e44" /> | 4.07:1 | Large text only |
+| <Hex value="#000000" /> on <Hex value="#3f8e44" /> | 5.16:1 | Body text |
+| <Hex value="#ffffff" /> on <Hex value="#000000" /> | 21:1 | Body text |
+| <Hex value="#000000" /> on <Hex value="#EBEBEB" /> | 17.62:1 | Body text |
+| <Hex value="#ffffff" /> on <Hex value="#EBEBEB" /> | 1.19:1 | Fails |
+| <Hex value="#000000" /> on <Hex value="#9AC23C" /> | 10.16:1 | Body text |
+| <Hex value="#ffffff" /> on <Hex value="#9AC23C" /> | 2.07:1 | Fails |
+| <Hex value="#000000" /> on <Hex value="#ECC623" /> | 12.67:1 | Body text |
+| <Hex value="#ffffff" /> on <Hex value="#ECC623" /> | 1.66:1 | Fails |
+| <Hex value="#ffffff" /> on <Hex value="#5466AE" /> | 5.40:1 | Body text |
+| <Hex value="#ffffff" /> on <Hex value="#006852" /> | 6.77:1 | Body text |
+| <Hex value="#000000" /> on <Hex value="#006852" /> | 3.10:1 | Large text only |
 
 Later token work must check the pair that is actually chosen. White on PDF green is not body-text AA.
 
