@@ -85,3 +85,19 @@ test("search field source does not ship product copy or a raw color", () => {
     expect(text, file).not.toMatch(/["'](Buscar|Search|Eventos|Events)["']/);
   }
 });
+
+test("regionLabel names the search landmark and is omitted without it", () => {
+  const unnamed = renderToStaticMarkup(
+    <SearchField label="Buscar" submitLabel="Buscar" />,
+  );
+  expect(unnamed).toMatch(/<search[^>]*data-slot="search-field"/);
+  expect(unnamed).not.toMatch(/<search[^>]*aria-label/);
+  const named = renderToStaticMarkup(
+    <SearchField
+      label="Buscar"
+      submitLabel="Buscar"
+      regionLabel="Buscar en el capítulo"
+    />,
+  );
+  expect(named).toMatch(/<search[^>]*aria-label="Buscar en el capítulo"/);
+});

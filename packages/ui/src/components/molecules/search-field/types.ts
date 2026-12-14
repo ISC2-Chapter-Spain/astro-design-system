@@ -7,6 +7,8 @@ export type SearchFieldProps = {
   name?: string;
   /** Accessible name. The caller supplies the language. */
   label: string;
+  /** Accessible name for the search landmark. Omitted when absent. */
+  regionLabel?: string;
   /** Submit button text. The caller supplies the language. */
   submitLabel: string;
   placeholder?: string;
