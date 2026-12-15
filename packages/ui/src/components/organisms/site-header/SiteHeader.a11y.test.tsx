@@ -87,7 +87,7 @@ test("a named header can receive focus and has no axe violations", async () => {
   const nav = header.querySelector("nav");
   expect(nav?.getAttribute("aria-label")).toBe("Principal");
   expect(
-    header.querySelector("search, [data-slot='search-field']"),
+    header.querySelector('[data-slot="site-search-form-trigger"]'),
   ).toBeTruthy();
   (skip as HTMLElement | null)?.focus();
   expect(document.activeElement).toBe(skip);
@@ -149,27 +149,34 @@ test("opening the menu moves focus into a named dialog and escape closes it", as
   restore();
 });
 
-test("the search icon opens a named panel holding the search field", async () => {
+test("the magnifier opens the search form panel with a named field", async () => {
   const { host, restore } = mountInteractive(<SiteHeader {...chapter} />);
-  const trigger = triggerByName(host, "Buscar");
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-search-form-trigger"]',
+  );
+  if (!trigger) {
+    throw new Error("Search trigger did not render.");
+  }
+  expect(trigger.textContent).toBe("Buscar");
+  expect(trigger.getAttribute("aria-label")).toBeNull();
   flushSync(() => {
     trigger.dispatchEvent(
       new MouseEvent("click", { bubbles: true, cancelable: true }),
     );
   });
-  const dialog = document.querySelector("[role='dialog']");
-  expect(dialog?.textContent).toContain("Buscar");
-  const field = dialog?.querySelector("[data-slot='search-field']");
+  const panel = host.querySelector<HTMLElement>(
+    '[data-slot="site-search-form-panel"]',
+  );
+  if (!panel) {
+    throw new Error("Search panel did not open.");
+  }
+  expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  expect(document.querySelector("[role='dialog']")).toBeNull();
+  const field = panel.querySelector("[data-slot='search-field']");
   expect(field).not.toBeNull();
   expect(field?.querySelector('input[type="search"]')).not.toBeNull();
   expect(field?.querySelector("label")?.textContent).toBe("Buscar");
-  expect(dialog?.contains(document.activeElement)).toBe(true);
-  await expectNoA11yViolations(dialog?.outerHTML ?? "");
-  flushSync(() => {
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
-  });
-  expect(document.querySelector("[role='dialog']")).toBeNull();
+  expect(panel.textContent).toContain("Buscar");
+  await expectNoA11yViolations(host.outerHTML);
   restore();
 });

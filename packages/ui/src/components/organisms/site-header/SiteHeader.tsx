@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { Button } from "../../atoms/button";
 import { Link } from "../../atoms/link";
 import { navigationMenuItemLinkStyle } from "../../atoms/navigation-menu";
@@ -10,8 +9,8 @@ import {
   SheetTrigger,
 } from "../../atoms/sheet";
 import { NavDropdown } from "../../molecules/nav-dropdown";
-import { SearchField } from "../../molecules/search-field";
 import { Stack } from "../../particles/stack";
+import { SiteSearchForm } from "../site-search-form";
 import {
   type SiteHeaderItem,
   type SiteHeaderProps,
@@ -35,10 +34,13 @@ const skipLinkClass = [
 ].join(" ");
 
 /**
- * Shows the chapter brand, the navigation, a search, and the narrow-viewport
- * icon controls. The logo source, the wordmark, each label, and the search text
- * come from the caller. The header does not score a page or send a query to a
- * backend.
+ * Shows the chapter brand, the navigation, and the right-hand controls as an
+ * inset floating card. Search is the magnifier that opens the `SiteSearchForm`
+ * panel; there is no inline search in the bar. The logo source, the wordmark,
+ * each label, and the search text come from the caller. The card floats over
+ * the page, so a consumer whose layout does not reserve space adds a top offset
+ * to the content below it. The header does not score a page or send a query to
+ * a backend.
  */
 export function SiteHeader({
   homeHref,
@@ -54,15 +56,16 @@ export function SiteHeader({
   searchPlaceholder,
   onSearch,
   searchTriggerLabel,
+  searchCloseLabel,
+  sticky,
   menuLabel,
   menuTitle,
   className,
 }: SiteHeaderProps) {
-  const searchId = useId();
   return (
     <header
       data-slot="site-header"
-      className={siteHeaderVariants({ className })}
+      className={siteHeaderVariants({ sticky, className })}
     >
       <Link href={skipHref} variant="foreground" className={skipLinkClass}>
         {skipLabel}
@@ -81,43 +84,21 @@ export function SiteHeader({
             ))}
           </Stack>
         </nav>
-        <SearchField
-          id={searchId}
-          label={searchLabel}
-          submitLabel={searchSubmitLabel}
-          placeholder={searchPlaceholder}
-          onSearch={onSearch}
-          className="ml-auto hidden max-w-sm md:block"
-        />
         <Stack
           direction="row"
-          gap={1}
+          gap={6}
           className={siteHeaderMobileControlsClass}
         >
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={searchTriggerLabel ?? searchLabel}
-              >
-                <SearchIcon />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="top">
-              <SheetHeader>
-                <SheetTitle>{searchLabel}</SheetTitle>
-              </SheetHeader>
-              <SearchField
-                id={`${searchId}-mobile`}
-                label={searchLabel}
-                submitLabel={searchSubmitLabel}
-                placeholder={searchPlaceholder}
-                onSearch={onSearch}
-              />
-            </SheetContent>
-          </Sheet>
+          <SiteSearchForm
+            triggerLabel={searchTriggerLabel ?? searchLabel}
+            triggerIcon={<SearchIcon />}
+            closeLabel={searchCloseLabel ?? searchTriggerLabel ?? searchLabel}
+            label={searchLabel}
+            submitLabel={searchSubmitLabel}
+            placeholder={searchPlaceholder}
+            onSearch={onSearch}
+            className="flex-nowrap"
+          />
           <Sheet>
             <SheetTrigger asChild>
               <Button
@@ -125,6 +106,7 @@ export function SiteHeader({
                 variant="ghost"
                 size="icon"
                 aria-label={menuLabel}
+                className="md:hidden"
               >
                 <MenuIcon />
               </Button>

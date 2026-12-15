@@ -37,6 +37,23 @@ test("closed renders only the trigger with no panel", () => {
   expect(html).toContain(">Buscar<");
 });
 
+test("an icon trigger keeps its label as the accessible name", () => {
+  const html = renderToStaticMarkup(
+    <SiteSearchForm
+      {...copy}
+      triggerLabel="Abrir búsqueda"
+      triggerIcon={<svg data-slot="test-trigger-icon" aria-hidden="true" />}
+    />,
+  );
+  const trigger = html.match(/<button[^>]*>/)?.[0] ?? "";
+  expect(trigger).toContain("size-9");
+  expect(trigger).toContain("justify-center");
+  expect(html).toContain('<span class="sr-only">Abrir búsqueda</span>');
+  expect(html).toContain('data-slot="test-trigger-icon"');
+  expect(html).not.toContain(">Abrir búsqueda</button>");
+  expect(html).not.toContain('aria-label="Abrir búsqueda"');
+});
+
 test("the trigger opens the panel with the search field and its close control", () => {
   const host = mount(<SiteSearchForm {...copy} />);
   const trigger = host.querySelector<HTMLButtonElement>(

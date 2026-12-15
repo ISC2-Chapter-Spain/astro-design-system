@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { SearchField } from "../../molecules/search-field";
+import { VisuallyHidden } from "../../particles/visually-hidden";
 import {
   type SiteSearchFormProps,
+  siteSearchFormIconTriggerVariants,
   siteSearchFormPanelVariants,
   siteSearchFormTriggerVariants,
   siteSearchFormVariants,
@@ -14,6 +16,7 @@ import {
  */
 export function SiteSearchForm({
   triggerLabel,
+  triggerIcon,
   closeLabel,
   label,
   submitLabel,
@@ -78,12 +81,23 @@ export function SiteSearchForm({
         data-slot="site-search-form-trigger"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        className={siteSearchFormTriggerVariants()}
+        className={
+          triggerIcon
+            ? siteSearchFormIconTriggerVariants()
+            : siteSearchFormTriggerVariants()
+        }
         onClick={() => {
           setOpen((current) => !current);
         }}
       >
-        {triggerLabel}
+        {triggerIcon ? (
+          <>
+            <VisuallyHidden>{triggerLabel}</VisuallyHidden>
+            {triggerIcon}
+          </>
+        ) : (
+          triggerLabel
+        )}
       </button>
       {open ? (
         <div

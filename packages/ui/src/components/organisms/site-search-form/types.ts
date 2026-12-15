@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 const siteSearchFormClass = [
   "flex",
   "flex-wrap",
@@ -27,9 +29,29 @@ const siteSearchFormPanelClass = [
   "gap-2",
 ] as const;
 
+const siteSearchFormIconTriggerClass = [
+  "inline-flex",
+  "items-center",
+  "justify-center",
+  "size-9",
+  "rounded-sm",
+  "text-foreground",
+  "transition-colors",
+  "hover:bg-accent",
+  "hover:text-accent-foreground",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+] as const;
+
 export type SiteSearchFormProps = {
   /** Text and accessible name of the trigger that opens the panel. */
   triggerLabel: string;
+  /**
+   * Optional icon for the trigger. When set, the trigger renders icon-only
+   * and `triggerLabel` becomes its visually hidden accessible name.
+   */
+  triggerIcon?: ReactNode;
   /** Text of the control that closes the panel and returns focus to the trigger. */
   closeLabel: string;
   /** Accessible name of the search landmark and of the input inside it. */
@@ -61,4 +83,9 @@ export function siteSearchFormTriggerVariants(): string {
 /** Class string for the panel holding the form. */
 export function siteSearchFormPanelVariants(): string {
   return siteSearchFormPanelClass.join(" ");
+}
+
+/** Class string for a trigger rendered with an icon instead of visible text. */
+export function siteSearchFormIconTriggerVariants(): string {
+  return siteSearchFormIconTriggerClass.join(" ");
 }

@@ -49,10 +49,12 @@ type SiteHeaderPlaygroundArgs = {
 };
 
 /**
- * SiteHeader is the chapter header: the brand lockup, the navigation row, and the
- * search. On narrow viewports the search field and the navigation row give way to
- * an icon search control and an icon menu toggle; use the Storybook viewport
- * toolbar to see them.
+ * SiteHeader is the chapter header: an inset floating card holding the brand
+ * lockup, the navigation row, and the right-hand controls. Search is the
+ * magnifier that opens the `SiteSearchForm` panel at every width; the menu
+ * toggle appears below `md`, where the navigation row is hidden. The default
+ * card is absolute and floats over the page, so the surrounding page reserves a
+ * top offset; `sticky` keeps the card in flow and sticks it to the viewport.
  * The logo source, every label, and every destination come from the caller.
  */
 const meta = {
@@ -170,7 +172,7 @@ function HeaderDemo(props: SiteHeaderProps) {
   const [query, setQuery] = useState("");
   const mainId = props.skipHref.replace("#", "");
   return (
-    <div>
+    <div className="relative pt-28">
       <SiteHeader
         {...props}
         onSearch={(next) => {
@@ -223,6 +225,36 @@ export const English: Story = {
       menuLabel="Open menu"
       menuTitle="Chapter"
     />
+  ),
+};
+
+/** Sticky card: stays in flow, so the page needs no top offset. Scroll to see it stick. */
+export const Sticky: Story = {
+  render: () => (
+    <div className="flex min-h-screen flex-col gap-4 p-4 text-sm text-foreground">
+      <SiteHeader
+        sticky
+        homeHref="#inicio"
+        logoSrc={chapterSpainLockupLogoSrc}
+        logoAlt={chapterSpainLogoAlt}
+        skipLabel="Saltar al contenido"
+        skipHref="#contenido"
+        navLabel="Principal"
+        items={spanishItems}
+        searchLabel="Buscar"
+        searchSubmitLabel="Buscar"
+        searchPlaceholder="Certificaciones"
+        searchTriggerLabel="Abrir búsqueda"
+        searchCloseLabel="Cerrar búsqueda"
+        menuLabel="Abrir menú"
+        menuTitle="Capítulo"
+      />
+      <main id="contenido" className="flex flex-col gap-4">
+        {Array.from({ length: 40 }, (_, index) => (
+          <p key={index}>Bloque de contenido {index + 1}</p>
+        ))}
+      </main>
+    </div>
   ),
 };
 
