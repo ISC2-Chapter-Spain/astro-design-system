@@ -109,6 +109,7 @@ export function PdfSampleDocument({ locale = "es" }: PdfSampleDocumentProps) {
           logoSrc={chapterSpainLockupOnDarkLogoSrc}
           logoAlt={chapterSpainLogoAlt}
           logoHref={copy.homeHref}
+          socialLinks={copy.socialLinks}
         />
       }
     />

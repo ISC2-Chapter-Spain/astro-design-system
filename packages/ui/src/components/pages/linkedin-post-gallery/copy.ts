@@ -2,7 +2,10 @@ import {
   chapterSpainLockupLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
-import type { SiteFooterGroup } from "../../organisms/site-footer";
+import type {
+  SiteFooterGroup,
+  SiteFooterSocialLink,
+} from "../../organisms/site-footer";
 import type { SiteHeaderItem } from "../../organisms/site-header";
 
 export type LinkedInPostGalleryLocale = "es" | "en";
@@ -35,6 +38,7 @@ export type LinkedInPostGalleryCopy = {
   footerLabel: string;
   groups: readonly SiteFooterGroup[];
   legal: string;
+  socialLinks: readonly SiteFooterSocialLink[];
 };
 
 const imageSrc =
@@ -85,6 +89,13 @@ export const linkedInPostGalleryCopy: Record<
       },
     ],
     legal: "Capítulo de España",
+    socialLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/94818701/",
+        network: "linkedin",
+      },
+    ],
   },
   en: {
     wordmark: "ISC2 Chapter Spain",
@@ -125,5 +136,12 @@ export const linkedInPostGalleryCopy: Record<
       },
     ],
     legal: "ISC2 Chapter Spain",
+    socialLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/94818701/",
+        network: "linkedin",
+      },
+    ],
   },
 };

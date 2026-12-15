@@ -72,7 +72,7 @@ test("a named footer can receive focus and has no axe violations", async () => {
   const logo = footer.querySelector('img[data-slot="site-footer-logo"]');
   expect(logo?.getAttribute("alt")).toBe("ISC2 Capítulo de España");
   const social = footer.querySelector('a[href="/social/linkedin"]');
-  expect(social?.getAttribute("aria-label")).toBe("LinkedIn");
+  expect(social?.textContent).toBe("LinkedIn");
   await expectNoA11yViolations(footer.outerHTML);
 });
 
@@ -101,4 +101,45 @@ test("a link with no accessible name is reported", async () => {
   );
   const violations = await axeViolations(document.body.innerHTML);
   expect(violations.map((violation) => violation.id)).toContain("link-name");
+});
+
+test("a network glyph link has a name, hides the glyph, and leaves no unnamed link", async () => {
+  const footer = mount(
+    <SiteFooter
+      {...chapter}
+      socialLinks={[
+        {
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/company/94818701/",
+          network: "linkedin",
+        },
+      ]}
+    />,
+  );
+  const links = [...footer.querySelectorAll("a")];
+  for (const link of links) {
+    const text = (link.textContent ?? "").trim();
+    const imageAlt = link.querySelector("img")?.getAttribute("alt") ?? "";
+    const name = link.getAttribute("aria-label") ?? (text || imageAlt);
+    expect(name, link.getAttribute("href") ?? "").not.toBe("");
+    if (link.getAttribute("target") === "_blank") {
+      expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    }
+  }
+  const social = footer.querySelector(
+    'a[href="https://www.linkedin.com/company/94818701/"]',
+  );
+  expect(social?.textContent).toBe("LinkedIn");
+  expect(social?.getAttribute("target")).toBe("_blank");
+  expect(social?.getAttribute("rel")).toBe("noopener noreferrer");
+  const glyph = social?.querySelector(
+    'svg[data-slot="site-footer-social-icon"]',
+  );
+  expect(glyph?.getAttribute("aria-hidden")).toBe("true");
+  expect(glyph?.getAttribute("class")).toBe("h-6 w-6");
+  expect(glyph?.querySelector("path")?.getAttribute("fill")).toBe(
+    "currentColor",
+  );
+  expect(glyph?.getAttribute("data-slot")).toBe("site-footer-social-icon");
+  await expectNoA11yViolations(footer.outerHTML);
 });

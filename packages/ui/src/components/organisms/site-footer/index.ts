@@ -4,5 +4,6 @@ export type {
   SiteFooterLink,
   SiteFooterProps,
   SiteFooterSocialLink,
+  SiteFooterSocialNetwork,
 } from "./types";
 export { siteFooterVariants } from "./types";

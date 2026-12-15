@@ -74,6 +74,7 @@ export function HomeDemo({ locale = "es" }: HomeDemoProps) {
           logoSrc={chapterSpainLockupOnDarkLogoSrc}
           logoAlt={chapterSpainLogoAlt}
           logoHref={copy.homeHref}
+          socialLinks={copy.socialLinks}
         />
       }
     />

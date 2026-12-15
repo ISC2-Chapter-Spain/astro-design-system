@@ -360,6 +360,7 @@ export type {
   SiteFooterLink,
   SiteFooterProps,
   SiteFooterSocialLink,
+  SiteFooterSocialNetwork,
 } from "./components/organisms/site-footer";
 export {
   SiteFooter,
