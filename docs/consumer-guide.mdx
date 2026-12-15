@@ -127,7 +127,7 @@ Only what is shipped. Do not document unshipped work as ready.
 | Layout particles | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton` |
 | Atoms | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox` |
 | Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
-| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
+| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell` |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument` |
 
@@ -233,6 +233,22 @@ import { EventCategoryTabs } from "@isc2-chapter-spain/ui";
     { id: "virtual", label: "Virtual Events", items: [onlineEvent] },
   ]}
   renderPanel={(category) => <EventGrid items={category.items} />}
+/>;
+```
+
+### EventsSection
+
+`EventsSection` is the events category tab bar over a grid of event cards. It composes `EventCategoryTabs` and `EventCard`, so the tab behavior lives in the bar and the card markup lives in the card; it adds only the section surface, the grid, and the empty-category message. The labels, category ids, cards, and empty message come from the caller, so the same section can show Spanish or English. The first category is selected by default, or pass an existing `defaultCategory` id. Each category renders its cards in a one-column grid, two columns from `sm`, and three columns from `md`. A category with no items renders the caller-supplied `emptyMessage` instead of a blank panel; the component never supplies English fallback copy. Inactive categories stay hidden from the accessibility tree, and each trigger and panel reference each other. The component does not accept `style` and does not reflect the selected category in the URL fragment.
+
+```tsx
+import { EventsSection } from "@isc2-chapter-spain/ui";
+
+<EventsSection
+  categories={[
+    { id: "in-person", label: "In-Person Events", items: [madridEvent] },
+    { id: "virtual", label: "Virtual Events", items: [] },
+  ]}
+  emptyMessage="No hay eventos en esta categoría."
 />;
 ```
 
