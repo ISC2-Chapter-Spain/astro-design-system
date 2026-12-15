@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { Hex } from "./components/Hex";
 
 <Meta title="Documentation/Tokens" />
 
@@ -72,7 +73,7 @@ pnpm tokens:check
 | `extension.color.brand-on-dark`        | `--extension-color-brand-on-dark` | `text-brand-on-dark`   |
 
 Focus styling uses `ring` only. The three status fills are status messaging, not
-brand accents. `brand-on-dark` is a heading colour for dark surfaces: `#008c6e`,
+brand accents. `brand-on-dark` is a heading colour for dark surfaces: <Hex value="#008c6e" />,
 4.69:1 on `neutral.950`, and it is not overridden by `.dark` yet.
 
 Radius, spacing, and type work the same way. `primitive.radius.base` is `0.5rem`
@@ -90,7 +91,7 @@ then Arial) and `--font-mono`.
 issue that decides the aliases, and until it lands the Storybook theme toolbar
 only changes the manager chrome, not the canvas.
 
-`bg-primary` is `primitive.color.brand.500`, `#3f8e44`, the PDF ISC2 Green. White
+`bg-primary` is `primitive.color.brand.500`, <Hex value="#3f8e44" />, the PDF ISC2 Green. White
 on it is 4.07:1, so it is large text only; black on it is 5.16:1, which is why
 `primary-foreground` is black. The chapter-site green is not a step in that scale,
 and the choice between the two is recorded in
