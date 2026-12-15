@@ -126,7 +126,7 @@ Only what is shipped. Do not document unshipped work as ready.
 | --- | --- |
 | Layout particles | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton` |
 | Atoms | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox` |
-| Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
+| Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
 | Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell` |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument` |
@@ -195,6 +195,28 @@ import { InsightCard } from "@isc2-chapter-spain/ui";
   dateTime="2026-12-04"
   category="Article"
   separator
+/>;
+```
+
+### EventCard
+
+`EventCard` shows one event as a whole-card link: a raised white panel, a centred square image, a top-left badge, a clamped title, and labelled detail rows. The whole card is one anchor, so it has one focusable target and the badge and rows are not interactive. The cover image lives in a 272 by 272 box, loads lazily, and keeps `imageAlt` required; pass an empty string only when the image is decorative. The badge composes `Badge` and defaults to `brand-dark`, the dark brand step whose white text clears AA on white at about 8.04:1; a long badge label wraps inside the card. Detail rows render as a `dl` with `dt` keys and `dd` values, never `label`. `headingLevel` chooses the title heading tag from the caller outline; omit it when an ancestor already names the section. `external` adds `target="_blank"` and `rel="noopener noreferrer"`; internal links carry neither. Long titles and values wrap without breaking the card. Every string and the image source come from the caller.
+
+```tsx
+import { EventCard } from "@isc2-chapter-spain/ui";
+
+<EventCard
+  href="https://cvent.me/example"
+  title="Security Congress 2027"
+  imageSrc="/images/security-congress.jpg"
+  imageAlt="Audience at the chapter congress"
+  badgeLabel="Event"
+  badgeVariant="brand-dark"
+  details={[
+    { label: "Event Location", value: "TBD" },
+    { label: "Date", value: "October 11 - 13, 2027" },
+  ]}
+  external
 />;
 ```
 

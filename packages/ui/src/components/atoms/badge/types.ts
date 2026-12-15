@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-/** shadcn badge variants. Colors are semantic tokens, not a certification palette. */
+/** shadcn badge variants plus the house brand-dark fill. Colors are semantic tokens, except brand-dark which uses the existing brand ramp step 700 for AA contrast on white. */
 export const badgeVariantNames = [
   "default",
   "secondary",
@@ -8,6 +8,7 @@ export const badgeVariantNames = [
   "outline",
   "ghost",
   "link",
+  "brand-dark",
 ] as const;
 
 export type BadgeVariant = (typeof badgeVariantNames)[number];
@@ -69,6 +70,12 @@ const badgeVariantClass: Record<BadgeVariant, readonly string[]> = {
     "text-primary",
     "underline-offset-4",
     "[a&]:hover:underline",
+  ],
+  "brand-dark": [
+    "border-transparent",
+    "bg-[color:var(--primitive-color-brand-700)]",
+    "text-white",
+    "[a&]:hover:bg-[color:var(--primitive-color-brand-800)]",
   ],
 };
 

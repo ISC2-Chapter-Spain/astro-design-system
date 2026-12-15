@@ -3,7 +3,7 @@ import { type BadgeProps, badgeVariants } from "./types";
 
 /**
  * Labels a short status.
- * The public props match the shadcn badge: `variant` and `asChild`.
+ * The public props match the shadcn badge: `variant` and `asChild`. `brand-dark` is the house dark brand fill.
  * A plain badge is a span, so it is not in the tab order. A link child keeps the link role.
  */
 export function Badge({
