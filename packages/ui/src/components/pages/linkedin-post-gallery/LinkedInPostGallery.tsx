@@ -1,3 +1,7 @@
+import {
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { LinkedInPostCarouselSlide } from "../../organisms/linkedin-post-carousel-slide";
 import { LinkedInPostSingleImage } from "../../organisms/linkedin-post-single-image";
 import { SiteFooter } from "../../organisms/site-footer";
@@ -109,6 +113,9 @@ export function LinkedInPostGallery({
           label={copy.footerLabel}
           groups={copy.groups}
           legal={copy.legal}
+          logoSrc={chapterSpainLockupOnDarkLogoSrc}
+          logoAlt={chapterSpainLogoAlt}
+          logoHref={copy.homeHref}
         />
       }
     />

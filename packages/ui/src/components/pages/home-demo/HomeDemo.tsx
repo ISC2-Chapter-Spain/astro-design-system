@@ -1,3 +1,7 @@
+import {
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { HeroBanner } from "../../organisms/hero-banner";
 import { InsightsOrEventsSection } from "../../organisms/insights-or-events-section";
 import { MissionSection } from "../../organisms/mission-section";
@@ -67,6 +71,9 @@ export function HomeDemo({ locale = "es" }: HomeDemoProps) {
           label={copy.footerLabel}
           groups={copy.groups}
           legal={copy.legal}
+          logoSrc={chapterSpainLockupOnDarkLogoSrc}
+          logoAlt={chapterSpainLogoAlt}
+          logoHref={copy.homeHref}
         />
       }
     />
