@@ -119,7 +119,7 @@ Only what is shipped. Do not document unshipped work as ready.
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Layout particles     | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton`                                                                                                                                                                                                                                  |
 | Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                               |
-| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`                                                |
+| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`                           |
 | Organisms            | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                                        |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`                                                                                                                                   |
@@ -188,6 +188,22 @@ import { InsightCard } from "@isc2-chapter-spain/ui";
   dateTime="2026-12-04"
   category="Article"
   separator
+/>;
+```
+
+### EventCategoryTabs
+
+`EventCategoryTabs` is the horizontal category bar over one panel per category. It composes the `Tabs` atom, keeps every trigger enabled, and marks the selected one with `aria-selected` plus a primary border. The first category is selected by default, or pass an existing `defaultCategory` id. Each tab references a real panel and each panel references its tab; the tablist is a plain `div`, not a `nav` landmark. The labels, items, and panel content come from the caller, and `renderPanel` owns what each panel shows. The reference `cta` class maps to the house small semibold trigger text, `rounded-tag` maps to `rounded-full`, and `!border-isc2-green` maps to the semantic primary border token.
+
+```tsx
+import { EventCategoryTabs } from "@isc2-chapter-spain/ui";
+
+<EventCategoryTabs
+  categories={[
+    { id: "in-person", label: "In-Person Events", items: [madridEvent] },
+    { id: "virtual", label: "Virtual Events", items: [onlineEvent] },
+  ]}
+  renderPanel={(category) => <EventGrid items={category.items} />}
 />;
 ```
 

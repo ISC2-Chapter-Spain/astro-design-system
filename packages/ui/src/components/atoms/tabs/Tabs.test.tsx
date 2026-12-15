@@ -3,7 +3,11 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./Tabs";
-import { tabsListVariants, tabsTriggerVariants } from "./types";
+import {
+  tabsContentVariants,
+  tabsListVariants,
+  tabsTriggerVariants,
+} from "./types";
 
 function classes(html: string): string[] {
   const match = html.match(/class="([^"]*)"/);
@@ -95,6 +99,45 @@ test("a disabled trigger stays disabled", () => {
   );
   expect(html).toContain("disabled");
   expect(html).toContain(">Archive<");
+});
+
+test("the bar variant scrolls one row and paints the selected border with the primary token", () => {
+  const list = tabsListVariants({ variant: "bar" }).split(" ");
+  expect(list).toContain("flex-nowrap");
+  expect(list).toContain("space-x-8");
+  expect(list).toContain("overflow-auto");
+  expect(list).toContain("overscroll-x-auto");
+  expect(list).toContain("border-y");
+  expect(list).toContain("border-border");
+  expect(list).toContain("px-1");
+  expect(list).toContain("py-6");
+  expect(list).not.toContain("justify-center");
+  expect(list).not.toContain("bg-muted");
+
+  const trigger = tabsTriggerVariants({ variant: "bar" }).split(" ");
+  expect(trigger).toContain("whitespace-nowrap");
+  expect(trigger).toContain("rounded-full");
+  expect(trigger).toContain("border-2");
+  expect(trigger).toContain("border-transparent");
+  expect(trigger).toContain("px-3");
+  expect(trigger).toContain("py-1");
+  expect(trigger).toContain("data-[state=active]:border-primary");
+  expect(trigger).toContain("focus-visible:ring-ring");
+  expect(trigger).not.toContain("flex-1");
+  expect(trigger).not.toContain("flex-wrap");
+
+  const content = tabsContentVariants({ variant: "bar" }).split(" ");
+  expect(content).not.toContain("mt-2");
+  expect(content).toContain("focus-visible:ring-ring");
+});
+
+test("the default variant still uses the muted segmented list", () => {
+  expect(tabsListVariants({}).split(" ")).toContain("bg-muted");
+  expect(tabsListVariants({}).split(" ")).toContain("justify-center");
+  expect(tabsTriggerVariants({}).split(" ")).toContain(
+    "data-[state=active]:bg-background",
+  );
+  expect(tabsContentVariants({}).split(" ")).toContain("mt-2");
 });
 
 test("tabs source does not use a raw length or a primitive color", () => {
