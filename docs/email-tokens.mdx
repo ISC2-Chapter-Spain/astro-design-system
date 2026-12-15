@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { Hex } from "./components/Hex";
 
 <Meta title="Documentation/Email tokens" />
 
@@ -33,12 +34,12 @@ mirrors, which is how the two surfaces stay aligned without sharing a file.
 
 | Name                 | CSS property       | Value               | Source                              |
 | -------------------- | ------------------ | ------------------- | ----------------------------------- |
-| `background`         | `background-color` | `#ffffff`           | `semantic.color.background`         |
-| `foreground`         | `color`            | `#0a0a0a`           | `semantic.color.foreground`         |
-| `primary`            | `background-color` | `#3f8e44`           | `semantic.color.primary`            |
-| `primary-foreground` | `color`            | `#000000`           | `semantic.color.primary-foreground` |
-| `border`             | `border-color`     | `#e5e5e5`           | `semantic.color.border`             |
-| `muted`              | `background-color` | `#f5f5f5`           | `semantic.color.muted`              |
+| `background`         | `background-color` | <Hex value="#ffffff" />           | `semantic.color.background`         |
+| `foreground`         | `color`            | <Hex value="#0a0a0a" />           | `semantic.color.foreground`         |
+| `primary`            | `background-color` | <Hex value="#3f8e44" />           | `semantic.color.primary`            |
+| `primary-foreground` | `color`            | <Hex value="#000000" />           | `semantic.color.primary-foreground` |
+| `border`             | `border-color`     | <Hex value="#e5e5e5" />           | `semantic.color.border`             |
+| `muted`              | `background-color` | <Hex value="#f5f5f5" />           | `semantic.color.muted`              |
 | `font.family`        | `font-family`      | `Arial, sans-serif` | `primitive.font.family.sans`        |
 | `spacing.1`          | `padding and margin` | `4px`               | `primitive.space.1`                 |
 | `spacing.2`          | `padding and margin` | `8px`               | `primitive.space.2`                 |
@@ -51,9 +52,9 @@ that lacks it already falls back to Arial, so the subset uses that fallback as t
 only face. The corner is `0` everywhere; email corners are square by decision, not
 by omission.
 
-`primary` is the same ISC2 green the web theme uses, `#3f8e44`. Black text on it is
+`primary` is the same ISC2 green the web theme uses, <Hex value="#3f8e44" />. Black text on it is
 5.16:1; white text on it is 4.07:1, which is large text only, and that is why
-`primary-foreground` is black. The chapter-site green `#006852` is recorded as the
+`primary-foreground` is black. The chapter-site green <Hex value="#006852" /> is recorded as the
 unresolved alternate and is not a mapped value.
 
 ## How it relates to the web theme
@@ -96,7 +97,7 @@ The static demos are `emails/fixtures/valid-email-button.html`,
 
 - `README.md`, section Email tokens, is the canonical table and the rationale.
 - `documentation-tokens--docs` explains the web theme the subset mirrors.
-- `documentation-brand-audit--docs` covers where `#3f8e44` came from.
+- `documentation-brand-audit--docs` covers where <Hex value="#3f8e44" /> came from.
 
 ## About this page
 
