@@ -1,10 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { managerTheme } from "../.storybook/theme";
+import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../packages/ui/src/assets/brand/logo-src";
 
 const themeCss = readFileSync("packages/ui/dist/tokens.theme.css", "utf8");
 const managerSource = readFileSync(".storybook/manager.ts", "utf8");
 const previewSource = readFileSync(".storybook/preview.ts", "utf8");
+const managerHead = readFileSync(".storybook/manager-head.html", "utf8");
 
 function lightToken(name: string): string {
   const match = themeCss.match(
@@ -58,7 +64,29 @@ describe("storybook manager theme", () => {
   });
 
   it("names the brand instead of the stock Storybook title", () => {
-    expect(managerTheme.brandTitle).toMatch(/ISC2 Chapter Spain/);
+    expect(managerTheme.brandTitle).toBe(chapterSpainLogoAlt);
+    expect(managerTheme.brandTitle).not.toMatch(/design system/i);
+  });
+
+  it("shows the light chapter lockup in the brand area", () => {
+    expect(managerTheme.brandImage).toBe(chapterSpainLockupLogoSrc);
+    expect(managerTheme.brandImage).not.toBe(chapterSpainLockupOnDarkLogoSrc);
+    expect(managerTheme.brandImage).toMatch(/^data:image\/svg\+xml;base64,/);
+    expect(managerTheme.brandUrl).toBe("./");
+  });
+
+  it("adds the words Design System after the lockup, as one link", () => {
+    const selector = `a[title="${managerTheme.brandTitle}"]`;
+    expect(managerHead).toContain(selector);
+    expect(managerHead).toMatch(/content: "Design System"/);
+    expect(managerHead.match(/content: "Design System"/g)?.length).toBe(1);
+    const accessibleName = `${managerTheme.brandTitle} Design System`;
+    expect(accessibleName).toBe("ISC2 Chapter Spain Design System");
+    expect(managerHead).toMatch(
+      new RegExp(
+        `${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+img\\s*\\{[^}]*height: 22px`,
+      ),
+    );
   });
 
   it("applies the theme to the manager and to the Docs chrome", () => {
