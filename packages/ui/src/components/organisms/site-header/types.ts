@@ -1,11 +1,30 @@
-const siteHeaderClass = [
-  "relative",
-  "w-full",
-  "border-b",
-  "border-border",
-  "bg-background",
+const siteHeaderCardClass = [
+  "z-30",
+  "rounded-lg",
+  "shadow-md",
+  "bg-background/90",
+  "backdrop-blur-md",
   "px-4",
-  "py-3",
+  "py-5",
+  "sm:bg-background",
+  "lg:p-8",
+] as const;
+
+const siteHeaderStaticClass = [
+  "absolute",
+  "top-6",
+  "left-4",
+  "right-4",
+  "sm:left-8",
+  "sm:right-8",
+] as const;
+
+const siteHeaderStickyClass = [
+  "sticky",
+  "top-[calc(env(safe-area-inset-top)+1.5rem)]",
+  "mx-4",
+  "my-6",
+  "sm:mx-8",
 ] as const;
 
 /** One destination. The label comes from the caller. */
@@ -51,11 +70,19 @@ export type SiteHeaderProps = {
   searchPlaceholder?: string;
   /** Called with the current query when search is submitted. */
   onSearch?: (query: string) => void;
+  /** Text of the control that closes the search panel. Falls back to the trigger label. */
+  searchCloseLabel?: string;
   /**
    * Accessible name of the search icon that opens the search panel on narrow
    * viewports. Falls back to the search label.
    */
   searchTriggerLabel?: string;
+  /**
+   * Keeps the card stuck to the top of the viewport while the page scrolls.
+   * Off by default, which matches the reference bar that scrolls away. The
+   * sticky card stays in flow, so it needs no top offset from the consumer.
+   */
+  sticky?: boolean;
   /** Accessible name of the navigation toggle. The caller supplies the language. */
   menuLabel: string;
   /** Title of the mobile menu panel. The caller supplies the language. */
@@ -63,11 +90,16 @@ export type SiteHeaderProps = {
   className?: string;
 };
 
-/** Class string for the chapter header. */
+/** Class string for the chapter header card. */
 export function siteHeaderVariants({
+  sticky = false,
   className,
-}: Pick<SiteHeaderProps, "className"> = {}): string {
-  return [...siteHeaderClass, className]
+}: Pick<SiteHeaderProps, "sticky" | "className"> = {}): string {
+  return [
+    ...(sticky ? siteHeaderStickyClass : siteHeaderStaticClass),
+    ...siteHeaderCardClass,
+    className,
+  ]
     .filter((entry): entry is string => Boolean(entry))
     .join(" ");
 }
@@ -90,8 +122,7 @@ const mobileControlsClass = [
   "ml-auto",
   "flex",
   "items-center",
-  "gap-1",
-  "md:hidden",
+  "gap-6",
 ] as const;
 
 /** Class string for the home link around the logo. */

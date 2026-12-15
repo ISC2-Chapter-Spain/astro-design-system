@@ -19,7 +19,9 @@ export function DocsCatalogShell({
       className={docsCatalogShellVariants({ className })}
     >
       {header != null ? (
-        <div data-slot="docs-catalog-shell-header">{header}</div>
+        <div data-slot="docs-catalog-shell-header" className="relative pt-28">
+          {header}
+        </div>
       ) : null}
       <div
         data-slot="docs-catalog-shell-body"

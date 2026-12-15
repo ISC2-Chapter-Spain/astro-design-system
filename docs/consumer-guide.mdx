@@ -89,10 +89,19 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
   searchLabel="Buscar"
   searchSubmitLabel="Buscar"
   searchPlaceholder="Capítulo"
+  searchTriggerLabel="Abrir búsqueda"
+  searchCloseLabel="Cerrar búsqueda"
   menuLabel="Menú"
   menuTitle="Navegación"
 />;
 ```
+
+The header is an inset floating card. Its default position is absolute, so the page
+must reserve a top offset for it: the marketing and docs catalog shells put
+`relative pt-28` on their header slot. Pass `sticky` to keep the card in flow, stuck
+to the viewport top and clear of the iOS safe area; no top offset is then needed.
+Search is the magnifier control that opens the `SiteSearchForm` panel; there is no
+inline search field in the bar, and the navigation toggle appears below `md`.
 
 English is the same component with English strings supplied by the chapter site. The package does not store locale tables for product UI.
 

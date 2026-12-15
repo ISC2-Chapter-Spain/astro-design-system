@@ -93,29 +93,62 @@ test("gives the desktop links the same fill as the menu triggers", () => {
   expect(html.match(/data-slot="dropdown-menu-caret"/g)?.length).toBe(1);
 });
 
-test("hides the search field and shows icon controls on narrow viewports", () => {
+test("renders the bar as an inset floating card with a blurred narrow surface", () => {
   const html = renderToStaticMarkup(<SiteHeader {...chapter} />);
-  const field = html.match(/<search[^>]*>/)?.[0] ?? "";
-  expect(field).toContain('data-slot="search-field"');
+  const header = html.match(/<header[^>]*>/)?.[0] ?? "";
+  expect(header).toContain("absolute");
+  expect(header).toContain("top-6");
+  expect(header).toContain("left-4");
+  expect(header).toContain("right-4");
+  expect(header).toContain("sm:left-8");
+  expect(header).toContain("sm:right-8");
+  expect(header).toContain("rounded-lg");
+  expect(header).toContain("shadow-md");
+  expect(header).toContain("bg-background/90");
+  expect(header).toContain("backdrop-blur-md");
+  expect(header).toContain("sm:bg-background");
+  expect(header).toContain("py-5");
+  expect(header).toContain("lg:p-8");
+  expect(header).not.toContain("border-b");
+  expect(header).not.toContain("w-full");
+});
+
+test("sticky keeps the card in flow and clears the iOS safe area", () => {
+  const html = renderToStaticMarkup(<SiteHeader {...chapter} sticky />);
+  const header = html.match(/<header[^>]*>/)?.[0] ?? "";
+  expect(header).toContain("sticky");
+  expect(header).toContain("top-[calc(env(safe-area-inset-top)+1.5rem)]");
+  expect(header).toContain("mx-4");
+  expect(header).toContain("sm:mx-8");
+  expect(header).not.toContain("absolute");
+  expect(header).toContain("rounded-lg");
+  expect(header).toContain("sm:bg-background");
+});
+
+test("removes the inline desktop search and shows the icon controls", () => {
+  const html = renderToStaticMarkup(<SiteHeader {...chapter} />);
+  expect(html).not.toContain('data-slot="search-field"');
+  expect(html).not.toContain("<search");
   expect(html).toMatch(
-    /<div(?=[^>]*ml-auto)(?=[^>]*md:hidden)[^>]*>\s*<button/,
+    /<div(?=[^>]*ml-auto)(?=[^>]*gap-6)[^>]*>\s*<div[^>]*data-slot="site-search-form"/,
   );
   const buttons = [...html.matchAll(/<button[^>]*>/g)].map((match) => match[0]);
   const searchTrigger = buttons.find((button) =>
-    button.includes('aria-label="Buscar"'),
+    button.includes('data-slot="site-search-form-trigger"'),
   );
   const menuTrigger = buttons.find((button) =>
     button.includes('aria-label="Menú"'),
   );
   expect(searchTrigger).toBeDefined();
   expect(searchTrigger).toContain('type="button"');
-  expect(searchTrigger).toContain('aria-haspopup="dialog"');
-  expect(searchTrigger).toContain("h-9");
-  expect(searchTrigger).toContain("w-9");
+  expect(searchTrigger).toContain('aria-expanded="false"');
+  expect(searchTrigger).toContain("size-9");
+  expect(searchTrigger).toContain("justify-center");
   expect(searchTrigger).toContain("focus-visible:ring-ring");
-  expect(searchTrigger).not.toContain(">Buscar</button>");
+  expect(searchTrigger).not.toContain("md:hidden");
   expect(menuTrigger).toBeDefined();
   expect(menuTrigger).toContain('aria-haspopup="dialog"');
+  expect(menuTrigger).toContain("md:hidden");
   expect(menuTrigger).not.toContain(">Menú</button>");
   expect(html).toContain('data-slot="site-header-search-icon"');
   expect(html).toContain('data-slot="site-header-menu-icon"');
@@ -126,6 +159,7 @@ test("hides the search field and shows icon controls on narrow viewports", () =>
     /<svg(?=[^>]*data-slot="site-header-menu-icon")(?=[^>]*aria-hidden="true")[^>]*>/,
   );
   expect(html.match(/<svg/g)?.length).toBeGreaterThanOrEqual(3);
+  expect(html).toContain(">Buscar</span>");
 });
 
 test("the search trigger takes its own accessible name when supplied", () => {
@@ -133,9 +167,9 @@ test("the search trigger takes its own accessible name when supplied", () => {
     <SiteHeader {...chapter} searchTriggerLabel="Abrir búsqueda" />,
   );
   const buttons = [...html.matchAll(/<button[^>]*>/g)].map((match) => match[0]);
-  expect(
-    buttons.some((button) => button.includes('aria-label="Abrir búsqueda"')),
-  ).toBe(true);
+  expect(buttons.some((button) => button.includes("size-9"))).toBe(true);
+  expect(html).toContain(">Abrir búsqueda</span>");
+  expect(html).not.toContain('aria-label="Abrir búsqueda"');
 });
 
 test("renders the same header in English", () => {
@@ -166,7 +200,7 @@ test("renders the same header in English", () => {
   expect(html).toContain('aria-label="Main"');
   expect(html).toContain(">Home</a>");
   expect(html).toContain(">Events");
-  expect(html).toContain(">Search</label>");
+  expect(html).toContain(">Search</span>");
   expect(html).toContain('aria-label="Menu"');
   expect(html).not.toContain("Saltar");
   expect(html).not.toContain("Inicio");

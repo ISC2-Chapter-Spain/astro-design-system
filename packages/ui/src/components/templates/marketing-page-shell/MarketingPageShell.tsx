@@ -22,7 +22,9 @@ export function MarketingPageShell({
       className={marketingPageShellVariants({ className })}
     >
       {header != null ? (
-        <div data-slot="marketing-page-shell-header">{header}</div>
+        <div data-slot="marketing-page-shell-header" className="relative pt-28">
+          {header}
+        </div>
       ) : null}
       <main
         id={mainId}
