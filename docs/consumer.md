@@ -97,10 +97,29 @@ Only what is shipped. Do not document unshipped work as ready.
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Layout particles     | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton`                                                                                                                                                                                                                                          |
 | Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                                       |
-| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `InputField`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`                                                                       |
+| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`                                                        |
 | Organisms            | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `HeroBanner`, `MissionSection`, `InsightsOrEventsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                                                |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`                                                                                                                                           |
+
+### InsightCard
+
+`InsightCard` shows one insight as a whole-card link: an image, a date, and a title. The card is a single anchor, so it has one focusable target. The date is a `<time>` element; the caller supplies both the formatted date the reader sees and the ISO value in `dateTime`. The optional `category` follows the date, and `separator` draws the top rule for stacked cards on small screens. The image slot expects `imageSrc` and `imageAlt`; an empty `imageAlt` marks the image as decorative.
+
+```tsx
+import { InsightCard } from "@isc2-chapter-spain/ui";
+
+<InsightCard
+  href="/insights/2026/12/encuentro-madrid"
+  title="Annual chapter meeting in Madrid"
+  imageSrc="/images/encuentro.png"
+  imageAlt="Annual chapter meeting in Madrid"
+  date="December 4, 2026"
+  dateTime="2026-12-04"
+  category="Article"
+  separator
+/>;
+```
 
 ### Catalog demos on `/ds`
 
