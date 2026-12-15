@@ -91,6 +91,7 @@ export function CertificationQuizDemo({
           logoSrc={chapterSpainLockupOnDarkLogoSrc}
           logoAlt={chapterSpainLogoAlt}
           logoHref={copy.homeHref}
+          socialLinks={copy.socialLinks}
         />
       }
     />

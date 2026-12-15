@@ -71,9 +71,11 @@ const englishGroups: readonly SiteFooterGroup[] = [
 ];
 
 const socialLinks: readonly SiteFooterSocialLink[] = [
-  { label: "LinkedIn", href: "#linkedin", iconSrc: placeholderIcon("in") },
-  { label: "YouTube", href: "#youtube", iconSrc: placeholderIcon("y") },
-  { label: "X", href: "#x", iconSrc: placeholderIcon("x") },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/94818701/",
+    network: "linkedin",
+  },
 ];
 
 /** Playground knobs; link groups and the brand lockup stay fixed fixtures. */
@@ -170,6 +172,27 @@ export const English: Story = {
       logoHref="#home"
       sitemap={{ label: "Sitemap", href: "#sitemap" }}
       socialLinks={socialLinks}
+    />
+  ),
+};
+
+/** Caller-supplied art: a destination without a built-in glyph still renders its image. */
+export const CallerSuppliedIcon: Story = {
+  render: () => (
+    <SiteFooter
+      label="Pie"
+      groups={spanishGroups}
+      legal="ISC2 Chapter Spain. Capítulo de España."
+      logoSrc={chapterSpainLockupOnDarkLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
+      logoHref="#inicio"
+      socialLinks={[
+        {
+          label: "Partner",
+          href: "#partner",
+          iconSrc: placeholderIcon("p"),
+        },
+      ]}
     />
   ),
 };

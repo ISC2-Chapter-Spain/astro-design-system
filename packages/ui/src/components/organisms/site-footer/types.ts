@@ -156,12 +156,26 @@ export type SiteFooterGroup = {
   links: readonly SiteFooterLink[];
 };
 
-/** One social destination. The label names the icon link, the icon is caller art. */
+/** Networks the footer ships a built-in glyph for. */
+export type SiteFooterSocialNetwork = "linkedin";
+
+/** One social destination. The label names the link; the icon is built-in art or caller art. */
 export type SiteFooterSocialLink = {
   label: string;
   href: string;
-  iconSrc: string;
-};
+} & (
+  | {
+      /** Built-in glyph drawn with the current text colour on a transparent background. */
+      network: SiteFooterSocialNetwork;
+      /** Caller art. When present it wins over the built-in glyph. */
+      iconSrc?: string;
+    }
+  | {
+      network?: undefined;
+      /** Caller art for a destination the footer ships no glyph for. */
+      iconSrc: string;
+    }
+);
 
 export type SiteFooterProps = {
   /** Accessible name of the footer. The caller supplies the language. */

@@ -42,8 +42,12 @@ const full = {
   logoHref: "/",
   sitemap: { label: "Mapa del sitio", href: "/mapa" },
   socialLinks: [
-    { label: "LinkedIn", href: "/social/linkedin", iconSrc: appleTouchIcon },
-    { label: "YouTube", href: "/social/youtube", iconSrc: appleTouchIcon },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/94818701/",
+      network: "linkedin",
+    },
+    { label: "Partner", href: "/social/partner", iconSrc: appleTouchIcon },
   ],
 } as const;
 
@@ -93,9 +97,12 @@ test("separates the groups band from the legal band and closes with social links
   expect(html).toMatch(/<a(?=[^>]*href="\/mapa")[^>]*>Mapa del sitio<\/a>/);
   expect(html.match(/<li>/g)?.length).toBe(6);
   expect(html).toMatch(
-    /<a(?=[^>]*href="\/social\/linkedin")(?=[^>]*aria-label="LinkedIn")[^>]*>\s*<img(?=[^>]*data-slot="site-footer-social-icon")(?=[^>]*alt="")[^>]*\/>/,
+    /<a(?=[^>]*href="https:\/\/www\.linkedin\.com\/company\/94818701\/")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>\s*<span[^>]*class="sr-only"[^>]*>LinkedIn<\/span>\s*<svg(?=[^>]*data-slot="site-footer-social-icon")(?=[^>]*aria-hidden="true")[^>]*>.*?<path(?=[^>]*fill="currentColor")/,
   );
-  expect(html).toContain('aria-label="YouTube"');
+  expect(html).toMatch(
+    /<a(?=[^>]*href="\/social\/partner")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>\s*<span[^>]*class="sr-only"[^>]*>Partner<\/span>\s*<img(?=[^>]*data-slot="site-footer-social-icon")(?=[^>]*alt="")/,
+  );
+  expect(html).not.toContain('aria-label="LinkedIn"');
   expect(html).not.toContain("style=");
 });
 
@@ -209,8 +216,59 @@ test("renders the chapter on-dark lockup in the footer of every demo page", () =
           `<a(?=[^>]*href="${href}")[^>]*>\\s*<img(?=[^>]*data-slot="site-footer-logo")(?=[^>]*alt="${chapterSpainLogoAlt}")`,
         ),
       );
+      expect(html, `${page.name}/${locale}`).toMatch(
+        /<a(?=[^>]*href="https:\/\/www\.linkedin\.com\/company\/94818701\/")(?=[^>]*target="_blank")(?=[^>]*rel="noopener noreferrer")[^>]*>\s*<span[^>]*class="sr-only"[^>]*>LinkedIn<\/span>\s*<svg(?=[^>]*data-slot="site-footer-social-icon")(?=[^>]*aria-hidden="true")/,
+      );
+      const socials = [
+        ...html.matchAll(/data-slot="site-footer-social-icon"/g),
+      ];
+      expect(socials, `${page.name}/${locale}`).toHaveLength(1);
+      for (const network of [
+        "youtube",
+        "facebook",
+        "twitter.com",
+        "instagram",
+        "x.com",
+      ]) {
+        expect(html.toLowerCase(), `${page.name}/${locale}`).not.toContain(
+          network,
+        );
+      }
     }
   }
+});
+
+test("a caller-supplied iconSrc still renders, pinned apart from the network glyph", () => {
+  const html = renderToStaticMarkup(
+    <SiteFooter
+      {...chapter}
+      socialLinks={[
+        { label: "Partner", href: "/social/partner", iconSrc: appleTouchIcon },
+      ]}
+    />,
+  );
+  expect(html).toContain('src="data:image/svg+xml');
+  expect(html).not.toContain('<svg viewBox="0 0 24 24"');
+  expect(html).toContain('<span class="sr-only">Partner</span>');
+});
+
+test("the LinkedIn glyph is transparent art drawn in the current text colour", () => {
+  const html = renderToStaticMarkup(
+    <SiteFooter
+      {...chapter}
+      socialLinks={[
+        {
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/company/94818701/",
+          network: "linkedin",
+        },
+      ]}
+    />,
+  );
+  expect(html).toMatch(
+    /<svg(?=[^>]*viewBox="0 0 24 24")(?=[^>]*aria-hidden="true")[^>]*>\s*<path(?=[^>]*fill="currentColor")[^>]*><\/path>\s*<\/svg>/,
+  );
+  expect(html).not.toMatch(/<rect|<circle|fill="#|fill="white"/);
 });
 
 test("the Playground story shows the lockup and RequiredSlotsOnly stays logo-free", () => {

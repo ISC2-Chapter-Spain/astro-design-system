@@ -116,6 +116,7 @@ export function LinkedInPostGallery({
           logoSrc={chapterSpainLockupOnDarkLogoSrc}
           logoAlt={chapterSpainLogoAlt}
           logoHref={copy.homeHref}
+          socialLinks={copy.socialLinks}
         />
       }
     />

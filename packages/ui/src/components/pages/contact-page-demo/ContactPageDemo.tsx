@@ -91,6 +91,7 @@ export function ContactPageDemo({ locale = "es" }: ContactPageDemoProps) {
           logoSrc={chapterSpainLockupOnDarkLogoSrc}
           logoAlt={chapterSpainLogoAlt}
           logoHref={copy.homeHref}
+          socialLinks={copy.socialLinks}
         />
       }
     />

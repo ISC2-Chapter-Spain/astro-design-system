@@ -1,6 +1,9 @@
 import type { InsightsOrEventsItem } from "../../organisms/insights-or-events-section";
 import type { MissionObjective } from "../../organisms/mission-section";
-import type { SiteFooterGroup } from "../../organisms/site-footer";
+import type {
+  SiteFooterGroup,
+  SiteFooterSocialLink,
+} from "../../organisms/site-footer";
 import type { SiteHeaderItem } from "../../organisms/site-header";
 
 export type HomeDemoLocale = "es" | "en";
@@ -29,6 +32,7 @@ export type HomeDemoCopy = {
   footerLabel: string;
   groups: readonly SiteFooterGroup[];
   legal: string;
+  socialLinks: readonly SiteFooterSocialLink[];
 };
 
 export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
@@ -98,6 +102,13 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       },
     ],
     legal: "Capítulo de España",
+    socialLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/94818701/",
+        network: "linkedin",
+      },
+    ],
   },
   en: {
     wordmark: "ISC2 Chapter Spain",
@@ -166,5 +177,12 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       },
     ],
     legal: "ISC2 Chapter Spain",
+    socialLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/94818701/",
+        network: "linkedin",
+      },
+    ],
   },
 };

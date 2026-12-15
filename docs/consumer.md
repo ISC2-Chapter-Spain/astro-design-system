@@ -102,6 +102,30 @@ Only what is shipped. Do not document unshipped work as ready.
 | Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                                                |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`                                                                                                                                           |
 
+### SiteFooter social links
+
+`SiteFooter` takes `socialLinks`, a list of `SiteFooterSocialLink`. Each entry needs `label` and `href`, and its icon is either the built-in glyph or caller art:
+
+```tsx
+import { SiteFooter } from "@isc2-chapter-spain/ui";
+
+<SiteFooter
+  label="Footer"
+  groups={groups}
+  legal="ISC2 Chapter Spain"
+  socialLinks={[
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/94818701/",
+      network: "linkedin",
+    },
+    { label: "Partner", href: "/partner", iconSrc: "/partner.svg" },
+  ]}
+/>;
+```
+
+`network` draws the built-in LinkedIn glyph, an inline SVG filled with the current text colour on a transparent background. `iconSrc` stays supported for caller art, and it wins over the built-in glyph when both are passed. The label renders visually hidden, the anchor opens with `target="_blank"` and `rel="noopener noreferrer"`, and the icon is `aria-hidden`.
+
 ### InsightCard
 
 `InsightCard` shows one insight as a whole-card link: an image, a date, and a title. The card is a single anchor, so it has one focusable target. The date is a `<time>` element; the caller supplies both the formatted date the reader sees and the ISO value in `dateTime`. The optional `category` follows the date, and `separator` draws the top rule for stacked cards on small screens. The image slot expects `imageSrc` and `imageAlt`; an empty `imageAlt` marks the image as decorative.

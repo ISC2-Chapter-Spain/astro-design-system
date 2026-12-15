@@ -2,7 +2,10 @@ import type {
   CertificationInterestAnswer,
   CertificationInterestStep,
 } from "../../organisms/certification-interest-quiz";
-import type { SiteFooterGroup } from "../../organisms/site-footer";
+import type {
+  SiteFooterGroup,
+  SiteFooterSocialLink,
+} from "../../organisms/site-footer";
 import type { SiteHeaderItem } from "../../organisms/site-header";
 
 export type CertificationQuizDemoLocale = "es" | "en";
@@ -31,6 +34,7 @@ export type CertificationQuizDemoCopy = {
   footerLabel: string;
   groups: readonly SiteFooterGroup[];
   legal: string;
+  socialLinks: readonly SiteFooterSocialLink[];
 };
 
 const spanishSteps: readonly CertificationInterestStep[] = [
@@ -107,6 +111,13 @@ export const certificationQuizDemoCopy: Record<
       },
     ],
     legal: "Capítulo de España",
+    socialLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/94818701/",
+        network: "linkedin",
+      },
+    ],
   },
   en: {
     wordmark: "ISC2 Chapter Spain",
@@ -140,6 +151,13 @@ export const certificationQuizDemoCopy: Record<
       },
     ],
     legal: "ISC2 Chapter Spain",
+    socialLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/94818701/",
+        network: "linkedin",
+      },
+    ],
   },
 };
 
