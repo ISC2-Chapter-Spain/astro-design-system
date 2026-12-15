@@ -11,7 +11,11 @@ test("the spanish home demo is one page with the chapter introduction", () => {
   expect(html).toContain('id="content"');
   expect(html).toContain('data-slot="marketing-page-shell"');
   expect(html).toContain('data-slot="site-header"');
-  expect(html).toContain('data-slot="hero-banner"');
+  expect(html).toContain('data-slot="home-banner"');
+  expect(html).toContain('data-slot="home-banner-image"');
+  expect(html).toContain(
+    "https://placehold.org/900x1200/0a0a0a/ffffff?text=Hero",
+  );
   expect(html).toContain('data-slot="mission-section"');
   expect(html).toContain('data-slot="insights-or-events-section"');
   expect(html).toContain('data-slot="site-footer"');

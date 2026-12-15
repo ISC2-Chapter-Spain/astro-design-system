@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, InputField, InsightCard, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, EmailBrandedFooter, EmailBrandedHeader, HeroBanner, InsightsOrEventsSection, LinkedInPostCarouselSlide, LinkedInPostSingleImage, MissionSection, PdfContentSection, PdfCover, SiteFooter, SiteHeader, and SiteSearchForm organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, LinkedInPostGallery, NewsletterWebPreview, and PdfSampleDocument pages are the only components exported.
+ * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, InputField, InsightCard, NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField, and TextareaField molecules, the CertificationInterestQuiz, ContactForm, EmailBrandedFooter, EmailBrandedHeader, HomeBanner, InsightsOrEventsSection, LinkedInPostCarouselSlide, LinkedInPostSingleImage, MissionSection, PdfContentSection, PdfCover, SiteFooter, SiteHeader, and SiteSearchForm organisms, the DocsCatalogShell, EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, LinkedInPostGallery, NewsletterWebPreview, and PdfSampleDocument pages are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -317,11 +317,11 @@ export {
   emailBrandedHeaderTitleGap,
   emailBrandedHeaderTitleStyle,
 } from "./components/organisms/email-branded-header";
-export type { HeroBannerProps } from "./components/organisms/hero-banner";
+export type { HomeBannerProps } from "./components/organisms/home-banner";
 export {
-  HeroBanner,
-  heroBannerVariants,
-} from "./components/organisms/hero-banner";
+  HomeBanner,
+  homeBannerVariants,
+} from "./components/organisms/home-banner";
 export type {
   InsightsOrEventsItem,
   InsightsOrEventsSectionProps,

@@ -127,9 +127,33 @@ Only what is shipped. Do not document unshipped work as ready.
 | Layout particles | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton` |
 | Atoms | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox` |
 | Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
-| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `HeroBanner`, `MissionSection`, `InsightsOrEventsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
+| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `HomeBanner`, `MissionSection`, `InsightsOrEventsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell` |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument` |
+
+### HomeBanner
+
+`HomeBanner` is the chapter homepage hero: a media column, an optional eyebrow, the page `<h1>`, a description, and two actions. Every string and the image source come from the caller.
+
+```tsx
+import { HomeBanner } from "@isc2-chapter-spain/ui";
+
+<HomeBanner
+  eyebrow="ISC2 Chapter Spain"
+  title="Capítulo de España"
+  description="Formación y comunidad."
+  imageSrc="/chapter-hero.jpg"
+  imageAlt="Miembros del capítulo en un evento"
+  actionLabel="Ver eventos"
+  actionHref="/eventos"
+  secondaryLabel="Contacto"
+  onSecondary={() => openContact()}
+/>;
+```
+
+`imageSrc` and `imageAlt` fill the media column. `imageAlt` is required; pass `imageAlt=""` only when the image is decorative. Omitting `imageSrc` hides the media column and keeps the text column alone. `eyebrow` renders as a paragraph above the headline, never as a heading, and the banner keeps a single `<h1>` named by `aria-labelledby`.
+
+Each action accepts an `href` or a callback. With `href`, the action renders an anchor styled by `Button`; without it, the action renders a `button` of `type="button"` and calls `onAction` or `onSecondary`. The title clamps to two lines and the description clamps to four so long copy cannot overflow; the full text stays in the DOM for screen readers. A fixed-height wrapper around the banner will clip its content, so prefer the banner's own height.
 
 ### SiteFooter social links
 

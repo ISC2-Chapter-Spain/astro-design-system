@@ -257,7 +257,7 @@ Layout helpers only. No brand color of their own.
 | ------------------------- | -------------------------------- |
 | SiteHeader                | Chapter site header              |
 | SiteFooter                | Chapter site footer              |
-| HeroBanner                | Homepage introduction            |
+| HomeBanner                | Homepage introduction            |
 | MissionSection            | Mission and objectives copy      |
 | InsightsOrEventsSection   | Events or article teasers        |
 | ContactForm               | Contact fields and submit        |

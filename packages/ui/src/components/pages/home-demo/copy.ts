@@ -19,8 +19,11 @@ export type HomeDemoCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  heroEyebrow: string;
   heroTitle: string;
   heroDescription: string;
+  heroImageSrc: string;
+  heroImageAlt: string;
   heroAction: string;
   heroSecondary: string;
   missionTitle: string;
@@ -56,8 +59,11 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
     searchPlaceholder: "Certificaciones",
     menuLabel: "Menú",
     menuTitle: "Capítulo",
+    heroEyebrow: "ISC2 Chapter Spain",
     heroTitle: "Capítulo de España",
     heroDescription: "Formación y comunidad.",
+    heroImageSrc: "https://placehold.org/900x1200/0a0a0a/ffffff?text=Hero",
+    heroImageAlt: "Miembros del capítulo en un evento",
     heroAction: "Ver eventos",
     heroSecondary: "Contacto",
     missionTitle: "Misión",
@@ -130,8 +136,11 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
     searchPlaceholder: "Certifications",
     menuLabel: "Menu",
     menuTitle: "Chapter",
+    heroEyebrow: "ISC2 Chapter Spain",
     heroTitle: "Meet the chapter",
     heroDescription: "Training and community.",
+    heroImageSrc: "https://placehold.org/900x1200/0a0a0a/ffffff?text=Hero",
+    heroImageAlt: "Chapter members at an event",
     heroAction: "View events",
     heroSecondary: "Contact",
     missionTitle: "Mission",
