@@ -12,7 +12,7 @@ function SeedStatus() {
         are the only atoms. ButtonGroup, CheckboxField, ContentCard, InputField,
         NavDropdown, PromoBar, QuizStep, RadioField, SearchField, SelectField,
         and TextareaField are the only molecules. SiteHeader, SiteFooter,
-        HeroBanner, MissionSection, InsightsOrEventsSection, ContactForm, and
+        HomeBanner, MissionSection, InsightsOrEventsSection, ContactForm, and
         CertificationInterestQuiz are the only organisms. DocsCatalogShell,
         EmailNewsletterShell, LinkedInPostShell, MarketingPageShell, and
         PdfDocumentShell are the only templates, and templates have no automated

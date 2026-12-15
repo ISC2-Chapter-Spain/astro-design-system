@@ -2,7 +2,7 @@ import {
   chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
-import { HeroBanner } from "../../organisms/hero-banner";
+import { HomeBanner } from "../../organisms/home-banner";
 import { InsightsOrEventsSection } from "../../organisms/insights-or-events-section";
 import { MissionSection } from "../../organisms/mission-section";
 import { SiteFooter } from "../../organisms/site-footer";
@@ -45,10 +45,13 @@ export function HomeDemo({ locale = "es" }: HomeDemoProps) {
       }
       main={
         <>
-          <HeroBanner
+          <HomeBanner
             id="hero"
+            eyebrow={copy.heroEyebrow}
             title={copy.heroTitle}
             description={copy.heroDescription}
+            imageSrc={copy.heroImageSrc}
+            imageAlt={copy.heroImageAlt}
             actionLabel={copy.heroAction}
             secondaryLabel={copy.heroSecondary}
           />
