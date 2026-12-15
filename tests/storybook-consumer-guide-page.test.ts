@@ -40,6 +40,17 @@ describe("consumer guide docs page", () => {
     expect(missing).toEqual([]);
   });
 
+  it("renders the hex literal through the Hex component", () => {
+    expect(page).toContain('import { Hex } from "./components/Hex"');
+    expect(page).toContain('<Hex value="#3f8e44" />');
+    expect(page).not.toMatch(/`#[0-9a-fA-F]{6}`/);
+    const withoutComponent = page.replace(
+      /<Hex value="#[0-9a-fA-F]{6}" \/>/g,
+      "",
+    );
+    expect(withoutComponent.match(/#[0-9a-fA-F]{6}\b/g) ?? []).toEqual([]);
+  });
+
   it("keeps the copy-safe command and CSS fences", () => {
     const fences = fencedBlocks(page);
     expect(
