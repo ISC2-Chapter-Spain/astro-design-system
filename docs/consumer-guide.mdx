@@ -83,7 +83,14 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
   skipHref="#content"
   navLabel="Principal"
   items={[
-    { label: "Eventos", href: "/eventos" },
+    { label: "Inicio", href: "/" },
+    {
+      label: "Eventos",
+      items: [
+        { label: "Próximos", href: "/eventos" },
+        { label: "Archivo", href: "/eventos/archivo" },
+      ],
+    },
     { label: "Contacto", href: "/contacto" },
   ]}
   searchLabel="Buscar"
@@ -102,6 +109,12 @@ must reserve a top offset for it: the marketing and docs catalog shells put
 to the viewport top and clear of the iOS safe area; no top offset is then needed.
 Search is the magnifier control that opens the `SiteSearchForm` panel; there is no
 inline search field in the bar, and the navigation toggle appears below `md`.
+An item with `items` renders as a disclosure trigger with a decorative chevron and
+opens a panel of links under it; only one panel is open at a time. Escape closes the
+panel and returns focus to the trigger, an outside press closes it without moving
+focus, Tab closes it, and the arrow keys plus Home/End move through the links. A
+controlled `open` and `onOpenChange` pair is available on `NavDropdown` for callers
+that own the state.
 
 English is the same component with English strings supplied by the chapter site. The package does not store locale tables for product UI.
 

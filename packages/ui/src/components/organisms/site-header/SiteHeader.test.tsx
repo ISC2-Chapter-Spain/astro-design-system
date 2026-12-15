@@ -1,5 +1,8 @@
+// @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
@@ -90,7 +93,57 @@ test("gives the desktop links the same fill as the menu triggers", () => {
   expect(link).toContain("focus-visible:ring-ring");
   expect(html).toContain('data-slot="nav-dropdown"');
   expect(html).toContain(">Eventos");
-  expect(html.match(/data-slot="dropdown-menu-caret"/g)?.length).toBe(1);
+  expect(html.match(/data-slot="nav-dropdown-caret"/g)?.length).toBe(1);
+});
+
+test("opens one navigation panel at a time across the bar", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(
+      <SiteHeader
+        {...chapter}
+        items={[
+          {
+            label: "Eventos",
+            items: [{ label: "Próximos", href: "/eventos" }],
+          },
+          {
+            label: "Capítulo",
+            items: [{ label: "Contacto", href: "/contacto" }],
+          },
+        ]}
+      />,
+    );
+  });
+  const triggers = [
+    ...host.querySelectorAll<HTMLButtonElement>("button"),
+  ].filter((button) => button.getAttribute("aria-haspopup") === "menu");
+  expect(triggers).toHaveLength(2);
+  flushSync(() => {
+    triggers[0]?.click();
+  });
+  expect(host.querySelectorAll("[role='menu']")).toHaveLength(1);
+  expect(triggers[0]?.getAttribute("aria-expanded")).toBe("true");
+  flushSync(() => {
+    triggers[1]?.click();
+  });
+  expect(host.querySelectorAll("[role='menu']")).toHaveLength(1);
+  expect(triggers[0]?.getAttribute("aria-expanded")).toBe("false");
+  expect(triggers[1]?.getAttribute("aria-expanded")).toBe("true");
+  flushSync(() => {
+    triggers[1]?.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
+  root.unmount();
+  host.remove();
 });
 
 test("renders the bar as an inset floating card with a blurred narrow surface", () => {

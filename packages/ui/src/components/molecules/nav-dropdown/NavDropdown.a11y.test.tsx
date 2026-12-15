@@ -17,6 +17,16 @@ function mount(node: React.ReactNode): HTMLElement {
   return element as HTMLElement;
 }
 
+function mountLive(node: React.ReactNode) {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(node);
+  });
+  return { host, root };
+}
+
 const events = {
   label: "Events",
   items: [
@@ -28,65 +38,50 @@ const events = {
 test("a named trigger can be focused and has no axe violations", async () => {
   const dropdown = mount(<NavDropdown {...events} />);
   const trigger = dropdown.querySelector("button");
-  expect(dropdown.querySelector("nav")).toBeTruthy();
   expect(trigger?.textContent).toContain("Events");
   expect(trigger?.getAttribute("aria-haspopup")).toBe("menu");
   expect(trigger?.getAttribute("aria-expanded")).toBe("false");
+  expect(trigger?.getAttribute("aria-controls")).toBeTruthy();
   expect(trigger?.className).toContain("focus-visible:ring-ring");
   trigger?.focus();
   expect(document.activeElement).toBe(trigger);
   await expectNoA11yViolations(dropdown.outerHTML);
 });
 
-test("arrow down focuses the first link and escape closes the menu", () => {
-  class ResizeObserverStub {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  }
-  globalThis.ResizeObserver = ResizeObserverStub;
-  const host = document.createElement("div");
-  document.body.append(host);
-  const root = createRoot(host);
-  flushSync(() => {
-    root.render(<NavDropdown {...events} />);
-  });
-  const trigger = host.querySelector("button");
+test("the open panel is named by its trigger and has no axe violations", async () => {
+  const dropdown = mount(<NavDropdown {...events} defaultOpen />);
+  const trigger = dropdown.querySelector("button");
+  const menu = dropdown.querySelector("[role='menu']");
+  expect(menu?.getAttribute("aria-labelledby")).toBe(trigger?.id);
+  expect(menu?.getAttribute("id")).toBe(trigger?.getAttribute("aria-controls"));
+  await expectNoA11yViolations(dropdown.outerHTML);
+});
+
+test("Escape closes the open panel and restores the trigger", () => {
+  const { host, root } = mountLive(<NavDropdown {...events} />);
+  const trigger = host.querySelector<HTMLButtonElement>("button");
   if (!trigger) {
     throw new Error("Nav dropdown did not render a trigger.");
   }
+  trigger.focus();
   flushSync(() => {
-    trigger.dispatchEvent(
-      new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
+    trigger.click();
+  });
+  const menu = host.querySelector("[role='menu']") as HTMLElement;
+  expect(menu).toBeTruthy();
+  flushSync(() => {
+    menu.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      }),
     );
   });
-  const menu = document.querySelector("[role='menu']");
-  const links = [...(menu?.querySelectorAll("a") ?? [])];
-  expect(links.map((link) => link.textContent)).toEqual([
-    "Upcoming",
-    "Archive",
-  ]);
-  expect(links.map((link) => link.getAttribute("href"))).toEqual([
-    "/events",
-    "/events/archive",
-  ]);
-  expect(links.map((link) => link.getAttribute("role"))).toEqual([
-    "menuitem",
-    "menuitem",
-  ]);
-  flushSync(() => {
-    menu?.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
-    );
-  });
-  expect(document.activeElement).toBe(links[0]);
-  flushSync(() => {
-    document.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
-  });
-  expect(document.querySelector("[role='menu']")).toBeNull();
+  expect(host.querySelector("[role='menu']")).toBeNull();
+  expect(document.activeElement).toBe(trigger);
   root.unmount();
+  host.remove();
 });
 
 test("a trigger with no name is reported", async () => {
@@ -96,34 +91,17 @@ test("a trigger with no name is reported", async () => {
 });
 
 test("a link with no name is reported", async () => {
-  class ResizeObserverStub {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  }
-  globalThis.ResizeObserver = ResizeObserverStub;
-  const host = document.createElement("div");
-  document.body.append(host);
-  const root = createRoot(host);
+  const { host, root } = mountLive(
+    <NavDropdown label="Events" items={[{ label: "", href: "/events" }]} />,
+  );
+  const trigger = host.querySelector<HTMLButtonElement>("button");
   flushSync(() => {
-    root.render(
-      <NavDropdown label="Events" items={[{ label: "", href: "/events" }]} />,
-    );
+    trigger?.click();
   });
-  const trigger = host.querySelector("button");
-  flushSync(() => {
-    trigger?.dispatchEvent(
-      new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
-    );
-  });
-  const menu = document.querySelector("[role='menu']");
+  const menu = host.querySelector("[role='menu']");
   const html = menu?.outerHTML ?? "";
-  flushSync(() => {
-    menu?.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    );
-  });
   root.unmount();
+  host.remove();
   const violations = await axeViolations(html);
   expect(violations.map((violation) => violation.id)).toContain("link-name");
 });

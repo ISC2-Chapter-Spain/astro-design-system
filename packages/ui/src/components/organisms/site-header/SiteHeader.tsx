@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "../../atoms/button";
 import { Link } from "../../atoms/link";
 import { navigationMenuItemLinkStyle } from "../../atoms/navigation-menu";
@@ -62,6 +63,7 @@ export function SiteHeader({
   menuTitle,
   className,
 }: SiteHeaderProps) {
+  const [openMenu, setOpenMenu] = useState<number | null>(null);
   return (
     <header
       data-slot="site-header"
@@ -80,7 +82,14 @@ export function SiteHeader({
         <nav aria-label={navLabel} className="min-w-0 hidden md:block">
           <Stack direction="row" gap={1} className="items-center">
             {items.map((item, index) => (
-              <DesktopEntry key={`${item.label}-${index}`} item={item} />
+              <DesktopEntry
+                key={`${item.label}-${index}`}
+                item={item}
+                open={openMenu === index}
+                onOpenChange={(next) => {
+                  setOpenMenu(next ? index : null);
+                }}
+              />
             ))}
           </Stack>
         </nav>
@@ -166,9 +175,24 @@ function HeaderBrand({
   );
 }
 
-function DesktopEntry({ item }: { item: SiteHeaderItem }) {
+function DesktopEntry({
+  item,
+  open,
+  onOpenChange,
+}: {
+  item: SiteHeaderItem;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   if ("items" in item) {
-    return <NavDropdown label={item.label} items={item.items} />;
+    return (
+      <NavDropdown
+        label={item.label}
+        items={item.items}
+        open={open}
+        onOpenChange={onOpenChange}
+      />
+    );
   }
   return (
     <a

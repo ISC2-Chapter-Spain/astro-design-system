@@ -47,6 +47,13 @@ export const Playground: Story = {
   ),
 };
 
+/** Open panel, mirroring the reference open menu; no item holds focus on open. */
+export const OpenPanel: Story = {
+  render: () => (
+    <NavDropdown label="Eventos" items={eventFixtureItems} defaultOpen />
+  ),
+};
+
 /** Spanish destinations for events. */
 export const Default: Story = {
   render: () => <NavDropdown label="Eventos" items={eventFixtureItems} />,
