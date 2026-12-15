@@ -132,6 +132,16 @@ describe("tokens overview docs page", () => {
     expect(invented).toEqual([]);
   });
 
+  it("renders every hex literal through the Hex component", () => {
+    expect(page).toContain('import { Hex } from "./components/Hex"');
+    expect(page).not.toMatch(/`#[0-9a-fA-F]{6}`/);
+    const withoutComponent = page.replace(
+      /<Hex value="#[0-9a-fA-F]{6}" \/>/g,
+      "",
+    );
+    expect(withoutComponent.match(/#[0-9a-fA-F]{6}\b/g) ?? []).toEqual([]);
+  });
+
   it("quotes no color the token tree does not ship", () => {
     const hexes = new Set(
       (page.match(/#[0-9a-fA-F]{6}\b/g) ?? []).map((hex) => hex.toLowerCase()),
