@@ -4,7 +4,7 @@ import { badgeVariantNames } from "./types";
 
 /**
  * Badge labels a short status.
- * `variant` follows the shadcn badge. A plain badge is a span. `asChild` can make it a link.
+ * `variant` follows the shadcn badge and adds `brand-dark`. A plain badge is a span. `asChild` can make it a link.
  */
 const meta = {
   title: "atoms/Badge",
@@ -18,7 +18,7 @@ const meta = {
     variant: {
       control: "select",
       options: [...badgeVariantNames],
-      description: "shadcn badge variant",
+      description: "Badge variant",
     },
     children: {
       control: "text",
@@ -49,7 +49,7 @@ export const Default: Story = {
   },
 };
 
-/** The shadcn variants. Destructive text is white. */
+/** The shadcn variants plus brand-dark. Destructive text is white. */
 export const Variants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
@@ -59,6 +59,7 @@ export const Variants: Story = {
       <Badge variant="outline">Outline</Badge>
       <Badge variant="ghost">Ghost</Badge>
       <Badge variant="link">Link</Badge>
+      <Badge variant="brand-dark">Brand dark</Badge>
     </div>
   ),
 };

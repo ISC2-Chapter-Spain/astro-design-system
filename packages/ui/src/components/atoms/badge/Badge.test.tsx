@@ -57,7 +57,7 @@ test("defaults to a primary badge", () => {
   ]);
 });
 
-test("variants use semantic pairs", () => {
+test("variants use semantic pairs and the dark brand ramp", () => {
   const secondary = badgeVariants({ variant: "secondary" }).split(" ");
   expect(secondary).toContain("bg-secondary");
   expect(secondary).toContain("text-secondary-foreground");
@@ -80,6 +80,11 @@ test("variants use semantic pairs", () => {
   expect(link).toContain("text-primary");
   expect(link).toContain("underline-offset-4");
   expect(link).not.toContain("bg-primary");
+
+  const brandDark = badgeVariants({ variant: "brand-dark" }).split(" ");
+  expect(brandDark).toContain("bg-[color:var(--primitive-color-brand-700)]");
+  expect(brandDark).toContain("text-white");
+  expect(brandDark).not.toContain("bg-primary");
 });
 
 test("forwards a class name", () => {
