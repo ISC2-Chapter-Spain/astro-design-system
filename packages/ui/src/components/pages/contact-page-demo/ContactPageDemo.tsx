@@ -1,4 +1,8 @@
 import { useState } from "react";
+import {
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import type { ContactFormValues } from "../../organisms/contact-form";
 import { ContactForm } from "../../organisms/contact-form";
 import { SiteFooter } from "../../organisms/site-footer";
@@ -84,6 +88,9 @@ export function ContactPageDemo({ locale = "es" }: ContactPageDemoProps) {
           label={copy.footerLabel}
           groups={copy.groups}
           legal={copy.legal}
+          logoSrc={chapterSpainLockupOnDarkLogoSrc}
+          logoAlt={chapterSpainLogoAlt}
+          logoHref={copy.homeHref}
         />
       }
     />

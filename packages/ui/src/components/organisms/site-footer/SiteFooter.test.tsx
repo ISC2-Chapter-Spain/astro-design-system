@@ -2,6 +2,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import { chapterSpainLogoAlt } from "../../../assets/brand/logo-src";
+import { CertificationQuizDemo } from "../../pages/certification-quiz-demo";
+import { ContactPageDemo } from "../../pages/contact-page-demo";
+import { HomeDemo } from "../../pages/home-demo";
+import { LinkedInPostGallery } from "../../pages/linkedin-post-gallery";
+import { PdfSampleDocument } from "../../pages/pdf-sample-document";
 import { SiteFooter } from "./SiteFooter";
 
 const chapter = {
@@ -165,5 +171,89 @@ test("site footer source does not ship product copy or a raw color", () => {
     expect(text, file).not.toMatch(
       /["'](Pie|Capítulo|Inicio|Contacto|Privacidad|Aviso|Footer|Home|Privacy|Contact|Policies)["']/,
     );
+  }
+});
+
+const demoPages = [
+  { name: "home", Demo: HomeDemo, es: "/ds/home", en: "/ds/home/en" },
+  {
+    name: "contact",
+    Demo: ContactPageDemo,
+    es: "/ds/contact",
+    en: "/ds/contact/en",
+  },
+  {
+    name: "quiz",
+    Demo: CertificationQuizDemo,
+    es: "/ds/quiz",
+    en: "/ds/quiz/en",
+  },
+  {
+    name: "linkedin",
+    Demo: LinkedInPostGallery,
+    es: "/ds/linkedin",
+    en: "/ds/linkedin/en",
+  },
+  { name: "pdf", Demo: PdfSampleDocument, es: "/ds/pdf", en: "/ds/pdf/en" },
+] as const;
+
+test("renders the chapter on-dark lockup in the footer of every demo page", () => {
+  for (const page of demoPages) {
+    for (const [locale, href] of [
+      ["es", page.es],
+      ["en", page.en],
+    ] as const) {
+      const html = renderToStaticMarkup(<page.Demo locale={locale} />);
+      expect(html, `${page.name}/${locale}`).toMatch(
+        new RegExp(
+          `<a(?=[^>]*href="${href}")[^>]*>\\s*<img(?=[^>]*data-slot="site-footer-logo")(?=[^>]*alt="${chapterSpainLogoAlt}")`,
+        ),
+      );
+    }
+  }
+});
+
+test("the Playground story shows the lockup and RequiredSlotsOnly stays logo-free", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const stories = readFileSync(
+    path.join(directory, "SiteFooter.stories.tsx"),
+    "utf8",
+  );
+  const playground = stories.slice(
+    stories.indexOf("export const Playground"),
+    stories.indexOf("export const Default"),
+  );
+  expect(playground).toContain("logoSrc={chapterSpainLockupOnDarkLogoSrc}");
+  expect(playground).toContain("logoAlt={chapterSpainLogoAlt}");
+  expect(playground).toContain("logoHref=");
+  const requiredOnly = stories.slice(
+    stories.indexOf("export const RequiredSlotsOnly"),
+  );
+  expect(requiredOnly).not.toContain("logoSrc");
+});
+
+test("no demo copy module or footer story names a corporate asset URL", () => {
+  const root = path.resolve(
+    path.dirname(new URL(import.meta.url).pathname),
+    "../../..",
+  );
+  const files = [
+    "components/organisms/site-footer/SiteFooter.stories.tsx",
+    ...demoPages.map(
+      (page) =>
+        `components/pages/${
+          {
+            home: "home-demo",
+            contact: "contact-page-demo",
+            quiz: "certification-quiz-demo",
+            linkedin: "linkedin-post-gallery",
+            pdf: "pdf-sample-document",
+          }[page.name]
+        }/copy.ts`,
+    ),
+  ];
+  for (const file of files) {
+    const text = readFileSync(path.join(root, file), "utf8");
+    expect(text, file).not.toMatch(/isc2\.org|\bcdn\.|https?:\/\/[^"]*logo/i);
   }
 });

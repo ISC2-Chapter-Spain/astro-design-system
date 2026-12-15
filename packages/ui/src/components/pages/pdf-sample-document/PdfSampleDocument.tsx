@@ -1,3 +1,7 @@
+import {
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import { PdfContentSection } from "../../organisms/pdf-content-section";
 import { PdfCover } from "../../organisms/pdf-cover";
 import { SiteFooter } from "../../organisms/site-footer";
@@ -102,6 +106,9 @@ export function PdfSampleDocument({ locale = "es" }: PdfSampleDocumentProps) {
           label={copy.footerLabel}
           groups={copy.groups}
           legal={copy.legal}
+          logoSrc={chapterSpainLockupOnDarkLogoSrc}
+          logoAlt={chapterSpainLogoAlt}
+          logoHref={copy.homeHref}
         />
       }
     />

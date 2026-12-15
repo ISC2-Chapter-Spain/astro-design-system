@@ -133,6 +133,9 @@ export const Playground: Story = {
       legal={legal}
       tagline={tagline}
       groups={spanishGroups}
+      logoSrc={chapterSpainLockupOnDarkLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
+      logoHref="#inicio"
     />
   ),
 };

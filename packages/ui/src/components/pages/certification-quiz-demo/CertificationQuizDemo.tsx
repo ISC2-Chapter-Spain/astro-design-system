@@ -1,4 +1,8 @@
 import { useState } from "react";
+import {
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
 import type { CertificationInterestAnswer } from "../../organisms/certification-interest-quiz";
 import { CertificationInterestQuiz } from "../../organisms/certification-interest-quiz";
 import { SiteFooter } from "../../organisms/site-footer";
@@ -84,6 +88,9 @@ export function CertificationQuizDemo({
           label={copy.footerLabel}
           groups={copy.groups}
           legal={copy.legal}
+          logoSrc={chapterSpainLockupOnDarkLogoSrc}
+          logoAlt={chapterSpainLogoAlt}
+          logoHref={copy.homeHref}
         />
       }
     />
