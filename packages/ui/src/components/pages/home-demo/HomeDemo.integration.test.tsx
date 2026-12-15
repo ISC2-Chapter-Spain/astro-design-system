@@ -17,7 +17,9 @@ test("the spanish home demo is one page with the chapter introduction", () => {
     "https://placehold.org/900x1200/0a0a0a/ffffff?text=Hero",
   );
   expect(html).toContain('data-slot="mission-section"');
-  expect(html).toContain('data-slot="insights-or-events-section"');
+  expect(html).toContain('data-slot="insights-section"');
+  expect(html).toContain('data-slot="insights-section-grid"');
+  expect(html.match(/data-slot="insight-card"/g)?.length).toBe(2);
   expect(html).toContain('data-slot="site-footer"');
   expect(html).toContain("Saltar al contenido");
   expect(html).toContain("Capítulo de España");

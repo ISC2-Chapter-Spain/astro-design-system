@@ -1,4 +1,4 @@
-import type { InsightsOrEventsItem } from "../../organisms/insights-or-events-section";
+import type { InsightCardProps } from "../../molecules/insight-card";
 import type { MissionObjective } from "../../organisms/mission-section";
 import type {
   SiteFooterGroup,
@@ -31,7 +31,7 @@ export type HomeDemoCopy = {
   objectives: readonly MissionObjective[];
   missionAction: string;
   insightsTitle: string;
-  insights: readonly InsightsOrEventsItem[];
+  insights: readonly InsightCardProps[];
   footerLabel: string;
   groups: readonly SiteFooterGroup[];
   legal: string;
@@ -76,18 +76,22 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
     insightsTitle: "Próximos",
     insights: [
       {
-        badge: "Evento",
-        title: "Encuentro en Madrid",
-        text: "El capítulo se reúne en Madrid.",
         href: "#madrid",
-        linkLabel: "Ver el evento",
+        title: "Encuentro en Madrid",
+        imageSrc: "https://placehold.org/600x600/0a0a0a/ffffff?text=Evento",
+        imageAlt: "Miembros del capítulo en Madrid",
+        date: "4 de diciembre de 2026",
+        dateTime: "2026-12-04",
+        category: "Evento",
       },
       {
-        badge: "Artículo",
-        title: "Guía de estudio",
-        text: "Una guía para empezar.",
         href: "#guia",
-        linkLabel: "Leer el artículo",
+        title: "Guía de estudio",
+        imageSrc: "https://placehold.org/600x600/0a0a0a/ffffff?text=Guía",
+        imageAlt: "",
+        date: "12 de noviembre de 2026",
+        dateTime: "2026-11-12",
+        category: "Artículo",
       },
     ],
     footerLabel: "Pie",
@@ -153,19 +157,22 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
     insightsTitle: "Coming up",
     insights: [
       {
-        badge: "Event",
-        badgeVariant: "outline",
-        title: "Chapter meeting in Madrid",
-        text: "The chapter meets in Madrid.",
         href: "#meeting",
-        linkLabel: "View the event",
+        title: "Chapter meeting in Madrid",
+        imageSrc: "https://placehold.org/600x600/0a0a0a/ffffff?text=Event",
+        imageAlt: "Chapter members at the Madrid meeting",
+        date: "December 4, 2026",
+        dateTime: "2026-12-04",
+        category: "Event",
       },
       {
-        badge: "Article",
-        title: "Study guide",
-        text: "A guide to get started.",
         href: "#guide",
-        linkLabel: "Read the article",
+        title: "Study guide",
+        imageSrc: "https://placehold.org/600x600/0a0a0a/ffffff?text=Guide",
+        imageAlt: "",
+        date: "November 12, 2026",
+        dateTime: "2026-11-12",
+        category: "Article",
       },
     ],
     footerLabel: "Footer",
