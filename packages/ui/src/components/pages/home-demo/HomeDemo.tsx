@@ -3,7 +3,7 @@ import {
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { HomeBanner } from "../../organisms/home-banner";
-import { InsightsOrEventsSection } from "../../organisms/insights-or-events-section";
+import { InsightsSection } from "../../organisms/insights-section";
 import { MissionSection } from "../../organisms/mission-section";
 import { SiteFooter } from "../../organisms/site-footer";
 import { SiteHeader } from "../../organisms/site-header";
@@ -62,7 +62,7 @@ export function HomeDemo({ locale = "es" }: HomeDemoProps) {
             objectives={copy.objectives}
             actionLabel={copy.missionAction}
           />
-          <InsightsOrEventsSection
+          <InsightsSection
             id="agenda"
             title={copy.insightsTitle}
             items={copy.insights}

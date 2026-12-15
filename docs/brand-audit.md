@@ -259,7 +259,7 @@ Layout helpers only. No brand color of their own.
 | SiteFooter                | Chapter site footer              |
 | HomeBanner                | Homepage introduction            |
 | MissionSection            | Mission and objectives copy      |
-| InsightsOrEventsSection   | Events or article teasers        |
+| InsightsSection           | Insight card grid                |
 | ContactForm               | Contact fields and submit        |
 | CertificationInterestQuiz | Multi-step certification quiz    |
 | EmailBrandedHeader        | Email masthead                   |
