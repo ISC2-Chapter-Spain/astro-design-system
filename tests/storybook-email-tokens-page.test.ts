@@ -80,6 +80,16 @@ describe("email tokens docs page", () => {
     expect(unknown).toEqual([]);
   });
 
+  it("renders every hex literal through the Hex component", () => {
+    expect(page).toContain('import { Hex } from "./components/Hex"');
+    expect(page).not.toMatch(/`#[0-9a-fA-F]{6}`/);
+    const withoutComponent = page.replace(
+      /<Hex value="#[0-9a-fA-F]{6}" \/>/g,
+      "",
+    );
+    expect(withoutComponent.match(/#[0-9a-fA-F]{6}\b/g) ?? []).toEqual([]);
+  });
+
   it("quotes no color or size outside the inline subset", () => {
     const hexes = new Set(
       (page.match(/#[0-9a-fA-F]{6}\b/g) ?? []).map((hex) => hex.toLowerCase()),
@@ -107,9 +117,9 @@ describe("email tokens docs page", () => {
     const body = section.slice(0, section.indexOf("\n## ", 3));
     const rows = [
       ...body.matchAll(
-        /^\| `([^`]+)`\s+\|\s+`([^`]+)`\s+\|\s+`([^`]+)`\s+\|\s+`([^`]+)`\s+\|$/gm,
+        /^\| `([^`]+)`\s+\|\s+`([^`]+)`\s+\|\s+(?:`([^`]+)`|<Hex value="([^"]+)" \/>)\s+\|\s+`([^`]+)`\s+\|$/gm,
       ),
-    ].map((row) => [row[1], row[2], row[3], row[4]]);
+    ].map((row) => [row[1], row[2], row[3] ?? row[4], row[5]]);
     const expected = [
       ...Object.entries(subset.color).map(([name, entry]) => [
         name,
