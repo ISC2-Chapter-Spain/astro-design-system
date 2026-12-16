@@ -307,7 +307,7 @@ Link the catalog from the chapter site when you want a living preview. Local dev
 
 - Newsletter send / SMTP runbooks
 - LinkedIn API publish or OAuth
-- Print-shop / binary PDF vendor setup ([#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99))
+- Print-shop / binary PDF vendor setup; print-CSS (browser print to PDF) is the chosen engine ([#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99))
 - Rewriting isc2chapter-spain.com page structure
 
 ## Checklist
