@@ -127,7 +127,7 @@ pnpm email:check
 pnpm linkedin:check
 ```
 
-`pnpm pdf:check` is the local PDF gate. It confirms the `templates/PdfDocumentShell` Storybook story, then reads every HTML file in `pdf/fixtures`. It does not call a print vendor and it has no print-shop credentials. A valid fixture must expose `data-slot="pdf-document-shell"` and `@media print`, and must not contain DocRaptor, PrintNode, Prince API hosts, or print API key markers. `pdf/fixtures/valid-document.html`, `pdf/fixtures/valid-cover.html`, and `pdf/fixtures/valid-content-section.html` must pass. A file named `broken-*` must be rejected. `pdf/fixtures/broken-missing-shell.html` is rejected for a missing shell slot. On success the checker writes `pdf/out/sample-document.html`, and the `pdf` job asserts that file. Biome ignores `pdf/fixtures/broken-*.html`, so that fixture does not fail `lint`. Later PDF tasks add fixtures in the same folder. Binary PDF rendering and react-pdf stay under [#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99).
+`pnpm pdf:check` is the local PDF gate. It confirms the `templates/PdfDocumentShell` Storybook story, then reads every HTML file in `pdf/fixtures`. It does not call a print vendor and it has no print-shop credentials. A valid fixture must expose `data-slot="pdf-document-shell"` and `@media print`, and must not contain DocRaptor, PrintNode, Prince API hosts, or print API key markers. `pdf/fixtures/valid-document.html`, `pdf/fixtures/valid-cover.html`, and `pdf/fixtures/valid-content-section.html` must pass. A file named `broken-*` must be rejected. `pdf/fixtures/broken-missing-shell.html` is rejected for a missing shell slot. On success the checker writes `pdf/out/sample-document.html`, and the `pdf` job asserts that file. Biome ignores `pdf/fixtures/broken-*.html`, so that fixture does not fail `lint`. Later PDF tasks add fixtures in the same folder. The PDF engine is print-CSS (browser print to PDF), as decided in [#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99); binary PDF rendering and react-pdf are out of scope.
 
 ```bash
 pnpm pdf:check
@@ -1326,7 +1326,7 @@ import { LinkedInPostShell } from "@isc2-chapter-spain/ui";
 <LinkedInPostShell id="post" />;
 ```
 
-- `PdfContentSection` in `packages/ui/src/components/organisms/pdf-content-section`. It composes one interior PDF page on `PdfDocumentShell`. An optional running header label fills the header. The body holds the heading, an optional body slot, and an optional bullet list. An optional page label fills the footer. Copy comes from the caller, so the same page can show Spanish or English. Text uses the foreground token on the background token in the sans stack. The component does not accept `style`. It does not call a print vendor. Print margins stay under [#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99).
+- `PdfContentSection` in `packages/ui/src/components/organisms/pdf-content-section`. It composes one interior PDF page on `PdfDocumentShell`. An optional running header label fills the header. The body holds the heading, an optional body slot, and an optional bullet list. An optional page label fills the footer. Copy comes from the caller, so the same page can show Spanish or English. Text uses the foreground token on the background token in the sans stack. The component does not accept `style`. It does not call a print vendor. Print margins come from the caller's print CSS; the fixtures use 16mm.
 
 ```tsx
 import { PdfContentSection } from "@isc2-chapter-spain/ui";
@@ -1340,7 +1340,7 @@ import { PdfContentSection } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-- `PdfCover` in `packages/ui/src/components/organisms/pdf-cover`. It composes one PDF cover on `PdfDocumentShell`. The brand mark sits in the header as a logo home link. The body holds the title and subtitle. An optional date fills the footer. Logo, title, subtitle, and date come from the caller, so the same cover can show Spanish or English. Title and body use the foreground token on the background token in the sans stack. The component does not accept `style`. It does not call a print vendor. Print margins stay under [#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99).
+- `PdfCover` in `packages/ui/src/components/organisms/pdf-cover`. It composes one PDF cover on `PdfDocumentShell`. The brand mark sits in the header as a logo home link. The body holds the title and subtitle. An optional date fills the footer. Logo, title, subtitle, and date come from the caller, so the same cover can show Spanish or English. Title and body use the foreground token on the background token in the sans stack. The component does not accept `style`. It does not call a print vendor. Print margins come from the caller's print CSS; the fixtures use 16mm.
 
 ```tsx
 import { PdfCover } from "@isc2-chapter-spain/ui";
@@ -1355,7 +1355,7 @@ import { PdfCover } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-- `PdfDocumentShell` in `packages/ui/src/components/templates/pdf-document-shell`. It frames one PDF page. The page is `max-w-xl` and full width below that cap. `format` selects the A4 proportion (`210/297`) or the US Letter proportion (`17/22`). The default is A4. Header and footer render only when the caller passes them. The shell always renders the body region. The surface is the background token, and the type is the sans stack. The component does not accept `style` and does not use a shadow. It records the page proportion and leaves print margins to the engine review ([#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99)). It does not render a file and it does not ship document copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
+- `PdfDocumentShell` in `packages/ui/src/components/templates/pdf-document-shell`. It frames one PDF page. The page is `max-w-xl` and full width below that cap. `format` selects the A4 proportion (`210/297`) or the US Letter proportion (`17/22`). The default is A4. Header and footer render only when the caller passes them. The shell always renders the body region. The surface is the background token, and the type is the sans stack. The component does not accept `style` and does not use a shadow. It records the page proportion and leaves print margins to the caller's print CSS; the print-CSS engine was chosen in [#99](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/99). It does not render a file and it does not ship document copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
 
 ```tsx
 import { PdfDocumentShell } from "@isc2-chapter-spain/ui";
