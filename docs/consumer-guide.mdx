@@ -127,9 +127,25 @@ Only what is shipped. Do not document unshipped work as ready.
 | Layout particles | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton` |
 | Atoms | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox` |
 | Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
-| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
+| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell` |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument` |
+
+### HeroBanner
+
+`HeroBanner` is the general page masthead: one `<h1>` title and one image, stacked on mobile and bottom-aligned in a row from `md`. The container is a `<section>` labelled by the heading. `title`, `imageSrc`, and `imageAlt` are required; pass `imageAlt=""` only when the image is decorative.
+
+```tsx
+import { HeroBanner } from "@isc2-chapter-spain/ui";
+
+<HeroBanner
+  title="Register for Your Certification Exam"
+  imageSrc="/certification-exam.jpg"
+  imageAlt="Three happy guys looking at a monitor"
+/>;
+```
+
+The image fills its frame with `object-cover` in a 4/3 mobile frame and a square desktop frame. It uses `fetchPriority="high"` and `decoding="async"` without lazy loading because a masthead image is usually the LCP element. The home-hero fields `description`, `actionLabel`, `onAction`, `secondaryLabel`, and `onSecondary` are not part of this masthead; use `HomeBanner` for the homepage hero. The masthead does not own outer block margins or max width, so the page keeps its spacing and wrapper contract. Constrain its width with the page wrapper, not with the masthead itself.
 
 ### HomeBanner
 
