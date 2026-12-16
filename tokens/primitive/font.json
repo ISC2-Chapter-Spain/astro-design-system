@@ -1,11 +1,11 @@
 {
   "primitive": {
     "font": {
-      "$description": "Type primitives. The PDF names Open Sans and Arial. It prints no size or line-height scale. The chapter site uses Lato and Roboto; that conflict stays in issue #103.",
+      "$description": "Type primitives. The package uses Open Sans with Arial fallback, as decided in issue #103. The chapter site's Lato and Roboto are recorded but not adopted. The guidelines print no size or line-height scale.",
       "family": {
         "sans": {
           "$type": "fontFamily",
-          "$description": "PDF brand stack: Open Sans, then Arial. This token does not adopt Lato or Roboto.",
+          "$description": "Chosen web stack: Open Sans with Arial fallback (issue #103). This token does not adopt Lato or Roboto.",
           "$value": ["Open Sans", "Arial"]
         },
         "mono": {
