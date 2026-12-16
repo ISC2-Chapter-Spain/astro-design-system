@@ -136,12 +136,12 @@ These are background colors in the live homepage JSON, with the heading stored n
 
 ## Conflicts
 
-These are not resolved here.
+These are not all resolved here. The Review column records open issues or decisions.
 
 | Topic | Values in the sources | Review |
 | --- | --- | --- |
 | Primary green | PDF <Hex value="#3f8e44" />. Chapter theme <Hex value="#006852" />. Chapter text <Hex value="#274e13" />. Live site cards <Hex value="#468145" /> and <Hex value="#14652B" />. | [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) |
-| Type family | PDF: Open Sans, Arial when Open Sans is unavailable. Chapter site: Lato, with Roboto on some body text. | [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103) |
+| Type family | PDF: Open Sans, Arial when Open Sans is unavailable. Chapter site: Lato, with Roboto on some body text. | Open Sans with Arial fallback ([#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103)) |
 | Certification and domain colors | PDF certification hexes versus the live isc2.org card hexes above. | [#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96) |
 | Product dark theme | PDF specifies logo and text surfaces, including Rich Black. It does not specify a product dark theme. | [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) |
 | Sign-off | This audit is not an approval. | [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93) |
@@ -150,7 +150,7 @@ These are not resolved here.
 
 PDF brand type is Open Sans Regular and Open Sans Bold. Guidance in the PDF: few sizes and weights, bold or italic for emphasis, classic bullets, title case for heads, subheads, and calls to action. Arial Bold and Arial Regular are the system substitute when the brand font is unavailable.
 
-The chapter site does not use that stack. See the type conflict above.
+The chapter site does not use that stack. The package uses Open Sans with Arial fallback, recorded in [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103); Lato and Roboto stay observed values, not adopted tokens.
 
 No numeric type scale (size, line-height, or tracking) is printed in the PDF extract. Chapter CSS uses at least `19pt` and `12pt` in the sampled rules. Those are observations, not a scale.
 
@@ -269,7 +269,7 @@ Layout helpers only. No brand color of their own.
 | InsightsSection | Insight card grid |
 | ContactForm | Contact fields and submit |
 | CertificationInterestQuiz | Multi-step certification quiz |
-| EmailBrandedHeader | Email masthead |
+| EmailBrandedHeader | Newsletter masthead |
 | EmailBrandedFooter | Email footer |
 | LinkedInPostSingleImage | One LinkedIn image post |
 | LinkedInPostCarouselSlide | One slide of a LinkedIn carousel |

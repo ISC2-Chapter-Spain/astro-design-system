@@ -1,21 +1,24 @@
 import type { CSSProperties } from "react";
 
-/** Fill for the email masthead. Matches emails/subset.json primary. */
+/** Fill for the newsletter masthead. Matches emails/subset.json primary. */
 export const emailBrandedHeaderPrimary = "#3f8e44";
 
 /** Text for the optional title. Matches emails/subset.json primary-foreground. */
 export const emailBrandedHeaderPrimaryForeground = "#000000";
 
-/** Type stack for the email masthead. Matches emails/subset.json font.family. */
+/** Type stack for the newsletter masthead. Matches emails/subset.json font.family. */
 export const emailBrandedHeaderFontFamily = "Arial, sans-serif";
 
-/** Outer padding. Matches emails/subset.json spacing.6. */
-export const emailBrandedHeaderPad = "24px";
+/** Left inset for the logo cell. Matches emails/subset.json spacing.1. */
+export const emailBrandedHeaderLogoInset = "4px";
 
 /** Space above the title. Matches emails/subset.json spacing.2. */
 export const emailBrandedHeaderTitleGap = "8px";
 
-/** Corner for the email masthead. Matches emails/subset.json radius.base. */
+/** Width of each side column flanking the centered title. */
+export const emailBrandedHeaderTitleSideWidth = "25%";
+
+/** Corner for the newsletter masthead. Matches emails/subset.json radius.base. */
 export const emailBrandedHeaderRadius = "0";
 
 export type EmailBrandedHeaderProps = {
@@ -31,12 +34,20 @@ export type EmailBrandedHeaderProps = {
   title?: string;
 };
 
-/** Inline styles for the colored masthead cell. */
+/** Inline styles for the full-width band cell. */
 export function emailBrandedHeaderCellStyle(): CSSProperties {
   return {
     backgroundColor: emailBrandedHeaderPrimary,
-    padding: emailBrandedHeaderPad,
     borderRadius: emailBrandedHeaderRadius,
+  };
+}
+
+/** Inline styles for the logo cell inside the band. */
+export function emailBrandedHeaderLogoCellStyle(): CSSProperties {
+  return {
+    paddingLeft: emailBrandedHeaderLogoInset,
+    paddingTop: emailBrandedHeaderLogoInset,
+    paddingBottom: emailBrandedHeaderLogoInset,
   };
 }
 
@@ -50,7 +61,7 @@ export function emailBrandedHeaderLinkStyle(): CSSProperties {
   };
 }
 
-/** Inline styles for the optional title. */
+/** Inline styles for the optional centered title. */
 export function emailBrandedHeaderTitleStyle(): CSSProperties {
   return {
     margin: "0",
@@ -60,6 +71,7 @@ export function emailBrandedHeaderTitleStyle(): CSSProperties {
     fontWeight: 700,
     lineHeight: "1.5",
     color: emailBrandedHeaderPrimaryForeground,
+    textAlign: "center",
   };
 }
 

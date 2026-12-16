@@ -51,6 +51,11 @@ describe("brand audit docs page", () => {
     expect(missing).toEqual([]);
   });
 
+  it("records the decided type family in both the audit and the page", () => {
+    expect(canonical).toContain("Open Sans with Arial fallback");
+    expect(page).toContain("Open Sans with Arial fallback");
+  });
+
   it("keeps every sourced hex value the audit records", () => {
     const pageHexes = new Set(hexValues(page));
     const missing = hexValues(canonical).filter((hex) => !pageHexes.has(hex));

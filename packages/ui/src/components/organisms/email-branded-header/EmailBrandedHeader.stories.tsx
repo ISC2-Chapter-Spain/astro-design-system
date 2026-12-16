@@ -3,14 +3,19 @@ import {
   chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
+import { EmailNewsletterShell } from "../../templates/email-newsletter-shell";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 
 const logoSrc = chapterSpainLockupOnDarkLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 /**
- * EmailBrandedHeader is a table-safe newsletter masthead with a logo slot.
- * The fill and title color come from the email token subset. The header does not send mail.
+ * EmailBrandedHeader is the newsletter masthead only: a table-safe full-width
+ * band with the logo near the left edge and an optional centered title.
+ * It is not the brand header of every outgoing message; transactional
+ * notifications, form receipts, account mail, and one-off announcements do not
+ * use it. The fill and title color come from the email token subset. The header
+ * does not send mail.
  */
 const meta = {
   title: "organisms/EmailBrandedHeader",
@@ -86,4 +91,24 @@ export const LogoOnly: Story = {
     logoSrc,
     logoAlt,
   },
+};
+
+/** Masthead inside the newsletter column rendered by EmailNewsletterShell. */
+export const InNewsletterShell: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <EmailNewsletterShell
+      id="newsletter"
+      mainId="content"
+      header={
+        <EmailBrandedHeader
+          homeHref="https://www.isc2chapter-spain.com"
+          logoSrc={logoSrc}
+          logoAlt={logoAlt}
+          title="Boletín"
+        />
+      }
+      main={<div className="min-h-16 w-full bg-muted" />}
+    />
+  ),
 };

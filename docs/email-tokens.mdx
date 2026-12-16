@@ -85,8 +85,11 @@ rendered block with the literal it ships:
 - `atoms/EmailButton` — the table-safe call to action.
 - `molecules/EmailNewsList`, `molecules/EmailPostCard`, `molecules/EmailShareRow` —
   the newsletter list, story card, and share row.
-- `organisms/EmailBrandedHeader`, `organisms/EmailBrandedFooter` — the masthead and
-  the closing block.
+- `organisms/EmailBrandedHeader`, `organisms/EmailBrandedFooter` — the newsletter
+  masthead and the closing block. `EmailBrandedHeader` is only the newsletter
+  masthead, never the brand header of every outgoing message: transactional
+  notifications, form receipts, account mail, and one-off announcements do not
+  use it.
 
 The static demos are `emails/fixtures/valid-email-button.html`,
 `valid-email-branded-header.html`, `valid-email-branded-footer.html`,

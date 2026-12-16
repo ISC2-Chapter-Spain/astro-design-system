@@ -2,13 +2,18 @@ import {
   type EmailBrandedHeaderProps,
   emailBrandedHeaderCellStyle,
   emailBrandedHeaderLinkStyle,
+  emailBrandedHeaderLogoCellStyle,
   emailBrandedHeaderLogoStyle,
   emailBrandedHeaderPrimary,
+  emailBrandedHeaderTitleSideWidth,
   emailBrandedHeaderTitleStyle,
 } from "./types";
 
 /**
- * Renders a table-safe newsletter masthead with a logo slot.
+ * Renders the newsletter masthead only: a table-safe full-width band with the
+ * logo near the left edge and an optional centered title.
+ * Not the brand header of every outgoing message; transactional notifications,
+ * form receipts, account mail, and one-off announcements do not use it.
  * The fill and title color come from the email token subset. The header does not send mail.
  */
 export function EmailBrandedHeader({
@@ -43,7 +48,7 @@ export function EmailBrandedHeader({
             >
               <tbody>
                 <tr>
-                  <td>
+                  <td style={emailBrandedHeaderLogoCellStyle()}>
                     <a href={homeHref} style={emailBrandedHeaderLinkStyle()}>
                       <img
                         src={logoSrc}
@@ -55,7 +60,11 @@ export function EmailBrandedHeader({
                 </tr>
                 {title ? (
                   <tr>
-                    <td style={emailBrandedHeaderTitleStyle()}>{title}</td>
+                    <td width={emailBrandedHeaderTitleSideWidth} />
+                    <td align="center" style={emailBrandedHeaderTitleStyle()}>
+                      {title}
+                    </td>
+                    <td width={emailBrandedHeaderTitleSideWidth} />
                   </tr>
                 ) : null}
               </tbody>
