@@ -70,6 +70,43 @@ test("renders a table-safe masthead with a named logo", () => {
   expect(html).not.toContain('class="');
 });
 
+test("pins the full-width band, logo inset, and centered title geometry", () => {
+  const map = subset();
+  const html = renderToStaticMarkup(
+    <EmailBrandedHeader
+      homeHref="https://www.isc2chapter-spain.com"
+      logoSrc={logoSrc}
+      logoAlt={logoAlt}
+      title="Boletín"
+    />,
+  );
+  const rootTag = html.match(/^<table[^>]*>/)?.[0] ?? "";
+  expect(rootTag).toContain('width="100%"');
+  expect(rootTag).not.toMatch(/max-width|margin|border-radius/);
+  const bandCell = html.match(/<td[^>]*bgcolor="[^"]+"[^>]*>/)?.[0] ?? "";
+  expect(bandCell).toContain(`bgcolor="${map.color.primary.value}"`);
+  expect(bandCell).toContain(`background-color:${map.color.primary.value}`);
+  expect(bandCell).not.toMatch(/padding(?:-(?:left|right|top|bottom))?:/);
+  const logoCellStyle =
+    html.match(/<td style="([^"]*)">\s*<a /)?.[1] ?? "";
+  expect(logoCellStyle).toContain(`padding-left:${map.spacing["1"].value}`);
+  expect(logoCellStyle).not.toContain("padding-right");
+  const imageTag = html.match(/<img[^>]*>/)?.[0] ?? "";
+  expect(imageTag).toContain("display:block");
+  expect(imageTag).toContain("border:0");
+  const titleCell = html.match(
+    /<td align="center" style="([^"]*)">([^<]*)<\/td>/,
+  );
+  expect(titleCell?.[1]).toContain("text-align:center");
+  expect(titleCell?.[2]).toBe("Boletín");
+  const sideWidths = [...html.matchAll(/<td width="([^"]+)"><\/td>/g)].map(
+    (match) => match[1],
+  );
+  expect(sideWidths).toHaveLength(2);
+  expect(sideWidths[0]).toBe(sideWidths[1]);
+  expect(sideWidths[0]).not.toBe("");
+});
+
 test("omits the title row when the title is absent", () => {
   const html = renderToStaticMarkup(
     <EmailBrandedHeader
