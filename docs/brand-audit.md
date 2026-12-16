@@ -240,7 +240,7 @@ Layout helpers only. No brand color of their own.
 | ContentCard   | Title, text, and link               |
 | InsightCard   | Image, date, and title card         |
 | NavDropdown   | Navigation item with a menu         |
-| PromoBar      | Single promotional strip            |
+| PromoBar      | Promotional card with image and CTA |
 | InputField    | Label plus input, with error text   |
 | RadioField    | Label plus radio group              |
 | CheckboxField | Label plus checkbox                 |

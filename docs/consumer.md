@@ -261,6 +261,25 @@ import { EventsSection } from "@isc2-chapter-spain/ui";
 />;
 ```
 
+### PromoBar
+
+`PromoBar` is one full-width promotional card: a single anchor containing the scrim, background image, heading, description and white CTA pill, in that order. Mobile is a square card with the text on the bottom; from `sm` it is a centred row whose height follows the content. Hover changes shadow and scale over 500ms, and reduced-motion disables both. The heading names the link through `aria-labelledby`; the CTA is a presentational `span` marked `aria-hidden`, and the description is a paragraph. Pass `imageAlt=""` only when the image is decorative. Every string and the image source come from the caller, so the same card can show Spanish or English. The component uses the muted surface, renders the card only — the page owns the surrounding grid and gutter — and does not accept `style`. The former notice-strip props (`label`, `message`, `linkLabel`, `actionLabel`, `onAction`) were removed.
+
+The card uses white text over a bottom-up foreground scrim; the lightest stop keeps white text at 5.25:1 over a pure white photo, above 4.5:1 for the description and 3:1 for the large heading. The white CTA pill uses dark foreground text. Use `https://placehold.org/1440x290` in stories and demo pages, never a real ISC2 asset, and never bake a default image into the component.
+
+```tsx
+import { PromoBar } from "@isc2-chapter-spain/ui";
+
+<PromoBar
+  href="/training/enterprise-solutions"
+  title="Strengthen Your Cybersecurity Team"
+  description="Unlock your team's potential by partnering with ISC2 for your team's certification training and ongoing professional development."
+  ctaLabel="Learn More"
+  imageSrc="/training-banner.jpg"
+  imageAlt="A mentor and a mentee using a tablet in an office"
+/>;
+```
+
 ### Catalog demos on `/ds`
 
 The design-system Astro app hosts demos under base `/ds` so the same build can sit on the chapter site later:
