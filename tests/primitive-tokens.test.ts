@@ -258,6 +258,12 @@ test("primitive folder and required paths exist", () => {
     "Open Sans",
     "Arial",
   ]);
+  expect(at(tree, "primitive.font.family.sans").$description).toContain(
+    "Open Sans with Arial fallback",
+  );
+  expect(at(tree, "primitive.font.family.sans").$description).not.toContain(
+    "conflict stays in issue #103",
+  );
   expect(at(tree, "primitive.font.family.mono").$value).toEqual([
     "ui-monospace",
     "SFMono-Regular",
