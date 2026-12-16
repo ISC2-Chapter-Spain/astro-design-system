@@ -1,49 +1,64 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
-import { PromoBar, type PromoBarProps } from "./PromoBar";
+import { PromoBar } from "./PromoBar";
+
+const placeholderImage = "https://placehold.org/1440x290";
 
 /**
- * PromoBar shows one registration notice.
- * The message, the detail link, and the register action come from the caller.
+ * PromoBar is a full-width promotional card: image, bottom-up scrim, heading,
+ * description and a white CTA pill inside one anchor. Every string and the
+ * image source come from the caller; the page owns the surrounding grid.
  */
 const meta = {
   title: "molecules/PromoBar",
   component: PromoBar,
   tags: ["autodocs"],
   args: {
-    label: "Registro",
-    message: "La inscripción al encuentro de Madrid está abierta.",
-    linkLabel: "Detalles",
-    href: "#detalles",
-    actionLabel: "Regístrate",
+    href: "/training/enterprise-solutions",
+    title: "Strengthen Your Cybersecurity Team",
+    description:
+      "Unlock your team's potential by partnering with ISC2 for your team's certification training and ongoing professional development.",
+    ctaLabel: "Learn More",
+    imageSrc: placeholderImage,
+    imageAlt: "A mentor and a mentee using a tablet in an office",
   },
   argTypes: {
-    label: {
-      control: "text",
-      description: "Accessible name for the strip",
-    },
-    message: {
-      control: "text",
-      description: "Promotional sentence",
-    },
-    linkLabel: {
-      control: "text",
-      description: "Text of the detail link",
-    },
     href: {
       control: "text",
-      description: "Destination of the detail link",
+      description: "Destination of the whole card link",
     },
-    actionLabel: {
+    title: {
       control: "text",
-      description: "Text of the register action",
+      description: "Card heading and accessible name of the link",
     },
-    onAction: { table: { disable: true } },
+    description: {
+      control: "text",
+      description: "Supporting copy below the heading",
+    },
+    ctaLabel: {
+      control: "text",
+      description: "Text of the presentational CTA pill",
+    },
+    imageSrc: {
+      control: "text",
+      description: "Background image source; the page supplies the asset",
+    },
+    imageAlt: {
+      control: "text",
+      description: "Alternative text; empty marks the image decorative",
+    },
+    id: { table: { disable: true } },
     className: { table: { disable: true } },
   },
   parameters: {
     controls: {
-      include: ["label", "message", "linkLabel", "href", "actionLabel"],
+      include: [
+        "href",
+        "title",
+        "description",
+        "ctaLabel",
+        "imageSrc",
+        "imageAlt",
+      ],
     },
   },
 } satisfies Meta<typeof PromoBar>;
@@ -52,44 +67,51 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Args-driven playground for Controls. Galleries below keep their own fixtures. */
-export const Playground: Story = {};
-
-function ActionDemo(props: PromoBarProps) {
-  const [registered, setRegistered] = useState("");
-  return (
-    <div>
-      <PromoBar
-        {...props}
-        onAction={() => {
-          setRegistered(props.actionLabel);
-        }}
-      />
-      <p className="mt-2 text-sm text-foreground">{registered}</p>
-    </div>
-  );
-}
-
-/** Spanish registration notice for a chapter meeting. */
+/** Default promotional card with a placehold.org image. */
 export const Default: Story = {
   args: {
-    label: "Registro",
-    message: "La inscripción al encuentro de Madrid está abierta.",
-    linkLabel: "Detalles",
-    href: "#detalles",
-    actionLabel: "Regístrate",
+    id: "training-promo",
   },
-  render: (args) => <ActionDemo {...args} />,
 };
 
-/** English registration notice for the same meeting. */
-export const English: Story = {
+/** Spanish copy and a longer label; every string comes from the caller. */
+export const Spanish: Story = {
   args: {
-    label: "Registration",
-    message: "Registration for the Madrid meeting is open.",
-    linkLabel: "Details",
-    href: "#details",
-    actionLabel: "Register",
+    id: "formacion-promo",
+    href: "/formacion/soluciones-empresariales",
+    title: "Fortalece a tu equipo de ciberseguridad",
+    description:
+      "Desbloquea el potencial de tu equipo colaborando con ISC2 para la formación en certificaciones y el desarrollo profesional continuo.",
+    ctaLabel: "Más información",
+    imageAlt: "Una persona mentora y otra usando una tableta en una oficina",
   },
-  render: (args) => <ActionDemo {...args} />,
+};
+
+/** Long heading and description clamp to three and eight lines. */
+export const LongContent: Story = {
+  args: {
+    id: "long-promo",
+    title:
+      "Strengthen Your Cybersecurity Team With a Comprehensive Certification Training Plan for Every Stage of Their Career",
+    description:
+      "Unlock your team's potential by partnering with ISC2 for certification training, continuing education and ongoing professional development across your organisation. Build practical skills with flexible learning paths, expert-led sessions and resources that keep pace with the threats your team faces every day.",
+  },
+};
+
+/** An empty alt marks the image decorative; it has no accessible name. */
+export const EmptyAlt: Story = {
+  args: {
+    id: "decorative-promo",
+    imageAlt: "",
+  },
+};
+
+/** Narrow viewport gallery: a square card with the text on the bottom. */
+export const Mobile: Story = {
+  globals: { viewport: { value: "mobile1" } },
+};
+
+/** Medium viewport gallery: a centred row whose height follows the content. */
+export const Medium: Story = {
+  globals: { viewport: { value: "tablet" } },
 };
