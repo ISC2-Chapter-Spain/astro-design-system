@@ -132,6 +132,7 @@ test("brand-on-dark aliases brand 550 and clears AA on the dark band", () => {
   ).toBeGreaterThanOrEqual(4.5);
   const description = at(tree, "extension.color").$description as string;
   expect(description).toContain("#95");
+  expect(description).toContain("deferred to post-0.1");
   expect(description).toContain("brand-on-dark");
 });
 

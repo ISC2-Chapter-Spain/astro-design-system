@@ -156,10 +156,11 @@ test("semantic tokens alias primitives and avoid forbidden names", () => {
     "com.isc2.chapter.spain": {
       primaryReview: 94,
       darkReview: 95,
-      dark: "stub",
+      dark: "deferred",
     },
   });
   expect(color.$description).toContain("#95");
+  expect(color.$description).toContain("deferred to post-0.1");
   for (const [name, target] of Object.entries(colorAliases)) {
     expect(at(tree, `semantic.color.${name}`).$value).toBe(`{${target}}`);
   }
@@ -205,6 +206,7 @@ test("theme build maps the primary pair and leaves dark unset", () => {
   expect(css).not.toContain("--radius-2xl:");
   const dark = css.match(/\.dark \{([\s\S]*?)\n\}/);
   expect(dark?.[0]).toContain("#95");
+  expect(dark?.[0]).toContain("deferred dark theme to post-0.1");
   expect(dark?.[1] ?? "").not.toMatch(/--[a-z0-9-]+\s*:/);
   expect(contrast("#3f8e44", "#000000")).toBeGreaterThanOrEqual(4.5);
   expect(contrast("#3f8e44", "#ffffff")).toBeLessThan(4.5);
