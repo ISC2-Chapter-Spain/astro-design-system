@@ -11,6 +11,7 @@ import { EmailBrandedHeader } from "./EmailBrandedHeader";
 import {
   emailBrandedHeaderCellStyle,
   emailBrandedHeaderLinkStyle,
+  emailBrandedHeaderLogoCellStyle,
   emailBrandedHeaderTitleStyle,
 } from "./types";
 
@@ -59,7 +60,6 @@ test("renders a table-safe masthead with a named logo", () => {
   expect(html).toContain(`background-color:${map.color.primary.value}`);
   expect(html).toContain(`color:${map.color["primary-foreground"].value}`);
   expect(html).toContain(`font-family:${map.font.family.value}`);
-  expect(html).toContain(`padding:${map.spacing["6"].value}`);
   expect(html).toContain(`border-radius:${map.radius.base.value}`);
   expect(html).toContain("text-decoration:none");
   expect(html).not.toContain("box-shadow");
@@ -87,8 +87,7 @@ test("pins the full-width band, logo inset, and centered title geometry", () => 
   expect(bandCell).toContain(`bgcolor="${map.color.primary.value}"`);
   expect(bandCell).toContain(`background-color:${map.color.primary.value}`);
   expect(bandCell).not.toMatch(/padding(?:-(?:left|right|top|bottom))?:/);
-  const logoCellStyle =
-    html.match(/<td style="([^"]*)">\s*<a /)?.[1] ?? "";
+  const logoCellStyle = html.match(/<td style="([^"]*)">\s*<a /)?.[1] ?? "";
   expect(logoCellStyle).toContain(`padding-left:${map.spacing["1"].value}`);
   expect(logoCellStyle).not.toContain("padding-right");
   const imageTag = html.match(/<img[^>]*>/)?.[0] ?? "";
@@ -118,14 +117,21 @@ test("omits the title row when the title is absent", () => {
   expect(html).toContain('alt="ISC2 Chapter Spain"');
   expect(html).not.toContain("Boletín");
   expect(html).not.toContain("Newsletter");
+  expect(html).not.toContain('align="center"');
+  expect(html).not.toContain('width="25%"');
+  expect(html).not.toContain("text-align:center");
 });
 
 test("style helpers match the email subset", () => {
   const map = subset();
   expect(emailBrandedHeaderCellStyle()).toEqual({
     backgroundColor: map.color.primary.value,
-    padding: map.spacing["6"].value,
     borderRadius: map.radius.base.value,
+  });
+  expect(emailBrandedHeaderLogoCellStyle()).toEqual({
+    paddingLeft: map.spacing["1"].value,
+    paddingTop: map.spacing["1"].value,
+    paddingBottom: map.spacing["1"].value,
   });
   expect(emailBrandedHeaderLinkStyle()).toEqual({
     display: "block",
@@ -141,6 +147,7 @@ test("style helpers match the email subset", () => {
     fontWeight: 700,
     lineHeight: "1.5",
     color: map.color["primary-foreground"].value,
+    textAlign: "center",
   });
 });
 
@@ -158,7 +165,7 @@ test("email branded header source stays on the subset and bans web-only css", ()
   expect(types).toContain(map.color.primary.value);
   expect(types).toContain(map.color["primary-foreground"].value);
   expect(types).toContain(map.font.family.value);
-  expect(types).toContain(map.spacing["6"].value);
+  expect(types).toContain(map.spacing["1"].value);
   expect(types).toContain(map.spacing["2"].value);
   expect(types).toContain(map.radius.base.value);
   for (const file of ["types.ts", "EmailBrandedHeader.tsx"]) {
