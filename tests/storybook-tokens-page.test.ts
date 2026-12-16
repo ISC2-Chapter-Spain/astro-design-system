@@ -175,9 +175,10 @@ describe("tokens overview docs page", () => {
     expect([...ratios].filter((ratio) => !readme.includes(ratio))).toEqual([]);
   });
 
-  it("says the dark block is empty while #95 is open", () => {
+  it("says the dark block is empty because dark theme is deferred", () => {
     expect(page).toContain(".dark");
     expect(page).toContain("issues/95");
+    expect(page).toContain("deferred to post-0.1");
     expect(page).toMatch(/sets nothing|emitted and empty/i);
   });
 

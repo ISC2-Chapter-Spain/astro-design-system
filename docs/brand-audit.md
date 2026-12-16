@@ -131,13 +131,13 @@ These are background colors in the live homepage JSON, with the heading stored n
 
 These are not resolved here.
 
-| Topic                           | Values in the sources                                                                                    | Review                                                                       |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Primary green                   | PDF `#3f8e44`. Chapter theme `#006852`. Chapter text `#274e13`. Live site cards `#468145` and `#14652B`. | [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)   |
-| Type family                     | PDF: Open Sans, Arial when Open Sans is unavailable. Chapter site: Lato, with Roboto on some body text.  | [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103) |
-| Certification and domain colors | PDF certification hexes versus the live isc2.org card hexes above.                                       | [#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96)   |
-| Product dark theme              | PDF specifies logo and text surfaces, including Rich Black. It does not specify a product dark theme.    | [#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95)   |
-| Sign-off                        | This audit is not an approval.                                                                           | [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93)   |
+| Topic                           | Values in the sources                                                                                    | Review                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Primary green                   | PDF `#3f8e44`. Chapter theme `#006852`. Chapter text `#274e13`. Live site cards `#468145` and `#14652B`. | [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)                        |
+| Type family                     | PDF: Open Sans, Arial when Open Sans is unavailable. Chapter site: Lato, with Roboto on some body text.  | [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103)                      |
+| Certification and domain colors | PDF certification hexes versus the live isc2.org card hexes above.                                       | [#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96)                        |
+| Product dark theme              | PDF specifies logo and text surfaces, including Rich Black. It does not specify a product dark theme.    | Deferred to post-0.1 ([#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95)) |
+| Sign-off                        | This audit is not an approval.                                                                           | [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93)                        |
 
 ## Type
 
