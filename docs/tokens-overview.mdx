@@ -74,7 +74,7 @@ pnpm tokens:check
 
 Focus styling uses `ring` only. The three status fills are status messaging, not
 brand accents. `brand-on-dark` is a heading colour for dark surfaces: <Hex value="#008c6e" />,
-4.69:1 on `neutral.950`, and it is not overridden by `.dark` yet.
+4.69:1 on `neutral.950`, and it is not overridden by `.dark`; dark theme is deferred to post-0.1.
 
 Radius, spacing, and type work the same way. `primitive.radius.base` is `0.5rem`
 and reaches components as `--semantic-radius`, `--radius`, and `rounded-lg`.
@@ -86,12 +86,11 @@ then Arial) and `--font-mono`. The type decision recorded in
 [#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103) is
 Open Sans with Arial fallback; chapter-site Lato and Roboto are not adopted.
 
-## What is still open
+## Deferred and still open
 
-`.dark` is emitted and empty, so dark mode renders the light values unchanged.
-[#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95) is the
-issue that decides the aliases, and until it lands the Storybook theme toolbar
-only changes the manager chrome, not the canvas.
+Dark theme is deferred to post-0.1 ([#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95)):
+`.dark` is emitted and empty, so dark mode renders the light values unchanged and
+the Storybook theme toolbar only changes the manager chrome, not the canvas.
 
 `bg-primary` is `primitive.color.brand.500`, <Hex value="#3f8e44" />, the PDF ISC2 Green. White
 on it is 4.07:1, so it is large text only; black on it is 5.16:1, which is why
