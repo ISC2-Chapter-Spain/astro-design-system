@@ -4,6 +4,7 @@ import {
   SelectItem,
   SelectTrigger,
 } from "../../atoms/select";
+import { SheetTrigger } from "../../atoms/sheet";
 import { AccountIcon, CartIcon, SearchIcon } from "./SiteHeaderIcons";
 import {
   type SiteHeaderUtility,
@@ -25,12 +26,15 @@ import {
  * is the combobox text and the option list is a listbox; the value text comes
  * from the option labels, because the atom's own value element only fills in
  * once its option panel has mounted. The cart button reports its busy state
- * while it is disabled.
+ * while it is disabled, and becomes the trigger of the header's mini cart
+ * drawer when the header renders one.
  */
 export function SiteHeaderUtilityPanel({
   utility,
+  cartTrigger = false,
 }: {
   utility: SiteHeaderUtility;
+  cartTrigger?: boolean;
 }) {
   const {
     registerLink,
@@ -48,6 +52,19 @@ export function SiteHeaderUtilityPanel({
   const selectedLabel =
     currencyOptions.find((option) => option.value === currency)?.label ??
     currency;
+  const cartButton = (
+    <button
+      type="button"
+      data-slot="site-header-utility-cart"
+      aria-label={cartLabel}
+      aria-busy={cartDisabled ? true : undefined}
+      disabled={cartDisabled}
+      onClick={onCartOpen}
+      className={`${siteHeaderUtilityIconButtonClass} ${siteHeaderUtilityCartButtonClass}`}
+    >
+      <CartIcon />
+    </button>
+  );
   return (
     <div data-slot="site-header-utility" className={siteHeaderUtilityClass}>
       <div
@@ -102,17 +119,11 @@ export function SiteHeaderUtilityPanel({
               </SelectContent>
             </Select>
           </div>
-          <button
-            type="button"
-            data-slot="site-header-utility-cart"
-            aria-label={cartLabel}
-            aria-busy={cartDisabled ? true : undefined}
-            disabled={cartDisabled}
-            onClick={onCartOpen}
-            className={`${siteHeaderUtilityIconButtonClass} ${siteHeaderUtilityCartButtonClass}`}
-          >
-            <CartIcon />
-          </button>
+          {cartTrigger ? (
+            <SheetTrigger asChild>{cartButton}</SheetTrigger>
+          ) : (
+            cartButton
+          )}
         </div>
       </div>
     </div>

@@ -41,6 +41,31 @@ export type SiteHeaderMenu = {
 
 export type SiteHeaderItem = SiteHeaderLink | SiteHeaderMenu;
 
+/** The right-hand mini cart drawer opened from the strip's cart button. */
+export type SiteHeaderMiniCart = {
+  /**
+   * Heading of the panel and its accessible name. The caller supplies the
+   * language.
+   */
+  title: string;
+  /** Accessible name of the panel's close control. The caller supplies the language. */
+  closeLabel: string;
+  /** First empty-state line, at body size. The caller supplies the language. */
+  emptyLine: string;
+  /**
+   * Second empty-state line, at headline size on half the panel width. The
+   * caller supplies the language.
+   */
+  emptyHeadline: string;
+  /** Label of the suggested links group. The caller supplies the language. */
+  suggestedLabel: string;
+  /**
+   * Suggested links, clamped to two lines each. Omit the list, or pass an
+   * empty one, and the group is not rendered at all.
+   */
+  suggestedLinks?: readonly SiteHeaderLink[];
+};
+
 /** One currency the strip lists. The label is the visible option text. */
 export type SiteHeaderCurrencyOption = {
   value: string;
@@ -130,6 +155,11 @@ export type SiteHeaderProps = {
    * alone, exactly as it did before the strip existed.
    */
   utility?: SiteHeaderUtility;
+  /**
+   * Mini cart drawer opened from the strip's cart button. It needs the strip:
+   * without `utility` there is no control that could open the panel.
+   */
+  miniCart?: SiteHeaderMiniCart;
   className?: string;
 };
 
@@ -329,3 +359,94 @@ export const siteHeaderUtilityCurrencyClass: string =
 
 /** Class string for the glyphs of the utility strip. */
 export const siteHeaderUtilityIconClass: string = "size-4";
+
+/*
+ * Mini cart drawer. The panel is the wide right-hand sheet: the atom supplies
+ * the width (`w-[calc(100dvw-2.5rem)]` below `sm`, `sm:max-w-[34rem]` from `sm` up,
+ * the nearest house token to the reference 547-pixel panel), the full viewport
+ * height and
+ * the close control. The column below keeps the header row and the empty state
+ * still and lets the suggested links scroll in what is left. Its width is half
+ * the panel from `sm` up and the full width below, which avoids a plain tie
+ * between a width and its `max-sm:` counterpart.
+ */
+const miniCartColumnClass = ["flex", "h-full", "flex-col", "gap-4"] as const;
+
+const miniCartHeaderClass = ["flex", "items-center", "pr-10"] as const;
+
+const miniCartEmptyClass = ["flex", "flex-col", "gap-2"] as const;
+
+const miniCartEmptyLineClass = ["text-base"] as const;
+
+const miniCartEmptyHeadlineClass = [
+  "w-full",
+  "text-lg",
+  "font-semibold",
+  "sm:w-1/2",
+] as const;
+
+const miniCartLinksClass = [
+  "flex",
+  "min-h-0",
+  "flex-1",
+  "flex-col",
+  "gap-3",
+  "overflow-y-auto",
+] as const;
+
+const miniCartLinksLabelClass = [
+  "border-b",
+  "border-border",
+  "pb-2",
+  "text-xs",
+  "uppercase",
+  "tracking-wide",
+  "text-muted-foreground",
+] as const;
+
+const miniCartListClass = ["flex", "flex-col", "gap-3"] as const;
+
+const miniCartLinkClass = ["flex", "items-center", "gap-2", "text-sm"] as const;
+
+const miniCartLinkLabelClass = ["line-clamp-2"] as const;
+
+/** Class string for the mini cart column that holds the panel together. */
+export const siteHeaderMiniCartColumnClass: string =
+  miniCartColumnClass.join(" ");
+
+/** Class string for the mini cart header row. It reserves room for the close control. */
+export const siteHeaderMiniCartHeaderClass: string =
+  miniCartHeaderClass.join(" ");
+
+/** Class string for the empty-state block. */
+export const siteHeaderMiniCartEmptyClass: string =
+  miniCartEmptyClass.join(" ");
+
+/** Class string for the first empty-state line. */
+export const siteHeaderMiniCartEmptyLineClass: string =
+  miniCartEmptyLineClass.join(" ");
+
+/** Class string for the second empty-state line. */
+export const siteHeaderMiniCartEmptyHeadlineClass: string =
+  miniCartEmptyHeadlineClass.join(" ");
+
+/** Class string for the scrolling suggested links region. */
+export const siteHeaderMiniCartLinksClass: string =
+  miniCartLinksClass.join(" ");
+
+/** Class string for the suggested links label. */
+export const siteHeaderMiniCartLinksLabelClass: string =
+  miniCartLinksLabelClass.join(" ");
+
+/** Class string for the suggested links list. */
+export const siteHeaderMiniCartListClass: string = miniCartListClass.join(" ");
+
+/** Class string for one suggested link. */
+export const siteHeaderMiniCartLinkClass: string = miniCartLinkClass.join(" ");
+
+/** Class string for the clamped text of a suggested link. */
+export const siteHeaderMiniCartLinkLabelClass: string =
+  miniCartLinkLabelClass.join(" ");
+
+/** Class string for the chevron of a suggested link. */
+export const siteHeaderMiniCartChevronClass: string = "size-4 shrink-0";

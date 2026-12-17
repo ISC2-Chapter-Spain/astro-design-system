@@ -109,6 +109,21 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
     cartDisabled: cartBusy,
     onCartOpen: () => openCart(),
   }}
+  miniCart={{
+    title: "Tu mini carrito",
+    closeLabel: "Cerrar",
+    emptyLine: "Tu carrito está vacío.",
+    emptyHeadline: "Empieza tu recorrido con las recomendaciones de ISC2",
+    suggestedLabel: "Enlaces sugeridos",
+    suggestedLinks: [
+      { label: "Certified in Cybersecurity - CC", href: "/certifications/cc" },
+      {
+        label: "CISSP – The Worlds Premier Cybersecurity Certification",
+        href: "/certifications/cissp",
+      },
+      { label: "Get Help", href: "/contact-us" },
+    ],
+  }}
 />;
 ```
 
@@ -136,6 +151,19 @@ While the strip is present its magnifier is the only search control from `md` up
 the card keeps the `SiteSearchForm` trigger below `md`; with `utility` omitted the
 header renders the card alone. `cartDisabled` disables the cart button and announces
 `aria-busy` while the cart is busy.
+
+Add `miniCart` to open a right-hand drawer from the cart button. The panel is the
+`Sheet` atom at its wide size: `w-[calc(100dvw-2.5rem)]` below `sm` and `sm:max-w-[34rem]`
+(544 px, the nearest whole rem to the reference 547-pixel panel) from `sm` up,
+at full viewport height. `title` names the dialog and heads the panel, `closeLabel`
+names its single close control, and `emptyLine` plus `emptyHeadline` fill the empty
+state. `suggestedLinks` renders as a `ul > li > a` list labelled by `suggestedLabel`
+and is left out when the list is empty or omitted. The header row and the empty
+state hold still while the links scroll inside the remaining height. The close
+button, Escape and a press outside the panel each close it, and focus returns to the
+cart button. The drawer needs `utility`, because the cart button is its trigger;
+`onCartOpen` still fires alongside it. Every string and destination comes from the
+caller, and the drawer reports what the caller passes: it holds no cart state.
 
 English is the same component with English strings supplied by the chapter site. The package does not store locale tables for product UI.
 
