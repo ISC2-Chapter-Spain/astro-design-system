@@ -483,6 +483,32 @@ export const MiniCartOpen: Story = {
   },
 };
 
+/** The mobile navigation panel already open, for the geometry, glyph and divider check. */
+export const MobilePanelOpen: Story = {
+  render: () => (
+    <SiteHeader
+      homeHref="#inicio"
+      logoSrc={chapterSpainLockupLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
+      skipLabel="Saltar al contenido"
+      skipHref="#contenido"
+      navLabel="Principal"
+      items={spanishItems}
+      searchLabel="Buscar"
+      searchSubmitLabel="Buscar"
+      searchTriggerLabel="Abrir búsqueda"
+      menuLabel="Abrir menú"
+      menuTitle="Capítulo"
+    />
+  ),
+  parameters: { layout: "fullscreen" },
+  play: async ({ canvasElement }) => {
+    canvasElement
+      .querySelector<HTMLButtonElement>('button[aria-label="Abrir menú"]')
+      ?.click();
+  },
+};
+
 /** The wordmark fallback: the same header without a logo source. */
 export const WordmarkFallback: Story = {
   render: () => (

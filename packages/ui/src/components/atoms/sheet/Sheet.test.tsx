@@ -1,9 +1,12 @@
+// @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Button } from "../button";
-import { Sheet, SheetTrigger } from "./Sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./Sheet";
 import {
   sheetContentVariants,
   sheetDescriptionVariants,
@@ -103,4 +106,56 @@ test("sheet source does not use a raw length or a primitive color", () => {
       /primitive\.(color|space|font|radius|duration|easing)|semantic\.(color|font|radius|spacing)/,
     );
   }
+});
+
+test("a padded panel keeps its gap and padding and a flush panel drops both", () => {
+  const padded = sheetContentVariants({ side: "top" }).split(" ");
+  expect(padded).toContain("p-6");
+  expect(padded).toContain("gap-4");
+  expect(padded.join(" ")).toBe(
+    sheetContentVariants({ side: "top", padded: true }),
+  );
+
+  const flush = sheetContentVariants({
+    side: "top",
+    padded: false,
+  }).split(" ");
+  expect(flush).not.toContain("p-6");
+  expect(flush).not.toContain("gap-4");
+  expect(flush).toContain("top-0");
+});
+
+test("hideClose drops the built-in close control and the default keeps it", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+
+  flushSync(() => {
+    root.render(
+      <Sheet open>
+        <SheetContent>
+          <SheetTitle>Panel</SheetTitle>
+        </SheetContent>
+      </Sheet>,
+    );
+  });
+  const withClose = document.body.querySelectorAll('[data-slot="sheet-close"]');
+  expect(withClose.length).toBe(1);
+  expect(withClose[0]?.textContent).toBe("Close");
+
+  flushSync(() => {
+    root.render(
+      <Sheet open>
+        <SheetContent hideClose>
+          <SheetTitle>Panel</SheetTitle>
+        </SheetContent>
+      </Sheet>,
+    );
+  });
+  expect(
+    document.body.querySelectorAll('[data-slot="sheet-close"]').length,
+  ).toBe(0);
+
+  root.unmount();
+  host.remove();
 });

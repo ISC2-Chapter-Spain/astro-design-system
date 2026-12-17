@@ -2,25 +2,20 @@ import { useState } from "react";
 import { Button } from "../../atoms/button";
 import { Link } from "../../atoms/link";
 import { navigationMenuItemLinkStyle } from "../../atoms/navigation-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "../../atoms/sheet";
+import { Sheet, SheetTrigger } from "../../atoms/sheet";
 import { NavDropdown } from "../../molecules/nav-dropdown";
 import { Stack } from "../../particles/stack";
 import { SiteSearchForm } from "../site-search-form";
-import { MenuIcon, SearchIcon } from "./SiteHeaderIcons";
+import { SiteHeaderBrand } from "./SiteHeaderBrand";
+import { CloseIcon, MenuIcon, SearchIcon } from "./SiteHeaderIcons";
 import { SiteHeaderMiniCartPanel } from "./SiteHeaderMiniCart";
+import { SiteHeaderMobilePanel } from "./SiteHeaderMobilePanel";
 import { SiteHeaderUtilityPanel } from "./SiteHeaderUtility";
 import {
   type SiteHeaderItem,
   type SiteHeaderProps,
-  siteHeaderBrandVariants,
-  siteHeaderLogoClass,
   siteHeaderMobileControlsClass,
+  siteHeaderToggleIconClass,
   siteHeaderVariants,
 } from "./types";
 
@@ -45,8 +40,10 @@ const skipLinkClass = [
  * search control from `md` up and the card keeps its trigger below `md`. The
  * card floats over the page, so a consumer whose layout does not reserve space
  * adds a top offset to the content below it. With `miniCart` the strip's cart
- * button opens the right-hand drawer. The header does not score a page or send
- * a query to a backend.
+ * button opens the right-hand drawer. Below `md` the navigation toggle opens a
+ * top panel that is flush with the viewport edges and scrolls on a narrow
+ * screen, and returns to the card geometry from `sm` up. The header does not
+ * score a page or send a query to a backend.
  */
 export function SiteHeader({
   homeHref,
@@ -71,6 +68,7 @@ export function SiteHeader({
   className,
 }: SiteHeaderProps) {
   const [openMenu, setOpenMenu] = useState<number | null>(null);
+  const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
   return (
     <header
       data-slot="site-header"
@@ -87,7 +85,7 @@ export function SiteHeader({
           />
         ) : null}
         <Stack direction="row" gap={4} className="flex-wrap items-center">
-          <HeaderBrand
+          <SiteHeaderBrand
             homeHref={homeHref}
             wordmark={wordmark}
             logoSrc={logoSrc}
@@ -122,7 +120,7 @@ export function SiteHeader({
               onSearch={onSearch}
               className={utility ? "flex-nowrap md:hidden" : "flex-nowrap"}
             />
-            <Sheet>
+            <Sheet open={mobilePanelOpen} onOpenChange={setMobilePanelOpen}>
               <SheetTrigger asChild>
                 <Button
                   type="button"
@@ -131,63 +129,29 @@ export function SiteHeader({
                   aria-label={menuLabel}
                   className="md:hidden"
                 >
-                  <MenuIcon />
+                  {mobilePanelOpen ? (
+                    <CloseIcon className={siteHeaderToggleIconClass} />
+                  ) : (
+                    <MenuIcon className={siteHeaderToggleIconClass} />
+                  )}
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left">
-                <SheetHeader>
-                  <SheetTitle>{menuTitle}</SheetTitle>
-                </SheetHeader>
-                <nav aria-label={navLabel}>
-                  <Stack gap={3}>
-                    {items.map((item, index) => (
-                      <MenuEntry key={`${item.label}-${index}`} item={item} />
-                    ))}
-                  </Stack>
-                </nav>
-              </SheetContent>
+              <SiteHeaderMobilePanel
+                homeHref={homeHref}
+                wordmark={wordmark}
+                logoSrc={logoSrc}
+                logoAlt={logoAlt}
+                navLabel={navLabel}
+                menuLabel={menuLabel}
+                menuTitle={menuTitle}
+                items={items}
+              />
             </Sheet>
           </Stack>
         </Stack>
         {miniCart ? <SiteHeaderMiniCartPanel miniCart={miniCart} /> : null}
       </Sheet>
     </header>
-  );
-}
-
-function HeaderBrand({
-  homeHref,
-  wordmark,
-  logoSrc,
-  logoAlt,
-}: {
-  homeHref: string;
-  wordmark?: string;
-  logoSrc?: string;
-  logoAlt?: string;
-}) {
-  if (!logoSrc) {
-    if (!wordmark) {
-      return null;
-    }
-    return (
-      <Link href={homeHref} variant="foreground" className="shrink-0">
-        {wordmark}
-      </Link>
-    );
-  }
-  return (
-    <a
-      data-slot="site-header-logo"
-      href={homeHref}
-      className={siteHeaderBrandVariants()}
-    >
-      <img
-        src={logoSrc}
-        alt={logoAlt ?? wordmark ?? ""}
-        className={siteHeaderLogoClass}
-      />
-    </a>
   );
 }
 
@@ -218,30 +182,5 @@ function DesktopEntry({
     >
       {item.label}
     </a>
-  );
-}
-
-function MenuEntry({ item }: { item: SiteHeaderItem }) {
-  if ("items" in item) {
-    return (
-      <Stack gap={2}>
-        <p className="text-sm font-medium text-foreground">{item.label}</p>
-        {item.items.map((child) => (
-          <Link
-            key={child.href}
-            href={child.href}
-            variant="foreground"
-            className="pl-4"
-          >
-            {child.label}
-          </Link>
-        ))}
-      </Stack>
-    );
-  }
-  return (
-    <Link href={item.href} variant="foreground">
-      {item.label}
-    </Link>
   );
 }

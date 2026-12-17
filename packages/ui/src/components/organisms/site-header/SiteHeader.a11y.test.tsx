@@ -130,9 +130,17 @@ test("opening the menu moves focus into a named dialog and escape closes it", as
   const dialog = document.querySelector("[role='dialog']");
   expect(dialog?.textContent).toContain("Capítulo");
   expect(dialog?.textContent).toContain("Inicio");
+  expect(dialog?.className).toContain("top-0");
+  expect(dialog?.className).toContain("h-dvh");
+  const events = dialog?.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-mobile-trigger"]',
+  );
+  expect(events?.getAttribute("aria-expanded")).toBe("false");
+  flushSync(() => {
+    events?.click();
+  });
   expect(dialog?.textContent).toContain("Próximos");
   expect(dialog?.textContent).toContain("Archivo");
-  expect(dialog?.className).toContain("left-0");
   expect(dialog?.contains(document.activeElement)).toBe(true);
   expect(dialog?.querySelector("[data-slot='search-field']")).toBeNull();
   flushSync(() => {
@@ -152,6 +160,13 @@ test("opening the menu moves focus into a named dialog and escape closes it", as
   document.body.append(outside);
   outside.focus();
   expect(reopened?.contains(document.activeElement)).toBe(true);
+  const reopenedEvents = reopened?.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-mobile-trigger"]',
+  );
+  flushSync(() => {
+    reopenedEvents?.click();
+  });
+  expect(reopened?.textContent).toContain("Próximos");
   await expectNoA11yViolations(reopened?.outerHTML ?? "");
   flushSync(() => {
     document.dispatchEvent(
