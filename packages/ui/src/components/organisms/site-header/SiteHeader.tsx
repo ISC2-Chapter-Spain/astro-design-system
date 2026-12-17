@@ -13,6 +13,7 @@ import { NavDropdown } from "../../molecules/nav-dropdown";
 import { Stack } from "../../particles/stack";
 import { SiteSearchForm } from "../site-search-form";
 import { MenuIcon, SearchIcon } from "./SiteHeaderIcons";
+import { SiteHeaderMiniCartPanel } from "./SiteHeaderMiniCart";
 import { SiteHeaderUtilityPanel } from "./SiteHeaderUtility";
 import {
   type SiteHeaderItem,
@@ -43,8 +44,9 @@ const skipLinkClass = [
  * utility strip hangs above the card: with it, the strip magnifier is the only
  * search control from `md` up and the card keeps its trigger below `md`. The
  * card floats over the page, so a consumer whose layout does not reserve space
- * adds a top offset to the content below it. The header does not score a page
- * or send a query to a backend.
+ * adds a top offset to the content below it. With `miniCart` the strip's cart
+ * button opens the right-hand drawer. The header does not score a page or send
+ * a query to a backend.
  */
 export function SiteHeader({
   homeHref,
@@ -65,6 +67,7 @@ export function SiteHeader({
   menuLabel,
   menuTitle,
   utility,
+  miniCart,
   className,
 }: SiteHeaderProps) {
   const [openMenu, setOpenMenu] = useState<number | null>(null);
@@ -73,73 +76,81 @@ export function SiteHeader({
       data-slot="site-header"
       className={siteHeaderVariants({ sticky, className })}
     >
-      <Link href={skipHref} variant="foreground" className={skipLinkClass}>
-        {skipLabel}
-      </Link>
-      {utility ? <SiteHeaderUtilityPanel utility={utility} /> : null}
-      <Stack direction="row" gap={4} className="flex-wrap items-center">
-        <HeaderBrand
-          homeHref={homeHref}
-          wordmark={wordmark}
-          logoSrc={logoSrc}
-          logoAlt={logoAlt}
-        />
-        <nav aria-label={navLabel} className="min-w-0 hidden md:block">
-          <Stack direction="row" gap={1} className="items-center">
-            {items.map((item, index) => (
-              <DesktopEntry
-                key={`${item.label}-${index}`}
-                item={item}
-                open={openMenu === index}
-                onOpenChange={(next) => {
-                  setOpenMenu(next ? index : null);
-                }}
-              />
-            ))}
-          </Stack>
-        </nav>
-        <Stack
-          direction="row"
-          gap={6}
-          className={siteHeaderMobileControlsClass}
-        >
-          <SiteSearchForm
-            triggerLabel={searchTriggerLabel ?? searchLabel}
-            triggerIcon={<SearchIcon />}
-            closeLabel={searchCloseLabel ?? searchTriggerLabel ?? searchLabel}
-            label={searchLabel}
-            submitLabel={searchSubmitLabel}
-            placeholder={searchPlaceholder}
-            onSearch={onSearch}
-            className={utility ? "flex-nowrap md:hidden" : "flex-nowrap"}
+      <Sheet>
+        <Link href={skipHref} variant="foreground" className={skipLinkClass}>
+          {skipLabel}
+        </Link>
+        {utility ? (
+          <SiteHeaderUtilityPanel
+            utility={utility}
+            cartTrigger={Boolean(miniCart)}
           />
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={menuLabel}
-                className="md:hidden"
-              >
-                <MenuIcon />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left">
-              <SheetHeader>
-                <SheetTitle>{menuTitle}</SheetTitle>
-              </SheetHeader>
-              <nav aria-label={navLabel}>
-                <Stack gap={3}>
-                  {items.map((item, index) => (
-                    <MenuEntry key={`${item.label}-${index}`} item={item} />
-                  ))}
-                </Stack>
-              </nav>
-            </SheetContent>
-          </Sheet>
+        ) : null}
+        <Stack direction="row" gap={4} className="flex-wrap items-center">
+          <HeaderBrand
+            homeHref={homeHref}
+            wordmark={wordmark}
+            logoSrc={logoSrc}
+            logoAlt={logoAlt}
+          />
+          <nav aria-label={navLabel} className="min-w-0 hidden md:block">
+            <Stack direction="row" gap={1} className="items-center">
+              {items.map((item, index) => (
+                <DesktopEntry
+                  key={`${item.label}-${index}`}
+                  item={item}
+                  open={openMenu === index}
+                  onOpenChange={(next) => {
+                    setOpenMenu(next ? index : null);
+                  }}
+                />
+              ))}
+            </Stack>
+          </nav>
+          <Stack
+            direction="row"
+            gap={6}
+            className={siteHeaderMobileControlsClass}
+          >
+            <SiteSearchForm
+              triggerLabel={searchTriggerLabel ?? searchLabel}
+              triggerIcon={<SearchIcon />}
+              closeLabel={searchCloseLabel ?? searchTriggerLabel ?? searchLabel}
+              label={searchLabel}
+              submitLabel={searchSubmitLabel}
+              placeholder={searchPlaceholder}
+              onSearch={onSearch}
+              className={utility ? "flex-nowrap md:hidden" : "flex-nowrap"}
+            />
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={menuLabel}
+                  className="md:hidden"
+                >
+                  <MenuIcon />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                <SheetHeader>
+                  <SheetTitle>{menuTitle}</SheetTitle>
+                </SheetHeader>
+                <nav aria-label={navLabel}>
+                  <Stack gap={3}>
+                    {items.map((item, index) => (
+                      <MenuEntry key={`${item.label}-${index}`} item={item} />
+                    ))}
+                  </Stack>
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </Stack>
         </Stack>
-      </Stack>
+        {miniCart ? <SiteHeaderMiniCartPanel miniCart={miniCart} /> : null}
+      </Sheet>
     </header>
   );
 }
