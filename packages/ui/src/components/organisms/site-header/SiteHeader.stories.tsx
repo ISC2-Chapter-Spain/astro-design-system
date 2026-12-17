@@ -5,7 +5,11 @@ import {
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { SiteHeader, type SiteHeaderProps } from "./SiteHeader";
-import type { SiteHeaderItem } from "./types";
+import type {
+  SiteHeaderCurrencyOption,
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "./types";
 
 const spanishItems: readonly SiteHeaderItem[] = [
   { label: "Inicio", href: "#inicio" },
@@ -56,6 +60,9 @@ type SiteHeaderPlaygroundArgs = {
  * card is absolute and floats over the page, so the surrounding page reserves a
  * top offset; `sticky` keeps the card in flow and sticks it to the viewport.
  * The logo source, every label, and every destination come from the caller.
+ * `utility` adds the dark strip that hangs above the card with the register
+ * link, the search trigger, sign-in, the currency picker, and the cart; while
+ * it is present the card keeps its own magnifier below `md` only.
  */
 const meta = {
   title: "organisms/SiteHeader",
@@ -254,6 +261,153 @@ export const Sticky: Story = {
           <p key={index}>Bloque de contenido {index + 1}</p>
         ))}
       </main>
+    </div>
+  ),
+};
+
+const currencyOptions: readonly SiteHeaderCurrencyOption[] = [
+  { value: "usd", label: "USD $" },
+  { value: "eur", label: "EUR €" },
+];
+
+const stripCopy = {
+  es: {
+    skipLabel: "Saltar al contenido",
+    skipHref: "#contenido",
+    navLabel: "Principal",
+    searchLabel: "Buscar",
+    searchSubmitLabel: "Buscar",
+    searchPlaceholder: "Certificaciones",
+    searchTriggerLabel: "Abrir búsqueda",
+    menuLabel: "Abrir menú",
+    menuTitle: "Capítulo",
+    registerLabel: "Inscríbete al examen",
+    stripSearchLabel: "Abrir búsqueda",
+    signInLabel: "Acceder",
+    currencyLabel: "Moneda",
+    cartLabel: "Carrito",
+    idle: "Sin acciones todavía.",
+    searchOpened: "Búsqueda abierta.",
+    cartOpened: "Carrito abierto.",
+  },
+  en: {
+    skipLabel: "Skip to content",
+    skipHref: "#content",
+    navLabel: "Main",
+    searchLabel: "Search",
+    searchSubmitLabel: "Search",
+    searchPlaceholder: "Certifications",
+    searchTriggerLabel: "Open search",
+    menuLabel: "Open menu",
+    menuTitle: "Chapter",
+    registerLabel: "Register for exam",
+    stripSearchLabel: "Open search",
+    signInLabel: "Sign in",
+    currencyLabel: "Currency",
+    cartLabel: "Cart",
+    idle: "No actions yet.",
+    searchOpened: "Search opened.",
+    cartOpened: "Cart opened.",
+  },
+} as const;
+
+function UtilityDemo({
+  locale = "es",
+  cartDisabled = false,
+  widthClass = "",
+}: {
+  locale?: keyof typeof stripCopy;
+  cartDisabled?: boolean;
+  widthClass?: string;
+}) {
+  const copy = stripCopy[locale];
+  const items = locale === "es" ? spanishItems : englishItems;
+  const [currency, setCurrency] = useState("usd");
+  const [log, setLog] = useState(copy.idle);
+  const utility: SiteHeaderUtility = {
+    registerLink: { label: copy.registerLabel, href: "#register" },
+    searchLabel: copy.stripSearchLabel,
+    onSearchOpen: () => setLog(copy.searchOpened),
+    signInLink: { label: copy.signInLabel, href: "#sign-in" },
+    currencyLabel: copy.currencyLabel,
+    currency,
+    currencyOptions,
+    onCurrencyChange: (next) => {
+      setCurrency(next);
+      setLog(`${copy.currencyLabel}: ${next}`);
+    },
+    cartLabel: copy.cartLabel,
+    cartDisabled,
+    onCartOpen: () => setLog(copy.cartOpened),
+  };
+  return (
+    <div className={`relative pt-28 ${widthClass}`}>
+      <SiteHeader
+        homeHref="#inicio"
+        logoSrc={chapterSpainLockupLogoSrc}
+        logoAlt={chapterSpainLogoAlt}
+        skipLabel={copy.skipLabel}
+        skipHref={copy.skipHref}
+        navLabel={copy.navLabel}
+        items={items}
+        searchLabel={copy.searchLabel}
+        searchSubmitLabel={copy.searchSubmitLabel}
+        searchPlaceholder={copy.searchPlaceholder}
+        searchTriggerLabel={copy.searchTriggerLabel}
+        menuLabel={copy.menuLabel}
+        menuTitle={copy.menuTitle}
+        utility={utility}
+      />
+      <main id={copy.skipHref.slice(1)} className="p-4 text-sm text-foreground">
+        {log}
+      </main>
+    </div>
+  );
+}
+
+/** The dark utility strip above the card, with a live currency picker. */
+export const UtilityStrip: Story = {
+  render: () => <UtilityDemo />,
+  parameters: { layout: "fullscreen" },
+};
+
+/** The same strip with the English labels the chapter site supplies. */
+export const UtilityStripEnglish: Story = {
+  render: () => <UtilityDemo locale="en" />,
+  parameters: { layout: "fullscreen" },
+};
+
+/** The strip while the cart is busy: the cart button is disabled and announced as busy. */
+export const UtilityStripBusyCart: Story = {
+  render: () => <UtilityDemo cartDisabled />,
+  parameters: { layout: "fullscreen" },
+};
+
+const breakpoints = [
+  { width: "w-[23.4375rem]", label: "375px" },
+  { width: "w-[48rem]", label: "768px" },
+  { width: "w-[80rem]", label: "1280px" },
+] as const;
+
+/** The strip at the three breakpoints the issue names, in Spanish and English. */
+export const UtilityStripBreakpoints: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6 p-4">
+      {breakpoints.map(({ width, label }) => (
+        <div key={label} className="flex flex-col gap-2">
+          <p className="text-xs text-muted-foreground">{label}</p>
+          <div
+            className={`relative overflow-hidden rounded-lg border border-border ${width} max-w-full`}
+          >
+            <UtilityDemo widthClass="h-64" />
+          </div>
+          <div
+            className={`relative overflow-hidden rounded-lg border border-border ${width} max-w-full`}
+          >
+            <UtilityDemo locale="en" widthClass="h-64" />
+          </div>
+        </div>
+      ))}
     </div>
   ),
 };
