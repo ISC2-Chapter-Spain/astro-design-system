@@ -286,6 +286,11 @@ const stripCopy = {
     signInLabel: "Acceder",
     currencyLabel: "Moneda",
     cartLabel: "Carrito",
+    cartTitle: "Tu mini carrito",
+    cartCloseLabel: "Cerrar",
+    cartEmptyLine: "Tu carrito está vacío.",
+    cartEmptyHeadline: "Empieza tu recorrido con las recomendaciones de ISC2",
+    cartSuggestedLabel: "Enlaces sugeridos",
     idle: "Sin acciones todavía.",
     searchOpened: "Búsqueda abierta.",
     cartOpened: "Carrito abierto.",
@@ -305,19 +310,55 @@ const stripCopy = {
     signInLabel: "Sign in",
     currencyLabel: "Currency",
     cartLabel: "Cart",
+    cartTitle: "Your Minicart",
+    cartCloseLabel: "Close",
+    cartEmptyLine: "Your cart is empty.",
+    cartEmptyHeadline: "Start Your Journey with ISC2 recommendations",
+    cartSuggestedLabel: "Suggested Links",
     idle: "No actions yet.",
     searchOpened: "Search opened.",
     cartOpened: "Cart opened.",
   },
 } as const;
 
+const cartLinks = {
+  es: [
+    { label: "Certified in Cybersecurity - CC", href: "#cc" },
+    {
+      label: "CISSP – La principal certificación de ciberseguridad del mundo",
+      href: "#cissp",
+    },
+    {
+      label: "SSCP – La principal certificación de administración de seguridad",
+      href: "#sscp",
+    },
+    { label: "Obtener ayuda", href: "#help" },
+    { label: "Comunidad de capítulos de ISC2", href: "#community" },
+  ],
+  en: [
+    { label: "Certified in Cybersecurity - CC", href: "#cc" },
+    {
+      label: "CISSP – The Worlds Premier Cybersecurity Certification",
+      href: "#cissp",
+    },
+    {
+      label: "SSCP – The Premier Security Administrator Certification",
+      href: "#sscp",
+    },
+    { label: "Get Help", href: "#help" },
+    { label: "ISC2 Chapters Community", href: "#community" },
+  ],
+} as const;
+
 function UtilityDemo({
   locale = "es",
   cartDisabled = false,
+  withMiniCart = false,
   widthClass = "",
 }: {
   locale?: keyof typeof stripCopy;
   cartDisabled?: boolean;
+  withMiniCart?: boolean;
   widthClass?: string;
 }) {
   const copy = stripCopy[locale];
@@ -357,6 +398,18 @@ function UtilityDemo({
         menuLabel={copy.menuLabel}
         menuTitle={copy.menuTitle}
         utility={utility}
+        miniCart={
+          withMiniCart
+            ? {
+                title: copy.cartTitle,
+                closeLabel: copy.cartCloseLabel,
+                emptyLine: copy.cartEmptyLine,
+                emptyHeadline: copy.cartEmptyHeadline,
+                suggestedLabel: copy.cartSuggestedLabel,
+                suggestedLinks: cartLinks[locale],
+              }
+            : undefined
+        }
       />
       <main id={copy.skipHref.slice(1)} className="p-4 text-sm text-foreground">
         {log}
@@ -410,6 +463,24 @@ export const UtilityStripBreakpoints: Story = {
       ))}
     </div>
   ),
+};
+
+/** The mini cart drawer opened from the cart button of the strip. */
+export const MiniCart: Story = {
+  render: () => <UtilityDemo withMiniCart widthClass="h-[40rem]" />,
+  parameters: { layout: "fullscreen" },
+};
+
+/** The same drawer already open, for the width, the scroll and the list check. */
+export const MiniCartOpen: Story = {
+  render: () => <UtilityDemo withMiniCart widthClass="h-[40rem]" />,
+  parameters: { layout: "fullscreen" },
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelector<HTMLButtonElement>(
+      '[data-slot="site-header-utility-cart"]',
+    );
+    trigger?.click();
+  },
 };
 
 /** The wordmark fallback: the same header without a logo source. */
