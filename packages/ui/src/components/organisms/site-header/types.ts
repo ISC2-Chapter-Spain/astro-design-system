@@ -220,6 +220,111 @@ export const siteHeaderMobileControlsClass: string =
   mobileControlsClass.join(" ");
 
 /*
+ * Mobile navigation panel. Below `sm` the panel is flush with the viewport
+ * edges, square-cornered, one dynamic viewport tall, and scrolls its own
+ * content. From `sm` up it returns to the card geometry: inset by the card's
+ * offsets, rounded, auto height, capped so a full list never passes the
+ * viewport. The border of the top edge is drawn transparent instead of
+ * removed, because a later utility cannot switch off the side's hairline.
+ */
+const mobilePanelClass = [
+  "flex",
+  "flex-col",
+  "h-dvh",
+  "overflow-y-auto",
+  "rounded-none",
+  "border-transparent",
+  "shadow-none",
+  "pb-8",
+  "sm:top-6",
+  "sm:right-8",
+  "sm:left-8",
+  "sm:h-auto",
+  "sm:max-h-[calc(100vh-3rem)]",
+  "sm:rounded-lg",
+  "sm:pb-0",
+  "sm:shadow-md",
+] as const;
+
+const mobilePanelHeaderClass = [
+  "flex",
+  "items-center",
+  "justify-between",
+  "px-4",
+  "py-5",
+  "lg:p-8",
+  "max-sm:px-8",
+  "max-sm:pt-16",
+] as const;
+
+const mobilePanelListClass = ["flex", "flex-col", "px-8", "sm:px-6"] as const;
+
+const mobilePanelRowClass = [
+  "flex",
+  "w-full",
+  "items-center",
+  "justify-between",
+  "border-b",
+  "border-border",
+  "sm:border-none",
+] as const;
+
+const mobilePanelItemClass = [
+  "flex",
+  "w-full",
+  "items-center",
+  "justify-between",
+  "gap-2",
+  "text-left",
+] as const;
+
+const mobilePanelChildrenClass = [
+  "flex",
+  "flex-col",
+  "gap-1",
+  "pb-2",
+  "pl-4",
+] as const;
+
+const toggleIconClass = ["size-6"] as const;
+
+/** Class string for the mobile navigation panel. */
+export const siteHeaderMobilePanelClass: string = mobilePanelClass.join(" ");
+
+/** Class string for the panel's brand row. */
+export const siteHeaderMobilePanelHeaderClass: string =
+  mobilePanelHeaderClass.join(" ");
+
+/** Class string for the wrapper around the panel's item rows. */
+export const siteHeaderMobilePanelListClass: string =
+  mobilePanelListClass.join(" ");
+
+/** Class string for one item row of the panel. */
+export const siteHeaderMobilePanelRowClass: string =
+  mobilePanelRowClass.join(" ");
+
+/** Class string that adds the row layout to an item's trigger style. */
+export const siteHeaderMobilePanelItemClass: string =
+  mobilePanelItemClass.join(" ");
+
+/** Class string for the links a trigger reveals inside the panel. */
+export const siteHeaderMobilePanelChildrenClass: string =
+  mobilePanelChildrenClass.join(" ");
+
+/** Class string for the toggle's glyph, the hamburger or the close mark. */
+export const siteHeaderToggleIconClass: string = toggleIconClass.join(" ");
+
+/** Class string for a panel trigger's chevron, pointing down until opened. */
+export function siteHeaderMobilePanelChevronClass(open: boolean): string {
+  return [
+    "size-4",
+    "shrink-0",
+    "transition-transform",
+    open ? "rotate-270" : "rotate-90",
+  ].join(" ");
+}
+
+/*
  * Utility strip. The header element is the card, so the strip hangs above the
  * card's top edge: it starts one card offset up (`-top-6`, the same 1.5rem the
  * card and its sticky margin use) and is one `h-6` band tall, which keeps it on
