@@ -410,6 +410,7 @@ export type {
   SiteHeaderItem,
   SiteHeaderLink,
   SiteHeaderMenu,
+  SiteHeaderMiniCart,
   SiteHeaderProps,
   SiteHeaderUtility,
 } from "./components/organisms/site-header";

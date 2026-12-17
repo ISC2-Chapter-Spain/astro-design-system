@@ -4,6 +4,7 @@ export type {
   SiteHeaderItem,
   SiteHeaderLink,
   SiteHeaderMenu,
+  SiteHeaderMiniCart,
   SiteHeaderProps,
   SiteHeaderUtility,
 } from "./types";
