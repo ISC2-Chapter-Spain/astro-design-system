@@ -139,7 +139,7 @@ must reserve a top offset for it: the marketing and docs catalog shells put
 `relative pt-28` on their header slot. Pass `sticky` to keep the card in flow, stuck
 to the viewport top and clear of the iOS safe area; no top offset is then needed.
 Search is the magnifier control that opens the `SiteSearchForm` panel; there is no
-inline search field in the bar, and the navigation toggle appears below `md`.
+inline search field in the bar, and the navigation toggle appears below `md`. That toggle opens the navigation as a full-screen panel flush with the viewport edges below `sm`, and as the inset card from `sm` up; the panel carries its own close control and restores focus to the toggle.
 An item with `items` renders as a disclosure trigger with a decorative chevron and
 opens a panel of links under it; only one panel is open at a time. Escape closes the
 panel and returns focus to the trigger, an outside press closes it without moving
