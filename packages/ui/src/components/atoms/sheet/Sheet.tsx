@@ -93,13 +93,25 @@ export function SheetContent({
   children,
   side = "right",
   size = "default",
+  padded = true,
   closeLabel = "Close",
+  hideClose = false,
   ...rest
 }: Omit<ComponentPropsWithoutRef<typeof Content>, "style"> & {
   children?: ReactNode;
   side?: SheetSide;
   size?: SheetSize;
+  /**
+   * Keep the panel's own gap and padding. Pass false for a flush panel that
+   * lays out its own spacing. Defaults to true.
+   */
+  padded?: boolean;
   closeLabel?: string;
+  /**
+   * Drops the built-in close control, for a panel that renders its own close
+   * inside its layout. Defaults to false so every existing panel keeps it.
+   */
+  hideClose?: boolean;
 }) {
   return (
     <SheetPortal>
@@ -107,12 +119,14 @@ export function SheetContent({
       <Content
         {...rest}
         data-slot="sheet-content"
-        className={sheetContentVariants({ className, side, size })}
+        className={sheetContentVariants({ className, side, size, padded })}
       >
-        <SheetClose className={sheetCloseVariants()}>
-          <CloseMark />
-          <span className="sr-only">{closeLabel}</span>
-        </SheetClose>
+        {hideClose ? null : (
+          <SheetClose className={sheetCloseVariants()}>
+            <CloseMark />
+            <span className="sr-only">{closeLabel}</span>
+          </SheetClose>
+        )}
         {children}
       </Content>
     </SheetPortal>

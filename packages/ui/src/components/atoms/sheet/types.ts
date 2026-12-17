@@ -14,12 +14,13 @@ const sheetOverlayClass = [
 const sheetContentClass = [
   "fixed",
   "z-50",
-  "gap-4",
   "bg-background",
-  "p-6",
   "text-foreground",
   "shadow-lg",
 ] as const;
+
+/** Inner spacing of a padded panel. A flush panel lays out its own padding. */
+const sheetContentPaddingClass = ["gap-4", "p-6"] as const;
 
 const sheetSideClass = {
   top: ["inset-x-0", "top-0", "border-b", "border-border"],
@@ -104,6 +105,11 @@ export type SheetClassProps = {
   className?: string;
   side?: SheetSide;
   size?: SheetSize;
+  /**
+   * Keep the panel's own gap and padding. Pass false for a flush panel that
+   * lays out its padding and gaps around its content. Defaults to true.
+   */
+  padded?: boolean;
 };
 
 function join(base: readonly string[], className: string | undefined): string {
@@ -146,8 +152,16 @@ export function sheetContentVariants({
   className,
   side = "right",
   size = "default",
+  padded = true,
 }: SheetClassProps = {}): string {
-  return join([...sheetContentClass, ...sideClasses(side, size)], className);
+  return join(
+    [
+      ...sheetContentClass,
+      ...(padded ? sheetContentPaddingClass : []),
+      ...sideClasses(side, size),
+    ],
+    className,
+  );
 }
 
 /** Class string for the built-in close control. */
