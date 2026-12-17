@@ -1,8 +1,19 @@
 # Brand audit
 
-Status: recorded, not signed off. No token values are shipped from this document. Sign-off is [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93).
+Status: recorded, not signed off. No token values are shipped from this document. Sign-off is [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93), and brand use is permitted for chapter matters under [ADR 0004](adr/0004-isc2-brand-use-permission.md).
 
 Nothing below is a chosen primary. Conflicts are listed and left open.
+
+## Brand use permission
+
+ISC2 permits the chapter to use its brand in this design system for chapter matters, and no wider: the
+grant's wording is "exclusively for chapter matters" (stated in Spanish as "exclusivamente para temas
+del Capítulo"). [ADR 0004](adr/0004-isc2-brand-use-permission.md) records it as the written OK that
+[#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93) asks for.
+
+That permission is not the token sign-off. The audit review by Alejandro Cadarso and the contested
+green ([#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)) are still open, so
+the values below stay unsigned and `primitive.color.brand.500` stays provisional.
 
 ## Sources
 
