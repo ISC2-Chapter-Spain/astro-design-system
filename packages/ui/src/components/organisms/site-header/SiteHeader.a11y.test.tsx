@@ -218,3 +218,44 @@ test("a disabled cart button stays accessible and reports its busy state", async
   expect(cart?.getAttribute("aria-label")).toBe("Carrito");
   await expectNoA11yViolations(header.outerHTML);
 });
+
+const miniCart = {
+  title: "Mini carrito",
+  closeLabel: "Cerrar",
+  emptyLine: "Tu carrito está vacío.",
+  emptyHeadline: "Empieza tu recorrido con las recomendaciones de ISC2",
+  suggestedLabel: "Enlaces sugeridos",
+  suggestedLinks: [
+    { label: "Certified in Cybersecurity - CC", href: "/certifications/cc" },
+    { label: "Get Help", href: "/contact-us" },
+  ],
+};
+
+test("the open mini cart is a named dialog with no axe violations", async () => {
+  const { host, restore } = mountInteractive(
+    <SiteHeader {...chapter} utility={utility} miniCart={miniCart} />,
+  );
+  const trigger = triggerByName(host, "Carrito");
+  flushSync(() => {
+    trigger.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+  });
+  const dialog = document.querySelector<HTMLElement>("[role='dialog']");
+  expect(dialog).not.toBeNull();
+  const titleId = dialog?.getAttribute("aria-labelledby");
+  expect(document.getElementById(titleId ?? "")?.textContent).toBe(
+    "Mini carrito",
+  );
+  expect(dialog?.querySelector("button")?.textContent).toBe("Cerrar");
+  expect(dialog?.querySelectorAll("ul > li > a")).toHaveLength(2);
+  expect(dialog?.textContent).toContain("Tu carrito está vacío.");
+  await expectNoA11yViolations(dialog?.outerHTML ?? "");
+  flushSync(() => {
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+  });
+  expect(document.querySelector("[role='dialog']")).toBeNull();
+  restore();
+});

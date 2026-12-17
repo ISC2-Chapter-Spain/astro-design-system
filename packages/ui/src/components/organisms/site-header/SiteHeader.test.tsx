@@ -269,6 +269,7 @@ test("site header source does not ship product copy or a raw color", () => {
     "types.ts",
     "SiteHeader.tsx",
     "SiteHeaderUtility.tsx",
+    "SiteHeaderMiniCart.tsx",
     "SiteHeaderIcons.tsx",
   ]) {
     const text = readFileSync(path.join(directory, file), "utf8");

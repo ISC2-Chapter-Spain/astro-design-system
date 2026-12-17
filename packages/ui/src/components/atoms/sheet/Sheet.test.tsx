@@ -73,6 +73,27 @@ test("the panel and the overlay use the background and foreground tokens", () =>
   );
 });
 
+test("the wide panel leaves a narrow gutter below sm and the default keeps the narrow width", () => {
+  const wide = sheetContentVariants({ side: "right", size: "wide" }).split(" ");
+  expect(wide).toContain("right-0");
+  expect(wide).toContain("w-[calc(100dvw-2.5rem)]");
+  expect(wide).toContain("sm:max-w-[34rem]");
+  expect(wide).toContain("border-l");
+  expect(wide).not.toContain("w-3/4");
+  expect(wide).not.toContain("sm:max-w-sm");
+
+  const narrow = sheetContentVariants({ side: "right" }).split(" ");
+  expect(narrow).toContain("w-3/4");
+  expect(narrow).toContain("sm:max-w-sm");
+  expect(narrow.join(" ")).toBe(
+    sheetContentVariants({ side: "right", size: "default" }),
+  );
+
+  expect(() =>
+    sheetContentVariants({ side: "right", size: "huge" as "wide" }),
+  ).toThrow(/size/);
+});
+
 test("sheet source does not use a raw length or a primitive color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of ["types.ts", "Sheet.tsx"]) {
