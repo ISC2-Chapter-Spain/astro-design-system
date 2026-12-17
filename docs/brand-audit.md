@@ -89,7 +89,7 @@ Steel is named in the PDF accessibility diagram and in the certification pages. 
 
 ### PDF certification colors
 
-Each color is assigned to one certification and “should only be used in marketing communications for that certification.” Default for package v1 is to defer them ([#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96)).
+Each color is assigned to one certification and “should only be used in marketing communications for that certification.” [#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96) decided to include a certification palette in package v1; the shipped group takes the nine live isc2.org values recorded below, and these seven PDF rows stay as the PDF record ([ADR 0005](docs/adr/0005-certification-color-set-and-foreground-pairing.md)).
 
 | Certification | Name in the PDF | Hex       |
 | ------------- | --------------- | --------- |
@@ -138,17 +138,19 @@ These are background colors in the live homepage JSON, with the heading stored n
 
 `#9AC23C` and `#5466AE` match the PDF. The other seven do not match a PDF hex recorded above. `#468145` is not `#3f8e44`. `#EEBE36` is not `#ECC623`. `#EF6B2A` is not `#F07133`. `#007FAD` is not `#0099d7`.
 
+These nine values are the shipped `certification.color` group ([ADR 0005](docs/adr/0005-certification-color-set-and-foreground-pairing.md)). `CertificationHeader` paints its band with one of them and pairs the foreground by contrast: black on CC, SSCP, CSSLP, ISSAP and ISSEP, and white on CISSP, CCSP, CGRC and ISSMP. SSCP, ISSAP and ISSEP flip off the foreground recorded above because white on those three fails AA for normal text.
+
 ## Conflicts
 
 These are not all resolved here. The Review column records open issues or decisions.
 
-| Topic                           | Values in the sources                                                                                    | Review                                                                                                       |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Primary green                   | PDF `#3f8e44`. Chapter theme `#006852`. Chapter text `#274e13`. Live site cards `#468145` and `#14652B`. | [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)                                   |
-| Type family                     | PDF: Open Sans, Arial when Open Sans is unavailable. Chapter site: Lato, with Roboto on some body text.  | Open Sans with Arial fallback ([#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103)) |
-| Certification and domain colors | PDF certification hexes versus the live isc2.org card hexes above.                                       | [#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96)                                   |
-| Product dark theme              | PDF specifies logo and text surfaces, including Rich Black. It does not specify a product dark theme.    | Deferred to post-0.1 ([#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95))            |
-| Sign-off                        | This audit is not an approval.                                                                           | [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93)                                   |
+| Topic                           | Values in the sources                                                                                    | Review                                                                                                                                                                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary green                   | PDF `#3f8e44`. Chapter theme `#006852`. Chapter text `#274e13`. Live site cards `#468145` and `#14652B`. | [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94)                                                                                                                                                |
+| Type family                     | PDF: Open Sans, Arial when Open Sans is unavailable. Chapter site: Lato, with Roboto on some body text.  | Open Sans with Arial fallback ([#103](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/103))                                                                                                              |
+| Certification and domain colors | PDF certification hexes versus the live isc2.org card hexes above.                                       | [#96](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/96) decided the nine live card hexes ship as `certification.color.*` ([ADR 0005](docs/adr/0005-certification-color-set-and-foreground-pairing.md)) |
+| Product dark theme              | PDF specifies logo and text surfaces, including Rich Black. It does not specify a product dark theme.    | Deferred to post-0.1 ([#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95))                                                                                                                         |
+| Sign-off                        | This audit is not an approval.                                                                           | [#93](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/93)                                                                                                                                                |
 
 ## Type
 
@@ -264,21 +266,22 @@ Layout helpers only. No brand color of their own.
 
 ### Organisms
 
-| Pattern                   | Role                             |
-| ------------------------- | -------------------------------- |
-| SiteHeader                | Chapter site header              |
-| SiteFooter                | Chapter site footer              |
-| HomeBanner                | Homepage introduction            |
-| MissionSection            | Mission and objectives copy      |
-| InsightsSection           | Insight card grid                |
-| ContactForm               | Contact fields and submit        |
-| CertificationInterestQuiz | Multi-step certification quiz    |
-| EmailBrandedHeader        | Newsletter masthead              |
-| EmailBrandedFooter        | Email footer                     |
-| LinkedInPostSingleImage   | One LinkedIn image post          |
-| LinkedInPostCarouselSlide | One slide of a LinkedIn carousel |
-| PdfCover                  | PDF cover                        |
-| PdfContentSection         | PDF body section                 |
+| Pattern                   | Role                                |
+| ------------------------- | ----------------------------------- |
+| SiteHeader                | Chapter site header                 |
+| SiteFooter                | Chapter site footer                 |
+| HomeBanner                | Homepage introduction               |
+| MissionSection            | Mission and objectives copy         |
+| InsightsSection           | Insight card grid                   |
+| ContactForm               | Contact fields and submit           |
+| CertificationInterestQuiz | Multi-step certification quiz       |
+| CertificationHeader       | Certification band in its own color |
+| EmailBrandedHeader        | Newsletter masthead                 |
+| EmailBrandedFooter        | Email footer                        |
+| LinkedInPostSingleImage   | One LinkedIn image post             |
+| LinkedInPostCarouselSlide | One slide of a LinkedIn carousel    |
+| PdfCover                  | PDF cover                           |
+| PdfContentSection         | PDF body section                    |
 
 ### Templates
 
