@@ -100,6 +100,22 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
   searchCloseLabel="Cerrar búsqueda"
   menuLabel="Menú"
   menuTitle="Navegación"
+  utility={{
+    registerLink: { label: "Inscríbete al examen", href: "/examenes" },
+    searchLabel: "Abrir búsqueda",
+    onSearchOpen: () => openSearch(),
+    signInLink: { label: "Acceder", href: "/acceso" },
+    currencyLabel: "Moneda",
+    currency,
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
+    onCurrencyChange: setCurrency,
+    cartLabel: "Carrito",
+    cartDisabled: cartBusy,
+    onCartOpen: () => openCart(),
+  }}
 />;
 ```
 
@@ -115,6 +131,18 @@ panel and returns focus to the trigger, an outside press closes it without movin
 focus, Tab closes it, and the arrow keys plus Home/End move through the links. A
 controlled `open` and `onOpenChange` pair is available on `NavDropdown` for callers
 that own the state.
+
+Pass `utility` to hang the dark strip above the card: the register link, the search
+trigger, sign-in, the currency picker and the cart, in the reference order. Every
+string and destination comes from the caller. The strip renders inside the header
+landmark above the card's top edge, so it does not cover the skip link and takes no
+pointer events over the card. The currency control is the house `Select` atom: a
+named `role="combobox"` trigger showing the current option label, opening a listbox
+whose options move with the arrow keys and commit with Enter, and close with Escape.
+While the strip is present its magnifier is the only search control from `md` up and
+the card keeps the `SiteSearchForm` trigger below `md`; with `utility` omitted the
+header renders the card alone. `cartDisabled` disables the cart button and announces
+`aria-busy` while the cart is busy.
 
 English is the same component with English strings supplied by the chapter site. The package does not store locale tables for product UI.
 

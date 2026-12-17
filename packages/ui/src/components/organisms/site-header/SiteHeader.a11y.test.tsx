@@ -44,6 +44,19 @@ const chapter = {
   menuTitle: "Capítulo",
 };
 
+const utility = {
+  registerLink: { label: "Inscríbete al examen", href: "/examenes" },
+  searchLabel: "Abrir búsqueda",
+  signInLink: { label: "Acceder", href: "/acceso" },
+  currencyLabel: "Moneda",
+  currency: "usd",
+  currencyOptions: [
+    { value: "usd", label: "USD $" },
+    { value: "eur", label: "EUR €" },
+  ],
+  cartLabel: "Carrito",
+};
+
 function mountInteractive(node: React.ReactNode) {
   const removeChild = Node.prototype.removeChild;
   Node.prototype.removeChild = function <T extends Node>(this: Node, child: T) {
@@ -179,4 +192,29 @@ test("the magnifier opens the search form panel with a named field", async () =>
   expect(panel.textContent).toContain("Buscar");
   await expectNoA11yViolations(host.outerHTML);
   restore();
+});
+
+test("the utility strip sits inside the header landmark without axe violations", async () => {
+  const header = mount(<SiteHeader {...chapter} utility={utility} />);
+  const strip = header.querySelector('[data-slot="site-header-utility"]');
+  expect(strip).not.toBeNull();
+  const names = [...(strip?.querySelectorAll("[aria-label]") ?? [])].map(
+    (control) => control.getAttribute("aria-label"),
+  );
+  expect(names).toEqual(["Abrir búsqueda", "Acceder", "Moneda", "Carrito"]);
+  expect(strip?.querySelector('[role="combobox"]')?.textContent).toBe("USD $");
+  await expectNoA11yViolations(header.outerHTML);
+});
+
+test("a disabled cart button stays accessible and reports its busy state", async () => {
+  const header = mount(
+    <SiteHeader {...chapter} utility={{ ...utility, cartDisabled: true }} />,
+  );
+  const cart = header.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-utility-cart"]',
+  );
+  expect(cart?.disabled).toBe(true);
+  expect(cart?.getAttribute("aria-busy")).toBe("true");
+  expect(cart?.getAttribute("aria-label")).toBe("Carrito");
+  await expectNoA11yViolations(header.outerHTML);
 });

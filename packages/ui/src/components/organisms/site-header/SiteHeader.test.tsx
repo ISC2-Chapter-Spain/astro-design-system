@@ -265,7 +265,12 @@ test("renders the same header in English", () => {
 
 test("site header source does not ship product copy or a raw color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
-  for (const file of ["types.ts", "SiteHeader.tsx"]) {
+  for (const file of [
+    "types.ts",
+    "SiteHeader.tsx",
+    "SiteHeaderUtility.tsx",
+    "SiteHeaderIcons.tsx",
+  ]) {
     const text = readFileSync(path.join(directory, file), "utf8");
     expect(text, file).not.toMatch(/\d+px|#[0-9a-fA-F]{3,8}/);
     expect(text, file).not.toMatch(

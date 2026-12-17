@@ -41,6 +41,44 @@ export type SiteHeaderMenu = {
 
 export type SiteHeaderItem = SiteHeaderLink | SiteHeaderMenu;
 
+/** One currency the strip lists. The label is the visible option text. */
+export type SiteHeaderCurrencyOption = {
+  value: string;
+  label: string;
+};
+
+/**
+ * The dark utility strip above the card. Every label comes from the caller, so
+ * the organism carries no product copy of its own.
+ */
+export type SiteHeaderUtility = {
+  /** Register destination, the first control of the strip. */
+  registerLink: SiteHeaderLink;
+  /**
+   * Accessible name of the strip magnifier. From `md` up the strip magnifier is
+   * the only search control of the header; below `md` the card keeps the
+   * trigger that opens the search panel.
+   */
+  searchLabel: string;
+  /** Called when the strip magnifier is pressed. */
+  onSearchOpen?: () => void;
+  /** Sign-in destination. Its label names the icon link. */
+  signInLink: SiteHeaderLink;
+  /** Accessible name of the currency combobox. */
+  currencyLabel: string;
+  /** Value of the selected currency option. */
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
+  /** Called with the value of the option the visitor picks. */
+  onCurrencyChange?: (value: string) => void;
+  /** Accessible name of the cart button. */
+  cartLabel: string;
+  /** Disables the cart button, for a cart that is still resolving. */
+  cartDisabled?: boolean;
+  /** Called when the cart button is pressed. */
+  onCartOpen?: () => void;
+};
+
 export type SiteHeaderProps = {
   /** Home destination for the brand lockup. */
   homeHref: string;
@@ -87,6 +125,11 @@ export type SiteHeaderProps = {
   menuLabel: string;
   /** Title of the mobile menu panel. The caller supplies the language. */
   menuTitle: string;
+  /**
+   * Dark utility strip above the card. Omit it and the header renders the card
+   * alone, exactly as it did before the strip existed.
+   */
+  utility?: SiteHeaderUtility;
   className?: string;
 };
 
@@ -145,3 +188,144 @@ export const siteHeaderIconClass: string = iconClass.join(" ");
 /** Class string for the row of mobile icon controls. */
 export const siteHeaderMobileControlsClass: string =
   mobileControlsClass.join(" ");
+
+/*
+ * Utility strip. The header element is the card, so the strip hangs above the
+ * card's top edge: it starts one card offset up (`-top-6`, the same 1.5rem the
+ * card and its sticky margin use) and is one `h-6` band tall, which keeps it on
+ * screen and reproduces the visible band of the reference strip without the
+ * card covering any of it. Width follows the reference: the full inset row
+ * below `sm`, then right-aligned. The reference offsets `sm:right-12` and
+ * `md:right-16` are measured from a full-width header; our card is inset by
+ * `sm:left-8 sm:right-8`, so the same visual positions are `sm:right-4` and
+ * `md:right-8` here.
+ */
+const utilityStripClass = [
+  "-top-6",
+  "-left-4",
+  "-right-4",
+  "absolute",
+  "z-10",
+  "flex",
+  "h-6",
+  "sm:left-auto",
+  "sm:right-4",
+  "md:right-8",
+] as const;
+
+const utilityBarClass = [
+  "relative",
+  "h-full",
+  "w-full",
+  "rounded-b-lg",
+  "bg-foreground",
+  "text-background",
+  "sm:w-auto",
+] as const;
+
+const utilityControlsClass = [
+  "flex",
+  "h-full",
+  "items-center",
+  "justify-around",
+  "max-sm:mx-auto",
+  "max-sm:max-w-[25rem]",
+  "sm:justify-normal",
+] as const;
+
+const utilityItemFocusClass = [
+  "rounded-sm",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-background",
+] as const;
+
+const utilityLinkClass = [
+  ...utilityItemFocusClass,
+  "inline-flex",
+  "h-full",
+  "items-center",
+  "px-2",
+  "text-xs",
+] as const;
+
+const utilityIconButtonClass = [
+  ...utilityItemFocusClass,
+  "inline-flex",
+  "h-full",
+  "items-center",
+  "justify-center",
+  "px-2",
+] as const;
+
+const utilitySearchButtonClass = [
+  ...utilityItemFocusClass,
+  "h-full",
+  "items-center",
+  "justify-center",
+  "px-2",
+  "hidden",
+  "md:inline-flex",
+] as const;
+
+const utilityCartButtonClass = [
+  "disabled:cursor-progress",
+  "disabled:opacity-35",
+] as const;
+
+/*
+ * The currency control reuses the select atom, whose trigger is styled for a
+ * light surface and carries its own border, padding, text color and glyph
+ * color. This repository has no class-merge helper, and the atom's own color
+ * utilities would win a plain className tie, so the dark overrides are
+ * descendant selectors: they are more specific than the atom's utilities and
+ * leave the atom itself untouched.
+ */
+const utilityCurrencyClass = [
+  "h-full",
+  "[&>[data-slot=select-trigger]]:h-6",
+  "[&>[data-slot=select-trigger]]:border-transparent",
+  "[&>[data-slot=select-trigger]]:px-2",
+  "[&>[data-slot=select-trigger]]:py-0",
+  "[&>[data-slot=select-trigger]]:text-xs",
+  "[&>[data-slot=select-trigger]]:text-background",
+  "[&>[data-slot=select-trigger]]:focus-visible:border-transparent",
+  "[&>[data-slot=select-trigger]]:focus-visible:ring-background",
+  "[&>[data-slot=select-trigger]_svg]:text-background",
+] as const;
+
+/** Class string for the strip wrapper that hangs above the card. */
+export const siteHeaderUtilityClass: string = utilityStripClass.join(" ");
+
+/** Class string for the dark bar of the strip. */
+export const siteHeaderUtilityBarClass: string = utilityBarClass.join(" ");
+
+/** Class string for the row of strip controls. */
+export const siteHeaderUtilityControlsClass: string =
+  utilityControlsClass.join(" ");
+
+/** Class string for the register link of the strip. */
+export const siteHeaderUtilityLinkClass: string = utilityLinkClass.join(" ");
+
+/**
+ * Class string for the strip magnifier. It carries no base display utility:
+ * `hidden` is the only display below `md`, so the button is out of the reachable
+ * order there and the card trigger is the single search affordance.
+ */
+export const siteHeaderUtilitySearchButtonClass: string =
+  utilitySearchButtonClass.join(" ");
+
+/** Class string for a strip icon button. */
+export const siteHeaderUtilityIconButtonClass: string =
+  utilityIconButtonClass.join(" ");
+
+/** Class string for the cart button, including its disabled look. */
+export const siteHeaderUtilityCartButtonClass: string =
+  utilityCartButtonClass.join(" ");
+
+/** Class string for the wrapper that dark-styles the currency trigger. */
+export const siteHeaderUtilityCurrencyClass: string =
+  utilityCurrencyClass.join(" ");
+
+/** Class string for the glyphs of the utility strip. */
+export const siteHeaderUtilityIconClass: string = "size-4";

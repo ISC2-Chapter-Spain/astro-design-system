@@ -406,10 +406,12 @@ export {
   siteFooterVariants,
 } from "./components/organisms/site-footer";
 export type {
+  SiteHeaderCurrencyOption,
   SiteHeaderItem,
   SiteHeaderLink,
   SiteHeaderMenu,
   SiteHeaderProps,
+  SiteHeaderUtility,
 } from "./components/organisms/site-header";
 export {
   SiteHeader,
