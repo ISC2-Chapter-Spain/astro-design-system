@@ -127,9 +127,27 @@ Only what is shipped. Do not document unshipped work as ready.
 | Layout particles | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton` |
 | Atoms | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox` |
 | Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
-| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
+| Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell` |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument` |
+
+### CertificationHeader
+
+`CertificationHeader` is the certification band: one `<section>` whose background is the certification's own color and whose foreground is paired by contrast. The band is labelled by its `<h2>`, because the page keeps the `<h1>`. `certification`, `title`, `actionLabel`, and `actionHref` are required; `description` is optional.
+
+```tsx
+import { CertificationHeader } from "@isc2-chapter-spain/ui";
+
+<CertificationHeader
+  certification="cissp"
+  title="Certified Information Systems Security Professional (CISSP)"
+  description="El estándar de referencia para profesionales con experiencia."
+  actionLabel="Explorar la certificación"
+  actionHref="/certificaciones/cissp"
+/>;
+```
+
+`certification` takes one of the nine ids `cc`, `sscp`, `cissp`, `ccsp`, `cgrc`, `csslp`, `issap`, `issep`, and `issmp`, and nothing else: there is no color prop and `className` is layout only. The nine colors live in the `certification.color` token group, emit the `bg-certification-*` utilities, and are never aliased from `semantic.*` or `extension.*`. The foreground pairing is exported as `certificationForeground`: black on CC, SSCP, CSSLP, ISSAP and ISSEP, white on CISSP, CCSP, CGRC and ISSMP (ADR 0005). The band is not a badge, a logo, or a page template.
 
 ### HeroBanner
 

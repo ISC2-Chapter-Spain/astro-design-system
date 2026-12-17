@@ -12,7 +12,7 @@ const pairs = {
   info: { fill: "primitive.color.blue.700", text: "primitive.color.white" },
 } as const;
 
-const deferredHex = ["#9ac23c", "#ecc623", "#5466ae", "#006852"];
+const deferredHex = ["#ecc623", "#006852"];
 
 type TokenNode = { [key: string]: unknown };
 

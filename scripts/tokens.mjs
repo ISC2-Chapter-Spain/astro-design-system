@@ -466,6 +466,9 @@ function cssAlias(key) {
       return `--${key.slice(prefix.length)}`;
     }
   }
+  if (key.startsWith("certification.color.")) {
+    return `--certification-${key.slice("certification.color.".length)}`;
+  }
   if (key === "semantic.font.sans") {
     return "--font-sans";
   }

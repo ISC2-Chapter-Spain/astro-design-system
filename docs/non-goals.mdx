@@ -26,15 +26,16 @@ the last section are what keep it from drifting.
 - No component, app, or story reads `primitive.*`. Primitives stay the source tree.
 - No `color.text.*`, `color.action.*`, `color.surface.*`, `color.focus`, or
   `component.*` tokens exist. Adding one is a decision, not a convenience.
-- No certification palette. PDF Lime, Marigold, and Cornflower are not general UI
-  colors.
+- No general certification palette. The nine live isc2.org certification colors ship
+  only for `CertificationHeader` (#96) and are never aliased from `semantic.*` or
+  `extension.*`. PDF Lime, Marigold, and Cornflower are still not general UI colors.
 - No dark values. Dark theme is deferred to post-0.1; `.dark` stays empty (#95).
 - No full web token dump into email. The email map is the subset in
   `emails/subset.json`, and `documentation-email-tokens--docs` explains why.
 
 ## What the catalog ships
 
-Seven demo pages, five shells, and a component inventory in four tiers — 16 organisms,
+Seven demo pages, five shells, and a component inventory in four tiers — 17 organisms,
 17 molecules, 16 atoms, 4 particles — and nothing else. The demo routes
 are exactly:
 

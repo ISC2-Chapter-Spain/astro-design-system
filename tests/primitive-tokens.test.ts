@@ -101,14 +101,13 @@ const tailwindHex = {
   },
 };
 
+// The nine live certification colors are not here: they ship in tokens/certification
+// (issue #96 decision, ADR 0005). The PDF rows stay deferred, and #468145, #14652b,
+// #9ac23c and #5466ae moved out of this list because the live set reuses them.
 const deferredHex = [
   "#006852",
   "#274e13",
-  "#468145",
-  "#14652b",
   "#ebebeb",
-  "#9ac23c",
-  "#5466ae",
   "#ecc623",
   "#88c0c1",
   "#f07133",
