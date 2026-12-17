@@ -1,0 +1,80 @@
+{
+  "certification": {
+    "color": {
+      "$type": "color",
+      "$description": "Certification colors, taken from each isc2.org certification page's backgroundColorSelector metadata on 2026-12-17. They are not general UI colors: only CertificationHeader paints its own band with them, and docs/non-goals.mdx records the scoped exception. ACCEPTED contrast pairings come from the WCAG formula: black on cc, sscp, csslp, issap and issep; white on cissp, ccsp, cgrc and issmp. ISC2's own white pairing fails AA for normal text on sscp (3.09:1), issap (3.64:1) and issep (2.66:1), which is why those three flipped. See ADR 0005. These are not the seven PDF certification rows in docs/brand-audit.md, not the brand ramp, and no primitive carries these values. .dark does not override them (issue #95).",
+      "cc": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.603922, 0.760784, 0.235294],
+          "hex": "#9ac23c"
+        },
+        "$description": "CC Lime from the isc2.org masthead. Foreground black 10.16:1."
+      },
+      "sscp": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.937255, 0.419608, 0.164706],
+          "hex": "#ef6b2a"
+        },
+        "$description": "SSCP Tangerine from the isc2.org masthead. Foreground black 6.81:1."
+      },
+      "cissp": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.27451, 0.505882, 0.270588],
+          "hex": "#468145"
+        },
+        "$description": "CISSP Green from the isc2.org masthead. Foreground white 4.68:1."
+      },
+      "ccsp": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.498039, 0.678431],
+          "hex": "#007fad"
+        },
+        "$description": "CCSP Cobalt from the isc2.org masthead. Foreground white 4.53:1."
+      },
+      "cgrc": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.329412, 0.4, 0.682353],
+          "hex": "#5466ae"
+        },
+        "$description": "CGRC Cornflower from the isc2.org masthead. Foreground white 5.40:1."
+      },
+      "csslp": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.933333, 0.745098, 0.211765],
+          "hex": "#eebe36"
+        },
+        "$description": "CSSLP Marigold from the isc2.org masthead. Foreground black 12.05:1."
+      },
+      "issap": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.007843, 0.596078, 0.478431],
+          "hex": "#02987a"
+        },
+        "$description": "ISSAP Green from the isc2.org masthead. Foreground black 5.77:1."
+      },
+      "issep": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.596078, 0.654902, 0.14902],
+          "hex": "#98a726"
+        },
+        "$description": "ISSEP Olive from the isc2.org masthead. Foreground black 7.89:1."
+      },
+      "issmp": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.078431, 0.396078, 0.168627],
+          "hex": "#14652b"
+        },
+        "$description": "ISSMP Green from the isc2.org masthead. Foreground white 7.18:1."
+      }
+    }
+  }
+}
