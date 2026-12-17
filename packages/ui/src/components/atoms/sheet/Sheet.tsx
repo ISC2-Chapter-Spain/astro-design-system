@@ -11,6 +11,7 @@ import {
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import {
   type SheetSide,
+  type SheetSize,
   sheetCloseVariants,
   sheetContentVariants,
   sheetDescriptionVariants,
@@ -91,10 +92,14 @@ export function SheetContent({
   className,
   children,
   side = "right",
+  size = "default",
+  closeLabel = "Close",
   ...rest
 }: Omit<ComponentPropsWithoutRef<typeof Content>, "style"> & {
   children?: ReactNode;
   side?: SheetSide;
+  size?: SheetSize;
+  closeLabel?: string;
 }) {
   return (
     <SheetPortal>
@@ -102,11 +107,11 @@ export function SheetContent({
       <Content
         {...rest}
         data-slot="sheet-content"
-        className={sheetContentVariants({ className, side })}
+        className={sheetContentVariants({ className, side, size })}
       >
         <SheetClose className={sheetCloseVariants()}>
           <CloseMark />
-          <span className="sr-only">Close</span>
+          <span className="sr-only">{closeLabel}</span>
         </SheetClose>
         {children}
       </Content>

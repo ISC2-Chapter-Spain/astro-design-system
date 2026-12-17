@@ -24,24 +24,34 @@ const sheetContentClass = [
 const sheetSideClass = {
   top: ["inset-x-0", "top-0", "border-b", "border-border"],
   bottom: ["inset-x-0", "bottom-0", "border-t", "border-border"],
-  left: [
-    "inset-y-0",
-    "left-0",
-    "h-full",
-    "w-3/4",
-    "border-r",
-    "border-border",
-    "sm:max-w-sm",
-  ],
-  right: [
-    "inset-y-0",
-    "right-0",
-    "h-full",
-    "w-3/4",
-    "border-l",
-    "border-border",
-    "sm:max-w-sm",
-  ],
+  left: ["inset-y-0", "left-0", "h-full"],
+  right: ["inset-y-0", "right-0", "h-full"],
+} as const;
+
+/** Width and edge rule of a side panel. `wide` is the near-full-width drawer. */
+const sheetSideWidthClass = {
+  default: {
+    top: [],
+    bottom: [],
+    left: ["w-3/4", "border-r", "border-border", "sm:max-w-sm"],
+    right: ["w-3/4", "border-l", "border-border", "sm:max-w-sm"],
+  },
+  wide: {
+    top: [],
+    bottom: [],
+    left: [
+      "w-[calc(100dvw-2.5rem)]",
+      "border-r",
+      "border-border",
+      "sm:max-w-[34rem]",
+    ],
+    right: [
+      "w-[calc(100dvw-2.5rem)]",
+      "border-l",
+      "border-border",
+      "sm:max-w-[34rem]",
+    ],
+  },
 } as const;
 
 const sheetCloseClass = [
@@ -87,9 +97,13 @@ const sheetDescriptionClass = ["text-sm", "text-muted-foreground"] as const;
 
 export type SheetSide = keyof typeof sheetSideClass;
 
+/** Width preset of the panel. `wide` leaves a narrow gutter below `sm`. */
+export type SheetSize = keyof typeof sheetSideWidthClass;
+
 export type SheetClassProps = {
   className?: string;
   side?: SheetSide;
+  size?: SheetSize;
 };
 
 function join(base: readonly string[], className: string | undefined): string {
@@ -98,12 +112,16 @@ function join(base: readonly string[], className: string | undefined): string {
     .join(" ");
 }
 
-function sideClasses(side: SheetSide): readonly string[] {
-  const classes = sheetSideClass[side];
-  if (!classes) {
+function sideClasses(side: SheetSide, size: SheetSize): readonly string[] {
+  const edges = sheetSideClass[side];
+  if (!edges) {
     throw new Error(`Invalid sheet side: ${side}`);
   }
-  return classes;
+  const widths = sheetSideWidthClass[size]?.[side];
+  if (!widths) {
+    throw new Error(`Invalid sheet size: ${size}`);
+  }
+  return [...edges, ...widths];
 }
 
 /** Class string for a bare trigger. The focus ring uses the ring token. */
@@ -120,12 +138,16 @@ export function sheetOverlayVariants({
   return join(sheetOverlayClass, className);
 }
 
-/** Class string for the panel. `side` defaults to the right edge. */
+/**
+ * Class string for the panel. `side` defaults to the right edge and `size` to
+ * the narrow default panel.
+ */
 export function sheetContentVariants({
   className,
   side = "right",
+  size = "default",
 }: SheetClassProps = {}): string {
-  return join([...sheetContentClass, ...sideClasses(side)], className);
+  return join([...sheetContentClass, ...sideClasses(side, size)], className);
 }
 
 /** Class string for the built-in close control. */
