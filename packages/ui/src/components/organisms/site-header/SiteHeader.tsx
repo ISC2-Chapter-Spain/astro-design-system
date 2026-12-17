@@ -12,11 +12,12 @@ import {
 import { NavDropdown } from "../../molecules/nav-dropdown";
 import { Stack } from "../../particles/stack";
 import { SiteSearchForm } from "../site-search-form";
+import { MenuIcon, SearchIcon } from "./SiteHeaderIcons";
+import { SiteHeaderUtilityPanel } from "./SiteHeaderUtility";
 import {
   type SiteHeaderItem,
   type SiteHeaderProps,
   siteHeaderBrandVariants,
-  siteHeaderIconClass,
   siteHeaderLogoClass,
   siteHeaderMobileControlsClass,
   siteHeaderVariants,
@@ -38,10 +39,12 @@ const skipLinkClass = [
  * Shows the chapter brand, the navigation, and the right-hand controls as an
  * inset floating card. Search is the magnifier that opens the `SiteSearchForm`
  * panel; there is no inline search in the bar. The logo source, the wordmark,
- * each label, and the search text come from the caller. The card floats over
- * the page, so a consumer whose layout does not reserve space adds a top offset
- * to the content below it. The header does not score a page or send a query to
- * a backend.
+ * each label, and the search text come from the caller. An optional dark
+ * utility strip hangs above the card: with it, the strip magnifier is the only
+ * search control from `md` up and the card keeps its trigger below `md`. The
+ * card floats over the page, so a consumer whose layout does not reserve space
+ * adds a top offset to the content below it. The header does not score a page
+ * or send a query to a backend.
  */
 export function SiteHeader({
   homeHref,
@@ -61,6 +64,7 @@ export function SiteHeader({
   sticky,
   menuLabel,
   menuTitle,
+  utility,
   className,
 }: SiteHeaderProps) {
   const [openMenu, setOpenMenu] = useState<number | null>(null);
@@ -72,6 +76,7 @@ export function SiteHeader({
       <Link href={skipHref} variant="foreground" className={skipLinkClass}>
         {skipLabel}
       </Link>
+      {utility ? <SiteHeaderUtilityPanel utility={utility} /> : null}
       <Stack direction="row" gap={4} className="flex-wrap items-center">
         <HeaderBrand
           homeHref={homeHref}
@@ -106,7 +111,7 @@ export function SiteHeader({
             submitLabel={searchSubmitLabel}
             placeholder={searchPlaceholder}
             onSearch={onSearch}
-            className="flex-nowrap"
+            className={utility ? "flex-nowrap md:hidden" : "flex-nowrap"}
           />
           <Sheet>
             <SheetTrigger asChild>
@@ -227,41 +232,5 @@ function MenuEntry({ item }: { item: SiteHeaderItem }) {
     <Link href={item.href} variant="foreground">
       {item.label}
     </Link>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg
-      data-slot="site-header-search-icon"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={siteHeaderIconClass}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.6-3.6" />
-    </svg>
-  );
-}
-
-function MenuIcon() {
-  return (
-    <svg
-      data-slot="site-header-menu-icon"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={siteHeaderIconClass}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-    >
-      <path d="M4 7h16" />
-      <path d="M4 17h16" />
-    </svg>
   );
 }
