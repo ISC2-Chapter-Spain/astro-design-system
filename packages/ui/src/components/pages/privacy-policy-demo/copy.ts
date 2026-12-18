@@ -4,6 +4,7 @@ import type {
 } from "../../organisms/site-footer";
 import type {
   SiteHeaderItem,
+  SiteHeaderSearchGuidance,
   SiteHeaderUtility,
 } from "../../organisms/site-header";
 
@@ -37,6 +38,7 @@ export type PrivacyPolicyDemoCopy = {
   searchLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
+  searchGuidance: SiteHeaderSearchGuidance;
   menuLabel: string;
   menuTitle: string;
   utility: SiteHeaderUtility;
@@ -64,6 +66,22 @@ export const privacyPolicyDemoCopy: Record<
     searchLabel: "Buscar",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Buscar en el sitio",
+    searchGuidance: {
+      tipsLabel: "Prueba lo siguiente",
+      tips: [
+        "Revisa la ortografía e inténtalo de nuevo.",
+        "Busca términos más simples y cortos.",
+        "Busca algo menos específico.",
+      ],
+      recommendedLabel: "ISC2 recomienda",
+      recommended: [
+        { label: "Formación en certificaciones ISC2", href: "#formacion" },
+        { label: "Certificaciones ISC2", href: "#certificaciones" },
+        { label: "Eventos y webinars de ISC2", href: "#eventos" },
+      ],
+      quickLabel: "Acceso rápido",
+      quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
+    },
     menuLabel: "Menú",
     menuTitle: "Privacidad",
     utility: {
@@ -209,6 +227,22 @@ export const privacyPolicyDemoCopy: Record<
     searchLabel: "Search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Search the site",
+    searchGuidance: {
+      tipsLabel: "Try the following",
+      tips: [
+        "Check your spelling and try again.",
+        "Search for simpler, shorter terms.",
+        "Search for something less specific.",
+      ],
+      recommendedLabel: "ISC2 recommends",
+      recommended: [
+        { label: "ISC2 Certification Training", href: "#training" },
+        { label: "ISC2 Certifications", href: "#certifications" },
+        { label: "ISC2 Events and Webinars", href: "#events" },
+      ],
+      quickLabel: "Quick access",
+      quickLinks: [{ label: "My Courses", href: "#courses" }],
+    },
     menuLabel: "Menu",
     menuTitle: "Privacy",
     utility: {

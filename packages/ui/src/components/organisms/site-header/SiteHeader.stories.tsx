@@ -174,8 +174,9 @@ type SiteHeaderPlaygroundArgs = {
 /**
  * SiteHeader is the chapter header: an inset floating card holding the brand
  * lockup, the navigation row, and the right-hand controls. Search is the
- * magnifier that opens the `SiteSearchForm` panel at every width; the menu
- * toggle appears below `md`, where the navigation row is hidden. The default
+ * magnifier that opens the header's own search panel at every width, with the
+ * required `searchGuidance` row under the field; the menu toggle appears below
+ * `md`, where the navigation row is hidden. The default
  * card is absolute and floats over the page, so the surrounding page reserves a
  * top offset; `sticky` keeps the card in flow and sticks it to the viewport.
  * The logo source, every label, and every destination come from the caller.

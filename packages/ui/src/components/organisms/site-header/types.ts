@@ -547,10 +547,7 @@ const searchPanelHeaderClass = [
 ] as const;
 
 const searchSectionClass = [
-  "flex",
   "w-full",
-  "items-center",
-  "gap-4",
   "px-5",
   "pt-4",
   "pb-8",
@@ -563,7 +560,6 @@ const searchFormClass = [
   "flex",
   "w-full",
   "min-w-0",
-  "flex-1",
   "items-center",
 ] as const;
 
@@ -574,7 +570,7 @@ const searchInputClass = [
   "border",
   "border-border",
   "bg-background",
-  "pr-4",
+  "pr-40",
   "pl-12",
   "text-base",
   "text-foreground",
@@ -599,14 +595,13 @@ const searchSubmitClass = [
 ] as const;
 
 const searchCloseClass = [
+  "absolute",
+  "right-1",
   "inline-flex",
-  "h-14",
-  "shrink-0",
+  "h-12",
   "items-center",
   "rounded-md",
-  "border",
-  "border-border",
-  "px-4",
+  "px-3",
   "text-sm",
   "text-foreground",
   "focus-visible:outline-none",

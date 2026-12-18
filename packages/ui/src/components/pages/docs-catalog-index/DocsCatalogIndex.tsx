@@ -33,6 +33,7 @@ export function DocsCatalogIndex({ locale = "es" }: DocsCatalogIndexProps) {
           searchLabel={copy.searchLabel}
           searchSubmitLabel={copy.searchSubmitLabel}
           searchPlaceholder={copy.searchPlaceholder}
+          searchGuidance={copy.searchGuidance}
           menuLabel={copy.menuLabel}
           menuTitle={copy.menuTitle}
           utility={copy.utility}

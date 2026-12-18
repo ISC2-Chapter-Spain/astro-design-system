@@ -266,15 +266,15 @@ export function SiteHeader({
                 >
                   <SearchIcon className={siteHeaderIconClass} />
                 </button>
+                <button
+                  type="button"
+                  data-slot="site-header-search-close"
+                  onClick={closeSearch}
+                  className={siteHeaderSearchCloseClass}
+                >
+                  {searchCloseLabel ?? searchTriggerLabel ?? searchLabel}
+                </button>
               </form>
-              <button
-                type="button"
-                data-slot="site-header-search-close"
-                onClick={closeSearch}
-                className={siteHeaderSearchCloseClass}
-              >
-                {searchCloseLabel ?? searchTriggerLabel ?? searchLabel}
-              </button>
             </section>
             <SearchGuidance {...searchGuidance} />
           </>
