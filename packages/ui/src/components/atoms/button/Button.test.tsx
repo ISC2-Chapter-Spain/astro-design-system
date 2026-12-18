@@ -17,9 +17,11 @@ const base = [
   "gap-2",
   "whitespace-nowrap",
   "rounded-md",
+  "hover:rounded-full",
   "text-sm",
   "font-medium",
-  "transition-colors",
+  "transition-[color,background-color,border-color,border-radius,text-decoration-color,fill,stroke]",
+  "motion-reduce:transition-none",
   "focus-visible:outline-none",
   "focus-visible:ring-2",
   "focus-visible:ring-ring",
@@ -33,7 +35,6 @@ test("defaults to the primary control", () => {
       ...base,
       "bg-primary",
       "text-primary-foreground",
-      "hover:bg-primary/90",
       "h-9",
       "px-4",
       "py-2",
@@ -49,7 +50,6 @@ test("defaults to the primary control", () => {
     ...base,
     "bg-primary",
     "text-primary-foreground",
-    "hover:bg-primary/90",
     "h-9",
     "px-4",
     "py-2",
@@ -67,9 +67,36 @@ test("variants use semantic pairs", () => {
   expect(buttonVariants({ variant: "secondary" })).toContain(
     "text-secondary-foreground",
   );
-  expect(buttonVariants({ variant: "ghost" })).toContain("hover:bg-accent");
   expect(buttonVariants({ variant: "link" })).toContain("text-primary");
   expect(buttonVariants({ variant: "link" })).not.toContain("bg-primary");
+});
+
+test("hover changes the radius instead of any colour", () => {
+  const variants = [
+    "default",
+    "destructive",
+    "outline",
+    "secondary",
+    "ghost",
+    "link",
+  ] as const;
+  const baseClasses = buttonVariants({}).split(" ");
+  const focusRing = baseClasses.filter((entry) =>
+    entry.startsWith("focus-visible:"),
+  );
+
+  expect(focusRing).toContain("focus-visible:ring-ring");
+  expect(focusRing.join(" ")).not.toContain("rounded");
+  for (const variant of variants) {
+    const classes = buttonVariants({ variant }).split(" ");
+    expect(classes.join(" ")).not.toMatch(/hover:(?:bg|text)-/);
+    expect(classes).toContain("hover:rounded-full");
+    expect(classes).toContain("rounded-md");
+    expect(classes.join(" ")).toMatch(/transition-\[[^\]]*border-radius/);
+    expect(classes).toContain("motion-reduce:transition-none");
+  }
+  expect(buttonVariants({ variant: "link" })).toContain("hover:underline");
+  expect(buttonVariants({ size: "icon" })).toContain("hover:rounded-full");
 });
 
 test("sizes stay on the control scale", () => {
