@@ -154,7 +154,10 @@ adds a `role="search"` form with its input and its submit magnifier, a visible c
 control labelled by `searchCloseLabel`, and the `SearchGuidance` row. Below `sm` the
 panel is full-bleed and full height with its own vertical scroll; from `sm` up it stays
 at the card position with the same 16 px gutters, a rounded card edge and a maximum
-height of `calc(100vh - 3rem)` with vertical scroll. Opening moves focus into the input.
+height of `calc(100vh - 3rem)` with vertical scroll. The utility strip stays visible
+in every state: from `sm` up it keeps its place above the card, and below `sm` it sits
+inside the top of the flush panel, with the search form and the guidance starting
+below it. Opening moves focus into the input.
 Enter and the magnifier submit: a trimmed-empty query calls nothing, and a non-empty
 query calls `onSearch` once while the panel stays open. Escape closes the panel and
 returns focus to the control that opened it, the close control closes it and returns
@@ -218,6 +221,18 @@ Only what is shipped. Do not document unshipped work as ready.
 | Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `LinkedInPostShell`, `PdfDocumentShell` |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo` |
+
+### Button
+
+`Button` is the action atom: `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost` or `link`, `size` is `default`, `sm`, `lg` or `icon`, and `asChild` renders the child element with its own role. On hover a button keeps its colour and changes shape: the corner radius becomes a pill, with `border-radius` in the transition list and `motion-reduce:transition-none` so the radius snaps when reduced motion is requested. No variant changes colour on hover; `link` keeps its hover underline. The focus ring uses the `ring` token and never adopts the hover radius, and destructive text stays white.
+
+```tsx
+import { Button } from "@isc2-chapter-spain/ui";
+
+<Button variant="outline" size="sm">
+  Ver programa
+</Button>;
+```
 
 ### Image
 
@@ -389,7 +404,7 @@ import { EventsSection } from "@isc2-chapter-spain/ui";
 
 `PromoBar` is one full-width promotional card: a single anchor containing the scrim, background image, heading, description and white CTA pill, in that order. Mobile is a square card with the text on the bottom; from `sm` it is a centred row whose height follows the content. Hover changes shadow and scale over 500ms, and reduced-motion disables both. The heading names the link through `aria-labelledby`; the CTA is a presentational `span` marked `aria-hidden`, and the description is a paragraph. Pass `imageAlt=""` only when the image is decorative. Every string and the image source come from the caller, so the same card can show Spanish or English. The component uses the muted surface, renders the card only — the page owns the surrounding grid and gutter — and does not accept `style`. The former notice-strip props (`label`, `message`, `linkLabel`, `actionLabel`, `onAction`) were removed.
 
-The card uses white text over a bottom-up foreground scrim; the lightest stop keeps white text at 5.25:1 over a pure white photo, above 4.5:1 for the description and 3:1 for the large heading. The white CTA pill uses dark foreground text. Use `https://placehold.org/1440x290` in stories and demo pages, never a real ISC2 asset, and never bake a default image into the component.
+The card uses white text over a bottom-up foreground scrim; the lightest stop keeps white text at 5.25:1 over a pure white photo, above 4.5:1 for the description and 3:1 for the large heading. The white CTA pill uses dark foreground text. Page demos use `https://placehold.org/1440x290` and the component never bakes a default image; the `PromoBar` stories are the one documented exception, because they pass the committed chapter photo `packages/ui/src/assets/promo/cyber-leadership-linkedin-call-out.jpg` through a bundler asset import, with no remote or Sitecore URL and no ISC2 corporate asset.
 
 ```tsx
 import { PromoBar } from "@isc2-chapter-spain/ui";

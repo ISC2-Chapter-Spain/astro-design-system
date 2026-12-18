@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import promoPhotoUrl from "../../../assets/promo/cyber-leadership-linkedin-call-out.jpg?url";
 import { PromoBar } from "./PromoBar";
-
-const placeholderImage = "https://placehold.org/1440x290";
 
 /**
  * PromoBar is a full-width promotional card: image, bottom-up scrim, heading,
@@ -18,8 +17,8 @@ const meta = {
     description:
       "Unlock your team's potential by partnering with ISC2 for your team's certification training and ongoing professional development.",
     ctaLabel: "Learn More",
-    imageSrc: placeholderImage,
-    imageAlt: "A mentor and a mentee using a tablet in an office",
+    imageSrc: promoPhotoUrl,
+    imageAlt: "",
   },
   argTypes: {
     href: {
@@ -67,7 +66,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Default promotional card with a placehold.org image. */
+/** Default promotional card with the committed chapter Cyber Leadership call-out photo. */
 export const Default: Story = {
   args: {
     id: "training-promo",
@@ -83,7 +82,6 @@ export const Spanish: Story = {
     description:
       "Desbloquea el potencial de tu equipo colaborando con ISC2 para la formación en certificaciones y el desarrollo profesional continuo.",
     ctaLabel: "Más información",
-    imageAlt: "Una persona mentora y otra usando una tableta en una oficina",
   },
 };
 
