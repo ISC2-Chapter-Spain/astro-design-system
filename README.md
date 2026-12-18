@@ -529,7 +529,7 @@ Not the public contract.
 
 Atoms:
 
-- `Button` in `packages/ui/src/components/atoms/button`. It triggers an action. `variant` is `default` (primary), `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. `asChild` renders the child element instead of a button, and the child keeps its role. The focus ring uses the `ring` token. Destructive text is white, because there is no `destructive-foreground` token and white on the destructive fill clears 4.5:1. The component does not accept `style`.
+- `Button` in `packages/ui/src/components/atoms/button`. It triggers an action. `variant` is `default` (primary), `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. `asChild` renders the child element instead of a button, and the child keeps its role. The focus ring uses the `ring` token. On hover a button keeps its colour and changes shape: the base carries `hover:rounded-full`, so the corners become a pill for every variant and size, and the transition list includes `border-radius` with `motion-reduce:transition-none`, so the radius snaps when reduced motion is requested. The focus state never adopts the hover radius, and `link` keeps `hover:underline` instead of a shape change. No variant changes colour on hover; every variant keeps its resting pair. Destructive text is white, because there is no `destructive-foreground` token and white on the destructive fill clears 4.5:1. The component does not accept `style`.
 
 ```tsx
 import { Button } from "@isc2-chapter-spain/ui";
