@@ -24,9 +24,11 @@ const buttonBaseClass = [
   "gap-2",
   "whitespace-nowrap",
   "rounded-md",
+  "hover:rounded-full",
   "text-sm",
   "font-medium",
-  "transition-colors",
+  "transition-[color,background-color,border-color,border-radius,text-decoration-color,fill,stroke]",
+  "motion-reduce:transition-none",
   "focus-visible:outline-none",
   "focus-visible:ring-2",
   "focus-visible:ring-ring",
@@ -35,22 +37,11 @@ const buttonBaseClass = [
 ] as const;
 
 const buttonVariantClass: Record<ButtonVariant, readonly string[]> = {
-  default: ["bg-primary", "text-primary-foreground", "hover:bg-primary/90"],
-  destructive: ["bg-destructive", "text-white", "hover:bg-destructive/90"],
-  outline: [
-    "border",
-    "border-border",
-    "bg-background",
-    "text-foreground",
-    "hover:bg-accent",
-    "hover:text-accent-foreground",
-  ],
-  secondary: [
-    "bg-secondary",
-    "text-secondary-foreground",
-    "hover:bg-secondary/80",
-  ],
-  ghost: ["text-foreground", "hover:bg-accent", "hover:text-accent-foreground"],
+  default: ["bg-primary", "text-primary-foreground"],
+  destructive: ["bg-destructive", "text-white"],
+  outline: ["border", "border-border", "bg-background", "text-foreground"],
+  secondary: ["bg-secondary", "text-secondary-foreground"],
+  ghost: ["text-foreground"],
   link: ["text-primary", "underline-offset-4", "hover:underline"],
 };
 
