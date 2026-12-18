@@ -16,13 +16,17 @@ const siteHeaderCardClass = [
  * covers the viewport: flush with the edges, one dynamic viewport tall and
  * scrollable on its own. From `sm` up it keeps the card position, is capped
  * one 3rem band short of the full viewport height and scrolls inside.
+ *
+ * The vertical scroll and the height cap live on the inner body
+ * (`siteHeaderSearchBodyClass`), not on the panel: the utility strip hangs
+ * above the card's top edge from `sm` up, and an `overflow-y-auto` panel would
+ * clip it out of the open state.
  */
 const siteHeaderSearchOpenClass = [
   "z-30",
   "rounded-lg",
   "shadow-md",
   "bg-background",
-  "overflow-y-auto",
   "max-sm:top-0",
   "max-sm:right-0",
   "max-sm:left-0",
@@ -31,6 +35,12 @@ const siteHeaderSearchOpenClass = [
   "max-sm:h-dvh",
   "max-sm:max-h-none",
   "max-sm:rounded-none",
+] as const;
+
+const searchBodyClass = [
+  "overflow-y-auto",
+  "max-sm:h-full",
+  "max-sm:max-h-none",
   "sm:max-h-[calc(100vh-3rem)]",
 ] as const;
 
@@ -400,7 +410,9 @@ export function siteHeaderMobilePanelChevronClass(open: boolean): string {
  * `sm`, flush with the viewport edges because `-left-4 -right-4` cancels the
  * card's own 16 px inset, then right-aligned inside the card. The card keeps
  * that 16 px inset at every width, so one `sm:right-4` serves every width
- * from `sm` up and no `md:` step is needed.
+ * from `sm` up and no `md:` step is needed. The strip is never display-hidden:
+ * with the search open it only moves inside the viewport, as
+ * `utilityStripSearchOpenClass` describes.
  */
 const utilityStripClass = [
   "-top-6",
@@ -412,6 +424,21 @@ const utilityStripClass = [
   "h-6",
   "sm:left-auto",
   "sm:right-4",
+] as const;
+
+/*
+ * Search-open strip. The strip stays on screen in the open state; only its
+ * hang-over changes. Below `sm` the open panel is flush with the viewport and
+ * starts at its top edge, so the strip lands inside the panel's own top band
+ * (`max-sm:top-0`) and its width spans the panel (`max-sm:left-0
+ * max-sm:right-0`, because the panel has no inset for `-left-4 -right-4` to
+ * cancel). From `sm` up the panel keeps the card position and the strip keeps
+ * its place above the card.
+ */
+const utilityStripSearchOpenClass = [
+  "max-sm:top-0",
+  "max-sm:left-0",
+  "max-sm:right-0",
 ] as const;
 
 const utilityBarClass = [
@@ -497,6 +524,10 @@ const utilityCurrencyClass = [
 
 /** Class string for the strip wrapper that hangs above the card. */
 export const siteHeaderUtilityClass: string = utilityStripClass.join(" ");
+
+/** Class string added to the strip wrapper while the search panel is open. */
+export const siteHeaderUtilitySearchOpenClass: string =
+  utilityStripSearchOpenClass.join(" ");
 
 /** Class string for the dark bar of the strip. */
 export const siteHeaderUtilityBarClass: string = utilityBarClass.join(" ");
@@ -626,6 +657,13 @@ const searchTriggerClass = [
 /** Class string for the brand row of the opened search panel. */
 export const siteHeaderSearchPanelHeaderClass: string =
   searchPanelHeaderClass.join(" ");
+
+/**
+ * Class string for the scrolling body of the opened search panel. It carries
+ * the panel's vertical scroll and its `sm` height cap so the utility strip
+ * above the card stays unclipped.
+ */
+export const siteHeaderSearchBodyClass: string = searchBodyClass.join(" ");
 
 /** Class string for the search section of the opened panel. */
 export const siteHeaderSearchSectionClass: string =
