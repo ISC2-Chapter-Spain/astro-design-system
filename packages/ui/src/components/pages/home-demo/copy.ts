@@ -52,9 +52,15 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       { label: "Inicio", href: "#content" },
       {
         label: "Eventos",
-        items: [
-          { label: "Próximos", href: "#agenda" },
-          { label: "Archivo", href: "#archivo" },
+        title: "Eventos",
+        columns: [
+          {
+            heading: "Calendario",
+            items: [
+              { label: "Próximos", href: "#agenda" },
+              { label: "Archivo", href: "#archivo" },
+            ],
+          },
         ],
       },
     ],
@@ -145,9 +151,15 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       { label: "Home", href: "#content" },
       {
         label: "Events",
-        items: [
-          { label: "Upcoming", href: "#agenda" },
-          { label: "Archive", href: "#archive" },
+        title: "Events",
+        columns: [
+          {
+            heading: "Calendar",
+            items: [
+              { label: "Upcoming", href: "#agenda" },
+              { label: "Archive", href: "#archive" },
+            ],
+          },
         ],
       },
     ],
