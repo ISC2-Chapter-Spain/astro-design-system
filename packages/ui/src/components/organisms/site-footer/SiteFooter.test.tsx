@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -66,12 +67,13 @@ test("wears the dark band, the brand lockup, the tagline and the disclosure grou
   expect(html).toContain(">Un mundo ciberseguro<");
 });
 
-test("keeps every group a navigation landmark with an open disclosure", () => {
+test("keeps every group a navigation landmark with a closed disclosure", () => {
   const html = renderToStaticMarkup(<SiteFooter {...full} />);
   expect(html.match(/<nav /g)?.length).toBe(2);
   expect(html).toContain('aria-label="Capítulo"');
   expect(html).toContain('aria-label="Legal"');
-  expect(html.match(/<details[^>]*open=""/g)?.length).toBe(2);
+  expect(html.match(/<details class="group">/g)?.length).toBe(2);
+  expect(html).not.toMatch(/<details[^>]*open/);
   expect(html.match(/<summary /g)?.length).toBe(2);
   expect(html).toMatch(/<summary[^>]*>.*?<span>Capítulo<\/span>/);
   expect(html).toMatch(
@@ -115,7 +117,28 @@ test("renders only the required slots when the caller omits the optional ones", 
   expect(html.match(/<a /g)?.length).toBe(4);
   expect(html).toContain('aria-label="Capítulo"');
   expect(html).toContain(">Capítulo de España<");
-  expect(html.match(/<details[^>]*open=""/g)?.length).toBe(2);
+  expect(html.match(/<details class="group">/g)?.length).toBe(2);
+  expect(html).not.toMatch(/<details[^>]*open/);
+});
+
+test("opens one group from its summary and leaves the others closed", () => {
+  document.body.innerHTML = renderToStaticMarkup(<SiteFooter {...full} />);
+  const disclosures = [...document.querySelectorAll("details")];
+  expect(disclosures.map((detail) => detail.open)).toEqual([false, false]);
+  const firstSummary = disclosures[0]?.querySelector("summary");
+  expect(firstSummary?.textContent).toBe("Capítulo");
+  firstSummary?.click();
+  expect(disclosures.map((detail) => detail.open)).toEqual([true, false]);
+  const first = disclosures[0];
+  expect(first?.querySelector('a[href="/contacto"]')?.textContent).toBe(
+    "Contacto",
+  );
+  expect(
+    disclosures[1]?.querySelector('a[href="/privacidad"]')?.textContent,
+  ).toBe("Privacidad");
+  expect(
+    first?.querySelector('summary span[aria-hidden="true"]')?.className,
+  ).toContain("group-open:rotate-180");
 });
 
 test("renders the same footer in English", () => {
