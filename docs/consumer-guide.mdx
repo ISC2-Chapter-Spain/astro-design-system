@@ -134,7 +134,9 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-The header is an inset floating card. Its default position is absolute, so the page
+The header is an inset floating card, 16 px from each viewport edge at every width;
+the reference markup widens that inset to 32 px from `sm` up, and this design keeps
+it at 16 px on purpose. Its default position is absolute, so the page
 must reserve a top offset for it: the marketing and docs catalog shells put
 `relative pt-28` on their header slot. Pass `sticky` to keep the card in flow, stuck
 to the viewport top and clear of the iOS safe area; no top offset is then needed.
