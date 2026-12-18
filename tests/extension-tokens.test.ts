@@ -116,12 +116,12 @@ test("extension pairs alias primitive green, amber, and blue", () => {
 });
 
 const brandOnDark = {
-  primitive: "primitive.color.brand.550",
+  primitive: "primitive.color.lime.500",
   band: "primitive.color.neutral.950",
-  hex: "#008c6e",
+  hex: "#9ac23c",
 } as const;
 
-test("brand-on-dark aliases brand 550 and clears AA on the dark band", () => {
+test("brand-on-dark aliases the Lime primitive and clears AA on the dark band", () => {
   const tree = loadTree();
   expect(at(tree, "extension.color.brand-on-dark").$value).toBe(
     `{${brandOnDark.primitive}}`,

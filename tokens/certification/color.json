@@ -2,7 +2,7 @@
   "certification": {
     "color": {
       "$type": "color",
-      "$description": "Certification colors, taken from each isc2.org certification page's backgroundColorSelector metadata on 2026-12-17. They are not general UI colors: only CertificationHeader paints its own band with them, and docs/non-goals.mdx records the scoped exception. ACCEPTED contrast pairings come from the WCAG formula: black on cc, sscp, csslp, issap and issep; white on cissp, ccsp, cgrc and issmp. ISC2's own white pairing fails AA for normal text on sscp (3.09:1), issap (3.64:1) and issep (2.66:1), which is why those three flipped. See ADR 0005. These are not the seven PDF certification rows in docs/brand-audit.md, not the brand ramp, and no primitive carries these values. .dark does not override them (issue #95).",
+      "$description": "Certification colors, taken from each isc2.org certification page's backgroundColorSelector metadata on 2026-12-17. They are not general UI colors: only CertificationHeader paints its own band with them, and docs/non-goals.mdx records the scoped exception. ACCEPTED contrast pairings come from the WCAG formula: black on cc, sscp, csslp, issap and issep; white on cissp, ccsp, cgrc and issmp. ISC2's own white pairing fails AA for normal text on sscp (3.09:1), issap (3.64:1) and issep (2.66:1), which is why those three flipped. See ADR 0005. These are not the seven PDF certification rows in docs/brand-audit.md, not the brand ramp, and the CC Lime value is shared with primitive.color.lime.500, which records it as the PDF secondary accent, while this group stays band-only. .dark does not override them (issue #95).",
       "cc": {
         "$value": {
           "colorSpace": "srgb",

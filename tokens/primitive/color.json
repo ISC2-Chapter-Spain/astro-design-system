@@ -62,7 +62,7 @@
           }
         },
         "550": {
-          "$description": "Tint of brand 500 kept at the chapter hue 167 degrees for dark surfaces: 4.69:1 on neutral 950 #0a0a0a, so 18px text clears AA. It is not PDF ISC2 Green #3f8e44, which issue #94 still decides, and not the chapter theme #006852, which reaches only 2.92:1 there.",
+          "$description": "Tint of brand 500 kept at the chapter hue 167 degrees. It is not PDF ISC2 Green #3f8e44, which the decision on issue #94 confirms as the primary green, and not the chapter theme #006852. The dark-surface heading role moved to primitive.color.lime.500 (ADR 0007).",
           "$value": {
             "colorSpace": "srgb",
             "components": [0.0, 0.54902, 0.431373],
@@ -104,7 +104,7 @@
             "hex": "#011d03"
           }
         },
-        "$description": "Step 500 is PDF ISC2 Green #3f8e44, provisional while issue #94 is open. It is not chapter theme #006852, chapter text #274e13, or isc2.org card colors #468145 and #14652B. Step 550 is the exception: a tint of step 500 kept at the chapter hue for dark surfaces. Every other step keeps the OKLCH hue and chroma of #3f8e44, with chroma reduced to stay in sRGB, at lightness 0.97, 0.93, 0.86, 0.76, 0.66, 0.50, 0.42, 0.34, 0.27, and 0.20. Those steps are derived, not sourced swatches. White on #3f8e44 is 4.07:1 (large text only). Black on #3f8e44 is 5.16:1. Semantic pairs are not in this tree.",
+        "$description": "Step 500 is PDF ISC2 Green #3f8e44, provisional while issue #94 is open. It is not chapter theme #006852, chapter text #274e13, or isc2.org card colors #468145 and #14652B. Step 550 is the exception: a tint of step 500 kept at the chapter hue for later support; the dark-surface heading role moved to primitive.color.lime.500 (ADR 0007). Every other step keeps the OKLCH hue and chroma of #3f8e44, with chroma reduced to stay in sRGB, at lightness 0.97, 0.93, 0.86, 0.76, 0.66, 0.50, 0.42, 0.34, 0.27, and 0.20. Those steps are derived, not sourced swatches. White on #3f8e44 is 4.07:1 (large text only). Black on #3f8e44 is 5.16:1. Semantic pairs are not in this tree.",
         "$extensions": {
           "com.isc2.chapter.spain": {
             "review": 94,
@@ -512,6 +512,16 @@
           }
         },
         "$description": "Tailwind CSS v3.4.17 blue. Support scale for a later extension. Not PDF Cornflower #5466AE or Cobalt #0099d7."
+      },
+      "lime": {
+        "500": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.603922, 0.760784, 0.235294],
+            "hex": "#9ac23c"
+          }
+        },
+        "$description": "PDF secondary accent Lime #9AC23C, one step only. It carries the same value as certification.color.cc, which stays band-only in that group, and it is not the primary green #3f8e44."
       }
     }
   }

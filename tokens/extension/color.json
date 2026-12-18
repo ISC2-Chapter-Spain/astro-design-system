@@ -2,7 +2,7 @@
   "extension": {
     "color": {
       "$type": "color",
-      "$description": "Status pairs for later badges. success aliases primitive green 800 with white text (7.13:1). warning aliases primitive amber 600 with black text (6.59:1). info aliases primitive blue 700 with white text (6.70:1). These are not PDF Lime #9AC23C, Marigold #ECC623, or Cornflower #5466AE. brand-on-dark aliases primitive brand 550 and is 4.69:1 on neutral 950, so headings on the dark footer band clear AA at 18px, where white on brand 500 is 4.07:1 and fails; it is not PDF ISC2 Green #3f8e44 and not the chapter theme #006852. .dark does not override any of them; dark theme is deferred to post-0.1 (issue #95).",
+      "$description": "Status pairs for later badges. success aliases primitive green 800 with white text (7.13:1). warning aliases primitive amber 600 with black text (6.59:1). info aliases primitive blue 700 with white text (6.70:1). These are not PDF Marigold #ECC623 or Cornflower #5466AE. brand-on-dark aliases primitive lime 500, the PDF secondary accent Lime #9AC23C: it measures 9.57:1 on neutral 950, where the previous brand 550 #008c6e measured 4.69:1, so headings on the dark footer band clear AA at 18px. That value is the same as certification.color.cc, which stays band-only, and it is not the primary green #3f8e44. .dark does not override any of them; dark theme is deferred to post-0.1 (issue #95).",
       "success": {
         "$value": "{primitive.color.green.800}"
       },
@@ -22,7 +22,7 @@
         "$value": "{primitive.color.white}"
       },
       "brand-on-dark": {
-        "$value": "{primitive.color.brand.550}"
+        "$value": "{primitive.color.lime.500}"
       }
     }
   }

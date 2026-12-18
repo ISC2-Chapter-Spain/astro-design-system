@@ -141,24 +141,42 @@ test("the three flipped certifications fail AA with ISC2's own white pairing", (
   }
 });
 
-test("no primitive carries a certification color", () => {
+// The CC Lime is the one certified value the general palette adopts, as the PDF
+// secondary accent (ADR 0007); the other eight stay out of primitive, semantic
+// and extension tokens.
+const sharedLime = "cc";
+
+test("no primitive carries a certification color other than the shared Lime", () => {
   const values = leafValues(primitiveTree);
   for (const certification of certificationIds) {
+    if (certification === sharedLime) {
+      continue;
+    }
     const hex = expected[certification];
     expect(values, certification).not.toContain(hex);
   }
 });
 
-test("no general-UI token aliases or repeats a certification color", () => {
+test("no general-UI token aliases or repeats a certification color other than the shared Lime", () => {
   const generalUi = [
     ...leafValues(primitiveTree),
     ...leafValues(readJson("tokens/semantic/color.json")),
     ...leafValues(readJson("tokens/extension/color.json")),
   ];
   expect(generalUi.join(" ")).not.toContain("certification");
-  for (const hex of Object.values(expected)) {
+  for (const certification of certificationIds) {
+    if (certification === sharedLime) {
+      continue;
+    }
+    const hex = expected[certification];
     expect(generalUi, hex).not.toContain(hex);
   }
+});
+
+test("the shared Lime resolves to one hex in the primitive and certification groups", () => {
+  const lime = hexOf(primitiveTree, "primitive.color.lime.500");
+  expect(lime).toBe(expected[sharedLime]);
+  expect(hexOf(certificationTree, "certification.color.cc")).toBe(lime);
 });
 
 test("the group description records the non-goal scope and the ADR", () => {
