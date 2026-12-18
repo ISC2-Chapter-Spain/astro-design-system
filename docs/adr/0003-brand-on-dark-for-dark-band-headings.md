@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted, amended by [ADR 0007](0007-secondary-lime-for-footer-headings.md): the role and its reasoning stand, and the value moved from `brand.550` to the PDF secondary accent Lime `#9AC23C`.
 
 ## Context
 
