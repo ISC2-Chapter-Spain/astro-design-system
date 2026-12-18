@@ -1014,7 +1014,7 @@ import { TextareaField } from "@isc2-chapter-spain/ui";
 
 Organisms:
 
-- `SiteHeader` in `packages/ui/src/components/organisms/site-header`. It is the chapter header. The element is a header landmark. It composes native anchors for the desktop destinations, `NavDropdown`, `SearchField`, and `Sheet`, and it keeps `Link` for the skip link and for the menu panel. The logo source, the logo alt text, the wordmark fallback, the skip link, each destination, the search text, and the accessible names of the two icon controls come from the caller, so the same header can show Spanish or English. The skip link stays visually hidden until it receives focus. Wide viewports show the navigation row and the search field. The desktop destinations take the same resting, hover, and focus fill as the menu triggers, and a menu trigger keeps the caret that `NavDropdown` draws. The desktop row wraps, so a crowded row puts the search on its own line instead of letting the navigation cover it. Narrow viewports replace the navigation row and the search field with two icon controls: a search icon that opens a search panel and a menu icon that opens the navigation panel. Both panels are dialogs with the caller's title and control name, and both keep focus inside until Escape closes them. A destination with child links uses `NavDropdown` on the wide navigation and a list of links in the menu. Search calls `onSearch` with the current query and does not navigate. The component does not accept `style`. It does not ship a logo file, a cart, or a cookie banner: `logoSrc` is an image slot, and without it the header falls back to the `wordmark` text.
+- `SiteHeader` in `packages/ui/src/components/organisms/site-header`. It is the chapter header. The element is a header landmark. It composes native anchors for the desktop destinations, `NavDropdown`, `SearchField`, and `Sheet`, and it keeps `Link` for the skip link and for the menu panel. The logo source, the logo alt text, the wordmark fallback, the skip link, each destination, the search text, and the accessible names of the two icon controls come from the caller, so the same header can show Spanish or English. The skip link stays visually hidden until it receives focus. Wide viewports show the navigation row and the search field. The desktop destinations take the same resting, hover, and focus fill as the menu triggers, and a menu trigger keeps the caret that `NavDropdown` draws. The desktop row wraps, so a crowded row puts the search on its own line instead of letting the navigation cover it. Narrow viewports replace the navigation row and the search field with two icon controls: a search icon that opens a search panel and a menu icon that opens the navigation panel. Both panels are dialogs with the caller's title and control name, and both keep focus inside until Escape closes them. A destination with child links uses `NavDropdown` on the wide navigation and a list of links in the menu. Search calls `onSearch` with the current query and does not navigate. `utility` is required: the header always renders the dark strip above the card with the register link, the search trigger, sign-in, the currency picker and the cart, every string and destination coming from the caller, so a header without `utility` fails the type check. The component does not accept `style`. It does not ship a logo file, a cart, or a cookie banner: `logoSrc` is an image slot, and without it the header falls back to the `wordmark` text.
 
 ```tsx
 import { SiteHeader } from "@isc2-chapter-spain/ui";
@@ -1042,6 +1042,18 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
   searchTriggerLabel="Open search"
   menuLabel="Open menu"
   menuTitle="Chapter"
+  utility={{
+    registerLink: { label: "Register for exam", href: "/exams" },
+    searchLabel: "Open search",
+    signInLink: { label: "Sign in", href: "/sign-in" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
+    cartLabel: "Cart",
+  }}
 />;
 ```
 
