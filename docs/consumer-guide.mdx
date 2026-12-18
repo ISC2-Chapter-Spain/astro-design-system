@@ -154,7 +154,10 @@ adds a `role="search"` form with its input and its submit magnifier, a visible c
 control labelled by `searchCloseLabel`, and the `SearchGuidance` row. Below `sm` the
 panel is full-bleed and full height with its own vertical scroll; from `sm` up it stays
 at the card position with the same 16 px gutters, a rounded card edge and a maximum
-height of `calc(100vh - 3rem)` with vertical scroll. Opening moves focus into the input.
+height of `calc(100vh - 3rem)` with vertical scroll. The utility strip stays visible
+in every state: from `sm` up it keeps its place above the card, and below `sm` it sits
+inside the top of the flush panel, with the search form and the guidance starting
+below it. Opening moves focus into the input.
 Enter and the magnifier submit: a trimmed-empty query calls nothing, and a non-empty
 query calls `onSearch` once while the panel stays open. Escape closes the panel and
 returns focus to the control that opened it, the close control closes it and returns

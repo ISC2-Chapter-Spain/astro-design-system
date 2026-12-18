@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
 import type { SiteHeaderItem, SiteHeaderProps } from "./types";
-import { siteHeaderVariants } from "./types";
+import { siteHeaderSearchBodyClass, siteHeaderVariants } from "./types";
 
 const logo = {
   logoSrc: "/brand/chapter-lockup.svg",
@@ -544,8 +544,8 @@ test("the open search panel replaces the card body and carries the guidance", ()
   expect(trigger.getAttribute("aria-expanded")).toBe("true");
   const header = host.querySelector("header");
   const panel = header?.className ?? "";
-  expect(panel).toContain("overflow-y-auto");
-  expect(panel).toContain("sm:max-h-[calc(100vh-3rem)]");
+  expect(panel).not.toContain("overflow-y-auto");
+  expect(panel).not.toContain("sm:max-h-[calc(100vh-3rem)]");
   expect(panel).toContain("max-sm:h-dvh");
   expect(panel).toContain("max-sm:rounded-none");
   expect(panel).toContain("top-6");
@@ -553,6 +553,15 @@ test("the open search panel replaces the card body and carries the guidance", ()
   expect(panel).toContain("right-4");
   expect(panel).not.toContain("sm:left-8");
   expect(panel).not.toContain("sm:right-8");
+  const body = host.querySelector<HTMLElement>(
+    '[data-slot="site-header-search-body"]',
+  );
+  expect(body?.className).toContain("overflow-y-auto");
+  expect(body?.className).toContain("sm:max-h-[calc(100vh-3rem)]");
+  expect(body?.className).toContain("max-sm:h-full");
+  expect(
+    body?.querySelector('[data-slot="site-header-search"]'),
+  ).not.toBeNull();
 
   const section = host.querySelector('[data-slot="site-header-search"]');
   expect(section).not.toBeNull();
@@ -735,14 +744,63 @@ test("opening a navigation menu closes the search panel first", () => {
   host.remove();
 });
 
+test("the utility strip stays visible while the search panel is open", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(<SiteHeader {...chapter} />);
+  });
+  const closed = host.querySelector<HTMLElement>(
+    '[data-slot="site-header-utility"]',
+  );
+  const closedClasses = closed?.className.split(" ") ?? [];
+  expect(closedClasses).toContain("-top-6");
+  expect(closedClasses).toContain("-left-4");
+  expect(closedClasses).toContain("-right-4");
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-trigger"]',
+  );
+  if (!trigger) {
+    throw new Error("Search trigger did not render.");
+  }
+  flushSync(() => {
+    trigger.click();
+  });
+  const strip = host.querySelector<HTMLElement>(
+    '[data-slot="site-header-utility"]',
+  );
+  expect(strip).not.toBeNull();
+  const classes = strip?.className.split(" ") ?? [];
+  const hiding = classes.filter((entry) => /(^|:)hidden$/.test(entry));
+  expect(hiding).toEqual([]);
+  expect(classes).toContain("max-sm:top-0");
+  expect(classes).toContain("max-sm:left-0");
+  expect(classes).toContain("max-sm:right-0");
+  expect(classes).toContain("sm:left-auto");
+  expect(classes).toContain("sm:right-4");
+  expect(
+    host.querySelector('[data-slot="site-header-utility-register"]'),
+  ).not.toBeNull();
+  expect(
+    host.querySelector('[data-slot="site-header-utility-search"]'),
+  ).not.toBeNull();
+  root.unmount();
+  host.remove();
+});
+
 test("the open panel is full-bleed below sm and capped from sm up", () => {
   const open = siteHeaderVariants({ searchOpen: true }).split(" ");
-  expect(open).toContain("overflow-y-auto");
+  expect(open).not.toContain("overflow-y-auto");
+  expect(open).not.toContain("sm:max-h-[calc(100vh-3rem)]");
   expect(open).toContain("max-sm:h-dvh");
   expect(open).toContain("max-sm:rounded-none");
   expect(open).toContain("max-sm:mx-0");
   expect(open).toContain("max-sm:top-0");
-  expect(open).toContain("sm:max-h-[calc(100vh-3rem)]");
+  const openBody = siteHeaderSearchBodyClass.split(" ");
+  expect(openBody).toContain("overflow-y-auto");
+  expect(openBody).toContain("sm:max-h-[calc(100vh-3rem)]");
+  expect(openBody).toContain("max-sm:h-full");
   expect(open).toContain("top-6");
   expect(open).toContain("left-4");
   expect(open).toContain("right-4");
