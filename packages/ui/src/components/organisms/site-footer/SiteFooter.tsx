@@ -13,8 +13,8 @@ import {
  *
  * Every label, destination and asset comes from the caller. The band swaps the foreground and
  * background tokens, so the dark surface needs no alias while `.dark` stays empty.
- * Each group is its own navigation landmark and discloses with a native `details`, open by
- * default, so the footer never hides its own navigation from a first paint or a crawler.
+ * Each group is its own navigation landmark and discloses with a native `details` that
+ * starts closed: the reader opens a group from its `summary` to see its links.
  */
 export function SiteFooter({
   label,
@@ -96,7 +96,7 @@ function FooterBrand({
 function FooterGroup({ group }: { group: SiteFooterGroup }) {
   return (
     <nav aria-label={group.label} className={siteFooterParts.group}>
-      <details className="group" open>
+      <details className="group">
         <summary className={siteFooterParts.groupLabel}>
           <span>{group.label}</span>
           <span aria-hidden="true" className={siteFooterParts.groupCaret}>
