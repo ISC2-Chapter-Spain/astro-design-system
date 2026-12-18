@@ -43,16 +43,40 @@ const navDropdownPanelClass = [
   "shadow-md",
 ] as const;
 
+const navDropdownMegaPanelClass = [
+  "absolute",
+  "left-4",
+  "right-4",
+  "lg:left-8",
+  "lg:right-8",
+  "top-full",
+  "z-50",
+  "mt-1",
+  "rounded-md",
+  "border",
+  "border-border",
+  "bg-popover",
+  "text-popover-foreground",
+  "shadow-md",
+] as const;
+
 /** One destination in the menu. The label comes from the caller. */
 export type NavDropdownItem = {
   label: string;
   href: string;
+  /** Opens the destination in a new browsing context. */
+  external?: boolean;
 };
 
-export type NavDropdownProps = {
+/** One link column of the grouped panel. Omit the heading and the column has none. */
+export type NavDropdownColumn = {
+  heading?: string;
+  items: readonly NavDropdownItem[];
+};
+
+type NavDropdownBaseProps = {
   /** Trigger and panel name. The caller supplies the language. */
   label: string;
-  items: readonly NavDropdownItem[];
   /** Controlled open state. Omit to let the menu own it. */
   open?: boolean;
   /** Open state used when the menu owns it. */
@@ -62,11 +86,34 @@ export type NavDropdownProps = {
   className?: string;
 };
 
-/** Class string for the navigation item. */
+/**
+ * A flat disclosure of links (`items`), or the grouped mega panel with a title
+ * and link columns (`title` and `columns`).
+ */
+export type NavDropdownProps = NavDropdownBaseProps &
+  (
+    | {
+        items: readonly NavDropdownItem[];
+        title?: undefined;
+        columns?: undefined;
+      }
+    | {
+        title: string;
+        columns: readonly NavDropdownColumn[];
+        items?: undefined;
+      }
+  );
+
+/**
+ * Class string for the navigation item. The grouped form is not positioned, so
+ * its mega panel anchors to the nearest positioned ancestor, which the header
+ * card provides.
+ */
 export function navDropdownVariants({
   className,
-}: Pick<NavDropdownProps, "className"> = {}): string {
-  return [...navDropdownClass, className]
+  grouped = false,
+}: Pick<NavDropdownProps, "className"> & { grouped?: boolean } = {}): string {
+  return [...navDropdownClass, grouped ? "static" : "relative", className]
     .filter((entry): entry is string => Boolean(entry))
     .join(" ");
 }
@@ -79,4 +126,9 @@ export function navDropdownTriggerVariants(): string {
 /** Class string for the open panel below the trigger. */
 export function navDropdownPanelVariants(): string {
   return navDropdownPanelClass.join(" ");
+}
+
+/** Class string for the open mega panel below the trigger, wide enough for its columns. */
+export function navDropdownMegaPanelVariants(): string {
+  return navDropdownMegaPanelClass.join(" ");
 }

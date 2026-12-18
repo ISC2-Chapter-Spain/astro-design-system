@@ -247,6 +247,7 @@ export {
   insightCardVariants,
 } from "./components/molecules/insight-card";
 export type {
+  NavDropdownColumn,
   NavDropdownItem,
   NavDropdownProps,
 } from "./components/molecules/nav-dropdown";
