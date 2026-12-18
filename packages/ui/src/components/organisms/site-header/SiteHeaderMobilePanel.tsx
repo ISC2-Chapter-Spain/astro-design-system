@@ -8,6 +8,8 @@ import { SiteHeaderBrand } from "./SiteHeaderBrand";
 import { ChevronIcon, CloseIcon } from "./SiteHeaderIcons";
 import {
   type SiteHeaderItem,
+  type SiteHeaderLink,
+  type SiteHeaderMenuItem,
   siteHeaderMobilePanelChevronClass,
   siteHeaderMobilePanelChildrenClass,
   siteHeaderMobilePanelClass,
@@ -85,9 +87,7 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
   const listId = useId();
 
   if ("columns" in item) {
-    return <MobileEntry item={flattenMenuItem(item)} />;
-  }
-  if ("items" in item) {
+    const links = flattenMenuItem(item);
     return (
       <>
         <div className={siteHeaderMobilePanelRowClass}>
@@ -109,7 +109,7 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
         </div>
         {open ? (
           <ul id={listId} className={siteHeaderMobilePanelChildrenClass}>
-            {item.items.map((child) => (
+            {links.map((child) => (
               <li key={child.href}>
                 <Link
                   href={child.href}
@@ -144,11 +144,6 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
  * The nested list of a grouped mega menu is not designed yet, so the mobile
  * panel lists every column link under the item's own row until it is.
  */
-function flattenMenuItem(
-  item: Extract<SiteHeaderItem, { columns: readonly unknown[] }>,
-): Extract<SiteHeaderItem, { items: readonly unknown[] }> {
-  return {
-    label: item.label,
-    items: item.columns.flatMap((column) => column.items),
-  };
+function flattenMenuItem(item: SiteHeaderMenuItem): readonly SiteHeaderLink[] {
+  return item.columns.flatMap((column) => column.items);
 }

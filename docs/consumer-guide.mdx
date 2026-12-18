@@ -86,9 +86,15 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
     { label: "Inicio", href: "/" },
     {
       label: "Eventos",
-      items: [
-        { label: "Próximos", href: "/eventos" },
-        { label: "Archivo", href: "/eventos/archivo" },
+      title: "Eventos",
+      columns: [
+        {
+          heading: "Calendario",
+          items: [
+            { label: "Próximos", href: "/eventos" },
+            { label: "Archivo", href: "/eventos/archivo" },
+          ],
+        },
       ],
     },
     { label: "Contacto", href: "/contacto" },
@@ -142,22 +148,20 @@ must reserve a top offset for it: the marketing and docs catalog shells put
 to the viewport top and clear of the iOS safe area; no top offset is then needed.
 Search is the magnifier control that opens the `SiteSearchForm` panel; there is no
 inline search field in the bar, and the navigation toggle appears below `md`. That toggle opens the navigation as a full-screen panel flush with the viewport edges below `sm`, and as the inset card from `sm` up; the panel carries its own close control and restores focus to the toggle.
-An item with `items` renders as a disclosure trigger with a decorative chevron and
-opens a panel of links under it; only one panel is open at a time. Escape closes the
-panel and returns focus to the trigger, an outside press closes it without moving
-focus, Tab closes it, and the arrow keys plus Home/End move through the links. A
-controlled `open` and `onOpenChange` pair is available on `NavDropdown` for callers
-that own the state.
-
-An item with `title` and `columns` opens the grouped mega panel instead: the title in
-the first grid cell and one cell per link column, four columns from `md` up, each
-column on one line below its optional heading. The panel is a `<section>` labelled by
-its trigger, with real headings and plain links, not a menu widget: Tab walks the
-links in column order, Escape closes and returns focus to the trigger, an outside
-press closes it without moving focus, and the arrow keys are left to the browser. The mega panel is not positioned against its trigger: it anchors to the nearest positioned ancestor, spans that ancestor's width, and the header card is that ancestor. A
-link marked `external: true` opens in a new browsing context with
-`rel="noopener noreferrer"`. Below `md` the mobile panel lists the column links
-inline under the item row, as a plain disclosure.
+Every menu item carries `title` and `columns` and opens the grouped mega panel: the
+title in the first grid cell and one cell per link column, four columns from `md` up,
+each column on one line below its optional heading. The grouped shape is the only menu
+shape of a header item: `{ label, items }` is not part of `SiteHeaderItem`, and the
+flat form of `NavDropdown` stays available only to consumers outside the header. The
+panel is a `<section>` labelled by its trigger, with real headings and plain links,
+not a menu widget: Tab walks the links in column order, Escape closes and returns
+focus to the trigger, an outside press closes it without moving focus, and the arrow
+keys are left to the browser. Only one panel is open at a time. The mega panel is not
+positioned against its trigger: it anchors to the nearest positioned ancestor, spans
+that ancestor's width, and the header card is that ancestor. A link marked
+`external: true` opens in a new browsing context with `rel="noopener noreferrer"`.
+Below `md` the mobile panel lists the column links inline under the item row, as a
+plain disclosure.
 
 `utility` is required: the header always renders the dark strip above the card
 with the register link, the search trigger, sign-in, the currency picker and the

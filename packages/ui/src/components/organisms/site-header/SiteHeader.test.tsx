@@ -6,7 +6,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
-import type { SiteHeaderProps } from "./types";
+import type { SiteHeaderItem, SiteHeaderProps } from "./types";
 import { siteHeaderVariants } from "./types";
 
 const logo = {
@@ -25,9 +25,15 @@ const chapter = {
     { label: "Inicio", href: "/" },
     {
       label: "Eventos",
-      items: [
-        { label: "Próximos", href: "/eventos" },
-        { label: "Archivo", href: "/eventos/archivo" },
+      title: "Eventos",
+      columns: [
+        {
+          heading: "Calendario",
+          items: [
+            { label: "Próximos", href: "/eventos" },
+            { label: "Archivo", href: "/eventos/archivo" },
+          ],
+        },
       ],
     },
   ],
@@ -118,33 +124,47 @@ test("opens one navigation panel at a time across the bar", () => {
         items={[
           {
             label: "Eventos",
-            items: [{ label: "Próximos", href: "/eventos" }],
+            title: "Eventos",
+            columns: [{ items: [{ label: "Próximos", href: "/eventos" }] }],
           },
           {
             label: "Capítulo",
-            items: [{ label: "Contacto", href: "/contacto" }],
+            title: "Capítulo",
+            columns: [{ items: [{ label: "Contacto", href: "/contacto" }] }],
           },
         ]}
       />,
     );
   });
   const triggers = [
-    ...host.querySelectorAll<HTMLButtonElement>("button"),
-  ].filter((button) => button.getAttribute("aria-haspopup") === "menu");
+    ...host.querySelectorAll<HTMLButtonElement>(
+      '[data-slot="nav-dropdown-trigger"]',
+    ),
+  ];
   expect(triggers).toHaveLength(2);
+  expect(
+    triggers.filter(
+      (trigger) => trigger.getAttribute("aria-haspopup") !== null,
+    ),
+  ).toHaveLength(0);
   flushSync(() => {
     triggers[0]?.click();
   });
-  expect(host.querySelectorAll("[role='menu']")).toHaveLength(1);
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
   expect(triggers[0]?.getAttribute("aria-expanded")).toBe("true");
   flushSync(() => {
     triggers[1]?.click();
   });
-  expect(host.querySelectorAll("[role='menu']")).toHaveLength(1);
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
   expect(triggers[0]?.getAttribute("aria-expanded")).toBe("false");
   expect(triggers[1]?.getAttribute("aria-expanded")).toBe("true");
+  const openLink = host.querySelector<HTMLElement>(
+    '[data-slot="site-header-menu-link"]',
+  );
+  openLink?.focus();
   flushSync(() => {
-    triggers[1]?.dispatchEvent(
+    openLink?.dispatchEvent(
       new KeyboardEvent("keydown", {
         key: "Escape",
         bubbles: true,
@@ -152,7 +172,8 @@ test("opens one navigation panel at a time across the bar", () => {
       }),
     );
   });
-  expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(document.activeElement).toBe(triggers[1]);
   root.unmount();
   host.remove();
 });
@@ -259,7 +280,8 @@ test("renders the same header in English", () => {
         { label: "Home", href: "/" },
         {
           label: "Events",
-          items: [{ label: "Upcoming", href: "/events" }],
+          title: "Events",
+          columns: [{ items: [{ label: "Upcoming", href: "/events" }] }],
         },
       ]}
       searchLabel="Search"
@@ -335,10 +357,13 @@ const about = {
   ],
 };
 
-test("a grouped item opens the mega panel while keeping the flat item unchanged", () => {
+test("every menu item opens the grouped panel and no menu widget renders", () => {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
+  const outside = document.createElement("button");
+  outside.textContent = "Fuera";
+  document.body.append(outside);
   flushSync(() => {
     root.render(
       <SiteHeader
@@ -346,7 +371,8 @@ test("a grouped item opens the mega panel while keeping the flat item unchanged"
         items={[
           {
             label: "Eventos",
-            items: [{ label: "Próximos", href: "/eventos" }],
+            title: "Eventos",
+            columns: [{ items: [{ label: "Próximos", href: "/eventos" }] }],
           },
           about,
         ]}
@@ -359,7 +385,7 @@ test("a grouped item opens the mega panel while keeping the flat item unchanged"
     ),
   ];
   expect(triggers).toHaveLength(2);
-  expect(triggers[0]?.getAttribute("aria-haspopup")).toBe("menu");
+  expect(triggers[0]?.getAttribute("aria-haspopup")).toBeNull();
   expect(triggers[1]?.getAttribute("aria-haspopup")).toBeNull();
 
   flushSync(() => {
@@ -367,6 +393,7 @@ test("a grouped item opens the mega panel while keeping the flat item unchanged"
   });
   expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
   expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
+  expect(host.querySelectorAll("[role='menuitem']")).toHaveLength(0);
   const megaPanel =
     host.querySelector("[data-variant='mega']")?.className ?? "";
   expect(megaPanel).toContain("left-4");
@@ -381,20 +408,25 @@ test("a grouped item opens the mega panel while keeping the flat item unchanged"
       (heading) => heading.textContent,
     ),
   ).toEqual(["Nuestra asociación", "Programas"]);
+  const panel = host.querySelector("section[aria-labelledby]");
+  expect(panel?.getAttribute("aria-labelledby")).toBe(
+    triggers[1]?.getAttribute("id"),
+  );
+  const links = [
+    ...host.querySelectorAll<HTMLAnchorElement>(
+      '[data-slot="site-header-menu-link"]',
+    ),
+  ];
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Quiénes somos",
+    "Contacto",
+    "Becas",
+  ]);
 
+  const firstLink = links[0];
+  firstLink?.focus();
   flushSync(() => {
-    triggers[0]?.click();
-  });
-  expect(host.querySelectorAll("[role='menu']")).toHaveLength(1);
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
-  expect(triggers[1]?.getAttribute("aria-expanded")).toBe("false");
-
-  flushSync(() => {
-    triggers[1]?.click();
-  });
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
-  flushSync(() => {
-    host.querySelector('[data-slot="site-header-menu-link"]')?.dispatchEvent(
+    firstLink?.dispatchEvent(
       new KeyboardEvent("keydown", {
         key: "Escape",
         bubbles: true,
@@ -403,9 +435,30 @@ test("a grouped item opens the mega panel while keeping the flat item unchanged"
     );
   });
   expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
-  expect(triggers[1]?.getAttribute("aria-expanded")).toBe("false");
+  expect(document.activeElement).toBe(triggers[1]);
+
+  flushSync(() => {
+    triggers[1]?.click();
+  });
+  outside.focus();
+  flushSync(() => {
+    outside.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+  });
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(document.activeElement).toBe(outside);
+
   root.unmount();
   host.remove();
+  outside.remove();
+});
+
+test("the item type rejects a flat items list", () => {
+  const flat = {
+    label: "Eventos",
+    // @ts-expect-error a flat items list is not a SiteHeader menu shape
+    items: [{ label: "Próximos", href: "/eventos" }],
+  } satisfies SiteHeaderItem;
+  expect(flat.label).toBe("Eventos");
 });
 
 test("a top-level link marked external opens in a new browsing context", () => {

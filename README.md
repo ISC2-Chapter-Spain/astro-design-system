@@ -1030,9 +1030,15 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
     { label: "Home", href: "/" },
     {
       label: "Events",
-      items: [
-        { label: "Upcoming", href: "/events" },
-        { label: "Archive", href: "/events/archive" },
+      title: "Events",
+      columns: [
+        {
+          heading: "Calendar",
+          items: [
+            { label: "Upcoming", href: "/events" },
+            { label: "Archive", href: "/events/archive" },
+          ],
+        },
       ],
     },
   ]}
