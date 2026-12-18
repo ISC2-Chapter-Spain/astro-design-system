@@ -243,6 +243,19 @@ import { Image } from "@isc2-chapter-spain/ui";
 />;
 ```
 
+### Link
+
+`Link` is an anchor that navigates to a URL. `variant` picks the colour: `default` (primary), `muted`, or `foreground`. The underline is on by default, so the link is not identified by color alone. `underline={false}` drops the underline and adds no hover underline; the class string then carries neither `underline` nor `no-underline`. The focus ring, `rounded-sm` and `underline-offset-4` stay in both modes. A `target="_blank"` without `rel` receives `noopener noreferrer`, and `asChild` renders the child element instead.
+
+The opt-out has a condition: a no-underline link must stay identifiable without color alone, through its card or row layout, a shaped surface, or an icon. Use it for whole-card, navigation and footer links, never for links inside running prose.
+
+```tsx
+import { Link } from "@isc2-chapter-spain/ui";
+
+<Link href="/ds">Catalog</Link>
+<Link href="/events" variant="muted" underline={false}>Events</Link>
+```
+
 ### CertificationHeader
 
 `CertificationHeader` is the certification band: one `<section>` whose background is the certification's own color and whose foreground is paired by contrast. The band is labelled by its `<h2>`, because the page keeps the `<h1>`. `certification`, `title`, `actionLabel`, and `actionHref` are required; `description` is optional.
