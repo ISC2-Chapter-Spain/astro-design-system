@@ -341,7 +341,6 @@ export {
   emailBrandedHeaderFontFamily,
   emailBrandedHeaderLinkStyle,
   emailBrandedHeaderLogoStyle,
-  emailBrandedHeaderPad,
   emailBrandedHeaderPrimary,
   emailBrandedHeaderPrimaryForeground,
   emailBrandedHeaderRadius,
