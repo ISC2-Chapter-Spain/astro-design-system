@@ -174,16 +174,6 @@ function DesktopEntry({
       />
     );
   }
-  if ("items" in item) {
-    return (
-      <NavDropdown
-        label={item.label}
-        items={item.items}
-        open={open}
-        onOpenChange={onOpenChange}
-      />
-    );
-  }
   return (
     <a
       data-slot="site-header-link"

@@ -15,9 +15,15 @@ const spanishItems: readonly SiteHeaderItem[] = [
   { label: "Inicio", href: "#inicio" },
   {
     label: "Eventos",
-    items: [
-      { label: "Próximos", href: "#proximos" },
-      { label: "Archivo", href: "#archivo" },
+    title: "Eventos",
+    columns: [
+      {
+        heading: "Calendario",
+        items: [
+          { label: "Próximos", href: "#proximos" },
+          { label: "Archivo", href: "#archivo" },
+        ],
+      },
     ],
   },
   { label: "Contacto", href: "#contacto" },
@@ -67,9 +73,15 @@ const englishItems: readonly SiteHeaderItem[] = [
   { label: "Home", href: "#home" },
   {
     label: "Events",
-    items: [
-      { label: "Upcoming", href: "#upcoming" },
-      { label: "Archive", href: "#archive" },
+    title: "Events",
+    columns: [
+      {
+        heading: "Calendar",
+        items: [
+          { label: "Upcoming", href: "#upcoming" },
+          { label: "Archive", href: "#archive" },
+        ],
+      },
     ],
   },
   { label: "Contact", href: "#contact" },

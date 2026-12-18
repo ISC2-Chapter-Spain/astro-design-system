@@ -40,17 +40,15 @@ export type SiteHeaderMenuItemColumn = {
 };
 
 /**
- * A navigation item that opens a menu of destinations: a flat list (`items`),
- * or the grouped mega panel with a title and link columns (`title` and
- * `columns`).
+ * A navigation item that opens the grouped mega panel: a title above one cell
+ * per link column. The panel content is `SiteHeaderMenu`, rendered inside the
+ * `<section>` that `NavDropdown` labels with its trigger.
  */
-export type SiteHeaderMenuItem =
-  | { label: string; items: readonly SiteHeaderLink[] }
-  | {
-      label: string;
-      title: string;
-      columns: readonly SiteHeaderMenuItemColumn[];
-    };
+export type SiteHeaderMenuItem = {
+  label: string;
+  title: string;
+  columns: readonly SiteHeaderMenuItemColumn[];
+};
 
 /** @deprecated Renamed to `SiteHeaderMenuItem`; the `SiteHeaderMenu` name is the panel component. */
 export type SiteHeaderMenu = SiteHeaderMenuItem;

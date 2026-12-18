@@ -18,9 +18,15 @@ const chapter = {
     { label: "Inicio", href: "/" },
     {
       label: "Eventos",
-      items: [
-        { label: "Próximos", href: "/eventos/proximos" },
-        { label: "Archivo", href: "/eventos/archivo" },
+      title: "Eventos",
+      columns: [
+        {
+          heading: "Calendario",
+          items: [
+            { label: "Próximos", href: "/eventos/proximos" },
+            { label: "Archivo", href: "/eventos/archivo" },
+          ],
+        },
       ],
     },
     { label: "Contacto", href: "/contacto" },
