@@ -21,6 +21,7 @@ export type PdfSampleDocumentCopy = {
   navLabel: string;
   items: readonly SiteHeaderItem[];
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -65,6 +66,7 @@ export const pdfSampleDocumentCopy: Record<
       { label: "Contenido", href: "#content-section" },
     ],
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Documento",
     searchGuidance: {
@@ -141,6 +143,7 @@ export const pdfSampleDocumentCopy: Record<
       { label: "Content", href: "#content-section" },
     ],
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Document",
     searchGuidance: {

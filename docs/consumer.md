@@ -156,7 +156,10 @@ query calls `onSearch` once while the panel stays open. Escape closes the panel 
 returns focus to the control that opened it, the close control closes it and returns
 focus to the trigger, and opening a navigation menu closes the search panel first, so
 two panels are never open at once. The visible close control is an addition over the
-reference markup, which closes only on Escape. `searchGuidance` is required: it carries
+reference markup, which closes only on Escape. `searchCloseLabel` is required: the
+close control prints that label only and never the open-search label, which stays the
+accessible name of the search trigger rather than visible copy, so a header without
+`searchCloseLabel` fails the type check. `searchGuidance` is required: it carries
 the three guidance groups, so the header ships no guidance copy and a header without it
 fails the type check. That toggle opens the navigation as a full-screen panel flush with the viewport edges below `sm`, and as the inset card from `sm` up; the panel carries its own close control and restores focus to the toggle.
 Every menu item carries `title` and `columns` and opens the grouped mega panel: the

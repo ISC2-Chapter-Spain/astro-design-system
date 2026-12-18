@@ -42,6 +42,8 @@ export function LinkedInPostGallery({
           navLabel={copy.navLabel}
           items={copy.items}
           searchLabel={copy.searchLabel}
+          searchCloseLabel={copy.searchCloseLabel}
+          searchTriggerLabel={copy.utility.searchLabel}
           searchSubmitLabel={copy.searchSubmitLabel}
           searchPlaceholder={copy.searchPlaceholder}
           searchGuidance={copy.searchGuidance}

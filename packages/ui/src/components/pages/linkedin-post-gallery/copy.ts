@@ -21,6 +21,7 @@ export type LinkedInPostGalleryCopy = {
   navLabel: string;
   items: readonly SiteHeaderItem[];
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -66,6 +67,7 @@ export const linkedInPostGalleryCopy: Record<
       { label: "Carrusel", href: "#carousel-slide" },
     ],
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Publicaciones",
     searchGuidance: {
@@ -141,6 +143,7 @@ export const linkedInPostGalleryCopy: Record<
       { label: "Carousel", href: "#carousel-slide" },
     ],
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Posts",
     searchGuidance: {

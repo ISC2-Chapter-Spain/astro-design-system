@@ -19,6 +19,7 @@ export type HomeDemoCopy = {
   navLabel: string;
   items: readonly SiteHeaderItem[];
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -67,6 +68,7 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       },
     ],
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Certificaciones",
     searchGuidance: {
@@ -182,6 +184,7 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       },
     ],
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Certifications",
     searchGuidance: {

@@ -66,6 +66,7 @@ const chapter = {
     },
   ],
   searchLabel: "Buscar",
+  searchCloseLabel: "Cerrar búsqueda",
   searchSubmitLabel: "Buscar",
   searchPlaceholder: "Certificaciones",
   searchGuidance,
@@ -225,7 +226,11 @@ test("the magnifier opens the search panel with a named field and no violations"
   expect(
     form?.querySelector('button[type="submit"]')?.getAttribute("aria-label"),
   ).toBe("Buscar");
-  expect(panel.textContent).toContain("Buscar");
+  expect(panel.textContent).toContain("Cerrar búsqueda");
+  expect(
+    panel.querySelector('[data-slot="site-header-search-close"]')?.textContent,
+  ).toBe("Cerrar búsqueda");
+  expect(panel.textContent).not.toContain("Abrir búsqueda");
   expect(host.querySelectorAll("header")).toHaveLength(1);
   await expectNoA11yViolations(host.outerHTML);
   restore();

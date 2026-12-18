@@ -41,6 +41,7 @@ const chapter = {
   navLabel: "Principal",
   items: [{ label: "Inicio", href: "/" }],
   searchLabel: "Buscar",
+  searchCloseLabel: "Cerrar búsqueda",
   searchSubmitLabel: "Buscar",
   searchPlaceholder: "Certificaciones",
   searchGuidance,
@@ -210,6 +211,7 @@ test("carries the English strip the caller supplies", () => {
       searchLabel="Search"
       searchSubmitLabel="Search"
       searchPlaceholder="Certifications"
+      searchCloseLabel="Close search"
       searchGuidance={searchGuidance}
       menuLabel="Menu"
       menuTitle="Chapter"

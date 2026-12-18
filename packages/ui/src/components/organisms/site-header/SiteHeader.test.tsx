@@ -49,6 +49,7 @@ const chapter = {
   searchLabel: "Buscar",
   searchSubmitLabel: "Buscar",
   searchPlaceholder: "Certificaciones",
+  searchCloseLabel: "Cerrar búsqueda",
   searchGuidance,
   menuLabel: "Menú",
   menuTitle: "Capítulo",
@@ -285,6 +286,44 @@ test("the props type requires the utility strip", () => {
   expect(props).toBeDefined();
 });
 
+test("the props type requires the search close label", () => {
+  // @ts-expect-error searchCloseLabel is required on SiteHeaderProps
+  const props: SiteHeaderProps = { ...chapter, searchCloseLabel: undefined };
+  expect(props).toBeDefined();
+});
+
+test("the close control renders only the caller's close label", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(
+      // @ts-expect-error searchCloseLabel is required on SiteHeaderProps
+      <SiteHeader {...chapter} searchCloseLabel={undefined} />,
+    );
+  });
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-trigger"]',
+  );
+  if (!trigger) {
+    throw new Error("Search trigger did not render.");
+  }
+  flushSync(() => {
+    trigger.click();
+  });
+  const panel = host.querySelector('[data-slot="site-header-search"]');
+  const close = panel?.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-close"]',
+  );
+  expect(close?.textContent).toBe("");
+  expect(panel?.textContent).not.toContain("Abrir búsqueda");
+  expect(panel?.textContent).not.toContain("Buscar");
+  expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  expect(trigger.getAttribute("aria-label")).toBe("Buscar");
+  root.unmount();
+  host.remove();
+});
+
 test("renders the same header in English", () => {
   const html = renderToStaticMarkup(
     <SiteHeader
@@ -305,6 +344,7 @@ test("renders the same header in English", () => {
       searchLabel="Search"
       searchSubmitLabel="Search"
       searchPlaceholder="Certifications"
+      searchCloseLabel="Close search"
       searchGuidance={searchGuidance}
       menuLabel="Menu"
       menuTitle="Chapter"
@@ -590,8 +630,9 @@ test("the open search panel replaces the card body and carries the guidance", ()
   const close = section?.querySelector<HTMLButtonElement>(
     '[data-slot="site-header-search-close"]',
   );
-  expect(close?.textContent).toBe("Buscar");
+  expect(close?.textContent).toBe("Cerrar búsqueda");
   expect(close?.getAttribute("type")).toBe("button");
+  expect(section?.textContent).not.toContain("Abrir búsqueda");
 
   const regions = [
     ...host.querySelectorAll<HTMLElement>(
