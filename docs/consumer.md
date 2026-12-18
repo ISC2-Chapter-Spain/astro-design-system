@@ -177,8 +177,8 @@ Only what is shipped. Do not document unshipped work as ready.
 | Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                                                                                     |
 | Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`                                                           |
 | Organisms            | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
-| Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `InsightsIndexShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                                                      |
-| Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo`, `InsightsIndexDemo`                                                                                                                                               |
+| Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `InsightsIndexShell`, `InsightsArticleShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                              |
+| Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo`, `InsightsIndexDemo`, `InsightsArticleDemo`                                                                                                                        |
 
 ### CertificationHeader
 
@@ -377,17 +377,18 @@ import { Prose } from "@isc2-chapter-spain/ui";
 
 The design-system Astro app hosts demos under base `/ds` so the same build can sit on the chapter site later:
 
-| Demo                   | Path                                  |
-| ---------------------- | ------------------------------------- |
-| Catalog index          | `/ds`, `/ds/en`                       |
-| Home                   | `/ds/home`, `/ds/home/en`             |
-| Newsletter web preview | `/ds/newsletter`, `/ds/newsletter/en` |
-| Contact form           | `/ds/contact`, `/ds/contact/en`       |
-| Certification quiz     | `/ds/quiz`, `/ds/quiz/en`             |
-| LinkedIn post gallery  | `/ds/linkedin`, `/ds/linkedin/en`     |
-| PDF sample             | `/ds/pdf`, `/ds/pdf/en`               |
-| Privacy policy         | `/ds/privacy`, `/ds/privacy/en`       |
-| News listing           | `/ds/insights`, `/ds/insights/en`     |
+| Demo                   | Path                                              |
+| ---------------------- | ------------------------------------------------- |
+| Catalog index          | `/ds`, `/ds/en`                                   |
+| Home                   | `/ds/home`, `/ds/home/en`                         |
+| Newsletter web preview | `/ds/newsletter`, `/ds/newsletter/en`             |
+| Contact form           | `/ds/contact`, `/ds/contact/en`                   |
+| Certification quiz     | `/ds/quiz`, `/ds/quiz/en`                         |
+| LinkedIn post gallery  | `/ds/linkedin`, `/ds/linkedin/en`                 |
+| PDF sample             | `/ds/pdf`, `/ds/pdf/en`                           |
+| Privacy policy         | `/ds/privacy`, `/ds/privacy/en`                   |
+| News listing           | `/ds/insights`, `/ds/insights/en`                 |
+| News article           | `/ds/insights-article`, `/ds/insights-article/en` |
 
 Link the catalog from the chapter site when you want a living preview. Local develop: `pnpm develop` → [http://localhost:4321/ds](http://localhost:4321/ds).
 
