@@ -103,6 +103,88 @@ test("asChild renders the child element", () => {
   expect(html).not.toContain("<button");
 });
 
+test("underline defaults on and turns off without touching the colour classes", () => {
+  expect(linkVariants({})).toBe(
+    [...base, "text-primary", "underline"].join(" "),
+  );
+  const off = linkVariants({ underline: false });
+  expect(off).toBe([...base, "text-primary"].join(" "));
+  expect(off.split(" ")).not.toContain("underline");
+  expect(off.split(" ")).not.toContain("no-underline");
+  expect(linkVariants({ variant: "muted", underline: false })).toBe(
+    [...base, "text-muted-foreground"].join(" "),
+  );
+  expect(linkVariants({ variant: "foreground", underline: false })).toBe(
+    [...base, "text-foreground"].join(" "),
+  );
+  expect(linkVariants({ underline: true })).toBe(linkVariants({}));
+});
+
+test("an underlined-off link keeps the slot, the focus ring and the anchor", () => {
+  const html = renderToStaticMarkup(
+    <Link href="/events" underline={false}>
+      Events
+    </Link>,
+  );
+  expect(html.startsWith("<a")).toBe(true);
+  expect(html).toContain('data-slot="link"');
+  expect(html).toContain('href="/events"');
+  const tokens = classes(html);
+  expect(tokens).toEqual([...base, "text-primary"]);
+  expect(tokens).toContain("focus-visible:ring-ring");
+  expect(tokens).toContain("focus-visible:ring-2");
+  expect(tokens).toContain("rounded-sm");
+  expect(tokens).toContain("underline-offset-4");
+  expect(tokens).not.toContain("no-underline");
+});
+
+test("asChild and the new-tab rel behave the same in both underline modes", () => {
+  for (const underline of [true, false]) {
+    const child = renderToStaticMarkup(
+      <Link asChild underline={underline}>
+        <a href="/ds">Catalog</a>
+      </Link>,
+    );
+    expect(child).toContain('href="/ds"');
+    expect(child).toContain('data-slot="link"');
+    expect(classes(child).includes("underline")).toBe(underline);
+
+    const blank = renderToStaticMarkup(
+      <Link href="https://www.isc2.org" target="_blank" underline={underline}>
+        ISC2
+      </Link>,
+    );
+    expect(blank).toContain('target="_blank"');
+    expect(blank).toContain('rel="noopener noreferrer"');
+
+    const custom = renderToStaticMarkup(
+      <Link
+        href="https://www.isc2.org"
+        target="_blank"
+        rel="external"
+        underline={underline}
+      >
+        ISC2
+      </Link>,
+    );
+    expect(custom).toContain('rel="external"');
+    expect(custom).not.toContain("noopener");
+
+    const sameTab = renderToStaticMarkup(
+      <Link href="/ds" underline={underline}>
+        Catalog
+      </Link>,
+    );
+    expect(sameTab).not.toContain("rel=");
+  }
+});
+
+test("the type refuses a non-boolean underline", () => {
+  // @ts-expect-error underline is a boolean option.
+  const invalid = <Link href="/ds" underline="yes" />;
+  expect(renderToStaticMarkup(invalid)).toContain('data-slot="link"');
+});
+
 test("rejects a variant outside the set", () => {
   expect(() => linkVariants({ variant: "success" as "default" })).toThrow(
     /variant/,

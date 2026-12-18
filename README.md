@@ -547,7 +547,7 @@ import { EmailButton } from "@isc2-chapter-spain/ui";
 </EmailButton>;
 ```
 
-- `Link` in `packages/ui/src/components/atoms/link`. It navigates to a URL. The element is an anchor. `variant` is `default` (primary), `muted`, or `foreground`. The underline stays on, so the link is not identified by color alone. The focus ring uses the `ring` token. `asChild` renders the child element instead of an anchor. A `target="_blank"` without `rel` gets `noopener noreferrer`. shadcn has no Link export. Button `variant="link"` stays the quiet button. The component does not accept `style`.
+- `Link` in `packages/ui/src/components/atoms/link`. It navigates to a URL. The element is an anchor. `variant` is `default` (primary), `muted`, or `foreground`. The underline is on by default, so the link is not identified by color alone. `underline={false}` omits the utility rather than negating it, so the class string carries neither `underline` nor `no-underline`, and it is meant for whole-card, navigation and footer links that stay identifiable without color through their layout, a shaped surface or an icon, never for links inside running prose ([ADR 0009](docs/adr/0009-link-underline-opt-out.md)). The focus ring stays in both modes and uses the `ring` token. `asChild` renders the child element instead of an anchor. A `target="_blank"` without `rel` gets `noopener noreferrer`. shadcn has no Link export. Button `variant="link"` stays the quiet button. The component does not accept `style`.
 
 ```tsx
 import { Link } from "@isc2-chapter-spain/ui";

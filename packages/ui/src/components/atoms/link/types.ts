@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-/** Text-link colors. The underline is always on, so the cue is not color alone. */
+/** Text-link colors. The underline is the default cue, so the link is not identified by color alone. */
 export const linkVariantNames = ["default", "muted", "foreground"] as const;
 
 export type LinkVariant = (typeof linkVariantNames)[number];
@@ -26,6 +26,13 @@ export type LinkProps = Omit<ComponentPropsWithoutRef<"a">, "style"> & {
   variant?: LinkVariant;
   /** Render the child element instead of an anchor. The child keeps its own role. */
   asChild?: boolean;
+  /**
+   * Underline the link. Defaults to true so the link is not identified by color
+   * alone. Turn it off only for whole-card, navigation or footer links that
+   * stay identifiable without color: the card or row layout, a shaped surface
+   * or an icon. Links inside running prose keep the underline.
+   */
+  underline?: boolean;
   className?: string;
 };
 
@@ -46,13 +53,19 @@ export function externalLinkAttributes(external?: boolean): {
  */
 export function linkVariants({
   variant = "default",
+  underline = true,
   className,
-}: Pick<LinkProps, "variant" | "className">): string {
+}: Pick<LinkProps, "variant" | "underline" | "className">): string {
   const variantClass = linkVariantClass[variant];
   if (!variantClass) {
     throw new Error(`Link variant ${variant} is not supported.`);
   }
-  return [...linkBaseClass, ...variantClass, "underline", className]
+  return [
+    ...linkBaseClass,
+    ...variantClass,
+    ...(underline ? ["underline"] : []),
+    className,
+  ]
     .filter((entry): entry is string => Boolean(entry))
     .join(" ");
 }
