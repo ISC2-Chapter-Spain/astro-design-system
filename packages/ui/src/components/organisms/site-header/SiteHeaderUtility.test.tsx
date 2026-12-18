@@ -8,21 +8,6 @@ import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
 import type { SiteHeaderCurrencyOption, SiteHeaderUtility } from "./types";
 
-const chapter = {
-  homeHref: "/",
-  logoSrc: "/brand/chapter-lockup.svg",
-  logoAlt: "ISC2 Chapter Spain",
-  skipLabel: "Saltar al contenido",
-  skipHref: "#contenido",
-  navLabel: "Principal",
-  items: [{ label: "Inicio", href: "/" }],
-  searchLabel: "Buscar",
-  searchSubmitLabel: "Buscar",
-  searchPlaceholder: "Certificaciones",
-  menuLabel: "Menú",
-  menuTitle: "Capítulo",
-} as const;
-
 const currencies: readonly SiteHeaderCurrencyOption[] = [
   { value: "usd", label: "USD $" },
   { value: "eur", label: "EUR €" },
@@ -38,6 +23,22 @@ const utility: SiteHeaderUtility = {
   cartLabel: "Carrito",
 };
 
+const chapter = {
+  homeHref: "/",
+  logoSrc: "/brand/chapter-lockup.svg",
+  logoAlt: "ISC2 Chapter Spain",
+  skipLabel: "Saltar al contenido",
+  skipHref: "#contenido",
+  navLabel: "Principal",
+  items: [{ label: "Inicio", href: "/" }],
+  searchLabel: "Buscar",
+  searchSubmitLabel: "Buscar",
+  searchPlaceholder: "Certificaciones",
+  menuLabel: "Menú",
+  menuTitle: "Capítulo",
+  utility,
+} as const;
+
 function attribute(html: string, slot: string): string {
   const match = html.match(new RegExp(`<[^>]*data-slot="${slot}"[^>]*>`));
   if (!match) {
@@ -46,12 +47,21 @@ function attribute(html: string, slot: string): string {
   return match[0];
 }
 
-test("omits the utility strip and leaves the card search trigger alone", () => {
+test("always renders the strip and hands search to it from md up", () => {
   const html = renderToStaticMarkup(<SiteHeader {...chapter} />);
-  expect(html).not.toContain("site-header-utility");
+  for (const slot of [
+    "site-header-utility",
+    "site-header-utility-register",
+    "site-header-utility-search",
+    "site-header-utility-sign-in",
+    "site-header-utility-currency",
+    "site-header-utility-cart",
+  ]) {
+    expect(html, slot).toContain(slot);
+  }
   const form = attribute(html, "site-search-form");
   expect(form).toContain("flex-nowrap");
-  expect(form).not.toContain("md:hidden");
+  expect(form).toContain("md:hidden");
 });
 
 test("renders the five strip controls before the card in reference order", () => {

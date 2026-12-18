@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
+import type { SiteHeaderProps } from "./types";
 import { siteHeaderVariants } from "./types";
 
 const logo = {
@@ -35,6 +36,15 @@ const chapter = {
   searchPlaceholder: "Certificaciones",
   menuLabel: "Menú",
   menuTitle: "Capítulo",
+  utility: {
+    registerLink: { label: "Inscríbete al examen", href: "/examenes" },
+    searchLabel: "Abrir búsqueda",
+    signInLink: { label: "Acceder", href: "/acceso" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [{ value: "usd", label: "USD $" }],
+    cartLabel: "Carrito",
+  },
 } as const;
 
 test("links the chapter logo to the home destination", () => {
@@ -222,9 +232,18 @@ test("the search trigger takes its own accessible name when supplied", () => {
     <SiteHeader {...chapter} searchTriggerLabel="Abrir búsqueda" />,
   );
   const buttons = [...html.matchAll(/<button[^>]*>/g)].map((match) => match[0]);
+  const cardTrigger = buttons.find((button) =>
+    button.includes('data-slot="site-search-form-trigger"'),
+  );
   expect(buttons.some((button) => button.includes("size-9"))).toBe(true);
   expect(html).toContain(">Abrir búsqueda</span>");
-  expect(html).not.toContain('aria-label="Abrir búsqueda"');
+  expect(cardTrigger).not.toContain("aria-label");
+});
+
+test("the props type requires the utility strip", () => {
+  // @ts-expect-error utility is required on SiteHeaderProps
+  const props: SiteHeaderProps = { ...chapter, utility: undefined };
+  expect(props).toBeDefined();
 });
 
 test("renders the same header in English", () => {
@@ -248,6 +267,15 @@ test("renders the same header in English", () => {
       searchPlaceholder="Certifications"
       menuLabel="Menu"
       menuTitle="Chapter"
+      utility={{
+        registerLink: { label: "Register for exam", href: "/exams" },
+        searchLabel: "Open search",
+        signInLink: { label: "Sign in", href: "/sign-in" },
+        currencyLabel: "Currency",
+        currency: "usd",
+        currencyOptions: [{ value: "usd", label: "USD $" }],
+        cartLabel: "Cart",
+      }}
     />,
   );
   expect(html).toContain(">Skip to content</a>");

@@ -1,3 +1,5 @@
+import type { SiteHeaderUtility } from "../../organisms/site-header";
+
 export type DocsCatalogIndexLocale = "es" | "en";
 
 export type DocsCatalogIndexSection = {
@@ -15,6 +17,7 @@ export type DocsCatalogIndexCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   sidebarLabel: string;
   sections: readonly DocsCatalogIndexSection[];
   title: string;
@@ -41,6 +44,18 @@ export const docsCatalogIndexCopy: Record<
     searchPlaceholder: "Componentes",
     menuLabel: "Menú",
     menuTitle: "Catálogo",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     sidebarLabel: "Secciones",
     sections: [
       { label: "Índice", href: "#content" },
@@ -65,6 +80,18 @@ export const docsCatalogIndexCopy: Record<
     searchPlaceholder: "Components",
     menuLabel: "Menu",
     menuTitle: "Catalog",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     sidebarLabel: "Sections",
     sections: [
       { label: "Index", href: "#content" },

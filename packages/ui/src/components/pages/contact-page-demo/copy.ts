@@ -3,7 +3,10 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type { SiteHeaderItem } from "../../organisms/site-header";
+import type {
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "../../organisms/site-header";
 
 export type ContactPageDemoLocale = "es" | "en";
 
@@ -23,6 +26,7 @@ export type ContactPageDemoCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   pageTitle: string;
   intro: string;
   formTitle: string;
@@ -56,6 +60,18 @@ export const contactPageDemoCopy: Record<
     searchPlaceholder: "Mensaje",
     menuLabel: "Menú",
     menuTitle: "Contacto",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     pageTitle: "Contacto",
     intro: "Escribe al capítulo.",
     formTitle: "Contacto",
@@ -101,6 +117,18 @@ export const contactPageDemoCopy: Record<
     searchPlaceholder: "Message",
     menuLabel: "Menu",
     menuTitle: "Contact",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     pageTitle: "Contact",
     intro: "Write to the chapter.",
     formTitle: "Contact",

@@ -6,7 +6,10 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type { SiteHeaderItem } from "../../organisms/site-header";
+import type {
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "../../organisms/site-header";
 
 export type PdfSampleDocumentLocale = "es" | "en";
 
@@ -21,6 +24,7 @@ export type PdfSampleDocumentCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   pageTitle: string;
   intro: string;
   coverHeading: string;
@@ -63,6 +67,18 @@ export const pdfSampleDocumentCopy: Record<
     searchPlaceholder: "Documento",
     menuLabel: "Menú",
     menuTitle: "PDF",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     pageTitle: "Documento PDF",
     intro: "Demo de plantillas. No se envía a una imprenta.",
     coverHeading: "Portada",
@@ -111,6 +127,18 @@ export const pdfSampleDocumentCopy: Record<
     searchPlaceholder: "Document",
     menuLabel: "Menu",
     menuTitle: "PDF",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     pageTitle: "PDF document",
     intro: "Template demos. Nothing is sent to a print shop.",
     coverHeading: "Cover",

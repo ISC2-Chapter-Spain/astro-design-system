@@ -20,6 +20,19 @@ function mount(node: React.ReactNode): HTMLElement {
   return element as HTMLElement;
 }
 
+const utility = {
+  registerLink: { label: "Inscríbete al examen", href: "/examenes" },
+  searchLabel: "Abrir búsqueda",
+  signInLink: { label: "Acceder", href: "/acceso" },
+  currencyLabel: "Moneda",
+  currency: "usd",
+  currencyOptions: [
+    { value: "usd", label: "USD $" },
+    { value: "eur", label: "EUR €" },
+  ],
+  cartLabel: "Carrito",
+};
+
 const chapter = {
   homeHref: "/",
   logoSrc: "/brand/chapter-lockup.svg",
@@ -42,19 +55,7 @@ const chapter = {
   searchPlaceholder: "Certificaciones",
   menuLabel: "Menú",
   menuTitle: "Capítulo",
-};
-
-const utility = {
-  registerLink: { label: "Inscríbete al examen", href: "/examenes" },
-  searchLabel: "Abrir búsqueda",
-  signInLink: { label: "Acceder", href: "/acceso" },
-  currencyLabel: "Moneda",
-  currency: "usd",
-  currencyOptions: [
-    { value: "usd", label: "USD $" },
-    { value: "eur", label: "EUR €" },
-  ],
-  cartLabel: "Carrito",
+  utility,
 };
 
 function mountInteractive(node: React.ReactNode) {

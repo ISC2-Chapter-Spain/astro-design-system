@@ -6,7 +6,10 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type { SiteHeaderItem } from "../../organisms/site-header";
+import type {
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "../../organisms/site-header";
 
 export type LinkedInPostGalleryLocale = "es" | "en";
 
@@ -21,6 +24,7 @@ export type LinkedInPostGalleryCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   pageTitle: string;
   intro: string;
   singleHeading: string;
@@ -64,6 +68,18 @@ export const linkedInPostGalleryCopy: Record<
     searchPlaceholder: "Publicaciones",
     menuLabel: "Menú",
     menuTitle: "LinkedIn",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     pageTitle: "Publicaciones LinkedIn",
     intro: "Demos de plantillas. No se publica en LinkedIn.",
     singleHeading: "Imagen única",
@@ -111,6 +127,18 @@ export const linkedInPostGalleryCopy: Record<
     searchPlaceholder: "Posts",
     menuLabel: "Menu",
     menuTitle: "LinkedIn",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     pageTitle: "LinkedIn posts",
     intro: "Template demos. Nothing is published to LinkedIn.",
     singleHeading: "Single image",

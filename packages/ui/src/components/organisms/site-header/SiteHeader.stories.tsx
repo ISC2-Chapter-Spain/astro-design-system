@@ -76,6 +76,33 @@ const englishItems: readonly SiteHeaderItem[] = [
 ];
 
 /** Playground knobs; navigation items stay a fixed fixture. */
+const storyCurrencyOptions: readonly SiteHeaderCurrencyOption[] = [
+  { value: "usd", label: "USD $" },
+  { value: "eur", label: "EUR €" },
+];
+
+function storyUtility(locale: "es" | "en"): SiteHeaderUtility {
+  return locale === "es"
+    ? {
+        registerLink: { label: "Inscríbete al examen", href: "#register" },
+        searchLabel: "Abrir búsqueda",
+        signInLink: { label: "Acceder", href: "#sign-in" },
+        currencyLabel: "Moneda",
+        currency: "usd",
+        currencyOptions: storyCurrencyOptions,
+        cartLabel: "Carrito",
+      }
+    : {
+        registerLink: { label: "Register for exam", href: "#register" },
+        searchLabel: "Open search",
+        signInLink: { label: "Sign in", href: "#sign-in" },
+        currencyLabel: "Currency",
+        currency: "usd",
+        currencyOptions: storyCurrencyOptions,
+        cartLabel: "Cart",
+      };
+}
+
 type SiteHeaderPlaygroundArgs = {
   homeHref: string;
   skipHref: string;
@@ -90,6 +117,7 @@ type SiteHeaderPlaygroundArgs = {
   searchTriggerLabel: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
 };
 
 /**
@@ -100,9 +128,10 @@ type SiteHeaderPlaygroundArgs = {
  * card is absolute and floats over the page, so the surrounding page reserves a
  * top offset; `sticky` keeps the card in flow and sticks it to the viewport.
  * The logo source, every label, and every destination come from the caller.
- * `utility` adds the dark strip that hangs above the card with the register
- * link, the search trigger, sign-in, the currency picker, and the cart; while
- * it is present the card keeps its own magnifier below `md` only.
+ * `utility` is the dark strip that hangs above the card with the register
+ * link, the search trigger, sign-in, the currency picker, and the cart; the
+ * header always renders it and the card keeps its own magnifier below `md`
+ * only.
  */
 const meta = {
   title: "organisms/SiteHeader",
@@ -122,6 +151,7 @@ const meta = {
     searchTriggerLabel: "Abrir búsqueda",
     menuLabel: "Abrir menú",
     menuTitle: "Capítulo",
+    utility: storyUtility("es"),
   },
   argTypes: {
     homeHref: {
@@ -213,6 +243,7 @@ export const Playground: Story = {
       items={spanishItems}
     />
   ),
+  parameters: { layout: "fullscreen" },
 };
 
 function HeaderDemo(props: SiteHeaderProps) {
@@ -250,8 +281,10 @@ export const Default: Story = {
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
+      utility={storyUtility("es")}
     />
   ),
+  parameters: { layout: "fullscreen" },
 };
 
 /** English chapter header with the same destinations. */
@@ -271,8 +304,10 @@ export const English: Story = {
       searchTriggerLabel="Open search"
       menuLabel="Open menu"
       menuTitle="Chapter"
+      utility={storyUtility("en")}
     />
   ),
+  parameters: { layout: "fullscreen" },
 };
 
 /** Sticky card: stays in flow, so the page needs no top offset. Scroll to see it stick. */
@@ -295,6 +330,7 @@ export const Sticky: Story = {
         searchCloseLabel="Cerrar búsqueda"
         menuLabel="Abrir menú"
         menuTitle="Capítulo"
+        utility={storyUtility("es")}
       />
       <main id="contenido" className="flex flex-col gap-4">
         {Array.from({ length: 40 }, (_, index) => (
@@ -303,12 +339,8 @@ export const Sticky: Story = {
       </main>
     </div>
   ),
+  parameters: { layout: "fullscreen" },
 };
-
-const currencyOptions: readonly SiteHeaderCurrencyOption[] = [
-  { value: "usd", label: "USD $" },
-  { value: "eur", label: "EUR €" },
-];
 
 const stripCopy = {
   es: {
@@ -412,7 +444,7 @@ function UtilityDemo({
     signInLink: { label: copy.signInLabel, href: "#sign-in" },
     currencyLabel: copy.currencyLabel,
     currency,
-    currencyOptions,
+    currencyOptions: storyCurrencyOptions,
     onCurrencyChange: (next) => {
       setCurrency(next);
       setLog(`${copy.currencyLabel}: ${next}`);
@@ -539,6 +571,7 @@ export const MobilePanelOpen: Story = {
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
+      utility={storyUtility("es")}
     />
   ),
   parameters: { layout: "fullscreen" },
@@ -564,8 +597,10 @@ export const WordmarkFallback: Story = {
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
+      utility={storyUtility("es")}
     />
   ),
+  parameters: { layout: "fullscreen" },
 };
 
 /** The grouped mega panel closed, for the trigger and the width check. */
@@ -584,6 +619,7 @@ export const MegaMenu: Story = {
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
+      utility={storyUtility("es")}
     />
   ),
   parameters: { layout: "fullscreen" },
@@ -605,6 +641,7 @@ export const MegaMenuOpen: Story = {
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
+      utility={storyUtility("es")}
     />
   ),
   parameters: { layout: "fullscreen" },

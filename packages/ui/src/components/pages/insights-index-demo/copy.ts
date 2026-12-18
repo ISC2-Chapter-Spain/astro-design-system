@@ -2,7 +2,10 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type { SiteHeaderItem } from "../../organisms/site-header";
+import type {
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "../../organisms/site-header";
 
 export type InsightsIndexDemoLocale = "es" | "en";
 
@@ -33,6 +36,7 @@ export type InsightsIndexDemoCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   title: string;
   intro: string;
   emptyLabel: string;
@@ -58,6 +62,18 @@ export const insightsIndexDemoCopy: Record<
     searchPlaceholder: "Buscar en el sitio",
     menuLabel: "Menú",
     menuTitle: "Noticias",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     title: "Noticias del capítulo",
     intro:
       "Actividades, encuentros y guías para acompañar a los miembros del capítulo.",
@@ -151,6 +167,18 @@ export const insightsIndexDemoCopy: Record<
     searchPlaceholder: "Search the site",
     menuLabel: "Menu",
     menuTitle: "News",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     title: "Chapter news",
     intro:
       "Activities, meetings and guides to support the members of the chapter.",

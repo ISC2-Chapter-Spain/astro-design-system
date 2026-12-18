@@ -6,6 +6,16 @@ import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
 import type { SiteHeaderMiniCart, SiteHeaderUtility } from "./types";
 
+const utility: SiteHeaderUtility = {
+  registerLink: { label: "Regístrate", href: "/registro" },
+  searchLabel: "Abrir búsqueda",
+  signInLink: { label: "Acceder", href: "/acceso" },
+  currencyLabel: "Moneda",
+  currency: "usd",
+  currencyOptions: [{ value: "usd", label: "USD $" }],
+  cartLabel: "Carrito",
+};
+
 const chapter = {
   homeHref: "/",
   wordmark: "ISC2 Chapter Spain",
@@ -17,16 +27,7 @@ const chapter = {
   searchSubmitLabel: "Enviar",
   menuLabel: "Menú",
   menuTitle: "Navegación",
-};
-
-const utility: SiteHeaderUtility = {
-  registerLink: { label: "Regístrate", href: "/registro" },
-  searchLabel: "Abrir búsqueda",
-  signInLink: { label: "Acceder", href: "/acceso" },
-  currencyLabel: "Moneda",
-  currency: "usd",
-  currencyOptions: [{ value: "usd", label: "USD $" }],
-  cartLabel: "Carrito",
+  utility,
 };
 
 const miniCart: SiteHeaderMiniCart = {

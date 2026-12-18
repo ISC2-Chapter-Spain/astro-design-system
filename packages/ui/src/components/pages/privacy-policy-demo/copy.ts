@@ -2,7 +2,10 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type { SiteHeaderItem } from "../../organisms/site-header";
+import type {
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "../../organisms/site-header";
 
 export type PrivacyPolicyDemoLocale = "es" | "en";
 
@@ -36,6 +39,7 @@ export type PrivacyPolicyDemoCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   title: string;
   updatedLabel: string;
   updatedDate: string;
@@ -62,6 +66,18 @@ export const privacyPolicyDemoCopy: Record<
     searchPlaceholder: "Buscar en el sitio",
     menuLabel: "Menú",
     menuTitle: "Privacidad",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     title: "Política de privacidad",
     updatedLabel: "Última actualización:",
     updatedDate: "1 de enero de 2026",
@@ -195,6 +211,18 @@ export const privacyPolicyDemoCopy: Record<
     searchPlaceholder: "Search the site",
     menuLabel: "Menu",
     menuTitle: "Privacy",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     title: "Privacy policy",
     updatedLabel: "Last updated:",
     updatedDate: "1 January 2026",
