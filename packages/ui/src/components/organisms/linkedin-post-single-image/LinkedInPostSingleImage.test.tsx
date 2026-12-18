@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
@@ -11,7 +12,7 @@ const imageSrc = "https://www.isc2chapter-spain.com/meetup.png";
 const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
-test("composes LinkedInPostShell with a single image and brand slots", () => {
+test("renders the square canvas with a single image and brand slots", () => {
   const html = renderToStaticMarkup(
     <LinkedInPostSingleImage
       id="post"
@@ -67,4 +68,21 @@ test("variants keep the export frame width", () => {
   expect(linkedInPostSingleImageVariants({ className: "ring-1" })).toContain(
     "ring-1",
   );
+});
+
+test("the organism keeps the post canvas without importing a template", () => {
+  const source = readFileSync(
+    "packages/ui/src/components/organisms/linkedin-post-single-image/LinkedInPostSingleImage.tsx",
+    "utf8",
+  );
+  const types = readFileSync(
+    "packages/ui/src/components/organisms/linkedin-post-single-image/types.ts",
+    "utf8",
+  );
+  expect(source).not.toMatch(/templates\//);
+  expect(source).not.toContain("LinkedInPostShell");
+  expect(source).toContain('data-slot="linked-in-post-shell"');
+  expect(source).toContain('data-slot="linked-in-post-shell-media"');
+  expect(source).toContain('data-slot="linked-in-post-shell-safe"');
+  expect(types).toContain("aspect-square");
 });

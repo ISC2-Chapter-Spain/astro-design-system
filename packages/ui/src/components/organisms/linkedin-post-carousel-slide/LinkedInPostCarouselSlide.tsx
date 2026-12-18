@@ -1,12 +1,12 @@
 import { Stack } from "../../particles/stack";
-import { LinkedInPostShell } from "../../templates/linked-in-post-shell";
 import {
   type LinkedInPostCarouselSlideProps,
+  linkedInPostCarouselSlideCanvasVariants,
   linkedInPostCarouselSlideVariants,
 } from "./types";
 
 /**
- * Composes one LinkedIn carousel slide on LinkedInPostShell.
+ * Renders one LinkedIn carousel slide on its own square canvas.
  * Brand image, logo, slide label, and copy come from the caller. The slide does not publish to LinkedIn.
  */
 export function LinkedInPostCarouselSlide({
@@ -26,17 +26,26 @@ export function LinkedInPostCarouselSlide({
       data-slot="linked-in-post-carousel-slide"
       className={linkedInPostCarouselSlideVariants({ className })}
     >
-      <LinkedInPostShell
+      <div
         id={id}
-        media={
+        data-slot="linked-in-post-shell"
+        className={linkedInPostCarouselSlideCanvasVariants()}
+      >
+        <div
+          data-slot="linked-in-post-shell-media"
+          className="absolute inset-0"
+        >
           <img
             data-slot="linked-in-post-carousel-slide-media"
             src={imageSrc}
             alt={imageAlt}
             className="h-full w-full object-cover"
           />
-        }
-        safe={
+        </div>
+        <div
+          data-slot="linked-in-post-shell-safe"
+          className="relative flex h-full w-full flex-col p-6"
+        >
           <Stack gap={4} className="mt-auto bg-background p-4 text-foreground">
             <p
               data-slot="linked-in-post-carousel-slide-label"
@@ -63,8 +72,8 @@ export function LinkedInPostCarouselSlide({
               <p className="font-sans text-sm text-foreground">{description}</p>
             ) : null}
           </Stack>
-        }
-      />
+        </div>
+      </div>
     </article>
   );
 }

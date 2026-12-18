@@ -11,7 +11,7 @@ const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 /**
- * LinkedInPostSingleImage composes a single-image post on LinkedInPostShell.
+ * LinkedInPostSingleImage renders a single-image post on its own square canvas.
  * Brand image, logo, and copy come from the caller. The post does not publish to LinkedIn.
  */
 const meta = {

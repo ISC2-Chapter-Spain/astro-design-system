@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
@@ -11,7 +12,7 @@ const imageSrc = "https://www.isc2chapter-spain.com/slide.png";
 const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
-test("composes LinkedInPostShell as one carousel slide with brand slots", () => {
+test("renders the square canvas as one carousel slide with brand slots", () => {
   const html = renderToStaticMarkup(
     <LinkedInPostCarouselSlide
       id="slide"
@@ -71,4 +72,21 @@ test("variants keep the export frame width", () => {
   expect(linkedInPostCarouselSlideVariants({ className: "ring-1" })).toContain(
     "ring-1",
   );
+});
+
+test("the organism keeps the post canvas without importing a template", () => {
+  const source = readFileSync(
+    "packages/ui/src/components/organisms/linkedin-post-carousel-slide/LinkedInPostCarouselSlide.tsx",
+    "utf8",
+  );
+  const types = readFileSync(
+    "packages/ui/src/components/organisms/linkedin-post-carousel-slide/types.ts",
+    "utf8",
+  );
+  expect(source).not.toMatch(/templates\//);
+  expect(source).not.toContain("LinkedInPostShell");
+  expect(source).toContain('data-slot="linked-in-post-shell"');
+  expect(source).toContain('data-slot="linked-in-post-shell-media"');
+  expect(source).toContain('data-slot="linked-in-post-shell-safe"');
+  expect(types).toContain("aspect-square");
 });
