@@ -2,7 +2,10 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type { SiteHeaderItem } from "../../organisms/site-header";
+import type {
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "../../organisms/site-header";
 
 export type InsightsArticleDemoLocale = "es" | "en";
 
@@ -57,6 +60,7 @@ export type InsightsArticleDemoCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   article: InsightsArticleDemoArticle;
   footerLabel: string;
   groups: readonly SiteFooterGroup[];
@@ -79,6 +83,18 @@ export const insightsArticleDemoCopy: Record<
     searchPlaceholder: "Buscar en el sitio",
     menuLabel: "Menú",
     menuTitle: "Artículo",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     article: {
       category: "Certificación",
       title: "Guía para preparar tu primera certificación",
@@ -231,6 +247,18 @@ export const insightsArticleDemoCopy: Record<
     searchPlaceholder: "Search the site",
     menuLabel: "Menu",
     menuTitle: "Article",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     article: {
       category: "Certification",
       title: "How to prepare for your first certification",

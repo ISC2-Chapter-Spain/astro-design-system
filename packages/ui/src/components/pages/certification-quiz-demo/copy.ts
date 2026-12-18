@@ -6,7 +6,10 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type { SiteHeaderItem } from "../../organisms/site-header";
+import type {
+  SiteHeaderItem,
+  SiteHeaderUtility,
+} from "../../organisms/site-header";
 
 export type CertificationQuizDemoLocale = "es" | "en";
 
@@ -21,6 +24,7 @@ export type CertificationQuizDemoCopy = {
   searchPlaceholder: string;
   menuLabel: string;
   menuTitle: string;
+  utility: SiteHeaderUtility;
   pageTitle: string;
   intro: string;
   quizTitle: string;
@@ -90,6 +94,18 @@ export const certificationQuizDemoCopy: Record<
     searchPlaceholder: "Interés",
     menuLabel: "Menú",
     menuTitle: "Cuestionario",
+    utility: {
+      registerLink: { label: "Inscríbete al examen", href: "#register" },
+      searchLabel: "Abrir búsqueda",
+      signInLink: { label: "Acceder", href: "#sign-in" },
+      currencyLabel: "Moneda",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Carrito",
+    },
     pageTitle: "Cuestionario",
     intro: "Preguntas de ejemplo. No son un examen oficial.",
     quizTitle: "Tu interés",
@@ -130,6 +146,18 @@ export const certificationQuizDemoCopy: Record<
     searchPlaceholder: "Interest",
     menuLabel: "Menu",
     menuTitle: "Quiz",
+    utility: {
+      registerLink: { label: "Register for exam", href: "#register" },
+      searchLabel: "Open search",
+      signInLink: { label: "Sign in", href: "#sign-in" },
+      currencyLabel: "Currency",
+      currency: "usd",
+      currencyOptions: [
+        { value: "usd", label: "USD $" },
+        { value: "eur", label: "EUR €" },
+      ],
+      cartLabel: "Cart",
+    },
     pageTitle: "Quiz",
     intro: "Sample questions. Not an official exam.",
     quizTitle: "Your interest",

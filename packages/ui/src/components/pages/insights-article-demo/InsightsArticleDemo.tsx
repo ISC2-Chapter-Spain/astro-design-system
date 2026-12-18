@@ -129,6 +129,7 @@ export function InsightsArticleDemo({
           searchPlaceholder={copy.searchPlaceholder}
           menuLabel={copy.menuLabel}
           menuTitle={copy.menuTitle}
+          utility={copy.utility}
         />
       }
       footer={

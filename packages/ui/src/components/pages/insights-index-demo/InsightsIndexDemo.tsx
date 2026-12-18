@@ -53,6 +53,7 @@ export function InsightsIndexDemo({ locale = "es" }: InsightsIndexDemoProps) {
           searchPlaceholder={copy.searchPlaceholder}
           menuLabel={copy.menuLabel}
           menuTitle={copy.menuTitle}
+          utility={copy.utility}
         />
       }
       footer={
