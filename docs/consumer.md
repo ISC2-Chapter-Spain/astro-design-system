@@ -209,7 +209,7 @@ Only what is shipped. Do not document unshipped work as ready.
 | Area                 | What you can use                                                                                                                                                                                                                                                                                                                       |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Layout particles     | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton`                                                                                                                                                                                                                                                                                        |
-| Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                                                                                     |
+| Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Image`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                                                                            |
 | Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchGuidance`, `SearchField`, `SelectField`, `SiteHeaderMenu`, `TextareaField`                       |
 | Organisms            | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `InsightsIndexShell`, `InsightsArticleShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                              |
@@ -225,6 +225,22 @@ import { Button } from "@isc2-chapter-spain/ui";
 <Button variant="outline" size="sm">
   Ver programa
 </Button>;
+```
+
+### Image
+
+`Image` renders a plain image as one `<img>` with no wrapper. `src` and `alt` are required; an empty `alt` marks a decorative image. `loading` defaults to `lazy` and `decoding` to `async`, and both can be overridden. `className` is forwarded untouched beside the two base classes. The element carries `data-slot="image"` and no default `width`, `height`, or aspect ratio.
+
+```tsx
+import { Image } from "@isc2-chapter-spain/ui";
+
+<Image src="https://placehold.org/640x360" alt="Chapter meeting" />;
+<Image
+  src="https://placehold.org/1280x480"
+  alt="Hero"
+  loading="eager"
+  decoding="sync"
+/>;
 ```
 
 ### CertificationHeader
