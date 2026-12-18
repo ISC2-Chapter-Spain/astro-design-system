@@ -182,7 +182,7 @@ Only what is shipped. Do not document unshipped work as ready.
 | --- | --- |
 | Layout particles | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton` |
 | Atoms | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox` |
-| Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
+| Molecules | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField` |
 | Organisms | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LinkedInPostShell`, `PdfDocumentShell` |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument` |
@@ -359,6 +359,21 @@ import { PromoBar } from "@isc2-chapter-spain/ui";
   imageSrc="/training-banner.jpg"
   imageAlt="A mentor and a mentee using a tablet in an office"
 />;
+```
+
+### Prose
+
+`Prose` is the long-form typography container for article and policy bodies. It sets the reading measure with `max-w-prose` and does not centre itself: the shell that places it owns the centring. It renders the caller's markup unchanged — no injected heading, no text of its own, no date or number formatting — and styles `h2`, `h3`, `h4`, `p`, `ul`, `ol`, `li`, `a`, `strong`, `em`, `blockquote`, `hr`, `code`, `pre`, `img`, `figure`, `figcaption` and `table` through descendant rules, so a page body picks up the house look without hand-rolled classes. The first and last child carry no outer margin, a wide table or long code block scrolls itself instead of widening the page, and a link inside prose uses the same colour, underline and focus ring as the `Link` atom. The props are `children`, optional `id`, `className`, and `as` (a wrapper element, `div` by default).
+
+```tsx
+import { Prose } from "@isc2-chapter-spain/ui";
+
+<Prose as="article" id="privacy">
+  <h2>Política de privacidad</h2>
+  <p>
+    El capítulo trata tus datos según la <a href="/aviso-legal">normativa</a>.
+  </p>
+</Prose>;
 ```
 
 ### EmailBrandedHeader
