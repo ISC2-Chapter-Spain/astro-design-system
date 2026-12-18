@@ -1,9 +1,10 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { PdfContentSection } from "./PdfContentSection";
 import { pdfContentSectionVariants } from "./types";
 
-test("composes PdfDocumentShell with heading, body, and bullets", () => {
+test("renders the PDF page with heading, body, and bullets", () => {
   const html = renderToStaticMarkup(
     <PdfContentSection
       id="document"
@@ -63,4 +64,21 @@ test("variants keep the content page width", () => {
   expect(pdfContentSectionVariants({ className: "ring-1" })).toContain(
     "ring-1",
   );
+});
+
+test("the organism keeps the PDF page without importing a template", () => {
+  const source = readFileSync(
+    "packages/ui/src/components/organisms/pdf-content-section/PdfContentSection.tsx",
+    "utf8",
+  );
+  const types = readFileSync(
+    "packages/ui/src/components/organisms/pdf-content-section/types.ts",
+    "utf8",
+  );
+  expect(source).not.toMatch(/templates\//);
+  expect(source).not.toContain("PdfDocumentShell");
+  expect(source).toContain('data-slot="pdf-document-shell"');
+  expect(source).toContain('data-slot="pdf-document-shell-body"');
+  expect(types).toContain("aspect-[210/297]");
+  expect(types).toContain("aspect-[17/22]");
 });

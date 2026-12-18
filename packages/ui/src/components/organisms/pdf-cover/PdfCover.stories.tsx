@@ -15,7 +15,7 @@ const formatOptions = [
 ] as const satisfies readonly PdfDocumentFormat[];
 
 /**
- * PdfCover composes a cover page on PdfDocumentShell.
+ * PdfCover renders a cover page on its own page frame.
  * Brand mark, title, subtitle, and optional date come from the caller. The cover does not call a print vendor.
  */
 const meta = {

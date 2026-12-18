@@ -19,7 +19,7 @@ type PdfContentSectionPlaygroundArgs = {
 };
 
 /**
- * PdfContentSection composes an interior content page on PdfDocumentShell.
+ * PdfContentSection renders an interior content page on its own page frame.
  * Heading, body slot, and optional bullets come from the caller. The section does not call a print vendor.
  */
 const meta = {
