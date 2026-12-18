@@ -8,7 +8,7 @@ const outDir = path.join(repoRoot, "pdf/out");
 const artifactPath = path.join(outDir, "sample-document.html");
 const storyPath = path.join(
   repoRoot,
-  "packages/ui/src/components/templates/pdf-document-shell/PdfDocumentShell.stories.tsx",
+  "packages/ui/src/components/organisms/pdf-cover/PdfCover.stories.tsx",
 );
 const rejection =
   /missing pdf-document-shell|missing @media print|print vendor is not allowed|print api key is not allowed|unclosed /;
@@ -80,8 +80,8 @@ async function checkStory() {
     fail(`${relative(storyPath)} is missing`);
   }
   const story = await readFile(storyPath, "utf8");
-  if (!story.includes('title: "templates/PdfDocumentShell"')) {
-    fail(`${relative(storyPath)} is missing the PdfDocumentShell story title`);
+  if (!story.includes('title: "organisms/PdfCover"')) {
+    fail(`${relative(storyPath)} is missing the PdfCover story title`);
   }
   console.log(`${relative(storyPath)} present`);
 }

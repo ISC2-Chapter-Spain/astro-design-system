@@ -1,9 +1,12 @@
 import { Stack } from "../../particles/stack";
-import { PdfDocumentShell } from "../../templates/pdf-document-shell";
-import { type PdfCoverProps, pdfCoverVariants } from "./types";
+import {
+  type PdfCoverProps,
+  pdfCoverPageVariants,
+  pdfCoverVariants,
+} from "./types";
 
 /**
- * Composes a PDF cover page on PdfDocumentShell.
+ * Renders a PDF cover page on its own page frame.
  * Brand mark, title, subtitle, and optional date come from the caller. The cover does not call a print vendor.
  */
 export function PdfCover({
@@ -20,11 +23,12 @@ export function PdfCover({
 }: PdfCoverProps) {
   return (
     <article data-slot="pdf-cover" className={pdfCoverVariants({ className })}>
-      <PdfDocumentShell
+      <div
         id={id}
-        bodyId={bodyId}
-        format={format}
-        header={
+        data-slot="pdf-document-shell"
+        className={pdfCoverPageVariants({ format })}
+      >
+        <div data-slot="pdf-document-shell-header">
           <div
             data-slot="pdf-cover-brand"
             className="flex w-full items-start p-6"
@@ -42,8 +46,12 @@ export function PdfCover({
               />
             </a>
           </div>
-        }
-        body={
+        </div>
+        <div
+          id={bodyId}
+          data-slot="pdf-document-shell-body"
+          className="flex min-h-0 w-full flex-1 flex-col"
+        >
           <Stack
             gap={4}
             className="mt-auto w-full justify-end p-6 text-foreground"
@@ -53,18 +61,18 @@ export function PdfCover({
             </h1>
             <p className="font-sans text-base text-foreground">{subtitle}</p>
           </Stack>
-        }
-        footer={
-          date ? (
+        </div>
+        {date ? (
+          <div data-slot="pdf-document-shell-footer">
             <p
               data-slot="pdf-cover-date"
               className="w-full p-6 font-sans text-sm text-foreground"
             >
               {date}
             </p>
-          ) : null
-        }
-      />
+          </div>
+        ) : null}
+      </div>
     </article>
   );
 }

@@ -1,12 +1,12 @@
 import { Stack } from "../../particles/stack";
-import { PdfDocumentShell } from "../../templates/pdf-document-shell";
 import {
   type PdfContentSectionProps,
+  pdfContentSectionPageVariants,
   pdfContentSectionVariants,
 } from "./types";
 
 /**
- * Composes a PDF interior content page on PdfDocumentShell.
+ * Renders a PDF interior content page on its own page frame.
  * Heading, body slot, and optional bullets come from the caller. The section does not call a print vendor.
  */
 export function PdfContentSection({
@@ -26,21 +26,26 @@ export function PdfContentSection({
       data-slot="pdf-content-section"
       className={pdfContentSectionVariants({ className })}
     >
-      <PdfDocumentShell
+      <div
         id={id}
-        bodyId={bodyId}
-        format={format}
-        header={
-          headerLabel ? (
+        data-slot="pdf-document-shell"
+        className={pdfContentSectionPageVariants({ format })}
+      >
+        {headerLabel ? (
+          <div data-slot="pdf-document-shell-header">
             <p
               data-slot="pdf-content-section-header"
               className="w-full p-6 font-sans text-sm text-foreground"
             >
               {headerLabel}
             </p>
-          ) : null
-        }
-        body={
+          </div>
+        ) : null}
+        <div
+          id={bodyId}
+          data-slot="pdf-document-shell-body"
+          className="flex min-h-0 w-full flex-1 flex-col"
+        >
           <Stack gap={4} className="w-full p-6 text-foreground">
             <h1 className="font-sans text-2xl font-semibold text-foreground">
               {heading}
@@ -64,18 +69,18 @@ export function PdfContentSection({
               </ul>
             ) : null}
           </Stack>
-        }
-        footer={
-          pageLabel ? (
+        </div>
+        {pageLabel ? (
+          <div data-slot="pdf-document-shell-footer">
             <p
               data-slot="pdf-content-section-page"
               className="w-full p-6 font-sans text-sm text-foreground"
             >
               {pageLabel}
             </p>
-          ) : null
-        }
-      />
+          </div>
+        ) : null}
+      </div>
     </article>
   );
 }

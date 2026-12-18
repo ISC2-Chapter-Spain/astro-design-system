@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
@@ -10,7 +11,7 @@ import { pdfCoverVariants } from "./types";
 const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
-test("composes PdfDocumentShell with cover brand slots", () => {
+test("renders the PDF page with cover brand slots", () => {
   const html = renderToStaticMarkup(
     <PdfCover
       id="document"
@@ -65,4 +66,21 @@ test("variants keep the cover page width", () => {
   expect(pdfCoverVariants()).toContain("w-full");
   expect(pdfCoverVariants()).toContain("max-w-xl");
   expect(pdfCoverVariants({ className: "ring-1" })).toContain("ring-1");
+});
+
+test("the organism keeps the PDF page without importing a template", () => {
+  const source = readFileSync(
+    "packages/ui/src/components/organisms/pdf-cover/PdfCover.tsx",
+    "utf8",
+  );
+  const types = readFileSync(
+    "packages/ui/src/components/organisms/pdf-cover/types.ts",
+    "utf8",
+  );
+  expect(source).not.toMatch(/templates\//);
+  expect(source).not.toContain("PdfDocumentShell");
+  expect(source).toContain('data-slot="pdf-document-shell"');
+  expect(source).toContain('data-slot="pdf-document-shell-body"');
+  expect(types).toContain("aspect-[210/297]");
+  expect(types).toContain("aspect-[17/22]");
 });
