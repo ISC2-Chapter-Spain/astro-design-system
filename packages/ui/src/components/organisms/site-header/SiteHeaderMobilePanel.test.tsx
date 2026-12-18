@@ -341,3 +341,61 @@ test("a row with children reveals them inline and announces its state", async ()
   expect(dialog.querySelector("ul")).toBeNull();
   restore();
 });
+
+test("a grouped item lists its column links inline with the external attributes", async () => {
+  const { host, restore } = mountInteractive(
+    <SiteHeader
+      {...chapter}
+      items={[
+        { label: "Inicio", href: "/" },
+        {
+          label: "Sobre ISC2",
+          title: "Sobre ISC2",
+          columns: [
+            {
+              heading: "Nuestra asociación",
+              items: [{ label: "Quiénes somos", href: "/sobre" }],
+            },
+            { items: [{ label: "Contacto", href: "/contacto" }] },
+            {
+              heading: "Programas",
+              items: [
+                {
+                  label: "Becas",
+                  href: "https://www.iamcybersafe.org/s/scholarships",
+                  external: true,
+                },
+              ],
+            },
+          ],
+        },
+      ]}
+    />,
+  );
+  const dialog = openMenu(host);
+  await tick();
+  const trigger = [
+    ...dialog.querySelectorAll<HTMLButtonElement>(
+      '[data-slot="site-header-mobile-trigger"]',
+    ),
+  ].find((button) => button.textContent?.includes("Sobre ISC2"));
+  if (!trigger) {
+    throw new Error("The grouped disclosure trigger did not render.");
+  }
+  flushSync(() => {
+    trigger.click();
+  });
+  const list = document.getElementById(
+    trigger.getAttribute("aria-controls") ?? "",
+  );
+  const children = [...(list?.querySelectorAll("a") ?? [])];
+  expect(children.map((child) => child.textContent)).toEqual([
+    "Quiénes somos",
+    "Contacto",
+    "Becas",
+  ]);
+  expect(children[2]?.getAttribute("target")).toBe("_blank");
+  expect(children[2]?.getAttribute("rel")).toBe("noopener noreferrer");
+  expect(children[0]?.getAttribute("target")).toBeNull();
+  restore();
+});

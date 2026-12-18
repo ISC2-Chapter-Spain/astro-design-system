@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Button } from "../../atoms/button";
 import { Link } from "../../atoms/link";
+import { externalLinkAttributes } from "../../atoms/link/types";
 import { navigationMenuItemLinkStyle } from "../../atoms/navigation-menu";
 import { SheetClose, SheetContent, SheetTitle } from "../../atoms/sheet";
 import { SiteHeaderBrand } from "./SiteHeaderBrand";
@@ -83,6 +84,9 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
   const [open, setOpen] = useState(false);
   const listId = useId();
 
+  if ("columns" in item) {
+    return <MobileEntry item={flattenMenuItem(item)} />;
+  }
   if ("items" in item) {
     return (
       <>
@@ -107,7 +111,11 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
           <ul id={listId} className={siteHeaderMobilePanelChildrenClass}>
             {item.items.map((child) => (
               <li key={child.href}>
-                <Link href={child.href} variant="foreground">
+                <Link
+                  href={child.href}
+                  variant="foreground"
+                  target={child.external ? "_blank" : undefined}
+                >
                   {child.label}
                 </Link>
               </li>
@@ -124,9 +132,23 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
         data-slot="site-header-link"
         href={item.href}
         className={navigationMenuItemLinkStyle(siteHeaderMobilePanelItemClass)}
+        {...externalLinkAttributes(item.external)}
       >
         {item.label}
       </a>
     </div>
   );
+}
+
+/**
+ * The nested list of a grouped mega menu is not designed yet, so the mobile
+ * panel lists every column link under the item's own row until it is.
+ */
+function flattenMenuItem(
+  item: Extract<SiteHeaderItem, { columns: readonly unknown[] }>,
+): Extract<SiteHeaderItem, { items: readonly unknown[] }> {
+  return {
+    label: item.label,
+    items: item.columns.flatMap((column) => column.items),
+  };
 }

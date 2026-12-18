@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "../../atoms/button";
 import { Link } from "../../atoms/link";
+import { externalLinkAttributes } from "../../atoms/link/types";
 import { navigationMenuItemLinkStyle } from "../../atoms/navigation-menu";
 import { Sheet, SheetTrigger } from "../../atoms/sheet";
 import { NavDropdown } from "../../molecules/nav-dropdown";
@@ -164,6 +165,17 @@ function DesktopEntry({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  if ("columns" in item) {
+    return (
+      <NavDropdown
+        label={item.label}
+        title={item.title}
+        columns={item.columns}
+        open={open}
+        onOpenChange={onOpenChange}
+      />
+    );
+  }
   if ("items" in item) {
     return (
       <NavDropdown
@@ -179,6 +191,7 @@ function DesktopEntry({
       data-slot="site-header-link"
       href={item.href}
       className={navigationMenuItemLinkStyle()}
+      {...externalLinkAttributes(item.external)}
     >
       {item.label}
     </a>

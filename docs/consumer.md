@@ -140,6 +140,19 @@ focus, Tab closes it, and the arrow keys plus Home/End move through the links. A
 controlled `open` and `onOpenChange` pair is available on `NavDropdown` for callers
 that own the state.
 
+An item with `title` and `columns` opens the grouped mega panel instead: the title in
+the first grid cell and one cell per link column, four columns from `md` up, each
+column on one line below its optional heading. The panel is a `<section>` labelled by
+its trigger, with real headings and plain links, not a menu widget: Tab walks the
+links in column order, Escape closes and returns focus to the trigger, an outside
+press closes it without moving focus, and the arrow keys are left to the browser.
+The mega panel is not positioned against its trigger: it anchors to the nearest
+positioned ancestor, spans that ancestor's width, and the header card is that
+ancestor. A
+link marked `external: true` opens in a new browsing context with
+`rel="noopener noreferrer"`. Below `md` the mobile panel lists the column links
+inline under the item row, as a plain disclosure.
+
 Pass `utility` to hang the dark strip above the card: the register link, the search
 trigger, sign-in, the currency picker and the cart, in the reference order. Every
 string and destination comes from the caller. The strip renders inside the header
@@ -175,7 +188,7 @@ Only what is shipped. Do not document unshipped work as ready.
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Layout particles     | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton`                                                                                                                                                                                                                                                                                        |
 | Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                                                                                     |
-| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`                                                           |
+| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `SiteHeaderMenu`, `TextareaField`                                         |
 | Organisms            | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `InsightsIndexShell`, `InsightsArticleShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                              |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo`, `InsightsIndexDemo`, `InsightsArticleDemo`                                                                                                                        |

@@ -23,6 +23,46 @@ const spanishItems: readonly SiteHeaderItem[] = [
   { label: "Contacto", href: "#contacto" },
 ];
 
+const aboutIsc2Items: readonly SiteHeaderItem[] = [
+  { label: "Inicio", href: "#inicio" },
+  {
+    label: "Sobre ISC2",
+    title: "Sobre ISC2",
+    columns: [
+      {
+        heading: "Nuestra asociación",
+        items: [
+          { label: "Quiénes somos", href: "#quienes-somos" },
+          { label: "Gobernanza", href: "#gobernanza" },
+          { label: "Junta directiva", href: "#junta-directiva" },
+          { label: "Liderazgo", href: "#liderazgo" },
+        ],
+      },
+      {
+        items: [
+          { label: "ISC2 Insights", href: "#insights" },
+          { label: "Defensa", href: "#defensa" },
+          { label: "Sala de prensa", href: "#prensa" },
+          { label: "Contacto", href: "#contacto" },
+        ],
+      },
+      {
+        heading: "Programas",
+        items: [
+          { label: "Investigación", href: "#investigacion" },
+          {
+            label: "Becas de ciberseguridad",
+            href: "https://www.iamcybersafe.org/s/scholarships",
+            external: true,
+          },
+          { label: "Carreras profesionales", href: "#carreras" },
+        ],
+      },
+    ],
+  },
+  { label: "Contacto", href: "#contacto" },
+];
+
 const englishItems: readonly SiteHeaderItem[] = [
   { label: "Home", href: "#home" },
   {
@@ -526,4 +566,54 @@ export const WordmarkFallback: Story = {
       menuTitle="Capítulo"
     />
   ),
+};
+
+/** The grouped mega panel closed, for the trigger and the width check. */
+export const MegaMenu: Story = {
+  render: () => (
+    <HeaderDemo
+      homeHref="#inicio"
+      logoSrc={chapterSpainLockupLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
+      skipLabel="Saltar al contenido"
+      skipHref="#contenido"
+      navLabel="Principal"
+      items={aboutIsc2Items}
+      searchLabel="Buscar"
+      searchSubmitLabel="Buscar"
+      searchTriggerLabel="Abrir búsqueda"
+      menuLabel="Abrir menú"
+      menuTitle="Capítulo"
+    />
+  ),
+  parameters: { layout: "fullscreen" },
+};
+
+/** The grouped mega panel already open, for the grid, column and heading check. */
+export const MegaMenuOpen: Story = {
+  render: () => (
+    <HeaderDemo
+      homeHref="#inicio"
+      logoSrc={chapterSpainLockupLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
+      skipLabel="Saltar al contenido"
+      skipHref="#contenido"
+      navLabel="Principal"
+      items={aboutIsc2Items}
+      searchLabel="Buscar"
+      searchSubmitLabel="Buscar"
+      searchTriggerLabel="Abrir búsqueda"
+      menuLabel="Abrir menú"
+      menuTitle="Capítulo"
+    />
+  ),
+  parameters: { layout: "fullscreen" },
+  play: async ({ canvasElement }) => {
+    const trigger = [
+      ...canvasElement.querySelectorAll<HTMLButtonElement>(
+        '[data-slot="nav-dropdown-trigger"]',
+      ),
+    ].find((button) => button.textContent?.includes("Sobre ISC2"));
+    trigger?.click();
+  },
 };

@@ -31,15 +31,34 @@ const siteHeaderStickyClass = [
 export type SiteHeaderLink = {
   label: string;
   href: string;
+  /** Opens the destination in a new browsing context. */
+  external?: boolean;
 };
 
-/** A navigation item that opens a menu of destinations. */
-export type SiteHeaderMenu = {
-  label: string;
+/** One link column of a grouped navigation panel. */
+export type SiteHeaderMenuItemColumn = {
+  /** Group heading. The caller supplies the language. */
+  heading?: string;
   items: readonly SiteHeaderLink[];
 };
 
-export type SiteHeaderItem = SiteHeaderLink | SiteHeaderMenu;
+/**
+ * A navigation item that opens a menu of destinations: a flat list (`items`),
+ * or the grouped mega panel with a title and link columns (`title` and
+ * `columns`).
+ */
+export type SiteHeaderMenuItem =
+  | { label: string; items: readonly SiteHeaderLink[] }
+  | {
+      label: string;
+      title: string;
+      columns: readonly SiteHeaderMenuItemColumn[];
+    };
+
+/** @deprecated Renamed to `SiteHeaderMenuItem`; the `SiteHeaderMenu` name is the panel component. */
+export type SiteHeaderMenu = SiteHeaderMenuItem;
+
+export type SiteHeaderItem = SiteHeaderLink | SiteHeaderMenuItem;
 
 /** The right-hand mini cart drawer opened from the strip's cart button. */
 export type SiteHeaderMiniCart = {
