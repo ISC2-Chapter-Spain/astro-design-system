@@ -29,6 +29,15 @@ const chapter = {
   searchSubmitLabel: "Enviar",
   menuLabel: "Menú",
   menuTitle: "Navegación",
+  utility: {
+    registerLink: { label: "Inscríbete al examen", href: "/examenes" },
+    searchLabel: "Abrir búsqueda",
+    signInLink: { label: "Acceder", href: "/acceso" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [{ value: "usd", label: "USD $" }],
+    cartLabel: "Carrito",
+  },
 };
 
 function mount(node: ReactNode) {

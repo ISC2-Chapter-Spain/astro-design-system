@@ -36,9 +36,9 @@ const skipLinkClass = [
  * Shows the chapter brand, the navigation, and the right-hand controls as an
  * inset floating card. Search is the magnifier that opens the `SiteSearchForm`
  * panel; there is no inline search in the bar. The logo source, the wordmark,
- * each label, and the search text come from the caller. An optional dark
- * utility strip hangs above the card: with it, the strip magnifier is the only
- * search control from `md` up and the card keeps its trigger below `md`. The
+ * each label, and the search text come from the caller. A dark utility strip
+ * hangs above the card: the strip magnifier is the only search control from
+ * `md` up and the card keeps its trigger below `md`. The
  * card floats over the page, so a consumer whose layout does not reserve space
  * adds a top offset to the content below it. With `miniCart` the strip's cart
  * button opens the right-hand drawer. Below `md` the navigation toggle opens a
@@ -79,12 +79,10 @@ export function SiteHeader({
         <Link href={skipHref} variant="foreground" className={skipLinkClass}>
           {skipLabel}
         </Link>
-        {utility ? (
-          <SiteHeaderUtilityPanel
-            utility={utility}
-            cartTrigger={Boolean(miniCart)}
-          />
-        ) : null}
+        <SiteHeaderUtilityPanel
+          utility={utility}
+          cartTrigger={Boolean(miniCart)}
+        />
         <Stack direction="row" gap={4} className="flex-wrap items-center">
           <SiteHeaderBrand
             homeHref={homeHref}
@@ -119,7 +117,7 @@ export function SiteHeader({
               submitLabel={searchSubmitLabel}
               placeholder={searchPlaceholder}
               onSearch={onSearch}
-              className={utility ? "flex-nowrap md:hidden" : "flex-nowrap"}
+              className="flex-nowrap md:hidden"
             />
             <Sheet open={mobilePanelOpen} onOpenChange={setMobilePanelOpen}>
               <SheetTrigger asChild>

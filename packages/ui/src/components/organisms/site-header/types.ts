@@ -167,13 +167,14 @@ export type SiteHeaderProps = {
   /** Title of the mobile menu panel. The caller supplies the language. */
   menuTitle: string;
   /**
-   * Dark utility strip above the card. Omit it and the header renders the card
-   * alone, exactly as it did before the strip existed.
+   * Dark utility strip above the card. The header always renders the strip, so
+   * the caller supplies every label and destination; the component ships no
+   * default copy.
    */
-  utility?: SiteHeaderUtility;
+  utility: SiteHeaderUtility;
   /**
-   * Mini cart drawer opened from the strip's cart button. It needs the strip:
-   * without `utility` there is no control that could open the panel.
+   * Mini cart drawer opened from the strip's cart button. Optional: without it
+   * the strip cart button stays a plain button.
    */
   miniCart?: SiteHeaderMiniCart;
   className?: string;
