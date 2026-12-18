@@ -32,9 +32,11 @@ import {
 export function SiteHeaderUtilityPanel({
   utility,
   cartTrigger = false,
+  className,
 }: {
   utility: SiteHeaderUtility;
   cartTrigger?: boolean;
+  className?: string;
 }) {
   const {
     registerLink,
@@ -66,7 +68,12 @@ export function SiteHeaderUtilityPanel({
     </button>
   );
   return (
-    <div data-slot="site-header-utility" className={siteHeaderUtilityClass}>
+    <div
+      data-slot="site-header-utility"
+      className={[siteHeaderUtilityClass, className]
+        .filter((entry): entry is string => Boolean(entry))
+        .join(" ")}
+    >
       <div
         data-slot="site-header-utility-bar"
         className={siteHeaderUtilityBarClass}
@@ -86,7 +93,9 @@ export function SiteHeaderUtilityPanel({
             type="button"
             data-slot="site-header-utility-search"
             aria-label={searchLabel}
-            onClick={onSearchOpen}
+            onClick={(event) => {
+              onSearchOpen?.(event.currentTarget);
+            }}
             className={siteHeaderUtilitySearchButtonClass}
           >
             <SearchIcon

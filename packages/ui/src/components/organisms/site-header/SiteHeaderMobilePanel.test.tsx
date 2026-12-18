@@ -6,6 +6,15 @@ import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
 import type { SiteHeaderItem } from "./types";
 
+const searchGuidance = {
+  tipsLabel: "Prueba lo siguiente",
+  tips: ["Revisa la ortografía."],
+  recommendedLabel: "ISC2 recomienda",
+  recommended: [{ label: "Certificaciones ISC2", href: "/certificaciones" }],
+  quickLabel: "Acceso rápido",
+  quickLinks: [{ label: "Mis cursos", href: "/cursos" }],
+} as const;
+
 const chapter = {
   homeHref: "/",
   wordmark: "ISC2 Chapter Spain",
@@ -33,6 +42,7 @@ const chapter = {
   ] as readonly SiteHeaderItem[],
   searchLabel: "Buscar",
   searchSubmitLabel: "Enviar",
+  searchGuidance,
   menuLabel: "Menú",
   menuTitle: "Navegación",
   utility: {

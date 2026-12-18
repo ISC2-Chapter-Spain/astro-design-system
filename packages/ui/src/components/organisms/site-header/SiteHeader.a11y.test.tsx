@@ -20,6 +20,15 @@ function mount(node: React.ReactNode): HTMLElement {
   return element as HTMLElement;
 }
 
+const searchGuidance = {
+  tipsLabel: "Prueba lo siguiente",
+  tips: ["Revisa la ortografía."],
+  recommendedLabel: "ISC2 recomienda",
+  recommended: [{ label: "Certificaciones ISC2", href: "/certificaciones" }],
+  quickLabel: "Acceso rápido",
+  quickLinks: [{ label: "Mis cursos", href: "/cursos" }],
+} as const;
+
 const utility = {
   registerLink: { label: "Inscríbete al examen", href: "/examenes" },
   searchLabel: "Abrir búsqueda",
@@ -59,6 +68,7 @@ const chapter = {
   searchLabel: "Buscar",
   searchSubmitLabel: "Buscar",
   searchPlaceholder: "Certificaciones",
+  searchGuidance,
   menuLabel: "Menú",
   menuTitle: "Capítulo",
   utility,
@@ -107,7 +117,7 @@ test("a named header can receive focus and has no axe violations", async () => {
   const nav = header.querySelector("nav");
   expect(nav?.getAttribute("aria-label")).toBe("Principal");
   expect(
-    header.querySelector('[data-slot="site-search-form-trigger"]'),
+    header.querySelector('[data-slot="site-header-search-trigger"]'),
   ).toBeTruthy();
   (skip as HTMLElement | null)?.focus();
   expect(document.activeElement).toBe(skip);
@@ -184,34 +194,39 @@ test("opening the menu moves focus into a named dialog and escape closes it", as
   restore();
 });
 
-test("the magnifier opens the search form panel with a named field", async () => {
+test("the magnifier opens the search panel with a named field and no violations", async () => {
   const { host, restore } = mountInteractive(<SiteHeader {...chapter} />);
   const trigger = host.querySelector<HTMLButtonElement>(
-    '[data-slot="site-search-form-trigger"]',
+    '[data-slot="site-header-search-trigger"]',
   );
   if (!trigger) {
     throw new Error("Search trigger did not render.");
   }
-  expect(trigger.textContent).toBe("Buscar");
-  expect(trigger.getAttribute("aria-label")).toBeNull();
+  expect(trigger.getAttribute("aria-label")).toBe("Buscar");
+  expect(trigger.getAttribute("aria-expanded")).toBe("false");
   flushSync(() => {
     trigger.dispatchEvent(
       new MouseEvent("click", { bubbles: true, cancelable: true }),
     );
   });
   const panel = host.querySelector<HTMLElement>(
-    '[data-slot="site-search-form-panel"]',
+    '[data-slot="site-header-search"]',
   );
   if (!panel) {
     throw new Error("Search panel did not open.");
   }
   expect(trigger.getAttribute("aria-expanded")).toBe("true");
   expect(document.querySelector("[role='dialog']")).toBeNull();
-  const field = panel.querySelector("[data-slot='search-field']");
-  expect(field).not.toBeNull();
-  expect(field?.querySelector('input[type="search"]')).not.toBeNull();
-  expect(field?.querySelector("label")?.textContent).toBe("Buscar");
+  const form = panel.querySelector<HTMLFormElement>('form[role="search"]');
+  expect(form?.getAttribute("aria-label")).toBe("Buscar");
+  expect(
+    form?.querySelector('input[type="text"]')?.getAttribute("aria-label"),
+  ).toBe("Buscar");
+  expect(
+    form?.querySelector('button[type="submit"]')?.getAttribute("aria-label"),
+  ).toBe("Buscar");
   expect(panel.textContent).toContain("Buscar");
+  expect(host.querySelectorAll("header")).toHaveLength(1);
   await expectNoA11yViolations(host.outerHTML);
   restore();
 });
