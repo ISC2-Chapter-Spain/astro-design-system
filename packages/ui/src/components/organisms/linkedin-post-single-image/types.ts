@@ -1,7 +1,7 @@
 const linkedInPostSingleImageClass = ["w-full", "max-w-xl"] as const;
 
 export type LinkedInPostSingleImageProps = {
-  /** Id of the LinkedInPostShell canvas. Omitted when the caller does not need one. */
+  /** Id of the square post canvas. Omitted when the caller does not need one. */
   id?: string;
   /** Home destination for the logo. */
   homeHref: string;
@@ -27,4 +27,19 @@ export function linkedInPostSingleImageVariants({
   return [...linkedInPostSingleImageClass, className]
     .filter((entry): entry is string => Boolean(entry))
     .join(" ");
+}
+
+const linkedInPostSingleImageCanvasClass = [
+  "relative",
+  "aspect-square",
+  "w-full",
+  "max-w-xl",
+  "overflow-hidden",
+  "bg-background",
+  "font-sans",
+] as const;
+
+/** Class string for the square post canvas inside the organism. */
+export function linkedInPostSingleImageCanvasVariants(): string {
+  return [...linkedInPostSingleImageCanvasClass].join(" ");
 }

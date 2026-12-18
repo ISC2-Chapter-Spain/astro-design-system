@@ -6,7 +6,9 @@ const linkTargetOptions = ["_self", "_blank"] as const;
 
 /**
  * Link navigates to a URL.
- * It is an anchor, underlined, and colored with a semantic text token.
+ * It is an anchor, underlined by default, and colored with a semantic text token.
+ * `underline={false}` drops the underline for whole-card, navigation and footer
+ * links that stay identifiable without color.
  */
 const meta = {
   title: "atoms/Link",
@@ -17,6 +19,7 @@ const meta = {
     children: "Catalog",
     variant: "default",
     target: "_self",
+    underline: true,
   },
   argTypes: {
     variant: {
@@ -36,6 +39,11 @@ const meta = {
       control: "select",
       options: [...linkTargetOptions],
       description: "Link target",
+    },
+    underline: {
+      control: "boolean",
+      description:
+        "Underline the link; off for card, navigation and footer links that keep another non-color cue",
     },
     className: { table: { disable: true } },
     asChild: { table: { disable: true } },
@@ -95,5 +103,29 @@ export const AsChild: Story = {
     <Link asChild>
       <a href="/events">Events</a>
     </Link>
+  ),
+};
+
+/**
+ * The opt-out keeps the anchor, the focus ring and the colour, and adds no
+ * hover underline. It is for a card, row or footer destination that stays
+ * identifiable without color; never for a link inside running prose.
+ */
+export const WithoutUnderline: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2 text-foreground">
+      <p>
+        A card link:{" "}
+        <Link href="/events" underline={false}>
+          Events
+        </Link>
+      </p>
+      <p>
+        Still identifiable by its row:{" "}
+        <Link href="/ds" variant="muted" underline={false}>
+          Archive
+        </Link>
+      </p>
+    </div>
   ),
 };

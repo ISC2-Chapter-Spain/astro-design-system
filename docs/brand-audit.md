@@ -242,6 +242,7 @@ Layout helpers only. No brand color of their own.
 | Badge          | Short status label                      |
 | Input          | Single-line text control                |
 | Label          | Control name                            |
+| Image          | Plain image                             |
 | Separator      | Visual break                            |
 | Card           | Surface container                       |
 | DropdownMenu   | Action menu                             |
@@ -300,7 +301,6 @@ Layout helpers only. No brand color of their own.
 | MarketingPageShell   | Chapter marketing page frame |
 | DocsCatalogShell     | `/ds` catalog frame          |
 | EmailNewsletterShell | Email document frame         |
-| LinkedInPostShell    | LinkedIn post frame          |
 
 ### Pages
 

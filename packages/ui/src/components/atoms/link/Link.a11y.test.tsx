@@ -47,3 +47,26 @@ test("asChild keeps the link role and name", async () => {
   expect(document.activeElement).toBe(link);
   await expectNoA11yViolations(link.outerHTML);
 });
+
+test("a link without the underline keeps its role, name, focus and clean axe run", async () => {
+  const link = mount(
+    <Link href="/events" underline={false}>
+      Events
+    </Link>,
+  );
+  expect(link.tagName).toBe("A");
+  expect(link.textContent).toBe("Events");
+  expect(link.getAttribute("href")).toBe("/events");
+  expect(link.getAttribute("data-slot")).toBe("link");
+  expect(link.className.split(" ")).not.toContain("underline");
+  expect(link.className).toContain("focus-visible:ring-ring");
+  link.focus();
+  expect(document.activeElement).toBe(link);
+  await expectNoA11yViolations(document.body.innerHTML);
+});
+
+test("a no-underline link with no accessible name is still reported", async () => {
+  mount(<Link href="/ds" underline={false} />);
+  const violations = await axeViolations(document.body.innerHTML);
+  expect(violations.map((violation) => violation.id)).toContain("link-name");
+});

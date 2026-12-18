@@ -14,9 +14,9 @@ function SeedStatus() {
         and TextareaField are the only molecules. SiteHeader, SiteFooter,
         HomeBanner, MissionSection, InsightsSection, ContactForm, and
         CertificationInterestQuiz are the only organisms. DocsCatalogShell,
-        EmailNewsletterShell, LinkedInPostShell, and MarketingPageShell are the
-        only templates, and templates have no automated tests by design.
-        HomeDemo is the home page demo. Storybook is reading package source.
+        EmailNewsletterShell, and MarketingPageShell are the only templates, and
+        templates have no automated tests by design. HomeDemo is the home page
+        demo. Storybook is reading package source.
       </p>
     </section>
   );
