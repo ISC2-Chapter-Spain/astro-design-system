@@ -115,6 +115,44 @@ function storyUtility(locale: "es" | "en"): SiteHeaderUtility {
       };
 }
 
+const searchGuidanceCopy = {
+  es: {
+    tipsLabel: "Prueba lo siguiente",
+    tips: [
+      "Revisa la ortografía e inténtalo de nuevo.",
+      "Busca términos más simples y cortos.",
+      "Busca algo menos específico.",
+    ],
+    recommendedLabel: "ISC2 recomienda",
+    recommended: [
+      { label: "Formación en certificaciones ISC2", href: "#formacion" },
+      { label: "Certificaciones ISC2", href: "#certificaciones" },
+      { label: "Eventos y webinars de ISC2", href: "#eventos" },
+    ],
+    quickLabel: "Acceso rápido",
+    quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
+  },
+  en: {
+    tipsLabel: "Try The Following",
+    tips: [
+      "Check your spelling and try again.",
+      "Search for simpler, shorter terms.",
+      "Search for something less specific.",
+    ],
+    recommendedLabel: "ISC2 Recommends",
+    recommended: [
+      { label: "ISC2 Certification Training", href: "/training" },
+      { label: "ISC2 Certifications", href: "/certifications" },
+      {
+        label: "ISC2 Events and Webinars",
+        href: "/professional-development/events",
+      },
+    ],
+    quickLabel: "Quick Access",
+    quickLinks: [{ label: "My Courses", href: "/Dashboard/Courses-Exams" }],
+  },
+} as const;
+
 type SiteHeaderPlaygroundArgs = {
   homeHref: string;
   skipHref: string;
@@ -127,6 +165,7 @@ type SiteHeaderPlaygroundArgs = {
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchTriggerLabel: string;
+  searchGuidance: SiteHeaderProps["searchGuidance"];
   menuLabel: string;
   menuTitle: string;
   utility: SiteHeaderUtility;
@@ -135,8 +174,9 @@ type SiteHeaderPlaygroundArgs = {
 /**
  * SiteHeader is the chapter header: an inset floating card holding the brand
  * lockup, the navigation row, and the right-hand controls. Search is the
- * magnifier that opens the `SiteSearchForm` panel at every width; the menu
- * toggle appears below `md`, where the navigation row is hidden. The default
+ * magnifier that opens the header's own search panel at every width, with the
+ * required `searchGuidance` row under the field; the menu toggle appears below
+ * `md`, where the navigation row is hidden. The default
  * card is absolute and floats over the page, so the surrounding page reserves a
  * top offset; `sticky` keeps the card in flow and sticks it to the viewport.
  * The logo source, every label, and every destination come from the caller.
@@ -161,6 +201,7 @@ const meta = {
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Certificaciones",
     searchTriggerLabel: "Abrir búsqueda",
+    searchGuidance: searchGuidanceCopy.es,
     menuLabel: "Abrir menú",
     menuTitle: "Capítulo",
     utility: storyUtility("es"),
@@ -289,6 +330,7 @@ export const Default: Story = {
       items={spanishItems}
       searchLabel="Buscar"
       searchSubmitLabel="Buscar"
+      searchGuidance={searchGuidanceCopy.es}
       searchPlaceholder="Certificaciones"
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
@@ -312,6 +354,7 @@ export const English: Story = {
       items={englishItems}
       searchLabel="Search"
       searchSubmitLabel="Search"
+      searchGuidance={searchGuidanceCopy.en}
       searchPlaceholder="Certifications"
       searchTriggerLabel="Open search"
       menuLabel="Open menu"
@@ -337,6 +380,7 @@ export const Sticky: Story = {
         items={spanishItems}
         searchLabel="Buscar"
         searchSubmitLabel="Buscar"
+        searchGuidance={searchGuidanceCopy.es}
         searchPlaceholder="Certificaciones"
         searchTriggerLabel="Abrir búsqueda"
         searchCloseLabel="Cerrar búsqueda"
@@ -477,6 +521,7 @@ function UtilityDemo({
         items={items}
         searchLabel={copy.searchLabel}
         searchSubmitLabel={copy.searchSubmitLabel}
+        searchGuidance={searchGuidanceCopy[locale]}
         searchPlaceholder={copy.searchPlaceholder}
         searchTriggerLabel={copy.searchTriggerLabel}
         menuLabel={copy.menuLabel}
@@ -580,6 +625,7 @@ export const MobilePanelOpen: Story = {
       items={spanishItems}
       searchLabel="Buscar"
       searchSubmitLabel="Buscar"
+      searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
@@ -606,6 +652,7 @@ export const WordmarkFallback: Story = {
       items={spanishItems}
       searchLabel="Buscar"
       searchSubmitLabel="Buscar"
+      searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
@@ -628,6 +675,7 @@ export const MegaMenu: Story = {
       items={aboutIsc2Items}
       searchLabel="Buscar"
       searchSubmitLabel="Buscar"
+      searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
@@ -650,6 +698,7 @@ export const MegaMenuOpen: Story = {
       items={aboutIsc2Items}
       searchLabel="Buscar"
       searchSubmitLabel="Buscar"
+      searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
@@ -664,5 +713,37 @@ export const MegaMenuOpen: Story = {
       ),
     ].find((button) => button.textContent?.includes("Sobre ISC2"));
     trigger?.click();
+  },
+};
+
+/** The search panel already open, for the geometry, the guidance row and the scroll check. */
+export const SearchOpen: Story = {
+  render: () => (
+    <HeaderDemo
+      homeHref="#inicio"
+      logoSrc={chapterSpainLockupLogoSrc}
+      logoAlt={chapterSpainLogoAlt}
+      skipLabel="Saltar al contenido"
+      skipHref="#contenido"
+      navLabel="Principal"
+      items={spanishItems}
+      searchLabel="Buscar"
+      searchSubmitLabel="Buscar"
+      searchPlaceholder="Certificaciones"
+      searchTriggerLabel="Abrir búsqueda"
+      searchCloseLabel="Cerrar búsqueda"
+      searchGuidance={searchGuidanceCopy.es}
+      menuLabel="Abrir menú"
+      menuTitle="Capítulo"
+      utility={storyUtility("es")}
+    />
+  ),
+  parameters: { layout: "fullscreen" },
+  play: async ({ canvasElement }) => {
+    canvasElement
+      .querySelector<HTMLButtonElement>(
+        '[data-slot="site-header-search-trigger"]',
+      )
+      ?.click();
   },
 };

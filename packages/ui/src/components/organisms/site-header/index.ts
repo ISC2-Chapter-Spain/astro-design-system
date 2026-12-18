@@ -8,6 +8,7 @@ export type {
   SiteHeaderMenuItemColumn,
   SiteHeaderMiniCart,
   SiteHeaderProps,
+  SiteHeaderSearchGuidance,
   SiteHeaderUtility,
 } from "./types";
 export { siteHeaderVariants } from "./types";

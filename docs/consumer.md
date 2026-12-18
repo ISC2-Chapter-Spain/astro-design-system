@@ -139,8 +139,23 @@ it at 16 px on purpose. Its default position is absolute, so the page
 must reserve a top offset for it: the marketing and docs catalog shells put
 `relative pt-28` on their header slot. Pass `sticky` to keep the card in flow, stuck
 to the viewport top and clear of the iOS safe area; no top offset is then needed.
-Search is the magnifier control that opens the `SiteSearchForm` panel; there is no
-inline search field in the bar, and the navigation toggle appears below `md`. That toggle opens the navigation as a full-screen panel flush with the viewport edges below `sm`, and as the inset card from `sm` up; the panel carries its own close control and restores focus to the toggle.
+Search is the magnifier control that opens the header's own search panel; there is no
+inline search field in the bar, and the navigation toggle appears below `md`. The strip
+magnifier, and the card magnifier below `md`, both open that panel. The open panel
+replaces the card body: the brand row and the desktop navigation stay, and the panel
+adds a `role="search"` form with its input and its submit magnifier, a visible close
+control labelled by `searchCloseLabel`, and the `SearchGuidance` row. Below `sm` the
+panel is full-bleed and full height with its own vertical scroll; from `sm` up it stays
+at the card position with the same 16 px gutters, a rounded card edge and a maximum
+height of `calc(100vh - 3rem)` with vertical scroll. Opening moves focus into the input.
+Enter and the magnifier submit: a trimmed-empty query calls nothing, and a non-empty
+query calls `onSearch` once while the panel stays open. Escape closes the panel and
+returns focus to the control that opened it, the close control closes it and returns
+focus to the trigger, and opening a navigation menu closes the search panel first, so
+two panels are never open at once. The visible close control is an addition over the
+reference markup, which closes only on Escape. `searchGuidance` is required: it carries
+the three guidance groups, so the header ships no guidance copy and a header without it
+fails the type check. That toggle opens the navigation as a full-screen panel flush with the viewport edges below `sm`, and as the inset card from `sm` up; the panel carries its own close control and restores focus to the toggle.
 Every menu item carries `title` and `columns` and opens the grouped mega panel: the
 title in the first grid cell and one cell per link column, four columns from `md` up,
 each column on one line below its optional heading. The grouped shape is the only menu
@@ -165,8 +180,8 @@ landmark above the card's top edge, so it does not cover the skip link and takes
 pointer events over the card. The currency control is the house `Select` atom: a
 named `role="combobox"` trigger showing the current option label, opening a listbox
 whose options move with the arrow keys and commit with Enter, and close with Escape.
-The strip magnifier is the only search control from `md` up and the card keeps the
-`SiteSearchForm` trigger below `md`. `cartDisabled` disables the cart button and
+The strip magnifier is the only search control from `md` up and the card keeps its own
+magnifier trigger below `md`. `cartDisabled` disables the cart button and
 announces `aria-busy` while the cart is busy.
 
 Add `miniCart` to open a right-hand drawer from the cart button. The panel is the
@@ -192,7 +207,7 @@ Only what is shipped. Do not document unshipped work as ready.
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Layout particles     | `Stack`, `Spacer`, `VisuallyHidden`, `Skeleton`                                                                                                                                                                                                                                                                                        |
 | Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                                                                                     |
-| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `SiteHeaderMenu`, `TextareaField`                                         |
+| Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchGuidance`, `SearchField`, `SelectField`, `SiteHeaderMenu`, `TextareaField`                       |
 | Organisms            | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
 | Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `InsightsIndexShell`, `InsightsArticleShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                              |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo`, `InsightsIndexDemo`, `InsightsArticleDemo`                                                                                                                        |

@@ -16,6 +16,15 @@ const utility: SiteHeaderUtility = {
   cartLabel: "Carrito",
 };
 
+const searchGuidance = {
+  tipsLabel: "Prueba lo siguiente",
+  tips: ["Revisa la ortografía."],
+  recommendedLabel: "ISC2 recomienda",
+  recommended: [{ label: "Certificaciones ISC2", href: "/certificaciones" }],
+  quickLabel: "Acceso rápido",
+  quickLinks: [{ label: "Mis cursos", href: "/cursos" }],
+} as const;
+
 const chapter = {
   homeHref: "/",
   wordmark: "ISC2 Chapter Spain",
@@ -25,6 +34,7 @@ const chapter = {
   items: [{ label: "Eventos", href: "/eventos" }],
   searchLabel: "Buscar",
   searchSubmitLabel: "Enviar",
+  searchGuidance,
   menuLabel: "Menú",
   menuTitle: "Navegación",
   utility,

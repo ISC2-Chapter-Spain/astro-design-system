@@ -10,6 +10,30 @@ const siteHeaderCardClass = [
   "lg:p-8",
 ] as const;
 
+/*
+ * Search-open panel. The header element stays the card, so opening the search
+ * panel replaces the card's own padding and background. Below `sm` the panel
+ * covers the viewport: flush with the edges, one dynamic viewport tall and
+ * scrollable on its own. From `sm` up it keeps the card position, is capped
+ * one 3rem band short of the full viewport height and scrolls inside.
+ */
+const siteHeaderSearchOpenClass = [
+  "z-30",
+  "rounded-lg",
+  "shadow-md",
+  "bg-background",
+  "overflow-y-auto",
+  "max-sm:top-0",
+  "max-sm:right-0",
+  "max-sm:left-0",
+  "max-sm:mx-0",
+  "max-sm:my-0",
+  "max-sm:h-dvh",
+  "max-sm:max-h-none",
+  "max-sm:rounded-none",
+  "sm:max-h-[calc(100vh-3rem)]",
+] as const;
+
 const siteHeaderStaticClass = [
   "absolute",
   "top-6",
@@ -99,8 +123,11 @@ export type SiteHeaderUtility = {
    * trigger that opens the search panel.
    */
   searchLabel: string;
-  /** Called when the strip magnifier is pressed. */
-  onSearchOpen?: () => void;
+  /**
+   * Called when the strip magnifier is pressed, with the button that was
+   * pressed so the header can return focus to it when the search panel closes.
+   */
+  onSearchOpen?: (opener?: HTMLElement | null) => void;
   /** Sign-in destination. Its label names the icon link. */
   signInLink: SiteHeaderLink;
   /** Accessible name of the currency combobox. */
@@ -116,6 +143,22 @@ export type SiteHeaderUtility = {
   cartDisabled?: boolean;
   /** Called when the cart button is pressed. */
   onCartOpen?: () => void;
+};
+
+/** One guidance group of the search panel, as `SearchGuidance` renders it. */
+export type SiteHeaderSearchGuidance = {
+  /** Label of the tips group. The caller supplies the language. */
+  tipsLabel: string;
+  /** Plain-text tips, each list item. An empty list drops the group. */
+  tips: readonly string[];
+  /** Label of the recommended links group. */
+  recommendedLabel: string;
+  /** Recommended destinations. An empty list drops the group. */
+  recommended: readonly SiteHeaderLink[];
+  /** Label of the quick access links group. */
+  quickLabel: string;
+  /** Quick access destinations, each with a decorative chevron. */
+  quickLinks: readonly SiteHeaderLink[];
 };
 
 export type SiteHeaderProps = {
@@ -155,6 +198,12 @@ export type SiteHeaderProps = {
    */
   searchTriggerLabel?: string;
   /**
+   * Guidance columns of the opened search panel: tips, recommended
+   * destinations and quick access links. Required, because the panel always
+   * renders the columns and the organism ships no copy of its own.
+   */
+  searchGuidance: SiteHeaderSearchGuidance;
+  /**
    * Keeps the card stuck to the top of the viewport while the page scrolls.
    * Off by default, which matches the reference bar that scrolls away. The
    * sticky card stays in flow, so it needs no top offset from the consumer.
@@ -178,14 +227,17 @@ export type SiteHeaderProps = {
   className?: string;
 };
 
-/** Class string for the chapter header card. */
+/** Class string for the chapter header card, or for the card as the open search panel. */
 export function siteHeaderVariants({
   sticky = false,
+  searchOpen = false,
   className,
-}: Pick<SiteHeaderProps, "sticky" | "className"> = {}): string {
+}: Pick<SiteHeaderProps, "sticky" | "className"> & {
+  searchOpen?: boolean;
+} = {}): string {
   return [
     ...(sticky ? siteHeaderStickyClass : siteHeaderStaticClass),
-    ...siteHeaderCardClass,
+    ...(searchOpen ? siteHeaderSearchOpenClass : siteHeaderCardClass),
     className,
   ]
     .filter((entry): entry is string => Boolean(entry))
@@ -478,6 +530,126 @@ export const siteHeaderUtilityCurrencyClass: string =
 
 /** Class string for the glyphs of the utility strip. */
 export const siteHeaderUtilityIconClass: string = "size-4";
+
+/*
+ * Search panel. The brand row of the open panel takes the card's own padding,
+ * and below `sm` the top padding and side inset of the mobile navigation
+ * panel, so the open search panel and the open mobile menu share one header
+ * geometry. The search section and the guidance row carry their own horizontal
+ * padding, so they run edge to edge inside the panel.
+ */
+const searchPanelHeaderClass = [
+  "px-4",
+  "py-5",
+  "lg:p-8",
+  "max-sm:px-8",
+  "max-sm:pt-16",
+] as const;
+
+const searchSectionClass = [
+  "w-full",
+  "px-5",
+  "pt-4",
+  "pb-8",
+  "md:px-[7.5rem]",
+  "xl:px-[9rem]",
+] as const;
+
+const searchFormClass = [
+  "relative",
+  "flex",
+  "w-full",
+  "min-w-0",
+  "items-center",
+] as const;
+
+const searchInputClass = [
+  "h-14",
+  "w-full",
+  "rounded-md",
+  "border",
+  "border-border",
+  "bg-background",
+  "pr-40",
+  "pl-12",
+  "text-base",
+  "text-foreground",
+  "placeholder:text-muted-foreground",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+] as const;
+
+const searchSubmitClass = [
+  "absolute",
+  "left-1",
+  "inline-flex",
+  "size-12",
+  "items-center",
+  "justify-center",
+  "rounded-md",
+  "text-foreground",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+] as const;
+
+const searchCloseClass = [
+  "absolute",
+  "right-1",
+  "inline-flex",
+  "h-12",
+  "items-center",
+  "rounded-md",
+  "px-3",
+  "text-sm",
+  "text-foreground",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+] as const;
+
+const searchTriggerClass = [
+  "inline-flex",
+  "size-9",
+  "items-center",
+  "justify-center",
+  "rounded-sm",
+  "text-foreground",
+  "hover:bg-accent",
+  "md:hidden",
+  "focus-visible:outline-none",
+  "focus-visible:ring-2",
+  "focus-visible:ring-ring",
+] as const;
+
+/** Class string for the brand row of the opened search panel. */
+export const siteHeaderSearchPanelHeaderClass: string =
+  searchPanelHeaderClass.join(" ");
+
+/** Class string for the search section of the opened panel. */
+export const siteHeaderSearchSectionClass: string =
+  searchSectionClass.join(" ");
+
+/** Class string for the labelled search form. */
+export const siteHeaderSearchFormClass: string = searchFormClass.join(" ");
+
+/** Class string for the search input: house field height, border and focus ring. */
+export const siteHeaderSearchInputClass: string = searchInputClass.join(" ");
+
+/** Class string for the magnifier that submits the search form. */
+export const siteHeaderSearchSubmitClass: string = searchSubmitClass.join(" ");
+
+/** Class string for the visible control that closes the search panel. */
+export const siteHeaderSearchCloseClass: string = searchCloseClass.join(" ");
+
+/**
+ * Class string for the card magnifier that opens the search panel below `md`.
+ * From `md` up the strip magnifier is the only search control, so the card
+ * trigger is hidden there.
+ */
+export const siteHeaderSearchTriggerClass: string =
+  searchTriggerClass.join(" ");
 
 /*
  * Mini cart drawer. The panel is the wide right-hand sheet: the atom supplies

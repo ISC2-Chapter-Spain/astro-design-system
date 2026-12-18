@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, EventCard, EventCategoryTabs, InputField, InsightCard, NavDropdown, PromoBar, Prose, QuizStep, RadioField, SearchField, SelectField, SiteHeaderMenu, and TextareaField molecules, the CertificationHeader, CertificationInterestQuiz, ContactForm, EmailBrandedFooter, EmailBrandedHeader, EventsSection, HeroBanner, HomeBanner, InsightsSection, LinkedInPostCarouselSlide, LinkedInPostSingleImage, MissionSection, PdfContentSection, PdfCover, SiteFooter, SiteHeader, and SiteSearchForm organisms, the DocsCatalogShell, EmailNewsletterShell, InsightsArticleShell, InsightsIndexShell, LegalPageShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, InsightsArticleDemo, InsightsIndexDemo, LinkedInPostGallery, NewsletterWebPreview, PdfSampleDocument, and PrivacyPolicyDemo pages are the only components exported.
+ * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, EventCard, EventCategoryTabs, InputField, InsightCard, NavDropdown, PromoBar, Prose, QuizStep, RadioField, SearchGuidance, SearchField, SelectField, SiteHeaderMenu, and TextareaField molecules, the CertificationHeader, CertificationInterestQuiz, ContactForm, EmailBrandedFooter, EmailBrandedHeader, EventsSection, HeroBanner, HomeBanner, InsightsSection, LinkedInPostCarouselSlide, LinkedInPostSingleImage, MissionSection, PdfContentSection, PdfCover, SiteFooter, SiteHeader, and SiteSearchForm organisms, the DocsCatalogShell, EmailNewsletterShell, InsightsArticleShell, InsightsIndexShell, LegalPageShell, LinkedInPostShell, MarketingPageShell, and PdfDocumentShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, InsightsArticleDemo, InsightsIndexDemo, LinkedInPostGallery, NewsletterWebPreview, PdfSampleDocument, and PrivacyPolicyDemo pages are the only components exported.
  * Token values stay in the generated theme, not in this module.
  */
 export const packageName = "@isc2-chapter-spain/ui" as const;
@@ -277,6 +277,20 @@ export {
   SearchField,
   searchFieldVariants,
 } from "./components/molecules/search-field";
+export type {
+  SearchGuidanceLink,
+  SearchGuidanceProps,
+} from "./components/molecules/search-guidance";
+export {
+  SearchGuidance,
+  searchGuidanceChevronVariants,
+  searchGuidanceGroupVariants,
+  searchGuidanceLabelVariants,
+  searchGuidanceLinksVariants,
+  searchGuidanceLinkVariants,
+  searchGuidanceTipsVariants,
+  searchGuidanceVariants,
+} from "./components/molecules/search-guidance";
 export type {
   SelectFieldOption,
   SelectFieldProps,

@@ -49,6 +49,7 @@ export function ContactPageDemo({ locale = "es" }: ContactPageDemoProps) {
           searchLabel={copy.searchLabel}
           searchSubmitLabel={copy.searchSubmitLabel}
           searchPlaceholder={copy.searchPlaceholder}
+          searchGuidance={copy.searchGuidance}
           menuLabel={copy.menuLabel}
           menuTitle={copy.menuTitle}
           utility={copy.utility}

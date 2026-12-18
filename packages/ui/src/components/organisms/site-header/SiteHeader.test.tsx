@@ -14,6 +14,15 @@ const logo = {
   logoAlt: "ISC2 Chapter Spain",
 };
 
+const searchGuidance = {
+  tipsLabel: "Prueba lo siguiente",
+  tips: ["Revisa la ortografía."],
+  recommendedLabel: "ISC2 recomienda",
+  recommended: [{ label: "Certificaciones ISC2", href: "/certificaciones" }],
+  quickLabel: "Acceso rápido",
+  quickLinks: [{ label: "Mis cursos", href: "/cursos" }],
+} as const;
+
 const chapter = {
   homeHref: "/",
   wordmark: "ISC2 Chapter Spain",
@@ -40,6 +49,7 @@ const chapter = {
   searchLabel: "Buscar",
   searchSubmitLabel: "Buscar",
   searchPlaceholder: "Certificaciones",
+  searchGuidance,
   menuLabel: "Menú",
   menuTitle: "Capítulo",
   utility: {
@@ -211,27 +221,26 @@ test("sticky keeps the card in flow and clears the iOS safe area", () => {
   expect(header).toContain("sm:bg-background");
 });
 
-test("removes the inline desktop search and shows the icon controls", () => {
+test("the card keeps only a narrow search trigger and no inline search", () => {
   const html = renderToStaticMarkup(<SiteHeader {...chapter} />);
   expect(html).not.toContain('data-slot="search-field"');
   expect(html).not.toContain("<search");
-  expect(html).toMatch(
-    /<div(?=[^>]*ml-auto)(?=[^>]*gap-6)[^>]*>\s*<div[^>]*data-slot="site-search-form"/,
-  );
+  expect(html).not.toContain('data-slot="site-search-form"');
   const buttons = [...html.matchAll(/<button[^>]*>/g)].map((match) => match[0]);
   const searchTrigger = buttons.find((button) =>
-    button.includes('data-slot="site-search-form-trigger"'),
+    button.includes('data-slot="site-header-search-trigger"'),
   );
   const menuTrigger = buttons.find((button) =>
     button.includes('aria-label="Menú"'),
   );
   expect(searchTrigger).toBeDefined();
   expect(searchTrigger).toContain('type="button"');
+  expect(searchTrigger).toContain('aria-label="Buscar"');
   expect(searchTrigger).toContain('aria-expanded="false"');
   expect(searchTrigger).toContain("size-9");
   expect(searchTrigger).toContain("justify-center");
   expect(searchTrigger).toContain("focus-visible:ring-ring");
-  expect(searchTrigger).not.toContain("md:hidden");
+  expect(searchTrigger).toContain("md:hidden");
   expect(menuTrigger).toBeDefined();
   expect(menuTrigger).toContain('aria-haspopup="dialog"');
   expect(menuTrigger).toContain("md:hidden");
@@ -245,20 +254,29 @@ test("removes the inline desktop search and shows the icon controls", () => {
     /<svg(?=[^>]*data-slot="site-header-menu-icon")(?=[^>]*aria-hidden="true")[^>]*>/,
   );
   expect(html.match(/<svg/g)?.length).toBeGreaterThanOrEqual(3);
-  expect(html).toContain(">Buscar</span>");
+  expect(html).not.toContain(">Buscar</span>");
 });
 
 test("the search trigger takes its own accessible name when supplied", () => {
   const html = renderToStaticMarkup(
     <SiteHeader {...chapter} searchTriggerLabel="Abrir búsqueda" />,
   );
-  const buttons = [...html.matchAll(/<button[^>]*>/g)].map((match) => match[0]);
-  const cardTrigger = buttons.find((button) =>
-    button.includes('data-slot="site-search-form-trigger"'),
-  );
-  expect(buttons.some((button) => button.includes("size-9"))).toBe(true);
-  expect(html).toContain(">Abrir búsqueda</span>");
-  expect(cardTrigger).not.toContain("aria-label");
+  const cardTrigger =
+    html.match(
+      /<button[^>]*data-slot="site-header-search-trigger"[^>]*>/,
+    )?.[0] ?? "";
+  expect(cardTrigger).toContain('aria-label="Abrir búsqueda"');
+  const stripTrigger =
+    html.match(
+      /<button[^>]*data-slot="site-header-utility-search"[^>]*>/,
+    )?.[0] ?? "";
+  expect(stripTrigger).toContain('aria-label="Abrir búsqueda"');
+});
+
+test("the props type requires the search guidance", () => {
+  // @ts-expect-error searchGuidance is required on SiteHeaderProps
+  const props: SiteHeaderProps = { ...chapter, searchGuidance: undefined };
+  expect(props).toBeDefined();
 });
 
 test("the props type requires the utility strip", () => {
@@ -287,6 +305,7 @@ test("renders the same header in English", () => {
       searchLabel="Search"
       searchSubmitLabel="Search"
       searchPlaceholder="Certifications"
+      searchGuidance={searchGuidance}
       menuLabel="Menu"
       menuTitle="Chapter"
       utility={{
@@ -305,7 +324,7 @@ test("renders the same header in English", () => {
   expect(html).toContain('aria-label="Main"');
   expect(html).toContain(">Home</a>");
   expect(html).toContain(">Events");
-  expect(html).toContain(">Search</span>");
+  expect(html).toContain('aria-label="Search"');
   expect(html).toContain('aria-label="Menu"');
   expect(html).not.toContain("Saltar");
   expect(html).not.toContain("Inicio");
@@ -495,4 +514,244 @@ test("keeps the card 16 px from each edge at every width", () => {
   for (const widened of ["sm:left-8", "sm:right-8", "sm:mx-8"]) {
     expect(all, widened).not.toContain(widened);
   }
+});
+
+function field(input: HTMLInputElement, value: string) {
+  const setter = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    "value",
+  )?.set;
+  setter?.call(input, value);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+test("the open search panel replaces the card body and carries the guidance", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(<SiteHeader {...chapter} />);
+  });
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-trigger"]',
+  );
+  if (!trigger) {
+    throw new Error("Search trigger did not render.");
+  }
+  flushSync(() => {
+    trigger.click();
+  });
+  expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  const header = host.querySelector("header");
+  const panel = header?.className ?? "";
+  expect(panel).toContain("overflow-y-auto");
+  expect(panel).toContain("sm:max-h-[calc(100vh-3rem)]");
+  expect(panel).toContain("max-sm:h-dvh");
+  expect(panel).toContain("max-sm:rounded-none");
+  expect(panel).toContain("top-6");
+  expect(panel).toContain("left-4");
+  expect(panel).toContain("right-4");
+  expect(panel).not.toContain("sm:left-8");
+  expect(panel).not.toContain("sm:right-8");
+
+  const section = host.querySelector('[data-slot="site-header-search"]');
+  expect(section).not.toBeNull();
+  const form = section?.querySelector<HTMLFormElement>('form[role="search"]');
+  expect(form?.getAttribute("aria-label")).toBe("Buscar");
+  const input = form?.querySelector<HTMLInputElement>("input");
+  expect(input?.getAttribute("type")).toBe("text");
+  expect(input?.getAttribute("enterkeyhint")).toBe("search");
+  expect(input?.getAttribute("autocomplete")).toBe("off");
+  expect(input?.getAttribute("autocorrect")).toBe("off");
+  expect(input?.getAttribute("autocapitalize")).toBe("off");
+  expect(input?.getAttribute("spellcheck")).toBe("false");
+  expect(input?.getAttribute("maxlength")).toBe("512");
+  expect(input?.getAttribute("placeholder")).toBe("Certificaciones");
+  expect(input?.getAttribute("aria-label")).toBe("Buscar");
+  expect(input?.className).toContain("h-14");
+  expect(input?.className).toContain("rounded-md");
+  expect(input?.className).toContain("pl-12");
+  expect(input?.className).toContain("border-border");
+  expect(input?.className).toContain("focus-visible:ring-ring");
+  const submit = form?.querySelector<HTMLButtonElement>(
+    'button[type="submit"]',
+  );
+  expect(submit?.getAttribute("aria-label")).toBe("Buscar");
+  expect(submit?.className).toContain("absolute");
+  const close = section?.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-close"]',
+  );
+  expect(close?.textContent).toBe("Buscar");
+  expect(close?.getAttribute("type")).toBe("button");
+
+  const regions = [
+    ...host.querySelectorAll<HTMLElement>(
+      '[data-slot="search-guidance"] section[aria-labelledby]',
+    ),
+  ];
+  expect(regions).toHaveLength(3);
+  expect(
+    regions.map(
+      (region) =>
+        document.getElementById(region.getAttribute("aria-labelledby") ?? "")
+          ?.textContent,
+    ),
+  ).toEqual(["Prueba lo siguiente", "ISC2 recomienda", "Acceso rápido"]);
+  expect(
+    host.querySelectorAll('nav[aria-label="Principal"]').length,
+  ).toBeGreaterThanOrEqual(1);
+  expect(host.querySelectorAll("header")).toHaveLength(1);
+  root.unmount();
+  host.remove();
+});
+
+test("opening moves focus into the field and Escape returns it to the opener", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(<SiteHeader {...chapter} searchCloseLabel="Cerrar búsqueda" />);
+  });
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-trigger"]',
+  );
+  if (!trigger) {
+    throw new Error("Search trigger did not render.");
+  }
+  flushSync(() => {
+    trigger.click();
+  });
+  const input = host.querySelector<HTMLInputElement>(
+    '[data-slot="site-header-search-input"]',
+  );
+  expect(document.activeElement).toBe(input);
+  flushSync(() => {
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+  });
+  expect(host.querySelector('[data-slot="site-header-search"]')).toBeNull();
+  expect(document.activeElement).toBe(trigger);
+
+  const stripTrigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-utility-search"]',
+  );
+  if (!stripTrigger) {
+    throw new Error("Strip search trigger did not render.");
+  }
+  flushSync(() => {
+    stripTrigger.click();
+  });
+  expect(document.activeElement).toBe(
+    host.querySelector('[data-slot="site-header-search-input"]'),
+  );
+  const close = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-close"]',
+  );
+  expect(close?.textContent).toBe("Cerrar búsqueda");
+  flushSync(() => {
+    close?.click();
+  });
+  expect(host.querySelector('[data-slot="site-header-search"]')).toBeNull();
+  expect(document.activeElement).toBe(stripTrigger);
+  root.unmount();
+  host.remove();
+});
+
+test("submitting trims the query, calls onSearch once and keeps the panel open", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  const queries: string[] = [];
+  flushSync(() => {
+    root.render(
+      <SiteHeader
+        {...chapter}
+        onSearch={(next) => {
+          queries.push(next);
+        }}
+      />,
+    );
+  });
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-trigger"]',
+  );
+  flushSync(() => {
+    trigger?.click();
+  });
+  const input = host.querySelector<HTMLInputElement>(
+    '[data-slot="site-header-search-input"]',
+  );
+  const form = host.querySelector<HTMLFormElement>('form[role="search"]');
+  if (!input || !form) {
+    throw new Error("Search panel did not open.");
+  }
+  flushSync(() => {
+    field(input, "   ");
+  });
+  flushSync(() => {
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
+  });
+  expect(queries).toEqual([]);
+  flushSync(() => {
+    field(input, "  cissp  ");
+  });
+  flushSync(() => {
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
+  });
+  expect(queries).toEqual(["cissp"]);
+  expect(host.querySelector('[data-slot="site-header-search"]')).not.toBeNull();
+  root.unmount();
+  host.remove();
+});
+
+test("opening a navigation menu closes the search panel first", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(<SiteHeader {...chapter} />);
+  });
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="site-header-search-trigger"]',
+  );
+  flushSync(() => {
+    trigger?.click();
+  });
+  expect(host.querySelector('[data-slot="site-header-search"]')).not.toBeNull();
+  const navTrigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="nav-dropdown-trigger"]',
+  );
+  flushSync(() => {
+    navTrigger?.click();
+  });
+  expect(host.querySelector('[data-slot="site-header-search"]')).toBeNull();
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  root.unmount();
+  host.remove();
+});
+
+test("the open panel is full-bleed below sm and capped from sm up", () => {
+  const open = siteHeaderVariants({ searchOpen: true }).split(" ");
+  expect(open).toContain("overflow-y-auto");
+  expect(open).toContain("max-sm:h-dvh");
+  expect(open).toContain("max-sm:rounded-none");
+  expect(open).toContain("max-sm:mx-0");
+  expect(open).toContain("max-sm:top-0");
+  expect(open).toContain("sm:max-h-[calc(100vh-3rem)]");
+  expect(open).toContain("top-6");
+  expect(open).toContain("left-4");
+  expect(open).toContain("right-4");
+  expect(open).toContain("rounded-lg");
+  expect(open).not.toContain("bg-background/90");
+  const stickyOpen = siteHeaderVariants({
+    sticky: true,
+    searchOpen: true,
+  }).split(" ");
+  expect(stickyOpen).toContain("sticky");
+  expect(stickyOpen).toContain("max-sm:h-dvh");
 });

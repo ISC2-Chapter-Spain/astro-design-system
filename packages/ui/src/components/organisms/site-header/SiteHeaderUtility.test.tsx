@@ -8,6 +8,15 @@ import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
 import type { SiteHeaderCurrencyOption, SiteHeaderUtility } from "./types";
 
+const searchGuidance = {
+  tipsLabel: "Prueba lo siguiente",
+  tips: ["Revisa la ortografía."],
+  recommendedLabel: "ISC2 recomienda",
+  recommended: [{ label: "Certificaciones ISC2", href: "/certificaciones" }],
+  quickLabel: "Acceso rápido",
+  quickLinks: [{ label: "Mis cursos", href: "/cursos" }],
+} as const;
+
 const currencies: readonly SiteHeaderCurrencyOption[] = [
   { value: "usd", label: "USD $" },
   { value: "eur", label: "EUR €" },
@@ -34,6 +43,7 @@ const chapter = {
   searchLabel: "Buscar",
   searchSubmitLabel: "Buscar",
   searchPlaceholder: "Certificaciones",
+  searchGuidance,
   menuLabel: "Menú",
   menuTitle: "Capítulo",
   utility,
@@ -59,9 +69,10 @@ test("always renders the strip and hands search to it from md up", () => {
   ]) {
     expect(html, slot).toContain(slot);
   }
-  const form = attribute(html, "site-search-form");
-  expect(form).toContain("flex-nowrap");
-  expect(form).toContain("md:hidden");
+  const cardTrigger = attribute(html, "site-header-search-trigger");
+  expect(cardTrigger).toContain('aria-label="Buscar"');
+  expect(cardTrigger).toContain("md:hidden");
+  expect(html).not.toContain("site-search-form");
 });
 
 test("renders the five strip controls before the card in reference order", () => {
@@ -161,10 +172,12 @@ test("keeps the strip magnifier as the only search control from md up", () => {
   // the magnifier below md where the card trigger is the search control.
   expect(search).not.toContain("inline-flex");
   expect(search).not.toContain("flex");
-  const form = classTokens(attribute(html, "site-search-form"));
-  expect(form).toContain("md:hidden");
-  expect(form).toContain("flex-nowrap");
-  expect(form).toContain("flex");
+  const cardTrigger = classTokens(
+    attribute(html, "site-header-search-trigger"),
+  );
+  expect(cardTrigger).toContain("md:hidden");
+  expect(cardTrigger).toContain("size-9");
+  expect(html).not.toContain("site-search-form");
 });
 
 test("marks the cart button busy while it is disabled", () => {
@@ -197,6 +210,7 @@ test("carries the English strip the caller supplies", () => {
       searchLabel="Search"
       searchSubmitLabel="Search"
       searchPlaceholder="Certifications"
+      searchGuidance={searchGuidance}
       menuLabel="Menu"
       menuTitle="Chapter"
       utility={{
