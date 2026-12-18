@@ -30,6 +30,17 @@ export type LinkProps = Omit<ComponentPropsWithoutRef<"a">, "style"> & {
 };
 
 /**
+ * Target and rel of a link that opens in a new browsing context. The pair is
+ * the one `Link` applies when the caller passes `target="_blank"`.
+ */
+export function externalLinkAttributes(external?: boolean): {
+  target?: string;
+  rel?: string;
+} {
+  return external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+}
+
+/**
  * Class string for a link.
  * Rejects a variant outside the set.
  */

@@ -1,7 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { dropdownMenuItemVariants } from "../../atoms/dropdown-menu/types";
+import { externalLinkAttributes } from "../../atoms/link/types";
+import { SiteHeaderMenu } from "../site-header-menu";
 import {
   type NavDropdownProps,
+  navDropdownMegaPanelVariants,
   navDropdownPanelVariants,
   navDropdownTriggerVariants,
   navDropdownVariants,
@@ -14,15 +17,22 @@ import {
  * Escape returns focus to the trigger, an outside press closes without moving
  * focus, and ArrowDown/ArrowUp/Home/End move through the items. Tabbing closes
  * the panel. The trigger and each link come from the caller.
+ *
+ * With `title` and `columns` the panel is the grouped `SiteHeaderMenu` instead:
+ * a labelled region with headings and plain links, not a menu widget. Tab walks
+ * the links in DOM order and Escape closes and returns focus to the trigger;
+ * the arrow keys and Home/End are left to the browser because there is no
+ * roving focus in the grouped panel.
  */
-export function NavDropdown({
-  label,
-  items,
-  open: controlledOpen,
-  defaultOpen = false,
-  onOpenChange,
-  className,
-}: NavDropdownProps) {
+export function NavDropdown(props: NavDropdownProps) {
+  const {
+    label,
+    open: controlledOpen,
+    defaultOpen = false,
+    onOpenChange,
+    className,
+  } = props;
+  const grouped = props.columns !== undefined;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const open = controlledOpen ?? uncontrolledOpen;
   const triggerId = useId();
@@ -54,6 +64,25 @@ export function NavDropdown({
     };
   });
 
+  useEffect(() => {
+    if (!open || !grouped) {
+      return;
+    }
+    function handleMegaKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+      } else if (event.key === "Tab") {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("keydown", handleMegaKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleMegaKeyDown);
+    };
+  });
+
   function itemLinks(): HTMLElement[] {
     const panel = panelRef.current;
     if (!panel) {
@@ -71,12 +100,16 @@ export function NavDropdown({
     links[wrapped]?.focus();
   }
 
+  function escapeToTrigger() {
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+
   function handlePanelKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     const { key } = event;
     if (key === "Escape") {
       event.preventDefault();
-      setOpen(false);
-      triggerRef.current?.focus();
+      escapeToTrigger();
       return;
     }
     if (key === "Tab") {
@@ -115,7 +148,7 @@ export function NavDropdown({
   return (
     <div
       data-slot="nav-dropdown"
-      className={navDropdownVariants({ className })}
+      className={navDropdownVariants({ className, grouped })}
       ref={rootRef}
     >
       <button
@@ -123,7 +156,7 @@ export function NavDropdown({
         id={triggerId}
         type="button"
         data-slot="nav-dropdown-trigger"
-        aria-haspopup="menu"
+        aria-haspopup={grouped ? undefined : "menu"}
         aria-expanded={open}
         aria-controls={panelId}
         className={navDropdownTriggerVariants()}
@@ -135,22 +168,35 @@ export function NavDropdown({
         <span className="w-full">{label}</span>
         <Caret open={open} />
       </button>
-      {open ? (
+      {open && props.columns !== undefined ? (
+        <section
+          id={panelId}
+          aria-labelledby={triggerId}
+          data-slot="nav-dropdown-panel"
+          data-variant="mega"
+          className={navDropdownMegaPanelVariants()}
+        >
+          <SiteHeaderMenu title={props.title} columns={props.columns} />
+        </section>
+      ) : null}
+      {open && props.items !== undefined ? (
         <div
           ref={panelRef}
           id={panelId}
           role="menu"
           aria-labelledby={triggerId}
           data-slot="nav-dropdown-panel"
+          data-variant="flat"
           className={navDropdownPanelVariants()}
           onKeyDown={handlePanelKeyDown}
         >
-          {items.map((item, index) => (
+          {props.items.map((item, index) => (
             <a
               key={`${item.href}-${index}`}
               role="menuitem"
               href={item.href}
               className={dropdownMenuItemVariants()}
+              {...externalLinkAttributes(item.external)}
             >
               {item.label}
             </a>

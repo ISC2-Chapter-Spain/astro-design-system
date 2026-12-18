@@ -282,3 +282,114 @@ test("site header source does not ship product copy or a raw color", () => {
     );
   }
 });
+
+const about = {
+  label: "Sobre ISC2",
+  title: "Sobre ISC2",
+  columns: [
+    {
+      heading: "Nuestra asociación",
+      items: [{ label: "Quiénes somos", href: "/sobre" }],
+    },
+    { items: [{ label: "Contacto", href: "/contacto" }] },
+    {
+      heading: "Programas",
+      items: [
+        {
+          label: "Becas",
+          href: "https://www.iamcybersafe.org/s/scholarships",
+          external: true,
+        },
+      ],
+    },
+  ],
+};
+
+test("a grouped item opens the mega panel while keeping the flat item unchanged", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(
+      <SiteHeader
+        {...chapter}
+        items={[
+          {
+            label: "Eventos",
+            items: [{ label: "Próximos", href: "/eventos" }],
+          },
+          about,
+        ]}
+      />,
+    );
+  });
+  const triggers = [
+    ...host.querySelectorAll<HTMLButtonElement>(
+      '[data-slot="nav-dropdown-trigger"]',
+    ),
+  ];
+  expect(triggers).toHaveLength(2);
+  expect(triggers[0]?.getAttribute("aria-haspopup")).toBe("menu");
+  expect(triggers[1]?.getAttribute("aria-haspopup")).toBeNull();
+
+  flushSync(() => {
+    triggers[1]?.click();
+  });
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
+  expect(
+    host.querySelector('[data-slot="site-header-menu-title"]')?.textContent,
+  ).toBe("Sobre ISC2");
+  expect(
+    [...host.querySelectorAll('[data-slot="site-header-menu-heading"]')].map(
+      (heading) => heading.textContent,
+    ),
+  ).toEqual(["Nuestra asociación", "Programas"]);
+
+  flushSync(() => {
+    triggers[0]?.click();
+  });
+  expect(host.querySelectorAll("[role='menu']")).toHaveLength(1);
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(triggers[1]?.getAttribute("aria-expanded")).toBe("false");
+
+  flushSync(() => {
+    triggers[1]?.click();
+  });
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  flushSync(() => {
+    host.querySelector('[data-slot="site-header-menu-link"]')?.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(triggers[1]?.getAttribute("aria-expanded")).toBe("false");
+  root.unmount();
+  host.remove();
+});
+
+test("a top-level link marked external opens in a new browsing context", () => {
+  const html = renderToStaticMarkup(
+    <SiteHeader
+      {...chapter}
+      items={[
+        { label: "Inicio", href: "/" },
+        { label: "ISC2", href: "https://www.isc2.org/", external: true },
+      ]}
+    />,
+  );
+  const external =
+    html.match(/<a[^>]*href="https:\/\/www\.isc2\.org\/"[^>]*>/)?.[0] ?? "";
+  expect(external).toContain('data-slot="site-header-link"');
+  expect(external).toContain('target="_blank"');
+  expect(external).toContain('rel="noopener noreferrer"');
+  const internal =
+    html.match(
+      /<a[^>]*data-slot="site-header-link"[^>]*href="\/"[^>]*>/,
+    )?.[0] ?? "";
+  expect(internal).not.toContain("target=");
+});

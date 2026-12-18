@@ -4,6 +4,8 @@ export type {
   SiteHeaderItem,
   SiteHeaderLink,
   SiteHeaderMenu,
+  SiteHeaderMenuItem,
+  SiteHeaderMenuItemColumn,
   SiteHeaderMiniCart,
   SiteHeaderProps,
   SiteHeaderUtility,

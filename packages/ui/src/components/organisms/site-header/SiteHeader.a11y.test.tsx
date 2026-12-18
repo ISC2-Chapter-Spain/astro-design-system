@@ -274,3 +274,54 @@ test("the open mini cart is a named dialog with no axe violations", async () => 
   expect(document.querySelector("[role='dialog']")).toBeNull();
   restore();
 });
+
+test("the open mega panel is a named region and the header has no axe violations", async () => {
+  const megaItems = [
+    { label: "Inicio", href: "/" },
+    {
+      label: "Sobre ISC2",
+      title: "Sobre ISC2",
+      columns: [
+        {
+          heading: "Nuestra asociación",
+          items: [{ label: "Quiénes somos", href: "/sobre" }],
+        },
+        { items: [{ label: "Contacto", href: "/contacto" }] },
+        {
+          heading: "Programas",
+          items: [
+            {
+              label: "Becas",
+              href: "https://www.iamcybersafe.org/s/scholarships",
+              external: true,
+            },
+          ],
+        },
+      ],
+    },
+  ];
+  const { host, restore } = mountInteractive(
+    <SiteHeader {...chapter} items={megaItems} />,
+  );
+  const trigger = [
+    ...host.querySelectorAll<HTMLButtonElement>(
+      '[data-slot="nav-dropdown-trigger"]',
+    ),
+  ][0];
+  expect(trigger?.textContent).toContain("Sobre ISC2");
+  flushSync(() => {
+    trigger?.click();
+  });
+  const panel = host.querySelector<HTMLElement>("[data-variant='mega']");
+  expect(panel?.tagName).toBe("SECTION");
+  expect(panel?.getAttribute("aria-labelledby")).toBe(trigger?.id);
+  expect(panel?.getAttribute("id")).toBe(
+    trigger?.getAttribute("aria-controls"),
+  );
+  expect(panel?.querySelectorAll("a")).toHaveLength(3);
+  expect(
+    host.querySelectorAll("[data-slot='site-header-menu-heading']"),
+  ).toHaveLength(2);
+  await expectNoA11yViolations(host.outerHTML);
+  restore();
+});
