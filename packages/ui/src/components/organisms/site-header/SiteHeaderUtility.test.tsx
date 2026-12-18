@@ -106,10 +106,11 @@ test("hangs the strip above the card without touching the card offsets", () => {
     "z-10",
     "sm:left-auto",
     "sm:right-4",
-    "md:right-8",
   ]) {
     expect(strip, entry).toContain(entry);
   }
+  expect(strip).not.toContain("md:right-8");
+  expect(strip).not.toContain("sm:right-8");
   const bar = attribute(html, "site-header-utility-bar");
   for (const entry of [
     "rounded-b-lg",

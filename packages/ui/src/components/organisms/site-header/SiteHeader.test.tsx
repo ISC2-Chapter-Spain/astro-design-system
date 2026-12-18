@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { SiteHeader } from "./SiteHeader";
+import { siteHeaderVariants } from "./types";
 
 const logo = {
   logoSrc: "/brand/chapter-lockup.svg",
@@ -153,8 +154,8 @@ test("renders the bar as an inset floating card with a blurred narrow surface", 
   expect(header).toContain("top-6");
   expect(header).toContain("left-4");
   expect(header).toContain("right-4");
-  expect(header).toContain("sm:left-8");
-  expect(header).toContain("sm:right-8");
+  expect(header).not.toContain("sm:left-8");
+  expect(header).not.toContain("sm:right-8");
   expect(header).toContain("rounded-lg");
   expect(header).toContain("shadow-md");
   expect(header).toContain("bg-background/90");
@@ -172,7 +173,8 @@ test("sticky keeps the card in flow and clears the iOS safe area", () => {
   expect(header).toContain("sticky");
   expect(header).toContain("top-[calc(env(safe-area-inset-top)+1.5rem)]");
   expect(header).toContain("mx-4");
-  expect(header).toContain("sm:mx-8");
+  expect(header).not.toContain("sm:mx-8");
+  expect(header).toContain("my-6");
   expect(header).not.toContain("absolute");
   expect(header).toContain("rounded-lg");
   expect(header).toContain("sm:bg-background");
@@ -337,6 +339,12 @@ test("a grouped item opens the mega panel while keeping the flat item unchanged"
   });
   expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
   expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
+  const megaPanel =
+    host.querySelector("[data-variant='mega']")?.className ?? "";
+  expect(megaPanel).toContain("left-4");
+  expect(megaPanel).toContain("right-4");
+  expect(megaPanel).not.toContain("lg:left-8");
+  expect(megaPanel).not.toContain("lg:right-8");
   expect(
     host.querySelector('[data-slot="site-header-menu-title"]')?.textContent,
   ).toBe("Sobre ISC2");
@@ -392,4 +400,18 @@ test("a top-level link marked external opens in a new browsing context", () => {
       /<a[^>]*data-slot="site-header-link"[^>]*href="\/"[^>]*>/,
     )?.[0] ?? "";
   expect(internal).not.toContain("target=");
+});
+
+test("keeps the card 16 px from each edge at every width", () => {
+  const staticClasses = siteHeaderVariants({ sticky: false }).split(" ");
+  expect(staticClasses).toContain("left-4");
+  expect(staticClasses).toContain("right-4");
+  expect(staticClasses).toContain("top-6");
+  const stickyClasses = siteHeaderVariants({ sticky: true }).split(" ");
+  expect(stickyClasses).toContain("mx-4");
+  expect(stickyClasses).toContain("my-6");
+  const all = [...staticClasses, ...stickyClasses];
+  for (const widened of ["sm:left-8", "sm:right-8", "sm:mx-8"]) {
+    expect(all, widened).not.toContain(widened);
+  }
 });

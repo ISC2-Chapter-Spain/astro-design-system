@@ -15,8 +15,6 @@ const siteHeaderStaticClass = [
   "top-6",
   "left-4",
   "right-4",
-  "sm:left-8",
-  "sm:right-8",
 ] as const;
 
 const siteHeaderStickyClass = [
@@ -24,7 +22,6 @@ const siteHeaderStickyClass = [
   "top-[calc(env(safe-area-inset-top)+1.5rem)]",
   "mx-4",
   "my-6",
-  "sm:mx-8",
 ] as const;
 
 /** One destination. The label comes from the caller. */
@@ -256,8 +253,8 @@ const mobilePanelClass = [
   "shadow-none",
   "pb-8",
   "sm:top-6",
-  "sm:right-8",
-  "sm:left-8",
+  "sm:right-4",
+  "sm:left-4",
   "sm:h-auto",
   "sm:max-h-[calc(100vh-3rem)]",
   "sm:rounded-lg",
@@ -348,11 +345,11 @@ export function siteHeaderMobilePanelChevronClass(open: boolean): string {
  * card's top edge: it starts one card offset up (`-top-6`, the same 1.5rem the
  * card and its sticky margin use) and is one `h-6` band tall, which keeps it on
  * screen and reproduces the visible band of the reference strip without the
- * card covering any of it. Width follows the reference: the full inset row
- * below `sm`, then right-aligned. The reference offsets `sm:right-12` and
- * `md:right-16` are measured from a full-width header; our card is inset by
- * `sm:left-8 sm:right-8`, so the same visual positions are `sm:right-4` and
- * `md:right-8` here.
+ * card covering any of it. Width follows the reference: the full row below
+ * `sm`, flush with the viewport edges because `-left-4 -right-4` cancels the
+ * card's own 16 px inset, then right-aligned inside the card. The card keeps
+ * that 16 px inset at every width, so one `sm:right-4` serves every width
+ * from `sm` up and no `md:` step is needed.
  */
 const utilityStripClass = [
   "-top-6",
@@ -364,7 +361,6 @@ const utilityStripClass = [
   "h-6",
   "sm:left-auto",
   "sm:right-4",
-  "md:right-8",
 ] as const;
 
 const utilityBarClass = [

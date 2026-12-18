@@ -47,8 +47,6 @@ const navDropdownMegaPanelClass = [
   "absolute",
   "left-4",
   "right-4",
-  "lg:left-8",
-  "lg:right-8",
   "top-full",
   "z-50",
   "mt-1",
