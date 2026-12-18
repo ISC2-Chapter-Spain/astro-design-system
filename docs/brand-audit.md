@@ -301,7 +301,6 @@ Layout helpers only. No brand color of their own.
 | MarketingPageShell   | Chapter marketing page frame |
 | DocsCatalogShell     | `/ds` catalog frame          |
 | EmailNewsletterShell | Email document frame         |
-| LinkedInPostShell    | LinkedIn post frame          |
 | PdfDocumentShell     | PDF document frame           |
 
 ### Pages

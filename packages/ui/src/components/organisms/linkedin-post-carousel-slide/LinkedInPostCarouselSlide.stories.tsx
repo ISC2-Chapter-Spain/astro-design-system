@@ -11,7 +11,7 @@ const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
 /**
- * LinkedInPostCarouselSlide composes one carousel slide on LinkedInPostShell.
+ * LinkedInPostCarouselSlide renders one carousel slide on its own square canvas.
  * Brand image, logo, slide label, and copy come from the caller. The slide does not publish to LinkedIn.
  */
 const meta = {

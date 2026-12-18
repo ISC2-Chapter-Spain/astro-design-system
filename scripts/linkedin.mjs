@@ -6,7 +6,7 @@ const repoRoot = path.resolve(import.meta.dirname, "..");
 const fixtureDir = path.join(repoRoot, "linkedin/fixtures");
 const storyPath = path.join(
   repoRoot,
-  "packages/ui/src/components/templates/linked-in-post-shell/LinkedInPostShell.stories.tsx",
+  "packages/ui/src/components/organisms/linkedin-post-single-image/LinkedInPostSingleImage.stories.tsx",
 );
 const rejection =
   /missing linked-in-post-shell|oauth is not allowed|linkedin api is not allowed|access_token is not allowed|client_secret is not allowed|bearer token is not allowed|unclosed /;
@@ -75,8 +75,10 @@ async function checkStory() {
     fail(`${relative(storyPath)} is missing`);
   }
   const story = await readFile(storyPath, "utf8");
-  if (!story.includes('title: "templates/LinkedInPostShell"')) {
-    fail(`${relative(storyPath)} is missing the LinkedInPostShell story title`);
+  if (!story.includes('title: "organisms/LinkedInPostSingleImage"')) {
+    fail(
+      `${relative(storyPath)} is missing the LinkedInPostSingleImage story title`,
+    );
   }
   console.log(`${relative(storyPath)} present`);
 }
