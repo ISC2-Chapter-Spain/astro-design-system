@@ -177,8 +177,8 @@ Only what is shipped. Do not document unshipped work as ready.
 | Atoms                | `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, `Checkbox`                                                                                                                                                     |
 | Molecules            | `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchField`, `SelectField`, `TextareaField`                                                           |
 | Organisms            | `SiteHeader`, `SiteFooter`, `SiteSearchForm`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfCover`, `PdfContentSection` |
-| Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                                                                            |
-| Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo`                                                                                                                                                                    |
+| Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `InsightsIndexShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                                                      |
+| Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo`, `InsightsIndexDemo`                                                                                                                                               |
 
 ### CertificationHeader
 
@@ -387,6 +387,7 @@ The design-system Astro app hosts demos under base `/ds` so the same build can s
 | LinkedIn post gallery  | `/ds/linkedin`, `/ds/linkedin/en`     |
 | PDF sample             | `/ds/pdf`, `/ds/pdf/en`               |
 | Privacy policy         | `/ds/privacy`, `/ds/privacy/en`       |
+| News listing           | `/ds/insights`, `/ds/insights/en`     |
 
 Link the catalog from the chapter site when you want a living preview. Local develop: `pnpm develop` → [http://localhost:4321/ds](http://localhost:4321/ds).
 
