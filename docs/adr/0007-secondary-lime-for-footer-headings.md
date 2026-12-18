@@ -68,8 +68,10 @@ replacements for the primary palette.
 **Keep `brand.550`.** It is what the decision on #94 replaced: the footer would keep a tint of the
 primary green while the PDF accent the decision adopted goes unused.
 
-**Use the primary green `#3f8e44`.** It reaches only 4.07:1 on `neutral.950`, so it fails AA at the
-18px heading size.
+**Use the primary green `#3f8e44`.** It reaches 4.87:1 on `neutral.950`, so the heading would pass
+AA at 18px; the decision on #94 rejects it because the primary green keeps its own role and the
+footer takes the secondary accent instead. ADR 0003 had already turned it down for settling the
+brand-green question inside a footer heading.
 
 **Alias `certification.color.cc` directly from the extension map.** That binds a general-UI token
 to a certification-only group, which breaks the band-only rule ADR 0005 records. A primitive step
