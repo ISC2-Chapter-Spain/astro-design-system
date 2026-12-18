@@ -57,14 +57,18 @@ test("a named footer can receive focus and has no axe violations", async () => {
   ]);
   const disclosures = [...footer.querySelectorAll("details")];
   expect(disclosures.map((detail) => detail.hasAttribute("open"))).toEqual([
-    true,
-    true,
+    false,
+    false,
   ]);
+  expect([...footer.querySelectorAll("summary")].length).toBe(2);
   expect(
     [...footer.querySelectorAll("summary")].map(
       (summary) => summary.textContent,
     ),
   ).toEqual(["Capítulo", "Legal"]);
+  const summary = footer.querySelector("summary");
+  summary?.focus();
+  expect(document.activeElement).toBe(summary);
   const contact = footer.querySelector('a[href="/contacto"]');
   expect(contact?.textContent).toBe("Contacto");
   (contact as HTMLElement | null)?.focus();
@@ -73,6 +77,8 @@ test("a named footer can receive focus and has no axe violations", async () => {
   expect(logo?.getAttribute("alt")).toBe("ISC2 Capítulo de España");
   const social = footer.querySelector('a[href="/social/linkedin"]');
   expect(social?.textContent).toBe("LinkedIn");
+  await expectNoA11yViolations(footer.outerHTML);
+  footer.querySelectorAll("details")[0]?.setAttribute("open", "");
   await expectNoA11yViolations(footer.outerHTML);
 });
 
@@ -99,6 +105,7 @@ test("a link with no accessible name is reported", async () => {
       ]}
     />,
   );
+  document.querySelector("details")?.setAttribute("open", "");
   const violations = await axeViolations(document.body.innerHTML);
   expect(violations.map((violation) => violation.id)).toContain("link-name");
 });
