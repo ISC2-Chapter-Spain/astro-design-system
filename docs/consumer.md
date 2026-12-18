@@ -215,6 +215,18 @@ Only what is shipped. Do not document unshipped work as ready.
 | Templates            | `MarketingPageShell`, `DocsCatalogShell`, `EmailNewsletterShell`, `LegalPageShell`, `InsightsIndexShell`, `InsightsArticleShell`, `LinkedInPostShell`, `PdfDocumentShell`                                                                                                                                                              |
 | Demo pages (catalog) | `HomeDemo`, `DocsCatalogIndex`, `NewsletterWebPreview`, `ContactPageDemo`, `CertificationQuizDemo`, `LinkedInPostGallery`, `PdfSampleDocument`, `PrivacyPolicyDemo`, `InsightsIndexDemo`, `InsightsArticleDemo`                                                                                                                        |
 
+### Button
+
+`Button` is the action atom: `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost` or `link`, `size` is `default`, `sm`, `lg` or `icon`, and `asChild` renders the child element with its own role. On hover a button keeps its colour and changes shape: the corner radius becomes a pill, with `border-radius` in the transition list and `motion-reduce:transition-none` so the radius snaps when reduced motion is requested. No variant changes colour on hover; `link` keeps its hover underline. The focus ring uses the `ring` token and never adopts the hover radius, and destructive text stays white.
+
+```tsx
+import { Button } from "@isc2-chapter-spain/ui";
+
+<Button variant="outline" size="sm">
+  Ver programa
+</Button>;
+```
+
 ### CertificationHeader
 
 `CertificationHeader` is the certification band: one `<section>` whose background is the certification's own color and whose foreground is paired by contrast. The band is labelled by its `<h2>`, because the page keeps the `<h1>`. `certification`, `title`, `actionLabel`, and `actionHref` are required; `description` is optional.
