@@ -490,6 +490,17 @@ export {
   pdfSampleDocumentCopy,
 } from "./components/pages/pdf-sample-document";
 export type {
+  PrivacyPolicyDemoBlock,
+  PrivacyPolicyDemoCopy,
+  PrivacyPolicyDemoLocale,
+  PrivacyPolicyDemoProps,
+  PrivacyPolicyDemoSection,
+} from "./components/pages/privacy-policy-demo";
+export {
+  PrivacyPolicyDemo,
+  privacyPolicyDemoCopy,
+} from "./components/pages/privacy-policy-demo";
+export type {
   SkeletonProps,
   SkeletonRounded,
   SkeletonSize,
