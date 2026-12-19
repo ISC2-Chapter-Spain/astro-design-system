@@ -58,7 +58,9 @@ const skipLinkClass = [
  * two panels are never open at once. Opening moves focus into the field;
  * Escape or the visible close control closes the panel and returns focus to
  * the control that opened it, and submitting a non-empty query calls
- * `onSearch` once with the trimmed query while the panel stays open. The logo
+ * `onSearch` once with the trimmed query while the panel stays open. The close
+ * control prints `searchCloseLabel` only; the open-search label stays the
+ * trigger's accessible name and is never visible copy. The logo
  * source, the wordmark, each label, the guidance copy, and the search text
  * come from the caller. A dark utility strip hangs above the card: the strip
  * magnifier is the only search control from `md` up and the card keeps its
@@ -284,7 +286,7 @@ export function SiteHeader({
                     onClick={closeSearch}
                     className={siteHeaderSearchCloseClass}
                   >
-                    {searchCloseLabel ?? searchTriggerLabel ?? searchLabel}
+                    {searchCloseLabel}
                   </button>
                 </form>
               </section>

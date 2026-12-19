@@ -57,6 +57,7 @@ export type InsightsArticleDemoCopy = {
   navLabel: string;
   items: readonly SiteHeaderItem[];
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -81,6 +82,7 @@ export const insightsArticleDemoCopy: Record<
     navLabel: "Principal",
     items: [{ label: "Artículo", href: "#content" }],
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Buscar en el sitio",
     searchGuidance: {
@@ -261,6 +263,7 @@ export const insightsArticleDemoCopy: Record<
     navLabel: "Main",
     items: [{ label: "Article", href: "#content" }],
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Search the site",
     searchGuidance: {
