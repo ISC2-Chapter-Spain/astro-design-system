@@ -21,6 +21,7 @@ export type CertificationQuizDemoCopy = {
   navLabel: string;
   items: readonly SiteHeaderItem[];
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -92,6 +93,7 @@ export const certificationQuizDemoCopy: Record<
     navLabel: "Principal",
     items: [{ label: "Cuestionario", href: "#content" }],
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Interés",
     searchGuidance: {
@@ -160,6 +162,7 @@ export const certificationQuizDemoCopy: Record<
     navLabel: "Main",
     items: [{ label: "Quiz", href: "#content" }],
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Interest",
     searchGuidance: {

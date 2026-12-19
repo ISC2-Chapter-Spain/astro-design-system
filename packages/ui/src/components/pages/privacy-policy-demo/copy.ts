@@ -36,6 +36,7 @@ export type PrivacyPolicyDemoCopy = {
   navLabel: string;
   items: readonly SiteHeaderItem[];
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -64,6 +65,7 @@ export const privacyPolicyDemoCopy: Record<
     navLabel: "Principal",
     items: [{ label: "Privacidad", href: "#content" }],
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Buscar en el sitio",
     searchGuidance: {
@@ -225,6 +227,7 @@ export const privacyPolicyDemoCopy: Record<
     navLabel: "Main",
     items: [{ label: "Privacy", href: "#content" }],
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Search the site",
     searchGuidance: {

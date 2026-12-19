@@ -41,6 +41,7 @@ const chapter = {
     { label: "Contacto", href: "/contacto" },
   ] as readonly SiteHeaderItem[],
   searchLabel: "Buscar",
+  searchCloseLabel: "Cerrar búsqueda",
   searchSubmitLabel: "Enviar",
   searchGuidance,
   menuLabel: "Menú",

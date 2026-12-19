@@ -33,6 +33,7 @@ const chapter = {
   navLabel: "Principal",
   items: [{ label: "Eventos", href: "/eventos" }],
   searchLabel: "Buscar",
+  searchCloseLabel: "Cerrar búsqueda",
   searchSubmitLabel: "Enviar",
   searchGuidance,
   menuLabel: "Menú",

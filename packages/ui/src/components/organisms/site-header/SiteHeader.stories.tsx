@@ -165,6 +165,7 @@ type SiteHeaderPlaygroundArgs = {
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchTriggerLabel: string;
+  searchCloseLabel: string;
   searchGuidance: SiteHeaderProps["searchGuidance"];
   menuLabel: string;
   menuTitle: string;
@@ -201,6 +202,7 @@ const meta = {
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Certificaciones",
     searchTriggerLabel: "Abrir búsqueda",
+    searchCloseLabel: "Cerrar búsqueda",
     searchGuidance: searchGuidanceCopy.es,
     menuLabel: "Abrir menú",
     menuTitle: "Capítulo",
@@ -251,6 +253,10 @@ const meta = {
       control: "text",
       description: "Accessible name of the narrow-viewport search icon",
     },
+    searchCloseLabel: {
+      control: "text",
+      description: "Visible text and accessible name of the close control",
+    },
     menuLabel: {
       control: "text",
       description: "Accessible name of the narrow-viewport menu icon",
@@ -274,6 +280,7 @@ const meta = {
         "searchSubmitLabel",
         "searchPlaceholder",
         "searchTriggerLabel",
+        "searchCloseLabel",
         "menuLabel",
         "menuTitle",
       ],
@@ -333,6 +340,7 @@ export const Default: Story = {
       searchGuidance={searchGuidanceCopy.es}
       searchPlaceholder="Certificaciones"
       searchTriggerLabel="Abrir búsqueda"
+      searchCloseLabel="Cerrar búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
       utility={storyUtility("es")}
@@ -357,6 +365,7 @@ export const English: Story = {
       searchGuidance={searchGuidanceCopy.en}
       searchPlaceholder="Certifications"
       searchTriggerLabel="Open search"
+      searchCloseLabel="Close search"
       menuLabel="Open menu"
       menuTitle="Chapter"
       utility={storyUtility("en")}
@@ -407,6 +416,7 @@ const stripCopy = {
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Certificaciones",
     searchTriggerLabel: "Abrir búsqueda",
+    searchCloseLabel: "Cerrar búsqueda",
     menuLabel: "Abrir menú",
     menuTitle: "Capítulo",
     registerLabel: "Inscríbete al examen",
@@ -431,6 +441,7 @@ const stripCopy = {
     searchSubmitLabel: "Search",
     searchPlaceholder: "Certifications",
     searchTriggerLabel: "Open search",
+    searchCloseLabel: "Close search",
     menuLabel: "Open menu",
     menuTitle: "Chapter",
     registerLabel: "Register for exam",
@@ -524,6 +535,7 @@ function UtilityDemo({
         searchGuidance={searchGuidanceCopy[locale]}
         searchPlaceholder={copy.searchPlaceholder}
         searchTriggerLabel={copy.searchTriggerLabel}
+        searchCloseLabel={copy.searchCloseLabel}
         menuLabel={copy.menuLabel}
         menuTitle={copy.menuTitle}
         utility={utility}
@@ -627,6 +639,7 @@ export const MobilePanelOpen: Story = {
       searchSubmitLabel="Buscar"
       searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
+      searchCloseLabel="Cerrar búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
       utility={storyUtility("es")}
@@ -654,6 +667,7 @@ export const WordmarkFallback: Story = {
       searchSubmitLabel="Buscar"
       searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
+      searchCloseLabel="Cerrar búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
       utility={storyUtility("es")}
@@ -677,6 +691,7 @@ export const MegaMenu: Story = {
       searchSubmitLabel="Buscar"
       searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
+      searchCloseLabel="Cerrar búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
       utility={storyUtility("es")}
@@ -700,6 +715,7 @@ export const MegaMenuOpen: Story = {
       searchSubmitLabel="Buscar"
       searchGuidance={searchGuidanceCopy.es}
       searchTriggerLabel="Abrir búsqueda"
+      searchCloseLabel="Cerrar búsqueda"
       menuLabel="Abrir menú"
       menuTitle="Capítulo"
       utility={storyUtility("es")}

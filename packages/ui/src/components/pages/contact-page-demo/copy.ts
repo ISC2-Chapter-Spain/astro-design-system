@@ -23,6 +23,7 @@ export type ContactPageDemoCopy = {
   navLabel: string;
   items: readonly SiteHeaderItem[];
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -58,6 +59,7 @@ export const contactPageDemoCopy: Record<
     navLabel: "Principal",
     items: [{ label: "Contacto", href: "#content" }],
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Mensaje",
     searchGuidance: {
@@ -131,6 +133,7 @@ export const contactPageDemoCopy: Record<
     navLabel: "Main",
     items: [{ label: "Contact", href: "#content" }],
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Message",
     searchGuidance: {

@@ -16,6 +16,7 @@ export type DocsCatalogIndexCopy = {
   skipLabel: string;
   navLabel: string;
   searchLabel: string;
+  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
   searchGuidance: SiteHeaderSearchGuidance;
@@ -44,6 +45,7 @@ export const docsCatalogIndexCopy: Record<
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
     searchLabel: "Buscar",
+    searchCloseLabel: "Cerrar búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Componentes",
     searchGuidance: {
@@ -96,6 +98,7 @@ export const docsCatalogIndexCopy: Record<
     skipLabel: "Skip to content",
     navLabel: "Main",
     searchLabel: "Search",
+    searchCloseLabel: "Close search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Components",
     searchGuidance: {

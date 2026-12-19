@@ -200,11 +200,15 @@ export type SiteHeaderProps = {
   searchPlaceholder?: string;
   /** Called with the current query when search is submitted. */
   onSearch?: (query: string) => void;
-  /** Text of the control that closes the search panel. Falls back to the trigger label. */
-  searchCloseLabel?: string;
+  /**
+   * Visible text and accessible name of the control that closes the search
+   * panel. Required, because the control is visible copy and the organism
+   * ships no copy of its own; it never falls back to the open-search label.
+   */
+  searchCloseLabel: string;
   /**
    * Accessible name of the search icon that opens the search panel on narrow
-   * viewports. Falls back to the search label.
+   * viewports. A name only, never visible copy; falls back to the search label.
    */
   searchTriggerLabel?: string;
   /**
