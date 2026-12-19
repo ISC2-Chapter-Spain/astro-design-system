@@ -178,8 +178,11 @@ panel is a `<section>` labelled by its trigger, with real headings and plain lin
 not a menu widget: Tab walks the links in column order, Escape closes and returns
 focus to the trigger, an outside press closes it without moving focus, and the arrow
 keys are left to the browser. Only one panel is open at a time. The mega panel is not
-positioned against its trigger: it anchors to the nearest positioned ancestor, spans
-that ancestor's width, and the header card is that ancestor. A link marked
+positioned against its trigger: it renders in its own container outside the header,
+fixed four pixels below the header card and inset like the card, so the header keeps
+its height and never carries the panel as its own content; the container follows the
+card on scroll and resize, and it shows only from `md` up, where the navigation
+row sits. A link marked
 `external: true` opens in a new browsing context with `rel="noopener noreferrer"`.
 Below `md` the mobile panel lists the column links inline under the item row, as a
 plain disclosure.

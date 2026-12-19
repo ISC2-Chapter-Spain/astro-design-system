@@ -58,6 +58,28 @@ const siteHeaderStickyClass = [
   "my-6",
 ] as const;
 
+/**
+ * The container that receives the open grouped menu panel: fixed to the
+ * viewport and above the card in the stacking order. It shows from `md` up,
+ * where the header's navigation row lives, so a narrow viewport never shows a
+ * panel whose trigger is hidden.
+ */
+export const siteHeaderMenuContainerClass = [
+  "fixed",
+  "z-50",
+  "hidden",
+  "md:block",
+].join(" ");
+
+/**
+ * Offsets of the open grouped menu container from the header card's box: the
+ * 4 px gap below the card and the card's 16 px inset on each side.
+ */
+export const siteHeaderMenuContainerGeometry = {
+  gap: 4,
+  inset: 16,
+} as const;
+
 /** One destination. The label comes from the caller. */
 export type SiteHeaderLink = {
   label: string;

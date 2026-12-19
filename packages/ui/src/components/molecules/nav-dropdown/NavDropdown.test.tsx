@@ -325,6 +325,39 @@ test("the grouped panel leaves the arrow keys to the browser and closes on Tab",
   cleanup(host, root);
 });
 
+test("the grouped panel renders into the given container and an inside press keeps it open", () => {
+  const container = document.createElement("div");
+  document.body.append(container);
+  const { host, root } = mount(
+    <NavDropdown {...about} panelContainer={container} />,
+  );
+  const button = trigger(host);
+  flushSync(() => {
+    button.click();
+  });
+  expect(host.querySelector('[data-variant="mega"]')).toBeNull();
+  const panel = container.querySelector<HTMLElement>(
+    'section[data-slot="nav-dropdown-panel"][data-variant="mega"]',
+  );
+  expect(panel?.getAttribute("aria-labelledby")).toBe(button.id);
+  expect(panel?.className).not.toContain("absolute");
+  expect(
+    container.querySelectorAll('[data-slot="site-header-menu-link"]'),
+  ).toHaveLength(4);
+  const link = container.querySelector<HTMLElement>(
+    '[data-slot="site-header-menu-link"]',
+  );
+  if (!link) {
+    throw new Error("The grouped panel rendered no link.");
+  }
+  pointerDown(link);
+  expect(container.querySelector('[data-variant="mega"]')).not.toBeNull();
+  pointerDown(document.body);
+  expect(container.querySelector('[data-variant="mega"]')).toBeNull();
+  cleanup(host, root);
+  container.remove();
+});
+
 test("an outside press closes the grouped panel without moving focus", () => {
   const outside = document.createElement("button");
   outside.textContent = "Otro";
