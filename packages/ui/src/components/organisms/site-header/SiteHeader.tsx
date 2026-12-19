@@ -22,6 +22,8 @@ import {
   type SiteHeaderItem,
   type SiteHeaderProps,
   siteHeaderIconClass,
+  siteHeaderMenuContainerClass,
+  siteHeaderMenuContainerGeometry,
   siteHeaderMobileControlsClass,
   siteHeaderSearchBodyClass,
   siteHeaderSearchCloseClass,
@@ -69,7 +71,11 @@ const skipLinkClass = [
  * the flush panel below `sm`. The card floats over the page, so a consumer
  * whose layout does not reserve space adds a top offset to the content below
  * it.
- * With `miniCart` the strip's cart button opens the right-hand drawer. Below
+ * An open grouped menu panel renders in its own container outside this header,
+ * fixed four pixels below the card and inset like it, so the header box keeps
+ * its height and never carries the panel as scrolling content; the container
+ * follows the card on scroll and resize. With `miniCart` the strip's cart
+ * button opens the right-hand drawer. Below
  * `md` the navigation toggle opens a top panel that is flush with the viewport
  * edges and scrolls on a narrow screen, and returns to the card geometry from
  * `sm` up. The header does not score a page or send a query to a backend.
@@ -101,8 +107,51 @@ export function SiteHeader({
   const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [menuHost, setMenuHost] = useState<HTMLDivElement | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchOpenerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const host = document.createElement("div");
+    host.setAttribute("data-slot", "site-header-menu-container");
+    host.className = siteHeaderMenuContainerClass;
+    document.body.appendChild(host);
+    const header = headerRef.current;
+    if (header) {
+      placeMenuHost(host, header);
+    }
+    setMenuHost(host);
+    return () => {
+      host.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!menuHost || !header || openMenu === null) {
+      return;
+    }
+    const place = () => {
+      placeMenuHost(menuHost, header);
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    if (typeof ResizeObserver !== "function") {
+      return () => {
+        window.removeEventListener("resize", place);
+        window.removeEventListener("scroll", place, true);
+      };
+    }
+    const observer = new ResizeObserver(place);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [menuHost, openMenu]);
 
   useEffect(() => {
     if (!searchOpen) {
@@ -140,6 +189,7 @@ export function SiteHeader({
 
   return (
     <header
+      ref={headerRef}
       data-slot="site-header"
       className={siteHeaderVariants({ sticky, searchOpen, className })}
     >
@@ -181,6 +231,7 @@ export function SiteHeader({
                     key={`${item.label}-${index}`}
                     item={item}
                     open={openMenu === index}
+                    panelContainer={menuHost}
                     onOpenChange={(next) => {
                       if (next) {
                         setSearchOpen(false);
@@ -323,13 +374,27 @@ function SearchPanelBody({
   );
 }
 
+/**
+ * Places the menu container under the card box: the card's vertical bottom plus
+ * the gap, and its horizontal box inset on both sides.
+ */
+function placeMenuHost(host: HTMLElement, header: HTMLElement) {
+  const rect = header.getBoundingClientRect();
+  const { gap, inset } = siteHeaderMenuContainerGeometry;
+  host.style.top = `${rect.bottom + gap}px`;
+  host.style.left = `${rect.left + inset}px`;
+  host.style.width = `${rect.width - inset * 2}px`;
+}
+
 function DesktopEntry({
   item,
   open,
+  panelContainer,
   onOpenChange,
 }: {
   item: SiteHeaderItem;
   open: boolean;
+  panelContainer: HTMLElement | null;
   onOpenChange: (open: boolean) => void;
 }) {
   if ("columns" in item) {
@@ -339,6 +404,7 @@ function DesktopEntry({
         title={item.title}
         columns={item.columns}
         open={open}
+        panelContainer={panelContainer}
         onOpenChange={onOpenChange}
       />
     );

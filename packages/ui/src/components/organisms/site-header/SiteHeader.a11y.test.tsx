@@ -339,7 +339,7 @@ test("the open mega panel is a named region and the header has no axe violations
   flushSync(() => {
     trigger?.click();
   });
-  const panel = host.querySelector<HTMLElement>("[data-variant='mega']");
+  const panel = document.querySelector<HTMLElement>("[data-variant='mega']");
   expect(panel?.tagName).toBe("SECTION");
   expect(panel?.getAttribute("aria-labelledby")).toBe(trigger?.id);
   expect(panel?.getAttribute("id")).toBe(
@@ -347,8 +347,8 @@ test("the open mega panel is a named region and the header has no axe violations
   );
   expect(panel?.querySelectorAll("a")).toHaveLength(3);
   expect(
-    host.querySelectorAll("[data-slot='site-header-menu-heading']"),
+    document.querySelectorAll("[data-slot='site-header-menu-heading']"),
   ).toHaveLength(2);
-  await expectNoA11yViolations(host.outerHTML);
+  await expectNoA11yViolations(document.body.innerHTML);
   restore();
 });

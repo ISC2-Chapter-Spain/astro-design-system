@@ -161,16 +161,16 @@ test("opens one navigation panel at a time across the bar", () => {
   flushSync(() => {
     triggers[0]?.click();
   });
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
   expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
   expect(triggers[0]?.getAttribute("aria-expanded")).toBe("true");
   flushSync(() => {
     triggers[1]?.click();
   });
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
   expect(triggers[0]?.getAttribute("aria-expanded")).toBe("false");
   expect(triggers[1]?.getAttribute("aria-expanded")).toBe("true");
-  const openLink = host.querySelector<HTMLElement>(
+  const openLink = document.querySelector<HTMLElement>(
     '[data-slot="site-header-menu-link"]',
   );
   openLink?.focus();
@@ -183,7 +183,7 @@ test("opens one navigation panel at a time across the bar", () => {
       }),
     );
   });
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
   expect(document.activeElement).toBe(triggers[1]);
   root.unmount();
   host.remove();
@@ -374,6 +374,99 @@ test("renders the same header in English", () => {
   expect(html).not.toContain("Próximos");
 });
 
+test("the open grouped panel renders outside the header without growing it", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  flushSync(() => {
+    root.render(<SiteHeader {...chapter} />);
+  });
+  const header = host.querySelector<HTMLElement>(
+    'header[data-slot="site-header"]',
+  );
+  const heightClosed = header?.clientHeight;
+  const scrollClosed = header?.scrollHeight;
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="nav-dropdown-trigger"]',
+  );
+  flushSync(() => {
+    trigger?.click();
+  });
+  const panel = document.querySelector<HTMLElement>("[data-variant='mega']");
+  expect(panel).not.toBeNull();
+  expect(header?.contains(panel as Node)).toBe(false);
+  expect(header?.clientHeight).toBe(heightClosed);
+  expect(header?.scrollHeight).toBe(scrollClosed);
+  const container = panel?.parentElement;
+  expect(container?.getAttribute("data-slot")).toBe(
+    "site-header-menu-container",
+  );
+  expect(container?.parentElement).toBe(document.body);
+  const link = panel?.querySelector<HTMLElement>(
+    '[data-slot="site-header-menu-link"]',
+  );
+  link?.focus();
+  flushSync(() => {
+    link?.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(document.activeElement).toBe(trigger);
+  root.unmount();
+  host.remove();
+  expect(
+    document.querySelector('[data-slot="site-header-menu-container"]'),
+  ).toBeNull();
+});
+
+test("the open grouped panel container keeps the geometry the card anchor gave it", () => {
+  const original = HTMLElement.prototype.getBoundingClientRect;
+  HTMLElement.prototype.getBoundingClientRect = function getRect() {
+    return {
+      bottom: 100,
+      height: 100,
+      left: 16,
+      right: 720,
+      top: 0,
+      width: 704,
+      x: 16,
+      y: 0,
+      toJSON() {
+        return {};
+      },
+    } as DOMRect;
+  };
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  try {
+    flushSync(() => {
+      root.render(<SiteHeader {...chapter} />);
+    });
+    const trigger = host.querySelector<HTMLButtonElement>(
+      '[data-slot="nav-dropdown-trigger"]',
+    );
+    flushSync(() => {
+      trigger?.click();
+    });
+    const container = document.querySelector<HTMLElement>(
+      '[data-slot="site-header-menu-container"]',
+    );
+    expect(container?.style.top).toBe("104px");
+    expect(container?.style.left).toBe("32px");
+    expect(container?.style.width).toBe("672px");
+  } finally {
+    root.unmount();
+    host.remove();
+    HTMLElement.prototype.getBoundingClientRect = original;
+  }
+});
+
 test("site header source does not ship product copy or a raw color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of [
@@ -450,29 +543,33 @@ test("every menu item opens the grouped panel and no menu widget renders", () =>
   flushSync(() => {
     triggers[1]?.click();
   });
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
   expect(host.querySelectorAll("[role='menu']")).toHaveLength(0);
   expect(host.querySelectorAll("[role='menuitem']")).toHaveLength(0);
-  const megaPanel =
-    host.querySelector("[data-variant='mega']")?.className ?? "";
-  expect(megaPanel).toContain("left-4");
-  expect(megaPanel).toContain("right-4");
-  expect(megaPanel).not.toContain("lg:left-8");
-  expect(megaPanel).not.toContain("lg:right-8");
+  const megaPanel = document.querySelector<HTMLElement>(
+    "[data-variant='mega']",
+  );
+  expect(megaPanel?.className).not.toContain("absolute");
+  const megaContainer = megaPanel?.parentElement;
+  expect(megaContainer?.getAttribute("data-slot")).toBe(
+    "site-header-menu-container",
+  );
+  expect(megaContainer?.parentElement).toBe(document.body);
+  expect(megaContainer?.className.split(" ")).toContain("fixed");
   expect(
-    host.querySelector('[data-slot="site-header-menu-title"]')?.textContent,
+    document.querySelector('[data-slot="site-header-menu-title"]')?.textContent,
   ).toBe("Sobre ISC2");
   expect(
-    [...host.querySelectorAll('[data-slot="site-header-menu-heading"]')].map(
-      (heading) => heading.textContent,
-    ),
+    [
+      ...document.querySelectorAll('[data-slot="site-header-menu-heading"]'),
+    ].map((heading) => heading.textContent),
   ).toEqual(["Nuestra asociación", "Programas"]);
-  const panel = host.querySelector("section[aria-labelledby]");
+  const panel = document.querySelector("section[aria-labelledby]");
   expect(panel?.getAttribute("aria-labelledby")).toBe(
     triggers[1]?.getAttribute("id"),
   );
   const links = [
-    ...host.querySelectorAll<HTMLAnchorElement>(
+    ...document.querySelectorAll<HTMLAnchorElement>(
       '[data-slot="site-header-menu-link"]',
     ),
   ];
@@ -493,7 +590,7 @@ test("every menu item opens the grouped panel and no menu widget renders", () =>
       }),
     );
   });
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
   expect(document.activeElement).toBe(triggers[1]);
 
   flushSync(() => {
@@ -503,7 +600,7 @@ test("every menu item opens the grouped panel and no menu widget renders", () =>
   flushSync(() => {
     outside.dispatchEvent(new Event("pointerdown", { bubbles: true }));
   });
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
   expect(document.activeElement).toBe(outside);
 
   root.unmount();
@@ -780,7 +877,7 @@ test("opening a navigation menu closes the search panel first", () => {
     navTrigger?.click();
   });
   expect(host.querySelector('[data-slot="site-header-search"]')).toBeNull();
-  expect(host.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
   root.unmount();
   host.remove();
 });

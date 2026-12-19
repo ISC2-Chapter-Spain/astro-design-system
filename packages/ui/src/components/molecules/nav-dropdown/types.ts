@@ -43,13 +43,16 @@ const navDropdownPanelClass = [
   "shadow-md",
 ] as const;
 
-const navDropdownMegaPanelClass = [
+const navDropdownMegaPanelAnchoredClass = [
   "absolute",
   "left-4",
   "right-4",
   "top-full",
   "z-50",
   "mt-1",
+] as const;
+
+const navDropdownMegaPanelBaseClass = [
   "rounded-md",
   "border",
   "border-border",
@@ -99,13 +102,20 @@ export type NavDropdownProps = NavDropdownBaseProps &
         title: string;
         columns: readonly NavDropdownColumn[];
         items?: undefined;
+        /**
+         * Element outside this component that receives the open grouped
+         * panel, for example a container owned by a header. The container owns
+         * the placement, so the panel drops its own offsets and fills it.
+         * Omit it to keep the panel below the trigger.
+         */
+        panelContainer?: HTMLElement | null;
       }
   );
 
 /**
  * Class string for the navigation item. The grouped form is not positioned, so
- * its mega panel anchors to the nearest positioned ancestor, which the header
- * card provides.
+ * an anchored mega panel takes the nearest positioned ancestor as its
+ * containing block.
  */
 export function navDropdownVariants({
   className,
@@ -126,7 +136,18 @@ export function navDropdownPanelVariants(): string {
   return navDropdownPanelClass.join(" ");
 }
 
-/** Class string for the open mega panel below the trigger, wide enough for its columns. */
-export function navDropdownMegaPanelVariants(): string {
-  return navDropdownMegaPanelClass.join(" ");
+/**
+ * Class string for the open mega panel, wide enough for its columns. With
+ * `anchored` it sits below the trigger; without it the panel fills the
+ * container that received it.
+ */
+export function navDropdownMegaPanelVariants({
+  anchored = true,
+}: {
+  anchored?: boolean;
+} = {}): string {
+  return [
+    ...(anchored ? navDropdownMegaPanelAnchoredClass : []),
+    ...navDropdownMegaPanelBaseClass,
+  ].join(" ");
 }
