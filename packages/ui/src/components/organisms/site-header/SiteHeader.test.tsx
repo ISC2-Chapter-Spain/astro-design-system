@@ -374,7 +374,7 @@ test("renders the same header in English", () => {
   expect(html).not.toContain("Próximos");
 });
 
-test("the open grouped panel renders outside the header without growing it", () => {
+test("the open grouped panel renders inside the header card in its flow", () => {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -384,8 +384,9 @@ test("the open grouped panel renders outside the header without growing it", () 
   const header = host.querySelector<HTMLElement>(
     'header[data-slot="site-header"]',
   );
-  const heightClosed = header?.clientHeight;
-  const scrollClosed = header?.scrollHeight;
+  const body = header?.querySelector<HTMLElement>(
+    '[data-slot="site-header-search-body"]',
+  );
   const trigger = host.querySelector<HTMLButtonElement>(
     '[data-slot="nav-dropdown-trigger"]',
   );
@@ -394,14 +395,19 @@ test("the open grouped panel renders outside the header without growing it", () 
   });
   const panel = document.querySelector<HTMLElement>("[data-variant='mega']");
   expect(panel).not.toBeNull();
-  expect(header?.contains(panel as Node)).toBe(false);
-  expect(header?.clientHeight).toBe(heightClosed);
-  expect(header?.scrollHeight).toBe(scrollClosed);
-  const container = panel?.parentElement;
-  expect(container?.getAttribute("data-slot")).toBe(
-    "site-header-menu-container",
+  expect(header?.contains(panel as Node)).toBe(true);
+  expect(body?.contains(panel as Node)).toBe(true);
+  expect(panel?.className).not.toContain("absolute");
+  expect(panel?.style.top).toBe("");
+  const slot = panel?.parentElement;
+  expect(slot?.getAttribute("data-slot")).toBe("site-header-menu-slot");
+  expect(slot?.className.split(" ")).toEqual(
+    expect.arrayContaining(["hidden", "md:block"]),
   );
-  expect(container?.parentElement).toBe(document.body);
+  expect(
+    document.querySelector('[data-slot="site-header-menu-container"]'),
+  ).toBeNull();
+  expect(header?.querySelector("nav")).not.toBeNull();
   const link = panel?.querySelector<HTMLElement>(
     '[data-slot="site-header-menu-link"]',
   );
@@ -419,52 +425,33 @@ test("the open grouped panel renders outside the header without growing it", () 
   expect(document.activeElement).toBe(trigger);
   root.unmount();
   host.remove();
-  expect(
-    document.querySelector('[data-slot="site-header-menu-container"]'),
-  ).toBeNull();
 });
 
-test("the open grouped panel container keeps the geometry the card anchor gave it", () => {
-  const original = HTMLElement.prototype.getBoundingClientRect;
-  HTMLElement.prototype.getBoundingClientRect = function getRect() {
-    return {
-      bottom: 100,
-      height: 100,
-      left: 16,
-      right: 720,
-      top: 0,
-      width: 704,
-      x: 16,
-      y: 0,
-      toJSON() {
-        return {};
-      },
-    } as DOMRect;
-  };
+test("closing the grouped panel restores the closed header markup", () => {
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
-  try {
-    flushSync(() => {
-      root.render(<SiteHeader {...chapter} />);
-    });
-    const trigger = host.querySelector<HTMLButtonElement>(
-      '[data-slot="nav-dropdown-trigger"]',
-    );
-    flushSync(() => {
-      trigger?.click();
-    });
-    const container = document.querySelector<HTMLElement>(
-      '[data-slot="site-header-menu-container"]',
-    );
-    expect(container?.style.top).toBe("104px");
-    expect(container?.style.left).toBe("32px");
-    expect(container?.style.width).toBe("672px");
-  } finally {
-    root.unmount();
-    host.remove();
-    HTMLElement.prototype.getBoundingClientRect = original;
-  }
+  flushSync(() => {
+    root.render(<SiteHeader {...chapter} />);
+  });
+  const header = host.querySelector<HTMLElement>(
+    'header[data-slot="site-header"]',
+  );
+  const closedMarkup = header?.innerHTML;
+  const trigger = host.querySelector<HTMLButtonElement>(
+    '[data-slot="nav-dropdown-trigger"]',
+  );
+  flushSync(() => {
+    trigger?.click();
+  });
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(1);
+  flushSync(() => {
+    trigger?.click();
+  });
+  expect(document.querySelectorAll("[data-variant='mega']")).toHaveLength(0);
+  expect(header?.innerHTML).toBe(closedMarkup);
+  root.unmount();
+  host.remove();
 });
 
 test("site header source does not ship product copy or a raw color", () => {
@@ -552,10 +539,16 @@ test("every menu item opens the grouped panel and no menu widget renders", () =>
   expect(megaPanel?.className).not.toContain("absolute");
   const megaContainer = megaPanel?.parentElement;
   expect(megaContainer?.getAttribute("data-slot")).toBe(
-    "site-header-menu-container",
+    "site-header-menu-slot",
   );
-  expect(megaContainer?.parentElement).toBe(document.body);
-  expect(megaContainer?.className.split(" ")).toContain("fixed");
+  expect(
+    host
+      .querySelector('header[data-slot="site-header"]')
+      ?.contains(megaPanel as Node),
+  ).toBe(true);
+  expect(
+    document.querySelector('[data-slot="site-header-menu-container"]'),
+  ).toBeNull();
   expect(
     document.querySelector('[data-slot="site-header-menu-title"]')?.textContent,
   ).toBe("Sobre ISC2");

@@ -104,9 +104,10 @@ export type NavDropdownProps = NavDropdownBaseProps &
         items?: undefined;
         /**
          * Element outside this component that receives the open grouped
-         * panel, for example a container owned by a header. The container owns
-         * the placement, so the panel drops its own offsets and fills it.
-         * Omit it to keep the panel below the trigger.
+         * panel, for example a slot inside a header card. The container owns
+         * the placement, so the panel drops its own offsets and fills it, in
+         * the container's own flow. Omit it to keep the panel below the
+         * trigger.
          */
         panelContainer?: HTMLElement | null;
       }
