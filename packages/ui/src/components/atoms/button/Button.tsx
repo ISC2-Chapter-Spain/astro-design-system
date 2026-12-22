@@ -11,13 +11,14 @@ export function Button({
   size,
   asChild = false,
   className,
+  "data-slot": slot,
   ...rest
 }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
       {...rest}
-      data-slot="button"
+      data-slot={slot ?? "button"}
       className={buttonVariants({ variant, size, className })}
     />
   );

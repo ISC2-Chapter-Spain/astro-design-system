@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -167,12 +169,12 @@ test("keeps the strip magnifier as the only search control from md up", () => {
     <SiteHeader {...chapter} utility={utility} />,
   );
   const search = classTokens(attribute(html, "site-header-utility-search"));
-  expect(search).toContain("hidden");
-  expect(search).toContain("md:inline-flex");
-  // A base display utility ties with `hidden` and wins in the sheet, showing
-  // the magnifier below md where the card trigger is the search control.
-  expect(search).not.toContain("inline-flex");
-  expect(search).not.toContain("flex");
+  expect(search).toContain("hidden!");
+  expect(search).toContain("md:inline-flex!");
+  // The Button atom carries `inline-flex`, which ties with `hidden` and wins
+  // in the sheet, showing the magnifier below md where the card trigger is the
+  // search control. The important marker decides the tie at every width.
+  expect(search).toContain("inline-flex");
   const cardTrigger = classTokens(
     attribute(html, "site-header-search-trigger"),
   );
@@ -190,6 +192,8 @@ test("marks the cart button busy while it is disabled", () => {
   expect(cart).toContain('aria-busy="true"');
   expect(cart).toContain("disabled:cursor-progress");
   expect(cart).toContain("disabled:opacity-35");
+  expect(cart).toContain("disabled:opacity-35!");
+  expect(cart).toContain("disabled:pointer-events-auto!");
   const idle = renderToStaticMarkup(
     <SiteHeader {...chapter} utility={utility} />,
   );
@@ -376,4 +380,28 @@ test("the strip magnifier and the cart button fire their callbacks", () => {
   expect(busyCart?.getAttribute("aria-busy")).toBe("true");
   disabled.restore();
   restore();
+});
+
+test("the strip cart and magnifier render through the Button atom", () => {
+  const html = renderToStaticMarkup(
+    <SiteHeader {...chapter} utility={utility} />,
+  );
+  for (const slot of [
+    "site-header-utility-cart",
+    "site-header-utility-search",
+  ]) {
+    const tokens = classTokens(attribute(html, slot));
+    expect(tokens, slot).toContain("font-medium");
+    expect(tokens, slot).toContain("whitespace-nowrap");
+    expect(tokens, slot).toContain("px-2!");
+    expect(tokens, slot).toContain("hover:rounded-sm!");
+    expect(tokens, slot).toContain("focus-visible:ring-background!");
+  }
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(
+    path.join(directory, "SiteHeaderUtility.tsx"),
+    "utf8",
+  );
+  expect(source).not.toMatch(/<button[\s>]/);
+  expect(source).toContain('from "../../atoms/button"');
 });

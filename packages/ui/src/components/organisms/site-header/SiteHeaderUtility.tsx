@@ -1,3 +1,4 @@
+import { Button } from "../../atoms/button";
 import {
   Select,
   SelectContent,
@@ -55,17 +56,18 @@ export function SiteHeaderUtilityPanel({
     currencyOptions.find((option) => option.value === currency)?.label ??
     currency;
   const cartButton = (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       data-slot="site-header-utility-cart"
       aria-label={cartLabel}
       aria-busy={cartDisabled ? true : undefined}
       disabled={cartDisabled}
       onClick={onCartOpen}
-      className={`${siteHeaderUtilityIconButtonClass} ${siteHeaderUtilityCartButtonClass}`}
+      className={`${siteHeaderUtilityIconButtonClass} ${siteHeaderUtilityCartButtonClass} px-2! hover:rounded-sm! focus-visible:ring-background! disabled:opacity-35! disabled:pointer-events-auto!`}
     >
       <CartIcon />
-    </button>
+    </Button>
   );
   return (
     <div
@@ -89,20 +91,21 @@ export function SiteHeaderUtilityPanel({
           >
             {registerLink.label}
           </a>
-          <button
+          <Button
             type="button"
+            variant="ghost"
             data-slot="site-header-utility-search"
             aria-label={searchLabel}
             onClick={(event) => {
               onSearchOpen?.(event.currentTarget);
             }}
-            className={siteHeaderUtilitySearchButtonClass}
+            className={`${siteHeaderUtilitySearchButtonClass} hidden! md:inline-flex! px-2! hover:rounded-sm! focus-visible:ring-background!`}
           >
             <SearchIcon
               slot="site-header-utility-search-icon"
               className={siteHeaderUtilityIconClass}
             />
-          </button>
+          </Button>
           <a
             data-slot="site-header-utility-sign-in"
             href={signInLink.href}

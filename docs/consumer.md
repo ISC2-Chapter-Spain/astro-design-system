@@ -140,7 +140,10 @@ must reserve a top offset for it: the marketing and docs catalog shells put
 `relative pt-28` on their header slot. Pass `sticky` to keep the card in flow, stuck
 to the viewport top and clear of the iOS safe area; no top offset is then needed.
 Search is the magnifier control that opens the header's own search panel; there is no
-inline search field in the bar, and the navigation toggle appears below `md`. The strip
+inline search field in the bar, and the navigation toggle appears below `md`. The controls
+are atoms: the card and strip magnifiers, the submit magnifier, the close control, the cart
+and the navigation toggle are `Button`, and the search field is `Input`, each keeping its own
+`data-slot`. The strip
 magnifier, and the card magnifier below `md`, both open that panel. The open panel
 replaces the card body: the brand row and the desktop navigation stay, and the panel
 adds a `role="search"` form with its input and its submit magnifier, a visible close
@@ -222,7 +225,7 @@ Only what is shipped. Do not document unshipped work as ready.
 
 ### Button
 
-`Button` is the action atom: `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost` or `link`, `size` is `default`, `sm`, `lg` or `icon`, and `asChild` renders the child element with its own role. On hover a button keeps its colour and changes shape: the corner radius becomes a pill, with `border-radius` in the transition list and `motion-reduce:transition-none` so the radius snaps when reduced motion is requested. No variant changes colour on hover; `link` keeps its hover underline. The focus ring uses the `ring` token and never adopts the hover radius, and destructive text stays white.
+`Button` is the action atom: `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost` or `link`, `size` is `default`, `sm`, `lg` or `icon`, and `asChild` renders the child element with its own role. On hover a button keeps its colour and changes shape: the corner radius becomes a pill, with `border-radius` in the transition list and `motion-reduce:transition-none` so the radius snaps when reduced motion is requested. No variant changes colour on hover; `link` keeps its hover underline. The focus ring uses the `ring` token and never adopts the hover radius, and destructive text stays white. A caller `data-slot` wins over the atom's `data-slot="button"`.
 
 ```tsx
 import { Button } from "@isc2-chapter-spain/ui";

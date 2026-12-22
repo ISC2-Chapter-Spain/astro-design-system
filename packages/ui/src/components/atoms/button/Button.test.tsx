@@ -134,6 +134,14 @@ test("asChild renders the child element", () => {
   expect(html).not.toContain("<button");
 });
 
+test("keeps the caller's data-slot when the caller supplies one", () => {
+  const html = renderToStaticMarkup(
+    <Button data-slot="site-header-search-trigger">Abrir</Button>,
+  );
+  expect(html).toContain('data-slot="site-header-search-trigger"');
+  expect(html).not.toContain('data-slot="button"');
+});
+
 test("rejects a variant or size outside the shadcn set", () => {
   expect(() => buttonVariants({ variant: "success" as "default" })).toThrow(
     /variant/,

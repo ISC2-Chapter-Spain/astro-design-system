@@ -91,21 +91,20 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
     return (
       <>
         <div className={siteHeaderMobilePanelRowClass}>
-          <button
+          <Button
             type="button"
+            variant="ghost"
             data-slot="site-header-mobile-trigger"
             aria-expanded={open}
             aria-controls={open ? listId : undefined}
-            className={navigationMenuItemLinkStyle(
-              siteHeaderMobilePanelItemClass,
-            )}
+            className={`${navigationMenuItemLinkStyle(siteHeaderMobilePanelItemClass)} flex! h-auto! justify-between! px-3! hover:rounded-sm!`}
             onClick={() => {
               setOpen((current) => !current);
             }}
           >
             <span>{item.label}</span>
             <ChevronIcon className={siteHeaderMobilePanelChevronClass(open)} />
-          </button>
+          </Button>
         </div>
         {open ? (
           <ul id={listId} className={siteHeaderMobilePanelChildrenClass}>
