@@ -522,6 +522,14 @@
           }
         },
         "$description": "PDF secondary accent Lime #9AC23C, one step only. It carries the same value as certification.color.cc, which stays band-only in that group, and it is not the primary green #3f8e44."
+      },
+      "link-blue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.133333, 0.486275, 0.705882],
+          "hex": "#227cb4"
+        },
+        "$description": "Legacy chapter link hover blue from the SiteHeader reference markup. Not a Tailwind default; added for the SiteHeaderTextSubmenu hover (issue #477)."
       }
     }
   }

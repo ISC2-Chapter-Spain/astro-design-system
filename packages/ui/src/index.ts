@@ -322,6 +322,20 @@ export {
   siteHeaderMenuInfoTitleClass,
   siteHeaderMenuInfoVariants,
 } from "./components/molecules/site-header-menu-info";
+export type {
+  SiteHeaderTextSubmenuLink,
+  SiteHeaderTextSubmenuProps,
+} from "./components/molecules/site-header-text-submenu";
+export {
+  SiteHeaderTextSubmenu,
+  siteHeaderTextSubmenuLinkClass,
+  siteHeaderTextSubmenuLinkVariants,
+  siteHeaderTextSubmenuListClass,
+  siteHeaderTextSubmenuListVariants,
+  siteHeaderTextSubmenuTitleClass,
+  siteHeaderTextSubmenuTitleVariants,
+  siteHeaderTextSubmenuVariants,
+} from "./components/molecules/site-header-text-submenu";
 export type { TextareaFieldProps } from "./components/molecules/textarea-field";
 export {
   TextareaField,

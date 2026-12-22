@@ -2,7 +2,7 @@
   "semantic": {
     "color": {
       "$type": "color",
-      "$description": "Light shadcn color names. primary aliases PDF ISC2 Green at primitive.color.brand.500 (issue #94). White on that green is 4.07:1, so primary-foreground aliases black (5.16:1). destructive aliases primitive.color.red.600; the shadcn destructive button uses white text on that fill (4.83:1). link aliases primitive.color.brand.600 (#2f7434), a green dark enough for AA link text on light surfaces: 5.72:1 on background and 5.25:1 on muted, where primary at #3f8e44 is 4.07:1 and 3.73:1 (issue #469, ADR 0012). .dark stays empty because dark theme is deferred to post-0.1 (issue #95). Focus is the ring token. This group has no color.text, color.action, color.surface, or color.focus names.",
+      "$description": "Light shadcn color names. primary aliases PDF ISC2 Green at primitive.color.brand.500 (issue #94). White on that green is 4.07:1, so primary-foreground aliases black (5.16:1). destructive aliases primitive.color.red.600; the shadcn destructive button uses white text on that fill (4.83:1). link aliases primitive.color.brand.600 (#2f7434), a green dark enough for AA link text on light surfaces: 5.72:1 on background and 5.25:1 on muted, where primary at #3f8e44 is 4.07:1 and 3.73:1 (issue #469, ADR 0012). .dark stays empty because dark theme is deferred to post-0.1 (issue #95). Focus is the ring token. link-blue aliases primitive.color.link-blue (#227cb4), the legacy chapter link hover blue the SiteHeaderTextSubmenu uses; it clears AA on background at 4.56:1 but not on muted at 4.18:1 (issue #477). This group has no color.text, color.action, color.surface, or color.focus names.",
       "$extensions": {
         "com.isc2.chapter.spain": {
           "primaryReview": 94,
@@ -36,6 +36,9 @@
       },
       "link": {
         "$value": "{primitive.color.brand.600}"
+      },
+      "link-blue": {
+        "$value": "{primitive.color.link-blue}"
       },
       "secondary": {
         "$value": "{primitive.color.neutral.100}"
