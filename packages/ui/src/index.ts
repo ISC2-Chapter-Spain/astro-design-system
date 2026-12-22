@@ -307,6 +307,28 @@ export {
   selectFieldVariants,
 } from "./components/molecules/select-field";
 export type {
+  SiteHeaderIconSubmenuIcon,
+  SiteHeaderIconSubmenuImageIcon,
+  SiteHeaderIconSubmenuItem,
+  SiteHeaderIconSubmenuProps,
+} from "./components/molecules/site-header-icon-submenu";
+export {
+  SiteHeaderIconSubmenu,
+  siteHeaderIconSubmenuDescriptionClass,
+  siteHeaderIconSubmenuDescriptionVariants,
+  siteHeaderIconSubmenuImageClass,
+  siteHeaderIconSubmenuImageVariants,
+  siteHeaderIconSubmenuItemTitleClass,
+  siteHeaderIconSubmenuItemTitleVariants,
+  siteHeaderIconSubmenuLinkClass,
+  siteHeaderIconSubmenuLinkVariants,
+  siteHeaderIconSubmenuListClass,
+  siteHeaderIconSubmenuListVariants,
+  siteHeaderIconSubmenuTitleClass,
+  siteHeaderIconSubmenuTitleVariants,
+  siteHeaderIconSubmenuVariants,
+} from "./components/molecules/site-header-icon-submenu";
+export type {
   SiteHeaderMenuColumn,
   SiteHeaderMenuLink,
   SiteHeaderMenuProps,
