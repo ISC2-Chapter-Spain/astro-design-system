@@ -68,7 +68,8 @@ test("variants use semantic pairs", () => {
   expect(buttonVariants({ variant: "secondary" })).toContain(
     "text-secondary-foreground",
   );
-  expect(buttonVariants({ variant: "link" })).toContain("text-primary");
+  expect(buttonVariants({ variant: "link" })).toContain("text-link");
+  expect(buttonVariants({ variant: "link" })).toContain("underline-offset-4");
   expect(buttonVariants({ variant: "link" })).not.toContain("bg-primary");
 });
 

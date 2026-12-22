@@ -59,6 +59,7 @@ pnpm tokens:check
 | `semantic.color.ring`                  | `--semantic-color-ring`        | `ring-ring`                |
 | `semantic.color.primary`               | `--semantic-color-primary`     | `bg-primary`               |
 | `semantic.color.primary-foreground`    | `--semantic-color-primary-foreground` | `text-primary-foreground` |
+| `semantic.color.link`                  | `--semantic-color-link`        | `text-link`                |
 | `semantic.color.secondary`             | `--semantic-color-secondary`   | `bg-secondary`             |
 | `semantic.color.accent`                | `--semantic-color-accent`      | `bg-accent`                |
 | `semantic.color.destructive`           | `--semantic-color-destructive` | `bg-destructive`           |
@@ -100,12 +101,18 @@ on it is 4.07:1, so it is large text only; black on it is 5.16:1, which is why
 and the choice between the two is recorded in
 [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94).
 
+`text-link` is `primitive.color.brand.600`, <Hex value="#2f7434" />, a darker green
+that clears AA for link text on light surfaces while `primary` stays the fill
+token ([ADR 0012](docs/adr/0012-button-link-contrast-token.md)).
+
 ## Contrast pairs the theme relies on
 
 | Pair                                   | Ratio  | Verdict                  |
 | -------------------------------------- | ------ | ------------------------ |
 | `muted-foreground` on `background`     | 4.74:1 | AA for body text         |
 | `muted-foreground` on `muted`          | 4.35:1 | below AA, not body text  |
+| `link` on `background`                 | 5.72:1 | AA for body text         |
+| `link` on `muted`                      | 5.25:1 | AA for body text         |
 | white on `destructive`                 | 4.83:1 | AA for body text         |
 | white on `success`                     | 7.13:1 | AAA for body text        |
 | black on `warning`                     | 6.59:1 | AA for body text         |
