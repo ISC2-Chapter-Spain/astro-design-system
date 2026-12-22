@@ -145,3 +145,29 @@ test("email news list source stays on the subset and bans web-only css", () => {
     }
   }
 });
+
+test("the news list keeps its raw inline anchor by ADR 0010 and does not compose EmailButton", () => {
+  const directory = path.dirname(fileURLToPath(import.meta.url));
+  const source = readFileSync(
+    path.join(directory, "EmailNewsList.tsx"),
+    "utf8",
+  );
+  expect(source).toContain(
+    "<a href={item.href} style={emailNewsListLinkStyle()}>",
+  );
+  expect(source).not.toContain("EmailButton");
+  expect(source).not.toContain("atoms/email-button");
+  const adr = readFileSync(
+    path.resolve(
+      directory,
+      "../../../../../..",
+      "docs/adr/0010-email-components-keep-tables-inline-styles-and-raw-images.md",
+    ),
+    "utf8",
+  );
+  expect(adr).toContain("molecules/email-news-list/EmailNewsList.tsx");
+  const exception = adr.slice(
+    adr.indexOf("molecules/email-news-list/EmailNewsList.tsx"),
+  );
+  expect(exception).toContain("EmailButton");
+});
