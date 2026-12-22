@@ -77,18 +77,87 @@ test("keeps every group a navigation landmark with a closed disclosure", () => {
   expect(html.match(/<summary /g)?.length).toBe(2);
   expect(html).toMatch(/<summary[^>]*>.*?<span>Capítulo<\/span>/);
   expect(html).toMatch(
-    /<a(?=[^>]*href="\/contacto")(?=[^>]*text-background)(?=[^>]*hover:text-background\/80)(?![^>]*underline)(?=[^>]*focus-visible:ring-background)[^>]*>Contacto<\/a>/,
+    /<a(?=[^>]*href="\/contacto")(?=[^>]*text-background)(?=[^>]*hover:text-background\/80)(?=[^>]*focus-visible:ring-background)[^>]*>Contacto<\/a>/,
   );
   expect(html).toMatch(/<a(?=[^>]*href="\/aviso")[^>]*>Aviso legal<\/a>/);
 });
+
+function classTokens(tag: string): string[] {
+  const match = tag.match(/class="([^"]*)"/);
+  return match ? match[1].split(" ") : [];
+}
 
 test("leaves every footer link without an underline", () => {
   const html = renderToStaticMarkup(<SiteFooter {...full} />);
   const anchors = [...html.matchAll(/<a [^>]*>/g)].map((match) => match[0]);
   expect(anchors.length).toBe(8);
   for (const anchor of anchors) {
-    expect(anchor).not.toContain("underline");
+    const tokens = classTokens(anchor);
+    expect(tokens).not.toContain("underline");
+    expect(tokens).toContain("underline-offset-4");
   }
+});
+
+test("renders every footer link and image through the atoms", () => {
+  const html = renderToStaticMarkup(<SiteFooter {...full} />);
+  const anchors = [...html.matchAll(/<a [^>]*>/g)].map((match) => match[0]);
+  for (const anchor of anchors) {
+    expect(anchor).toContain('data-slot="link"');
+    expect(anchor).toContain("transition-colors");
+  }
+  const brand = anchors.find((anchor) => anchor.includes('href="/"'));
+  expect(classTokens(brand ?? "")).toEqual(
+    expect.arrayContaining(["flex!", "focus-visible:ring-background!"]),
+  );
+  const social = anchors.filter((anchor) => anchor.includes('target="_blank"'));
+  expect(social.length).toBe(2);
+  for (const anchor of social) {
+    expect(classTokens(anchor)).toEqual(
+      expect.arrayContaining([
+        "rounded-full!",
+        "text-inherit!",
+        "focus-visible:ring-background!",
+      ]),
+    );
+  }
+  const logo =
+    html.match(/<img[^>]*data-slot="site-footer-logo"[^>]*>/)?.[0] ?? "";
+  expect(classTokens(logo)).toEqual(
+    expect.arrayContaining([
+      "block",
+      "max-w-full",
+      "h-10",
+      "w-auto",
+      "max-w-none!",
+    ]),
+  );
+  expect(logo).toContain('alt="ISC2 Capítulo de España"');
+  const icon =
+    html.match(/<img[^>]*data-slot="site-footer-social-icon"[^>]*>/)?.[0] ?? "";
+  expect(classTokens(icon)).toEqual(
+    expect.arrayContaining([
+      "block",
+      "max-w-full",
+      "h-6",
+      "w-6",
+      "max-w-none!",
+    ]),
+  );
+  expect(icon).toContain('alt=""');
+});
+
+test("the footer ships no raw anchor and no raw image", () => {
+  const source = readFileSync(
+    path.join(
+      path.dirname(new URL(import.meta.url).pathname),
+      "SiteFooter.tsx",
+    ),
+    "utf8",
+  );
+  expect(source).not.toMatch(/<a[\s>]/);
+  expect(source).not.toMatch(/<img[\s>]/);
+  expect(source).toContain('from "../../atoms/link"');
+  expect(source).toContain('from "../../atoms/image"');
 });
 
 test("separates the groups band from the legal band and closes with social links", () => {

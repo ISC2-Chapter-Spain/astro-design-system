@@ -1,3 +1,5 @@
+import { Image } from "../../atoms/image";
+import { Link } from "../../atoms/link";
 import { VisuallyHidden } from "../../particles/visually-hidden";
 import {
   type SiteFooterGroup,
@@ -16,6 +18,14 @@ import {
  * Each group is its own navigation landmark and discloses with a native `details` that
  * starts closed: the reader opens a group from its `summary` to see its links.
  */
+/**
+ * Footer links compose `Link` with the underline off. The atom base hands the link the
+ * primary text token and its own focus ring, while the band paints on the inverted surface,
+ * so each footer link carries `text-background!`, `hover:text-background/80!` and
+ * `focus-visible:ring-background!` to keep the band colours.
+ */
+const footerLinkClass = `${siteFooterParts.link} text-background! hover:text-background/80! focus-visible:ring-background!`;
+
 export function SiteFooter({
   label,
   groups,
@@ -58,9 +68,13 @@ export function SiteFooter({
           <div className={siteFooterParts.legal}>
             <p>{legal}</p>
             {sitemap ? (
-              <a className={siteFooterParts.link} href={sitemap.href}>
+              <Link
+                className={footerLinkClass}
+                href={sitemap.href}
+                underline={false}
+              >
                 {sitemap.label}
-              </a>
+              </Link>
             ) : null}
           </div>
           {social.length > 0 ? <FooterSocial links={social} /> : null}
@@ -76,18 +90,22 @@ function FooterBrand({
   logoHref,
 }: Pick<SiteFooterProps, "logoSrc" | "logoAlt" | "logoHref">) {
   const image = (
-    <img
+    <Image
       data-slot="site-footer-logo"
       src={logoSrc}
       alt={logoAlt ?? ""}
-      className={siteFooterParts.logo}
+      className={`${siteFooterParts.logo} max-w-none!`}
     />
   );
   if (logoHref) {
     return (
-      <a className={siteFooterParts.brand} href={logoHref}>
+      <Link
+        className={`${siteFooterParts.brand} flex! focus-visible:ring-background!`}
+        href={logoHref}
+        underline={false}
+      >
         {image}
-      </a>
+      </Link>
     );
   }
   return <div className={siteFooterParts.brand}>{image}</div>;
@@ -113,9 +131,13 @@ function FooterGroup({ group }: { group: SiteFooterGroup }) {
         <ul className={siteFooterParts.groupLinks}>
           {group.links.map((link) => (
             <li key={link.href}>
-              <a className={siteFooterParts.link} href={link.href}>
+              <Link
+                className={footerLinkClass}
+                href={link.href}
+                underline={false}
+              >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -149,24 +171,25 @@ function FooterSocial({ links }: { links: readonly SiteFooterSocialLink[] }) {
     <ul className={siteFooterParts.social}>
       {links.map((link) => (
         <li key={link.href}>
-          <a
-            className={siteFooterParts.socialLink}
+          <Link
+            className={`${siteFooterParts.socialLink} rounded-full! text-inherit! focus-visible:ring-background!`}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
+            underline={false}
           >
             <VisuallyHidden>{link.label}</VisuallyHidden>
             {link.iconSrc ? (
-              <img
+              <Image
                 data-slot="site-footer-social-icon"
                 src={link.iconSrc}
                 alt=""
-                className={siteFooterParts.socialIcon}
+                className={`${siteFooterParts.socialIcon} max-w-none!`}
               />
             ) : (
               <LinkedInGlyph />
             )}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
