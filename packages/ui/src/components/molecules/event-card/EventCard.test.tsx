@@ -24,13 +24,14 @@ test("renders one anchor with the card surface and the positioned square image",
   expect(html).toContain('data-slot="event-card"');
   for (const entry of [
     "relative",
-    "flex",
+    "flex!",
     "w-full",
     "flex-col",
-    "rounded-lg",
+    "rounded-lg!",
     "bg-card",
     "px-6",
     "pb-10",
+    "text-card-foreground!",
     "shadow-xl",
     "hover:shadow-2xl",
     "focus-visible:ring-2",
@@ -55,6 +56,31 @@ test("renders one anchor with the card surface and the positioned square image",
   expect(html).toContain("sm:top-9");
   expect(html).toContain("md:top-5");
   expect(html).not.toContain("style=");
+});
+
+test("composes the Link and Image atoms without giving up the card look", () => {
+  const html = renderToStaticMarkup(<EventCard {...fixture} />);
+  const anchor = html.slice(0, html.indexOf("\u003e") + 1);
+  expect(anchor).toContain('data-slot="event-card"');
+  expect(anchor).not.toContain('data-slot="link"');
+  expect(anchor).toContain("underline-offset-4");
+  expect(anchor).not.toContain("underline ");
+  for (const override of ["flex!", "rounded-lg!", "text-card-foreground!"]) {
+    expect(eventCardVariants().split(" ")).toContain(override);
+  }
+  expect(html).toContain('data-slot="event-card-image"');
+  expect(html).toContain(
+    'class="block max-w-full absolute top-5 left-1/2 h-68 w-68 max-w-none!',
+  );
+});
+
+test("event card renders no raw anchor or image", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(path.join(directory, "EventCard.tsx"), "utf8");
+  expect(source).not.toContain("<a");
+  expect(source).not.toContain("<img");
+  expect(source).toContain('from "../../atoms/link"');
+  expect(source).toContain('from "../../atoms/image"');
 });
 
 test("pins the badge in the top-left corner and renders it through Badge", () => {

@@ -89,6 +89,32 @@ test("keeps the caller copy in English", () => {
   expect(html).not.toContain("Encuentro");
 });
 
+test("composes the Link and Image atoms and keeps its own slot and colour", () => {
+  const html = renderToStaticMarkup(<InsightCard {...fixture} />);
+  const anchor = html.slice(0, html.indexOf(">") + 1);
+  expect(anchor).toContain('data-slot="insight-card"');
+  expect(anchor).not.toContain('data-slot="link"');
+  expect(anchor).toContain("underline-offset-4");
+  expect(anchor).not.toContain("underline ");
+  expect(anchor).toContain("flex!");
+  expect(anchor).toContain("text-inherit!");
+  expect(html).toContain('data-slot="insight-card-image"');
+  expect(html).toContain(
+    'class="block max-w-full absolute inset-0 h-full w-full object-cover"',
+  );
+  expect(html).toContain('loading="lazy"');
+  expect(html).toContain('decoding="async"');
+});
+
+test("insight card renders no raw anchor or image", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(path.join(directory, "InsightCard.tsx"), "utf8");
+  expect(source).not.toMatch(/<a[\s>]/);
+  expect(source).not.toMatch(/<img[\s>]/);
+  expect(source).toContain('from "../../atoms/link"');
+  expect(source).toContain('from "../../atoms/image"');
+});
+
 test("insight card source does not ship product copy or a raw color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of ["types.ts", "InsightCard.tsx"]) {

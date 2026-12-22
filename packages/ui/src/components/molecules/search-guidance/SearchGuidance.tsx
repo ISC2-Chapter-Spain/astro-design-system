@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { Link } from "../../atoms/link";
 import { externalLinkAttributes } from "../../atoms/link/types";
 import {
   type SearchGuidanceProps,
@@ -99,14 +100,16 @@ export function SearchGuidance({
           <ul className={searchGuidanceLinksVariants()}>
             {recommended.map((item) => (
               <li key={`${item.href}-${item.label}`}>
-                <a
+                <Link
                   data-slot="search-guidance-link"
                   href={item.href}
+                  underline={false}
+                  variant="foreground"
                   className={searchGuidanceLinkVariants()}
                   {...externalLinkAttributes(item.external)}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -128,15 +131,17 @@ export function SearchGuidance({
           <ul className={searchGuidanceLinksVariants(true)}>
             {quickLinks.map((item) => (
               <li key={`${item.href}-${item.label}`}>
-                <a
+                <Link
                   data-slot="search-guidance-link"
                   href={item.href}
+                  underline={false}
+                  variant="foreground"
                   className={searchGuidanceLinkVariants()}
                   {...externalLinkAttributes(item.external)}
                 >
                   {item.label}
                   <GuidanceChevron />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -35,15 +35,15 @@ export type EventCardProps = {
 
 const eventCardBaseClass = [
   "relative",
-  "flex",
+  "flex!",
   "w-full",
   "min-w-0",
   "flex-col",
-  "rounded-lg",
+  "rounded-lg!",
   "bg-card",
   "px-6",
   "pb-10",
-  "text-card-foreground",
+  "text-card-foreground!",
   "shadow-xl",
   "transition-shadow",
   "hover:shadow-2xl",

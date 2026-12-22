@@ -1,4 +1,6 @@
 import { useId } from "react";
+import { Image } from "../../atoms/image";
+import { Link } from "../../atoms/link";
 import { type InsightCardProps, insightCardVariants } from "./types";
 
 /**
@@ -25,18 +27,17 @@ export function InsightCard({
     .join(" ");
 
   return (
-    <a
+    <Link
       href={href}
+      underline={false}
       aria-labelledby={labelledBy}
       data-slot="insight-card"
       className={insightCardVariants({ separator, className })}
     >
       <div className="relative mb-0 aspect-square w-20 shrink-0 overflow-hidden md:mb-4 md:w-auto">
-        <img
+        <Image
           src={imageSrc}
           alt={imageAlt}
-          loading="lazy"
-          decoding="async"
           data-slot="insight-card-image"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -69,6 +70,6 @@ export function InsightCard({
           {title}
         </div>
       </div>
-    </a>
+    </Link>
   );
 }

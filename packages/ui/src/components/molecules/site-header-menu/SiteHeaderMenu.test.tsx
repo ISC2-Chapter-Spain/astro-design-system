@@ -112,6 +112,31 @@ test("the panel renders no inline style attribute", () => {
   expect(html).not.toContain("style=");
 });
 
+test("panel links render through the Link atom and keep their own slot", () => {
+  const html = renderToStaticMarkup(
+    <SiteHeaderMenu title="About ISC2" columns={columns} />,
+  );
+  const anchors = html.match(/<a [^>]*>/g) ?? [];
+  expect(anchors.length).toBeGreaterThan(0);
+  for (const anchor of anchors) {
+    expect(anchor).toContain('data-slot="site-header-menu-link"');
+    expect(anchor).toContain("underline-offset-4");
+    expect(anchor).not.toContain("underline ");
+    expect(anchor).toContain("block!");
+    expect(anchor).toContain("text-inherit!");
+  }
+});
+
+test("site header menu renders no raw anchor", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(
+    path.join(directory, "SiteHeaderMenu.tsx"),
+    "utf8",
+  );
+  expect(source).not.toMatch(/<a[\s>]/);
+  expect(source).toContain('from "../../atoms/link"');
+});
+
 test("site header menu source ships no product copy, raw px or raw color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of ["types.ts", "SiteHeaderMenu.tsx"]) {

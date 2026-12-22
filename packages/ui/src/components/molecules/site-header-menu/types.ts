@@ -31,7 +31,11 @@ const siteHeaderMenuHeadingClass = [
   "uppercase",
 ] as const;
 
-const siteHeaderMenuLinkClass = ["block", "whitespace-nowrap"] as const;
+const siteHeaderMenuLinkClass = [
+  "block!",
+  "whitespace-nowrap",
+  "text-inherit!",
+] as const;
 
 /** One destination of a mega panel column. The label comes from the caller. */
 export type SiteHeaderMenuLink = {

@@ -89,6 +89,28 @@ test("pairs the trigger with the panel in both states and names the panel", () =
   expect(open).toContain(">Archivo</a>");
 });
 
+test("flat panel items render through the Link atom", () => {
+  const open = renderToStaticMarkup(<NavDropdown {...events} defaultOpen />);
+  const links = [...open.matchAll(/<a[^>]*role="menuitem"[^>]*>/g)].map(
+    (match) => match[0],
+  );
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    expect(link).toContain('data-slot="link"');
+    expect(link).toContain("underline-offset-4");
+    expect(link).not.toContain("underline ");
+    expect(link).toContain("flex!");
+    expect(link).toContain("text-inherit!");
+  }
+});
+
+test("nav dropdown renders no raw anchor", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(path.join(directory, "NavDropdown.tsx"), "utf8");
+  expect(source).not.toMatch(/<a[\s>]/);
+  expect(source).toContain('from "../../atoms/link"');
+});
+
 test("renders the trigger as a rounded disclosure row with a decorative chevron", () => {
   const html = renderToStaticMarkup(<NavDropdown {...events} />);
   const button = html.match(/<button[^>]*>/)?.[0] ?? "";

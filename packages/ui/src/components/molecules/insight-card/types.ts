@@ -20,10 +20,11 @@ export type InsightCardProps = {
 
 const insightCardBaseClass = [
   "group",
-  "flex",
+  "flex!",
   "flex-row",
   "space-x-2",
   "rounded-sm",
+  "text-inherit!",
   "focus-visible:outline-none",
   "focus-visible:ring-2",
   "focus-visible:ring-ring",
