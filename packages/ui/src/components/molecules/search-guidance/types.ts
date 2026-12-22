@@ -59,7 +59,7 @@ const searchGuidanceQuickLinksClass = [
 ] as const;
 
 const searchGuidanceLinkClass = [
-  "flex",
+  "flex!",
   "items-center",
   "gap-2",
   "text-sm",

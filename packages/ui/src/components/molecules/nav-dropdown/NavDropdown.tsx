@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { dropdownMenuItemVariants } from "../../atoms/dropdown-menu/types";
+import { Link } from "../../atoms/link";
 import { externalLinkAttributes } from "../../atoms/link/types";
 import { SiteHeaderMenu } from "../site-header-menu";
 import {
@@ -210,15 +211,18 @@ export function NavDropdown(props: NavDropdownProps) {
           onKeyDown={handlePanelKeyDown}
         >
           {props.items.map((item, index) => (
-            <a
+            <Link
               key={`${item.href}-${index}`}
               role="menuitem"
               href={item.href}
-              className={dropdownMenuItemVariants()}
+              underline={false}
+              className={dropdownMenuItemVariants({
+                className: "flex! text-inherit!",
+              })}
               {...externalLinkAttributes(item.external)}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
       ) : null}

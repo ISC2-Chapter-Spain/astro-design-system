@@ -1,3 +1,4 @@
+import { Link } from "../../atoms/link";
 import { externalLinkAttributes } from "../../atoms/link/types";
 import {
   type SiteHeaderMenuProps,
@@ -46,15 +47,16 @@ export function SiteHeaderMenu({
             </h3>
           ) : null}
           {column.items.map((item) => (
-            <a
+            <Link
               key={`${item.href}-${item.label}`}
               data-slot="site-header-menu-link"
               href={item.href}
+              underline={false}
               className={siteHeaderMenuLinkVariants()}
               {...externalLinkAttributes(item.external)}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
       ))}

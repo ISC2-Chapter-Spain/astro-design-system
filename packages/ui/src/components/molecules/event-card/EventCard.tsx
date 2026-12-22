@@ -1,5 +1,7 @@
 import { createElement } from "react";
 import { Badge } from "../../atoms/badge";
+import { Image } from "../../atoms/image";
+import { Link } from "../../atoms/link";
 import {
   type EventCardHeadingLevel,
   type EventCardProps,
@@ -34,21 +36,20 @@ export function EventCard({
     : "div";
 
   return (
-    <a
+    <Link
       href={href}
+      underline={false}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       data-slot="event-card"
       className={eventCardVariants({ className })}
     >
-      <img
+      <Image
         src={imageSrc}
         alt={imageAlt}
-        loading="lazy"
-        decoding="async"
         width={272}
         height={272}
         data-slot="event-card-image"
-        className="absolute top-5 left-1/2 h-68 w-68 -translate-x-1/2 aspect-square object-cover sm:top-9 md:top-5"
+        className="absolute top-5 left-1/2 h-68 w-68 max-w-none! -translate-x-1/2 aspect-square object-cover sm:top-9 md:top-5"
       />
       <div data-slot="event-card-badge" className={eventCardBadgeWrapClass}>
         <Badge variant={badgeVariant} className="max-w-full">
@@ -97,6 +98,6 @@ export function EventCard({
           ))}
         </dl>
       </div>
-    </a>
+    </Link>
   );
 }

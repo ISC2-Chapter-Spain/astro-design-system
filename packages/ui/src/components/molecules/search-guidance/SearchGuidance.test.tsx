@@ -150,6 +150,30 @@ test("the row stacks below the medium breakpoint with quick access first", () =>
   ).not.toContain("md:grid-cols-2");
 });
 
+test("guidance links render through the Link atom without the underline", () => {
+  const html = renderToStaticMarkup(<SearchGuidance {...reference} />);
+  const anchors = html.match(/<a [^>]*>/g) ?? [];
+  expect(anchors.length).toBeGreaterThan(0);
+  for (const anchor of anchors) {
+    expect(anchor).toContain('data-slot="search-guidance-link"');
+    expect(anchor).toContain("underline-offset-4");
+    expect(anchor).not.toContain("underline ");
+    expect(anchor).toContain("text-foreground");
+    expect(anchor).not.toContain("text-primary");
+    expect(anchor).toContain("flex!");
+  }
+});
+
+test("search guidance renders no raw anchor", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(
+    path.join(directory, "SearchGuidance.tsx"),
+    "utf8",
+  );
+  expect(source).not.toMatch(/<a[\s>]/);
+  expect(source).toContain('from "../../atoms/link"');
+});
+
 test("search guidance source does not ship product copy or a raw color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of ["types.ts", "SearchGuidance.tsx"]) {
