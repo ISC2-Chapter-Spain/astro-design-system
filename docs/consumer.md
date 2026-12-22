@@ -326,7 +326,7 @@ Each action accepts an `href` or a callback. With `href`, the action renders an 
 
 ### SiteFooter social links
 
-`SiteFooter` takes `socialLinks`, a list of `SiteFooterSocialLink`. Each entry needs `label` and `href`, and its icon is either the built-in glyph or caller art:
+`SiteFooter` takes `socialLinks`, a list of `SiteFooterSocialLink`. Each entry needs `label` and `href`, and its icon is either the built-in glyph or caller art. The footer links compose `Link` with the underline off and the two images compose `Image`, so the logo and any caller art keep `data-slot="site-footer-logo"` or `data-slot="site-footer-social-icon"`; the band paints on the inverted surface, so the links carry `text-background!`, `hover:text-background/80!` and `focus-visible:ring-background!` past the atom's light-surface tokens, and both images carry `max-w-none!` so the atom's `max-w-full` leaves the fixed size alone:
 
 ```tsx
 import { SiteFooter } from "@isc2-chapter-spain/ui";
