@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Image } from "../../atoms/image";
 import { Link } from "../../atoms/link";
 import { Prose } from "../../molecules/prose";
 import { MarketingPageShell } from "../marketing-page-shell";
@@ -94,12 +95,10 @@ export function InsightsArticleShell({
               data-slot="insights-article-shell-cover"
               className="overflow-hidden rounded-sm"
             >
-              <img
+              <Image
                 src={cover.src}
                 alt={cover.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full object-cover"
+                className="inline h-auto w-full object-cover"
               />
             </figure>
           ) : null}
