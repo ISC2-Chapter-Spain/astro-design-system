@@ -42,6 +42,8 @@ test("renders one anchor with an image, a date, and a title", () => {
   expect(html).not.toContain("border-t");
   expect(html).not.toContain("pt-5");
   expect(html).not.toContain("style=");
+  expect(html).not.toContain("aria-labelledby");
+  expect(html).not.toContain(" id=");
   expect(html).not.toContain('data-slot="insight-card-category"');
   expect(html).not.toContain("•");
   expect(html).not.toMatch(/<h[1-6]/);
