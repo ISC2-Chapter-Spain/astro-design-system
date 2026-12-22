@@ -1,3 +1,4 @@
+import { Image } from "../../atoms/image";
 import { Link } from "../../atoms/link";
 import { siteHeaderBrandVariants, siteHeaderLogoClass } from "./types";
 
@@ -27,16 +28,18 @@ export function SiteHeaderBrand({
     );
   }
   return (
-    <a
+    <Link
       data-slot="site-header-logo"
       href={homeHref}
-      className={siteHeaderBrandVariants()}
+      underline={false}
+      className={`${siteHeaderBrandVariants()} text-inherit!`}
     >
-      <img
+      <Image
         src={logoSrc}
         alt={logoAlt ?? wordmark ?? ""}
-        className={siteHeaderLogoClass}
+        loading="eager"
+        className={`${siteHeaderLogoClass} max-w-none!`}
       />
-    </a>
+    </Link>
   );
 }

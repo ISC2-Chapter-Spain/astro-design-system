@@ -1,4 +1,5 @@
 import { Button } from "../../atoms/button";
+import { Link } from "../../atoms/link";
 import {
   Select,
   SelectContent,
@@ -84,13 +85,14 @@ export function SiteHeaderUtilityPanel({
           data-slot="site-header-utility-controls"
           className={siteHeaderUtilityControlsClass}
         >
-          <a
+          <Link
             data-slot="site-header-utility-register"
             href={registerLink.href}
-            className={siteHeaderUtilityLinkClass}
+            underline={false}
+            className={`${siteHeaderUtilityLinkClass} text-inherit! focus-visible:ring-background!`}
           >
             {registerLink.label}
-          </a>
+          </Link>
           <Button
             type="button"
             variant="ghost"
@@ -106,14 +108,15 @@ export function SiteHeaderUtilityPanel({
               className={siteHeaderUtilityIconClass}
             />
           </Button>
-          <a
+          <Link
             data-slot="site-header-utility-sign-in"
             href={signInLink.href}
             aria-label={signInLink.label}
-            className={siteHeaderUtilityIconButtonClass}
+            underline={false}
+            className={`${siteHeaderUtilityIconButtonClass} text-inherit! focus-visible:ring-background!`}
           >
             <AccountIcon />
-          </a>
+          </Link>
           <div
             data-slot="site-header-utility-currency"
             className={siteHeaderUtilityCurrencyClass}

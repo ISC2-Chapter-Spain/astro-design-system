@@ -143,7 +143,9 @@ Search is the magnifier control that opens the header's own search panel; there 
 inline search field in the bar, and the navigation toggle appears below `md`. The controls
 are atoms: the card and strip magnifiers, the submit magnifier, the close control, the cart
 and the navigation toggle are `Button`, and the search field is `Input`, each keeping its own
-`data-slot`. The strip
+`data-slot`. The links are atoms too: the brand link, the desktop and panel destinations, and the
+strip register and sign-in links are `Link` with the underline off, and the logo is `Image`, so the
+logo image exposes `data-slot="image"` while the links keep their published `site-header-*` slots. The strip
 magnifier, and the card magnifier below `md`, both open that panel. The open panel
 replaces the card body: the brand row and the desktop navigation stay, and the panel
 adds a `role="search"` form with its input and its submit magnifier, a visible close

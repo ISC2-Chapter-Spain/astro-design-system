@@ -382,6 +382,33 @@ test("the strip magnifier and the cart button fire their callbacks", () => {
   restore();
 });
 
+test("the strip register and sign-in links render through the Link atom", () => {
+  const html = renderToStaticMarkup(
+    <SiteHeader {...chapter} utility={utility} />,
+  );
+  for (const slot of [
+    "site-header-utility-register",
+    "site-header-utility-sign-in",
+  ]) {
+    const tag = attribute(html, slot);
+    expect(tag, slot).toMatch(/^<a\s/);
+    const tokens = classTokens(tag);
+    expect(tokens, slot).toContain("underline-offset-4");
+    expect(tokens, slot).toContain("text-inherit!");
+    expect(tokens, slot).toContain("focus-visible:ring-background!");
+    expect(tokens, slot).not.toContain("underline");
+  }
+  const source = readFileSync(
+    path.join(
+      path.dirname(new URL(import.meta.url).pathname),
+      "SiteHeaderUtility.tsx",
+    ),
+    "utf8",
+  );
+  expect(source).not.toMatch(/<a[\s>]/);
+  expect(source).toContain('from "../../atoms/link"');
+});
+
 test("the strip cart and magnifier render through the Button atom", () => {
   const html = renderToStaticMarkup(
     <SiteHeader {...chapter} utility={utility} />,

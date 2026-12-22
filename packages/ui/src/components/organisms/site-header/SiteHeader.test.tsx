@@ -961,6 +961,48 @@ test("the open panel is full-bleed below sm and capped from sm up", () => {
   expect(stickyOpen).toContain("max-sm:h-dvh");
 });
 
+test("the brand link and the logo image render through the atoms", () => {
+  const html = renderToStaticMarkup(<SiteHeader {...chapter} />);
+  const anchor =
+    html.match(/<a[^>]*data-slot="site-header-logo"[^>]*>/)?.[0] ?? "";
+  const anchorTokens = (anchor.match(/class="([^"]*)"/)?.[1] ?? "").split(" ");
+  expect(anchor).toContain("underline-offset-4");
+  expect(anchorTokens).toContain("text-inherit!");
+  expect(anchorTokens).toContain("inline-flex");
+  expect(anchorTokens).not.toContain("underline");
+  const image = html.match(/<img[^>]*data-slot="image"[^>]*>/)?.[0] ?? "";
+  const imageTokens = (image.match(/class="([^"]*)"/)?.[1] ?? "").split(" ");
+  expect(image).toContain('src="/brand/chapter-lockup.svg"');
+  expect(image).toContain('alt="ISC2 Chapter Spain"');
+  expect(image).toContain('loading="eager"');
+  expect(image).toContain('decoding="async"');
+  expect(imageTokens).toEqual(
+    expect.arrayContaining([
+      "block",
+      "max-w-full",
+      "h-7",
+      "w-auto",
+      "max-w-none!",
+    ]),
+  );
+});
+
+test("the desktop destination links render through the Link atom", () => {
+  const html = renderToStaticMarkup(<SiteHeader {...chapter} />);
+  const link =
+    html.match(/<a[^>]*data-slot="site-header-link"[^>]*>/)?.[0] ?? "";
+  const tokens = (link.match(/class="([^"]*)"/)?.[1] ?? "").split(" ");
+  expect(tokens).toEqual(
+    expect.arrayContaining([
+      "rounded-sm",
+      "underline-offset-4",
+      "transition-colors",
+      "text-inherit!",
+    ]),
+  );
+  expect(tokens).not.toContain("underline");
+});
+
 test("the header ships no raw button and no raw input", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of [
@@ -971,5 +1013,19 @@ test("the header ships no raw button and no raw input", () => {
     const text = readFileSync(path.join(directory, file), "utf8");
     expect(text, file).not.toMatch(/<button[\s>]/);
     expect(text, file).not.toMatch(/<input[\s>]/);
+  }
+});
+
+test("the header ships no raw anchor and no raw image", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  for (const file of [
+    "SiteHeader.tsx",
+    "SiteHeaderUtility.tsx",
+    "SiteHeaderBrand.tsx",
+    "SiteHeaderMobilePanel.tsx",
+  ]) {
+    const text = readFileSync(path.join(directory, file), "utf8");
+    expect(text, file).not.toMatch(/<a[\s>]/);
+    expect(text, file).not.toMatch(/<img[\s>]/);
   }
 });

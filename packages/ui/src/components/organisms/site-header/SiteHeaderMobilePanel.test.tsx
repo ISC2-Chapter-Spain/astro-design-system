@@ -315,11 +315,12 @@ test("each row carries the divider and the desktop trigger styling", async () =>
     '[data-slot="site-header-mobile-trigger"]',
   );
   expect(tokens(trigger)).toContain("text-left");
-  expect(
-    dialog
-      .querySelector('[data-slot="site-header-link"]')
-      ?.getAttribute("href"),
-  ).toBe("/");
+  const link = dialog.querySelector('[data-slot="site-header-link"]');
+  expect(link?.getAttribute("href")).toBe("/");
+  expect(tokens(link)).toContain("flex!");
+  expect(tokens(link)).toContain("text-inherit!");
+  expect(tokens(link)).toContain("underline-offset-4");
+  expect(tokens(link)).not.toContain("underline");
   restore();
 });
 
