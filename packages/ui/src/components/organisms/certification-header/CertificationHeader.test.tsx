@@ -5,6 +5,42 @@ import { expect, test } from "vitest";
 import { CertificationHeader } from "./CertificationHeader";
 import { certificationForeground, certificationIds } from "./types";
 
+test("renders the band action through Link and ships no raw anchor", () => {
+  const html = renderToStaticMarkup(<CertificationHeader {...band} />);
+  const anchor =
+    html.match(
+      /<a(?=[^>]*data-slot="certification-header-action")[^>]*>/,
+    )?.[0] ?? "";
+  expect(anchor).toContain("underline-offset-4");
+  for (const entry of [
+    "text-inherit!",
+    "focus-visible:ring-0!",
+    "border-current",
+    "outline-current",
+  ]) {
+    expect(anchor).toContain(entry);
+  }
+  const tokens = anchor.match(/class="([^"]*)"/)?.[1].split(" ") ?? [];
+  expect(tokens).not.toContain("underline");
+  for (const entry of [
+    "inline-flex",
+    "w-full",
+    "rounded-sm",
+    "border",
+    "sm:w-auto",
+  ]) {
+    expect(tokens).toContain(entry);
+  }
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(
+    path.join(directory, "CertificationHeader.tsx"),
+    "utf8",
+  );
+  expect(source).not.toContain("<a");
+  expect(source).not.toContain("<img");
+  expect(source).toContain('from "../../atoms/link"');
+});
+
 const band = {
   certification: "cissp",
   title: "Certified Information Systems Security Professional (CISSP)",

@@ -295,7 +295,7 @@ import { HeroBanner } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-The image fills its frame with `object-cover` in a 4/3 mobile frame and a square desktop frame. It uses `fetchPriority="high"` and `decoding="async"` without lazy loading because a masthead image is usually the LCP element. The home-hero fields `description`, `actionLabel`, `onAction`, `secondaryLabel`, and `onSecondary` are not part of this masthead; use `HomeBanner` for the homepage hero. The masthead does not own outer block margins or max width, so the page keeps its spacing and wrapper contract. Constrain its width with the page wrapper, not with the masthead itself.
+The image fills its frame with `object-cover` in a 4/3 mobile frame and a square desktop frame. It renders through `Image` with `fetchPriority="high"`, `loading="eager"` and `decoding="async"` because a masthead image is usually the LCP element; the atom defaults to lazy, so the banner states eager explicitly. The home-hero fields `description`, `actionLabel`, `onAction`, `secondaryLabel`, and `onSecondary` are not part of this masthead; use `HomeBanner` for the homepage hero. The masthead does not own outer block margins or max width, so the page keeps its spacing and wrapper contract. Constrain its width with the page wrapper, not with the masthead itself.
 
 ### HomeBanner
 

@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 /** shadcn button variants. Colors are semantic tokens, not a certification palette. */
 export const buttonVariantNames = [
@@ -52,7 +52,7 @@ const buttonSizeClass: Record<ButtonSize, readonly string[]> = {
   icon: ["h-9", "w-9"],
 };
 
-export type ButtonProps = Omit<ComponentPropsWithoutRef<"button">, "style"> & {
+export type ButtonProps = Omit<ComponentProps<"button">, "style"> & {
   /** Visual style. Defaults to the primary fill. */
   variant?: ButtonVariant;
   /** Control footprint. Defaults to the standard height. */

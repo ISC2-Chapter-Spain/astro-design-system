@@ -4,6 +4,29 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { HomeBanner } from "./HomeBanner";
 
+test("renders the banner image through Image and ships no raw image", () => {
+  const html = renderToStaticMarkup(<HomeBanner {...chapter} />);
+  const image =
+    html.match(/<img(?=[^>]*data-slot="home-banner-image")[^>]*>/)?.[0] ?? "";
+  for (const entry of [
+    "block",
+    "max-w-full",
+    "absolute",
+    "inset-0",
+    "h-full",
+    "w-full",
+    "object-cover",
+    'loading="lazy"',
+    'decoding="async"',
+  ]) {
+    expect(image).toContain(entry);
+  }
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(path.join(directory, "HomeBanner.tsx"), "utf8");
+  expect(source).not.toContain("<img");
+  expect(source).toContain('from "../../atoms/image"');
+});
+
 const placeholderImage =
   "https://placehold.org/900x1200/0a0a0a/ffffff?text=Hero";
 

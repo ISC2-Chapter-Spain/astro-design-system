@@ -5,6 +5,7 @@ import {
   chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
+import { Image } from "../../atoms/image";
 import { Link } from "../../atoms/link";
 import { SiteFooter } from "../../organisms/site-footer";
 import { SiteHeader } from "../../organisms/site-header";
@@ -57,12 +58,7 @@ function renderBlock(block: InsightsArticleDemoBlock, key: string): ReactNode {
     case "image":
       return (
         <figure key={key}>
-          <img
-            src={chapterMarkLogoSrc}
-            alt={block.alt}
-            loading="lazy"
-            decoding="async"
-          />
+          <Image src={chapterMarkLogoSrc} alt={block.alt} />
           <figcaption>{block.caption}</figcaption>
         </figure>
       );

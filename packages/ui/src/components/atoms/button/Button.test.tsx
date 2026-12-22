@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { createRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Button } from "./Button";
-import { buttonVariants } from "./types";
+import { type ButtonProps, buttonVariants } from "./types";
 
 function classes(html: string): string[] {
   const match = html.match(/class="([^"]*)"/);
@@ -140,6 +141,14 @@ test("keeps the caller's data-slot when the caller supplies one", () => {
   );
   expect(html).toContain('data-slot="site-header-search-trigger"');
   expect(html).not.toContain('data-slot="button"');
+});
+
+test("accepts the React 19 ref prop like Input does", () => {
+  const ref = createRef<HTMLButtonElement>();
+  const props: ButtonProps = { ref, type: "button", children: "Save" };
+  const html = renderToStaticMarkup(<Button {...props} />);
+  expect(html).toContain('type="button"');
+  expect(html).toContain(">Save</button>");
 });
 
 test("rejects a variant or size outside the shadcn set", () => {

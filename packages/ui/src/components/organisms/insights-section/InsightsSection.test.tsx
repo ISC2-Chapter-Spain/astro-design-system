@@ -5,6 +5,34 @@ import { expect, test } from "vitest";
 import type { InsightCardProps } from "../../molecules/insight-card";
 import { InsightsSection } from "./InsightsSection";
 
+test("renders the header action through Link and ships no raw anchor", () => {
+  const html = renderToStaticMarkup(<InsightsSection {...chapter} />);
+  const anchor =
+    html.match(/<a(?=[^>]*data-slot="insights-section-cta")[^>]*>/)?.[0] ?? "";
+  expect(anchor).toContain("underline-offset-4");
+  expect(anchor).toContain("transition-colors");
+  expect(anchor).toContain("rounded-none!");
+  const tokens = anchor.match(/class="([^"]*)"/)?.[1].split(" ") ?? [];
+  expect(tokens).not.toContain("underline");
+  for (const entry of [
+    "inline-flex",
+    "items-center",
+    "gap-2",
+    "text-foreground",
+    "text-sm",
+  ]) {
+    expect(tokens).toContain(entry);
+  }
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(
+    path.join(directory, "InsightsSection.tsx"),
+    "utf8",
+  );
+  expect(source).not.toContain("<a");
+  expect(source).not.toContain("<img");
+  expect(source).toContain('from "../../atoms/link"');
+});
+
 const firstCard: InsightCardProps = {
   href: "#insight-one",
   title: "Encuentro anual del capítulo en Madrid",

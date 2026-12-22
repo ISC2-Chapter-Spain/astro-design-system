@@ -36,7 +36,31 @@ test("renders the title before the image in a bottom-aligned row from md", () =>
   expect(html).toMatch(
     /<img(?=[^>]*data-slot="hero-banner-image")(?=[^>]*src="https:\/\/placehold\.org\/700x700\/0a0a0a\/ffffff\?text=Hero")(?=[^>]*alt="Three happy guys looking at a monitor")(?=[^>]*fetchPriority="high")(?=[^>]*decoding="async")(?=[^>]*absolute)(?=[^>]*inset-0)(?=[^>]*h-full)(?=[^>]*w-full)(?=[^>]*object-cover)[^>]*>/,
   );
-  expect(html).not.toContain("loading=");
+  expect(html).toContain('loading="eager"');
+});
+
+test("renders the hero image through Image and ships no raw image", () => {
+  const html = renderToStaticMarkup(<HeroBanner {...masthead} />);
+  const image =
+    html.match(/<img(?=[^>]*data-slot="hero-banner-image")[^>]*>/)?.[0] ?? "";
+  for (const entry of [
+    "block",
+    "max-w-full",
+    "absolute",
+    "inset-0",
+    "h-full",
+    "w-full",
+    "object-cover",
+    'loading="eager"',
+    'decoding="async"',
+  ]) {
+    expect(image).toContain(entry);
+  }
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(path.join(directory, "HeroBanner.tsx"), "utf8");
+  expect(source).not.toContain("<img");
+  expect(source).not.toContain("<a");
+  expect(source).toContain('from "../../atoms/image"');
 });
 
 test("an empty alt marks the image as decorative with no accessible name", () => {

@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { Link } from "../../atoms/link";
 import {
   type CertificationHeaderProps,
   certificationHeaderVariants,
@@ -48,13 +49,14 @@ export function CertificationHeader({
             </p>
           ) : null}
         </div>
-        <a
+        <Link
           data-slot="certification-header-action"
           href={actionHref}
-          className="inline-flex w-full shrink-0 items-center justify-center rounded-sm border border-current px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current sm:w-auto"
+          underline={false}
+          className="inline-flex w-full shrink-0 items-center justify-center rounded-sm border border-current px-4 py-2 text-sm font-semibold text-inherit! focus-visible:ring-0! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current sm:w-auto"
         >
           {actionLabel}
-        </a>
+        </Link>
       </div>
     </section>
   );

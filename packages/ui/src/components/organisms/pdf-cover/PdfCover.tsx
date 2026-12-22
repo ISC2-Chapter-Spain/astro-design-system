@@ -1,3 +1,5 @@
+import { Image } from "../../atoms/image";
+import { Link } from "../../atoms/link";
 import { Stack } from "../../particles/stack";
 import {
   type PdfCoverProps,
@@ -33,18 +35,20 @@ export function PdfCover({
             data-slot="pdf-cover-brand"
             className="flex w-full items-start p-6"
           >
-            <a
+            <Link
               href={homeHref}
+              underline={false}
               data-slot="pdf-cover-home"
               className="inline-flex w-fit"
             >
-              <img
+              <Image
                 data-slot="pdf-cover-logo"
                 src={logoSrc}
                 alt={logoAlt}
-                className="h-10 w-auto"
+                loading="eager"
+                className="h-10 w-auto max-w-none!"
               />
-            </a>
+            </Link>
           </div>
         </div>
         <div
