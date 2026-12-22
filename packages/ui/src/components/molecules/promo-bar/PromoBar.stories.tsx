@@ -4,8 +4,10 @@ import { PromoBar } from "./PromoBar";
 
 /**
  * PromoBar is a full-width promotional card: image, bottom-up scrim, heading,
- * description and a white CTA pill inside one anchor. Every string and the
- * image source come from the caller; the page owns the surrounding grid.
+ * description and a white CTA pill. The heading text is the only link and its
+ * overlay covers the whole card, so the accessible name is the visible title
+ * while the card stays clickable everywhere. Every string and the image source
+ * come from the caller; the page owns the surrounding grid.
  */
 const meta = {
   title: "molecules/PromoBar",
@@ -23,11 +25,11 @@ const meta = {
   argTypes: {
     href: {
       control: "text",
-      description: "Destination of the whole card link",
+      description: "Destination of the title link that stretches over the card",
     },
     title: {
       control: "text",
-      description: "Card heading and accessible name of the link",
+      description: "Card heading; its text is the accessible name of the link",
     },
     description: {
       control: "text",

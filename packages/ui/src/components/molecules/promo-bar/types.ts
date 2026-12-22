@@ -13,16 +13,16 @@ export type PromoBarProps = {
   imageSrc: string;
   /** Alternative text for the image. Pass an empty string when decorative. */
   imageAlt: string;
-  /** Optional id for the card anchor. */
+  /** Optional id for the card container. */
   id?: string;
   className?: string;
 };
 
 /**
- * Card anchor classes. The card is a `Link` without underline, so the leading
- * `flex`, the radius and the transition property carry the important marker:
- * they keep the published card look where the link base prefers `inline`,
- * `rounded-sm` and `transition-colors`.
+ * Card container classes. The container is a plain element, so the leading
+ * `flex`, the radius and the transition property keep the published card look
+ * with the important marker, and the `has-[:focus-visible]` ring classes ring
+ * the whole card while the title anchor inside it has keyboard focus.
  */
 const promoBarClass = [
   "relative",
@@ -43,10 +43,9 @@ const promoBarClass = [
   "duration-500",
   "hover:scale-102",
   "hover:shadow-lg",
-  "focus-visible:outline-none",
-  "focus-visible:ring-2",
-  "focus-visible:ring-ring",
-  "focus-visible:ring-offset-2",
+  "has-[:focus-visible]:ring-2",
+  "has-[:focus-visible]:ring-ring",
+  "has-[:focus-visible]:ring-offset-2",
   "motion-reduce:transition-none!",
   "motion-reduce:hover:scale-100",
   "motion-reduce:hover:shadow-md",
@@ -59,7 +58,7 @@ const promoBarClass = [
   "lg:px-40",
 ] as const;
 
-/** Class string for the promotional card anchor. */
+/** Class string for the promotional card container. */
 export function promoBarVariants({
   className,
 }: Pick<PromoBarProps, "className"> = {}): string {
@@ -69,10 +68,29 @@ export function promoBarVariants({
 }
 
 /**
+ * Classes for the title anchor. It keeps the white card text, carries the
+ * published focus ring and stretches its overlay over the whole card, so the
+ * link covers every layer while its name stays the visible title.
+ */
+const promoBarLinkClass = [
+  "text-inherit!",
+  "focus-visible:ring-offset-2",
+  "after:absolute",
+  "after:inset-0",
+  "after:content-['']",
+] as const;
+
+/** Class string for the title anchor that stretches over the card. */
+export function promoBarLinkVariants(): string {
+  return promoBarLinkClass.join(" ");
+}
+
+/**
  * Layout of the presentational pill inside the card row.
  */
 const promoBarCtaLayoutClass = [
   "z-10",
+  "pointer-events-none",
   "mt-10",
   "shrink-0",
   "sm:mt-0",

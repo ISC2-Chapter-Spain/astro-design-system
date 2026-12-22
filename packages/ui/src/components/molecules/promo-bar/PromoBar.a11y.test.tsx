@@ -47,13 +47,16 @@ function contrastRatio(a: string, b: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-test("the card is one link named by its heading with a presentational CTA and no violations", async () => {
+test("the card holds one link named by the visible title with a presentational CTA and no violations", async () => {
   const card = mount(<PromoBar {...promoCard} />);
-  const anchor = card;
+  const anchor = card.querySelector<HTMLAnchorElement>(
+    '[data-slot="promo-bar-link"]',
+  );
   const heading = card.querySelector("h2");
   const cta = card.querySelector('[data-slot="promo-bar-cta"]');
 
-  expect(card.tagName).toBe("A");
+  expect(card.tagName).toBe("DIV");
+  expect(anchor).not.toBeNull();
   expect(document.body.querySelectorAll("a")).toHaveLength(1);
   expect(card.querySelector("label")).toBeNull();
   expect(card.querySelector("button")).toBeNull();
@@ -62,8 +65,12 @@ test("the card is one link named by its heading with a presentational CTA and no
     card.querySelectorAll("a a, a button, a input, a [tabindex]"),
   ).toHaveLength(0);
   expect(heading?.tagName).toBe("H2");
-  expect(heading?.id).toBeTruthy();
-  expect(anchor.getAttribute("aria-labelledby")).toBe(heading?.id);
+  expect(heading?.contains(anchor)).toBe(true);
+  expect(anchor?.getAttribute("aria-labelledby")).toBeNull();
+  expect(anchor?.getAttribute("aria-label")).toBeNull();
+  expect(anchor?.textContent).toBe(promoCard.title);
+  expect(anchor?.textContent).not.toContain(promoCard.description);
+  expect(anchor?.textContent).not.toContain(promoCard.ctaLabel);
   expect(card.querySelector("p")?.textContent).toBe(promoCard.description);
   expect(cta?.tagName).toBe("SPAN");
   expect(cta?.getAttribute("aria-hidden")).toBe("true");
@@ -72,14 +79,28 @@ test("the card is one link named by its heading with a presentational CTA and no
   await expectNoA11yViolations(card.outerHTML);
 });
 
-test("focus reaches the only focusable element with a visible ring", () => {
+test("focus reaches the link and rings the whole card from its focused child", () => {
   const card = mount(<PromoBar {...promoCard} />);
-  expect(card.className).toContain("focus-visible:outline-none");
-  expect(card.className).toContain("focus-visible:ring-2");
-  expect(card.className).toContain("focus-visible:ring-ring");
-  expect(card.className).toContain("focus-visible:ring-offset-2");
-  card.focus();
-  expect(document.activeElement).toBe(card);
+  const anchor = card.querySelector<HTMLAnchorElement>(
+    '[data-slot="promo-bar-link"]',
+  );
+  for (const token of [
+    "has-[:focus-visible]:ring-2",
+    "has-[:focus-visible]:ring-ring",
+    "has-[:focus-visible]:ring-offset-2",
+  ]) {
+    expect(card.className).toContain(token);
+  }
+  for (const token of [
+    "focus-visible:outline-none",
+    "focus-visible:ring-2",
+    "focus-visible:ring-ring",
+    "focus-visible:ring-offset-2",
+  ]) {
+    expect(anchor?.className).toContain(token);
+  }
+  anchor?.focus();
+  expect(document.activeElement).toBe(anchor);
 });
 
 test("white text clears the AA contrast threshold over the lightest scrim stop", () => {

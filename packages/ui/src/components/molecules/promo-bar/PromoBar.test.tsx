@@ -29,7 +29,7 @@ function classList(tag: string): string[] {
   return match?.[1]?.split(" ") ?? [];
 }
 
-test("renders one anchor with the scrim, image, text block and CTA in order", () => {
+test("renders one anchor whose content is the title and keeps the scrim, image, text block and CTA in order", () => {
   const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
 
   expect(html.match(/<a\b/g)).toHaveLength(1);
@@ -50,10 +50,8 @@ test("renders one anchor with the scrim, image, text block and CTA in order", ()
   expect(contentIndex).toBeGreaterThan(imageIndex);
   expect(ctaIndex).toBeGreaterThan(contentIndex);
 
-  const anchor = openingTag(html, /<a\b[^>]*>/);
+  const root = openingTag(html, /<div\b[^>]*data-slot="promo-bar"[^>]*>/);
   for (const token of [
-    'data-slot="promo-bar"',
-    `href="${promoCard.href}"`,
     "relative",
     "flex",
     "aspect-square",
@@ -73,14 +71,28 @@ test("renders one anchor with the scrim, image, text block and CTA in order", ()
     "sm:px-20",
     "sm:py-16",
     "lg:px-40",
-    "focus-visible:outline-none",
-    "focus-visible:ring-2",
-    "focus-visible:ring-ring",
-    "focus-visible:ring-offset-2",
+    "has-[:focus-visible]:ring-2",
+    "has-[:focus-visible]:ring-ring",
+    "has-[:focus-visible]:ring-offset-2",
+  ]) {
+    expect(root).toContain(token);
+  }
+  expect(root).not.toMatch(/\bh-\d/);
+  expect(root).not.toContain("href=");
+  expect(root).not.toContain("aria-labelledby");
+
+  const anchor = openingTag(html, /<a\b[^>]*>/);
+  for (const token of [
+    'data-slot="promo-bar-link"',
+    `href="${promoCard.href}"`,
+    "after:absolute",
+    "after:inset-0",
+    // The markup escapes the quotes of the Tailwind content utility.
+    "after:content-[&#x27;&#x27;]",
   ]) {
     expect(anchor).toContain(token);
   }
-  expect(anchor).not.toMatch(/\bh-\d/);
+  expect(html).toContain(`>${promoCard.title}</a>`);
 
   const scrim = openingTag(
     html,
@@ -120,7 +132,10 @@ test("renders one anchor with the scrim, image, text block and CTA in order", ()
   expect(heading).toContain('data-slot="promo-bar-title"');
   expect(heading).toContain("line-clamp-3");
   expect(heading).toContain("text-2xl");
-  expect(html).toContain(`>${promoCard.title}</h2>`);
+  expect(html).toContain(
+    `<h2 data-slot="promo-bar-title" class="${classList(heading).join(" ")}"><a`,
+  );
+  expect(html).toContain(`>${promoCard.title}</a></h2>`);
 
   const description = openingTag(
     html,
@@ -138,6 +153,7 @@ test("renders one anchor with the scrim, image, text block and CTA in order", ()
     "z-10",
     "mt-10",
     "shrink-0",
+    "pointer-events-none",
     "rounded-full!",
     "border",
     "border-border",
@@ -161,15 +177,19 @@ test("renders one anchor with the scrim, image, text block and CTA in order", ()
   expect(html).toContain(`>${promoCard.ctaLabel}</span>`);
 });
 
-test("the card anchor and image come from the Link and Image atoms", () => {
+test("the card link and image come from the Link and Image atoms", () => {
   const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
 
   const anchor = openingTag(html, /<a\b[^>]*>/);
-  expect(anchor).toContain('data-slot="promo-bar"');
+  expect(anchor).toContain('data-slot="promo-bar-link"');
   for (const token of [
     "underline-offset-4",
     "transition-colors",
+    "focus-visible:outline-none",
     "focus-visible:ring-2",
+    "focus-visible:ring-ring",
+    "focus-visible:ring-offset-2",
+    "text-inherit!",
     "rounded-sm",
   ]) {
     expect(classList(anchor)).toContain(token);
@@ -194,10 +214,10 @@ test("the CTA pill takes its classes from buttonVariants and keeps the published
   ).toBe(true);
 });
 
-test("applies the same corner radius to the anchor, scrim and image at both breakpoints", () => {
+test("applies the same corner radius to the card root, scrim and image at both breakpoints", () => {
   const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
   const layers = [
-    openingTag(html, /<a\b[^>]*>/),
+    openingTag(html, /<div\b[^>]*data-slot="promo-bar"[^>]*>/),
     openingTag(html, /<span\b[^>]*data-slot="promo-bar-scrim"[^>]*>/),
     openingTag(html, /<img\b[^>]*>/),
   ];
@@ -210,24 +230,24 @@ test("applies the same corner radius to the anchor, scrim and image at both brea
 
 test("normal and hover states change shadow and scale over 500ms and respect reduced motion", () => {
   const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
-  const anchor = openingTag(html, /<a\b[^>]*>/);
+  const root = openingTag(html, /<div\b[^>]*data-slot="promo-bar"[^>]*>/);
 
-  expect(anchor).toContain("transition-[transform,box-shadow]");
-  expect(anchor).toContain("duration-500");
-  expect(anchor).not.toContain("transition-all");
-  expect(anchor).toContain("shadow-md");
-  expect(anchor).toContain("hover:scale-102");
-  expect(anchor).toContain("hover:shadow-lg");
+  expect(root).toContain("transition-[transform,box-shadow]");
+  expect(root).toContain("duration-500");
+  expect(root).not.toContain("transition-all");
+  expect(root).toContain("shadow-md");
+  expect(root).toContain("hover:scale-102");
+  expect(root).toContain("hover:shadow-lg");
 
-  expect(anchor).toContain("motion-reduce:transition-none");
-  expect(anchor).toContain("motion-reduce:hover:scale-100");
-  expect(anchor).toContain("motion-reduce:hover:shadow-md");
+  expect(root).toContain("motion-reduce:transition-none");
+  expect(root).toContain("motion-reduce:hover:scale-100");
+  expect(root).toContain("motion-reduce:hover:shadow-md");
 });
 
-test("the anchor keeps the card layout where the link base differs", () => {
+test("the card root keeps the published layout markers", () => {
   const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
-  const anchor = openingTag(html, /<a\b[^>]*>/);
-  const tokens = classList(anchor);
+  const root = openingTag(html, /<div\b[^>]*data-slot="promo-bar"[^>]*>/);
+  const tokens = classList(root);
 
   for (const token of [
     "flex!",
@@ -251,7 +271,7 @@ test("requires imageAlt and allows an empty string for a decorative image", () =
   expect(image).not.toContain("title=");
 });
 
-test("accepts an id and className and points aria-labelledby at the heading", () => {
+test("keeps id and className on the card root and names the link with the title", () => {
   const html = renderToStaticMarkup(
     <PromoBar
       {...promoCard}
@@ -262,13 +282,19 @@ test("accepts an id and className and points aria-labelledby at the heading", ()
       ctaLabel="Más información"
     />,
   );
+  const root = openingTag(html, /<div\b[^>]*data-slot="promo-bar"[^>]*>/);
   const anchor = openingTag(html, /<a\b[^>]*>/);
-  const titleId = anchor.match(/aria-labelledby="([^"]+)"/)?.[1];
-  expect(anchor).toContain('id="training-promo"');
-  expect(anchor).toContain("my-4");
-  expect(titleId).toBeTruthy();
-  expect(html).toContain(`id="${titleId}"`);
-  expect(html).toContain(">Capítulo de España</h2>");
+
+  expect(root).toContain('id="training-promo"');
+  expect(root).toContain("my-4");
+  expect(html.match(/<a\b/g)).toHaveLength(1);
+  expect(anchor).not.toContain("aria-labelledby");
+  expect(anchor).not.toContain("aria-label");
+  expect(anchor).not.toContain("title=");
+  expect(html).toContain(">Capítulo de España</a>");
+  expect(html.indexOf("</a>")).toBeLessThan(
+    html.indexOf('data-slot="promo-bar-description"'),
+  );
   expect(html).toContain(">Formación y desarrollo profesional continuo.</p>");
   expect(html).toContain(">Más información</span>");
 });
@@ -302,4 +328,5 @@ test("promo bar source composes the atoms and ships no raw values or product cop
   expect(source).toContain('from "../../atoms/image"');
   expect(source).toContain("promoBarCtaVariants");
   expect(source).not.toContain("rounded-full");
+  expect(source).not.toContain("aria-labelledby");
 });
