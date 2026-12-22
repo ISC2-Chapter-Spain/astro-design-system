@@ -1,9 +1,9 @@
-import { useId } from "react";
 import { Image } from "../../atoms/image";
 import { Link } from "../../atoms/link";
 import {
   type PromoBarProps,
   promoBarCtaVariants,
+  promoBarLinkVariants,
   promoBarVariants,
 } from "./types";
 
@@ -11,8 +11,10 @@ const layerRadiusClass = "rounded-none sm:rounded-lg";
 
 /**
  * Shows one promotional card.
- * The card anchor is the `Link` atom without underline, the background image is
- * the `Image` atom and the CTA pill takes its classes from `buttonVariants`.
+ * The card container holds the scrim, the `Image` atom, the title anchor, the
+ * description and the CTA pill. The `Link` atom wraps only the title text and
+ * stretches its overlay over the whole card, so the link name is the visible
+ * title and the CTA pill takes its classes from `buttonVariants`.
  */
 export function PromoBar({
   href,
@@ -24,15 +26,10 @@ export function PromoBar({
   id,
   className,
 }: PromoBarProps) {
-  const titleId = useId();
-
   return (
-    <Link
+    <div
       id={id}
-      href={href}
-      underline={false}
       data-slot="promo-bar"
-      aria-labelledby={titleId}
       className={promoBarVariants({ className })}
     >
       <span
@@ -48,11 +45,17 @@ export function PromoBar({
       />
       <div data-slot="promo-bar-content" className="z-10 min-w-0 sm:flex-1">
         <h2
-          id={titleId}
           data-slot="promo-bar-title"
           className="line-clamp-3 text-2xl leading-tight font-bold tracking-tight"
         >
-          {title}
+          <Link
+            href={href}
+            underline={false}
+            data-slot="promo-bar-link"
+            className={promoBarLinkVariants()}
+          >
+            {title}
+          </Link>
         </h2>
         <p
           data-slot="promo-bar-description"
@@ -68,6 +71,6 @@ export function PromoBar({
       >
         {ctaLabel}
       </span>
-    </Link>
+    </div>
   );
 }
