@@ -60,6 +60,7 @@ pnpm tokens:check
 | `semantic.color.primary`               | `--semantic-color-primary`     | `bg-primary`               |
 | `semantic.color.primary-foreground`    | `--semantic-color-primary-foreground` | `text-primary-foreground` |
 | `semantic.color.link`                  | `--semantic-color-link`        | `text-link`                |
+| `semantic.color.link-blue`             | `--semantic-color-link-blue`   | `text-link-blue`           |
 | `semantic.color.secondary`             | `--semantic-color-secondary`   | `bg-secondary`             |
 | `semantic.color.accent`                | `--semantic-color-accent`      | `bg-accent`                |
 | `semantic.color.destructive`           | `--semantic-color-destructive` | `bg-destructive`           |
@@ -105,6 +106,10 @@ and the choice between the two is recorded in
 that clears AA for link text on light surfaces while `primary` stays the fill
 token ([ADR 0012](docs/adr/0012-button-link-contrast-token.md)).
 
+`text-link-blue` is `primitive.color.link-blue`, <Hex value="#227cb4" />, the legacy
+chapter link hover blue. It clears AA for normal text on `background` and stays
+below AA on `muted`, so it is for a hover on a white surface (issue #477).
+
 ## Contrast pairs the theme relies on
 
 | Pair                                   | Ratio  | Verdict                  |
@@ -113,6 +118,8 @@ token ([ADR 0012](docs/adr/0012-button-link-contrast-token.md)).
 | `muted-foreground` on `muted`          | 4.35:1 | below AA, not body text  |
 | `link` on `background`                 | 5.72:1 | AA for body text         |
 | `link` on `muted`                      | 5.25:1 | AA for body text         |
+| `link-blue` on `background`            | 4.56:1 | AA for body text         |
+| `link-blue` on `muted`                 | 4.18:1 | below AA, not body text  |
 | white on `destructive`                 | 4.83:1 | AA for body text         |
 | white on `success`                     | 7.13:1 | AAA for body text        |
 | black on `warning`                     | 6.59:1 | AA for body text         |
