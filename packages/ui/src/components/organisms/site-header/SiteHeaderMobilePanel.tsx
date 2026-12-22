@@ -127,14 +127,15 @@ function MobileEntry({ item }: { item: SiteHeaderItem }) {
 
   return (
     <div className={siteHeaderMobilePanelRowClass}>
-      <a
+      <Link
         data-slot="site-header-link"
         href={item.href}
-        className={navigationMenuItemLinkStyle(siteHeaderMobilePanelItemClass)}
+        underline={false}
+        className={`${navigationMenuItemLinkStyle(siteHeaderMobilePanelItemClass)} flex! text-inherit!`}
         {...externalLinkAttributes(item.external)}
       >
         {item.label}
-      </a>
+      </Link>
     </div>
   );
 }

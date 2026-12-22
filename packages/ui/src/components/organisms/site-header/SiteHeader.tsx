@@ -365,13 +365,14 @@ function DesktopEntry({
     );
   }
   return (
-    <a
+    <Link
       data-slot="site-header-link"
       href={item.href}
-      className={navigationMenuItemLinkStyle()}
+      underline={false}
+      className={`${navigationMenuItemLinkStyle()} text-inherit!`}
       {...externalLinkAttributes(item.external)}
     >
       {item.label}
-    </a>
+    </Link>
   );
 }
