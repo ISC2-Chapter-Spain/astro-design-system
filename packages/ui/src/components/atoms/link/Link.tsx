@@ -22,10 +22,10 @@ export function Link({
     target === "_blank" && rel === undefined ? "noopener noreferrer" : rel;
   return (
     <Comp
+      data-slot="link"
       {...rest}
       {...(target !== undefined ? { target } : {})}
       {...(safeRel !== undefined ? { rel: safeRel } : {})}
-      data-slot="link"
       className={linkVariants({ variant, underline, className })}
     />
   );

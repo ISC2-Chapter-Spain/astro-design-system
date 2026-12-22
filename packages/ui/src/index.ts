@@ -259,7 +259,11 @@ export {
   navDropdownVariants,
 } from "./components/molecules/nav-dropdown";
 export type { PromoBarProps } from "./components/molecules/promo-bar";
-export { PromoBar, promoBarVariants } from "./components/molecules/promo-bar";
+export {
+  PromoBar,
+  promoBarCtaVariants,
+  promoBarVariants,
+} from "./components/molecules/promo-bar";
 export type { ProseProps } from "./components/molecules/prose";
 export { Prose, proseVariants } from "./components/molecules/prose";
 export type {

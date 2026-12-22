@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import { buttonVariants } from "../../atoms/button";
 import { PromoBar } from "./PromoBar";
+import { promoBarCtaVariants } from "./types";
 
 const promoCard = {
   href: "/training/enterprise-solutions",
@@ -20,6 +22,11 @@ function openingTag(html: string, pattern: RegExp): string {
     throw new Error(`Missing markup matching ${pattern}.`);
   }
   return match[0];
+}
+
+function classList(tag: string): string[] {
+  const match = tag.match(/class="([^"]*)"/);
+  return match?.[1]?.split(" ") ?? [];
 }
 
 test("renders one anchor with the scrim, image, text block and CTA in order", () => {
@@ -130,14 +137,18 @@ test("renders one anchor with the scrim, image, text block and CTA in order", ()
     'aria-hidden="true"',
     "z-10",
     "mt-10",
-    "rounded-full",
+    "shrink-0",
+    "rounded-full!",
     "border",
     "border-border",
-    "bg-card",
-    "px-6",
+    "bg-card!",
+    "px-6!",
     "py-2",
-    "text-base",
-    "font-semibold",
+    "h-auto!",
+    "text-base!",
+    "leading-none",
+    "font-semibold!",
+    "whitespace-nowrap",
     "text-foreground",
     "shadow-md",
     "sm:mt-0",
@@ -146,8 +157,41 @@ test("renders one anchor with the scrim, image, text block and CTA in order", ()
   ]) {
     expect(cta).toContain(token);
   }
-  expect(cta).not.toContain("!text-");
+  expect(classList(cta).every((token) => !token.startsWith("!"))).toBe(true);
   expect(html).toContain(`>${promoCard.ctaLabel}</span>`);
+});
+
+test("the card anchor and image come from the Link and Image atoms", () => {
+  const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
+
+  const anchor = openingTag(html, /<a\b[^>]*>/);
+  expect(anchor).toContain('data-slot="promo-bar"');
+  for (const token of [
+    "underline-offset-4",
+    "transition-colors",
+    "focus-visible:ring-2",
+    "rounded-sm",
+  ]) {
+    expect(classList(anchor)).toContain(token);
+  }
+  expect(classList(anchor)).not.toContain("underline");
+
+  const image = openingTag(html, /<img\b[^>]*>/);
+  expect(image).toContain('data-slot="promo-bar-image"');
+  expect(classList(image)).toContain("block");
+  expect(classList(image)).toContain("max-w-full");
+});
+
+test("the CTA pill takes its classes from buttonVariants and keeps the published look", () => {
+  const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
+  const cta = openingTag(html, /<span\b[^>]*data-slot="promo-bar-cta"[^>]*>/);
+
+  expect(classList(cta).join(" ")).toBe(promoBarCtaVariants());
+  expect(
+    promoBarCtaVariants().startsWith(
+      `${buttonVariants({ variant: "outline", size: "lg" })} `,
+    ),
+  ).toBe(true);
 });
 
 test("applies the same corner radius to the anchor, scrim and image at both breakpoints", () => {
@@ -178,6 +222,22 @@ test("normal and hover states change shadow and scale over 500ms and respect red
   expect(anchor).toContain("motion-reduce:transition-none");
   expect(anchor).toContain("motion-reduce:hover:scale-100");
   expect(anchor).toContain("motion-reduce:hover:shadow-md");
+});
+
+test("the anchor keeps the card layout where the link base differs", () => {
+  const html = renderToStaticMarkup(<PromoBar {...promoCard} />);
+  const anchor = openingTag(html, /<a\b[^>]*>/);
+  const tokens = classList(anchor);
+
+  for (const token of [
+    "flex!",
+    "rounded-none!",
+    "sm:rounded-lg!",
+    "transition-[transform,box-shadow]!",
+    "motion-reduce:transition-none!",
+  ]) {
+    expect(tokens).toContain(token);
+  }
 });
 
 test("requires imageAlt and allows an empty string for a decorative image", () => {
@@ -219,7 +279,7 @@ test("the type rejects notice-strip props removed by the card", () => {
   expect(renderToStaticMarkup(invalid)).not.toContain("Registration is open.");
 });
 
-test("promo bar source ships no raw values, removed props or product copy", () => {
+test("promo bar source composes the atoms and ships no raw values or product copy", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of ["types.ts", "PromoBar.tsx"]) {
     const text = readFileSync(path.join(directory, file), "utf8");
@@ -235,4 +295,11 @@ test("promo bar source ships no raw values, removed props or product copy", () =
       /Strengthen Your Cybersecurity Team|mentor|placehold\.org/,
     );
   }
+
+  const source = readFileSync(path.join(directory, "PromoBar.tsx"), "utf8");
+  expect(source).not.toMatch(/<a\b|<img\b/);
+  expect(source).toContain('from "../../atoms/link"');
+  expect(source).toContain('from "../../atoms/image"');
+  expect(source).toContain("promoBarCtaVariants");
+  expect(source).not.toContain("rounded-full");
 });

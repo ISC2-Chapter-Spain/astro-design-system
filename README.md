@@ -333,6 +333,7 @@ import {
   navDropdownVariants,
   navigationMenuTriggerStyle,
   packageName,
+  promoBarCtaVariants,
   promoBarVariants,
   quizStepVariants,
   radioGroupItemVariants,
@@ -921,7 +922,7 @@ import { NavDropdown } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-- `PromoBar` in `packages/ui/src/components/molecules/promo-bar`. It is one full-width promotional card: a single anchor containing the scrim, background image, heading, description and white CTA pill, in that order. Mobile is a square card with the text on the bottom; from `sm` it is a centred row whose height follows the content. Hover changes shadow and scale over 500ms, and reduced-motion disables both. The heading names the link through `aria-labelledby`; the CTA is a presentational `span` marked `aria-hidden`, and the description is a paragraph. Pass `imageAlt=""` only when the image is decorative. Every string and the image source come from the caller, so the same card can show Spanish or English. The component uses the muted surface, renders the card only — the page owns the surrounding grid and gutter — and does not accept `style`. The former notice-strip props (`label`, `message`, `linkLabel`, `actionLabel`, `onAction`) were removed. Page demos keep the `https://placehold.org/1440x290` placeholder and the component ships no default image, and the stories are the one documented exception: they pass the committed chapter photo `packages/ui/src/assets/promo/cyber-leadership-linkedin-call-out.jpg` through a bundler asset import, with no remote, CDN or Sitecore URL.
+- `PromoBar` in `packages/ui/src/components/molecules/promo-bar`. It is one full-width promotional card: a single anchor containing the scrim, background image, heading, description and white CTA pill, in that order. Mobile is a square card with the text on the bottom; from `sm` it is a centred row whose height follows the content. Hover changes shadow and scale over 500ms, and reduced-motion disables both. The heading names the link through `aria-labelledby`; the CTA is a presentational `span` marked `aria-hidden`, and the description is a paragraph. The card anchor is the `Link` atom without underline, the background image is the `Image` atom, and the CTA pill takes its classes from `buttonVariants` with variant `outline` and size `lg`, exposed as `promoBarCtaVariants`. The card's layout, radius and transition carry the important marker so the anchor keeps its published look where the link base prefers `inline`, `rounded-sm` and `transition-colors`. Pass `imageAlt=""` only when the image is decorative. Every string and the image source come from the caller, so the same card can show Spanish or English. The component uses the muted surface, renders the card only — the page owns the surrounding grid and gutter — and does not accept `style`. The former notice-strip props (`label`, `message`, `linkLabel`, `actionLabel`, `onAction`) were removed. Page demos keep the `https://placehold.org/1440x290` placeholder and the component ships no default image, and the stories are the one documented exception: they pass the committed chapter photo `packages/ui/src/assets/promo/cyber-leadership-linkedin-call-out.jpg` through a bundler asset import, with no remote, CDN or Sitecore URL.
 
 ```tsx
 import { PromoBar } from "@isc2-chapter-spain/ui";

@@ -64,6 +64,14 @@ test("width and height travel only when the caller passes them", () => {
   expect(sized).toContain('height="360"');
 });
 
+test("a caller data-slot replaces the default so a composed card keeps its own slot", () => {
+  const html = renderToStaticMarkup(
+    <Image src="/photo.jpg" alt="A photo" data-slot="promo-bar-image" />,
+  );
+  expect(html).toContain('data-slot="promo-bar-image"');
+  expect(html).not.toContain('data-slot="image"');
+});
+
 test("the type requires src and alt and refuses style", () => {
   // @ts-expect-error src is required.
   const missingSrc = <Image alt="A photo" />;
