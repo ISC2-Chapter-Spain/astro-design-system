@@ -1312,7 +1312,7 @@ import { EmailBrandedFooter } from "@isc2-chapter-spain/ui";
 
 Templates:
 
-- `MarketingPageShell` in `packages/ui/src/components/templates/marketing-page-shell`. It frames a marketing page. The root is a column that fills the screen, and the surface is the background token. Header and footer render only when the caller passes them. Those slots are plain wrappers, so `SiteHeader` stays the banner and `SiteFooter` stays the contentinfo landmark. The shell always renders `main`. `mainId` lets a skip link target that landmark. The component does not accept `style`. It does not ship chapter copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
+- `MarketingPageShell` in `packages/ui/src/components/templates/marketing-page-shell`. It frames a marketing page. The root is a column that fills the screen, and the surface is the background token. Header and footer render only when the caller passes them. Those slots are plain wrappers, so `SiteHeader` stays the banner and `SiteFooter` stays the contentinfo landmark. The shell always renders `main`. `mainId` lets a skip link target that landmark. It composes no lower-tier component: the root, the header wrapper, the `<main>` landmark and the footer wrapper are layout containers. `Stack` always renders a `div` with a positive gap and has no `as` prop, so it can express neither the landmark nor the gap-free column. The component does not accept `style`. It does not ship chapter copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
 
 ```tsx
 import { MarketingPageShell } from "@isc2-chapter-spain/ui";
@@ -1320,7 +1320,7 @@ import { MarketingPageShell } from "@isc2-chapter-spain/ui";
 <MarketingPageShell id="page" mainId="content" />;
 ```
 
-- `DocsCatalogShell` in `packages/ui/src/components/templates/docs-catalog-shell`. It frames the `/ds` catalog. The root is a column that fills the screen, and the surface is the background token. Below the header, the sidebar and the main region sit side by side from the `md` breakpoint up and stack below it. The sidebar is `md:w-64`. Header and sidebar render only when the caller passes them, and those slots are plain wrappers, so the catalog chrome can bring its own landmark. The shell always renders `main`. `mainId` lets a skip link target that landmark. The component does not accept `style`. It does not ship catalog copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
+- `DocsCatalogShell` in `packages/ui/src/components/templates/docs-catalog-shell`. It frames the `/ds` catalog. The root is a column that fills the screen, and the surface is the background token. Below the header, the sidebar and the main region sit side by side from the `md` breakpoint up and stack below it. The sidebar is `md:w-64`. Header and sidebar render only when the caller passes them, and those slots are plain wrappers, so the catalog chrome can bring its own landmark. The shell always renders `main`. `mainId` lets a skip link target that landmark. It composes no lower-tier component: the root, the header wrapper, the responsive body row, the sidebar column and the `<main>` landmark are layout containers, and the body and the sidebar switch direction at `md`, which `Stack` cannot express. The component does not accept `style`. It does not ship catalog copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
 
 ```tsx
 import { DocsCatalogShell } from "@isc2-chapter-spain/ui";
@@ -1328,12 +1328,45 @@ import { DocsCatalogShell } from "@isc2-chapter-spain/ui";
 <DocsCatalogShell id="catalog" mainId="content" />;
 ```
 
-- `EmailNewsletterShell` in `packages/ui/src/components/templates/email-newsletter-shell`. It frames a newsletter. The root is a presentation table, and a centered inner table holds the rows. The inner table is `max-w-xl` and full width below that cap. Header and footer render only when the caller passes them. The shell always renders the body cell. `mainId` lets a skip link target that cell. The surface is the background token, and the type is the sans stack, so Arial remains when a mail client has no Open Sans. The component does not accept `style` and does not use a shadow. It does not send the newsletter and it does not ship newsletter copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
+- `EmailNewsletterShell` in `packages/ui/src/components/templates/email-newsletter-shell`. It frames a newsletter. The root is a presentation table, and a centered inner table holds the rows. The inner table is `max-w-xl` and full width below that cap. Header and footer render only when the caller passes them. The shell always renders the body cell. `mainId` lets a skip link target that cell. The surface is the background token, and the type is the sans stack, so Arial remains when a mail client has no Open Sans. It composes no lower-tier component: its presentation tables are the email exception recorded in [ADR 0010](docs/adr/0010-email-components-keep-tables-inline-styles-and-raw-images.md). The component does not accept `style` and does not use a shadow. It does not send the newsletter and it does not ship newsletter copy. Templates have no automated tests by design. Accessibility is checked when a page fills the slots.
 
 ```tsx
 import { EmailNewsletterShell } from "@isc2-chapter-spain/ui";
 
 <EmailNewsletterShell id="newsletter" mainId="content" />;
+```
+
+- `LegalPageShell` in `packages/ui/src/components/templates/legal-page-shell`. It frames a legal page and composes `MarketingPageShell`, `Prose` and `Link`. `MarketingPageShell` carries the root column and the header and footer slots, `Prose` holds the caller copy, and the table of contents renders one `Link` per section inside a plain `nav`, `ul` and `li` list; the heading block, the body row and the sidebar column are layout containers. `title` is required; `sections`, `updatedLabel`, `updatedDate`, `tocLabel`, `header`, `footer` and the children copy come from the caller. Templates have no automated tests by design.
+
+```tsx
+import { LegalPageShell } from "@isc2-chapter-spain/ui";
+
+<LegalPageShell id="legal" title="Aviso legal" tocLabel="Contenido">
+  <p>Texto legal.</p>
+</LegalPageShell>;
+```
+
+- `InsightsIndexShell` in `packages/ui/src/components/templates/insights-index-shell`. It frames the insights index and composes `MarketingPageShell` and `InsightCard`, one card per item in a grid wrapper. The heading block and the empty-state paragraph are layout containers and plain text. `title`, `items` and `emptyLabel` are required; `intro`, `header`, `footer`, `id` and `className` are optional. Templates have no automated tests by design.
+
+```tsx
+import { InsightsIndexShell } from "@isc2-chapter-spain/ui";
+
+<InsightsIndexShell
+  id="insights"
+  title="Insights"
+  items={items}
+  emptyLabel="Sin artículos"
+/>;
+```
+
+- `InsightsArticleShell` in `packages/ui/src/components/templates/insights-article-shell`. It frames one insights article and composes `MarketingPageShell`, `Prose`, `Link` and `Image`. `MarketingPageShell` carries the root column, `Prose` holds the article body, the navigation renders one `Link` per entry inside a plain `nav`, `ul` and `li` list, and the optional cover renders through `Image` with `inline`, so the figure keeps the inline baseline the raw image had. The heading block, the meta row and the cover figure are layout containers. The source test pins the `Image` cover and refuses a raw `img`.
+
+```tsx
+import { InsightsArticleShell } from "@isc2-chapter-spain/ui";
+
+<InsightsArticleShell id="article" title="Título">
+  <p>Texto del artículo.</p>
+</InsightsArticleShell>;
 ```
 
 - `LinkedInPostSingleImage` in `packages/ui/src/components/organisms/linkedin-post-single-image`. It renders one LinkedIn image post on its own square canvas, so the organism imports no template. The canvas is a square, `max-w-xl`, on the background token, set in the sans stack, and the full-bleed image fills its media slot. The provisional safe inset stays spacing step `6` on every side until [#98](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/98); this organism does not invent official LinkedIn margins. Inside the inset, a background panel holds the chapter logo link, the headline, and an optional supporting line. The logo `src`, meaningful `alt`, home `href`, image, title, and description come from the caller, so the same post can show Spanish or English. Title and body use the foreground token on the background token. The component does not accept `style`. It does not publish to LinkedIn and it has no OAuth. Platform cropping remains a residual risk for export.
