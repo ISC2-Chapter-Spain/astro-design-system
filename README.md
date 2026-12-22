@@ -399,7 +399,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 
 `:root` has one custom property per token, plus the shadcn and extension names. `@theme inline` maps each public name to a Tailwind utility: `--color-primary: var(--primary)` is `bg-primary` and `text-primary`. `.dark` is emitted and sets nothing, so dark mode shows the light values; dark theme is deferred to post-0.1 ([#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95)).
 
-`bg-primary` aliases `primitive.color.brand.500` (`#3f8e44`). `text-primary-foreground` is black. White on that green is 4.07:1, large text only. Black on it is 5.16:1. `bg-destructive` aliases `primitive.color.red.600` (`#dc2626`). The current shadcn destructive button uses `text-white` on that fill, at 4.83:1. There is no `destructive-foreground` token. `text-foreground` uses `--color-foreground`.
+`bg-primary` aliases `primitive.color.brand.500` (`#3f8e44`). `text-primary-foreground` is black. White on that green is 4.07:1, large text only. Black on it is 5.16:1. `bg-destructive` aliases `primitive.color.red.600` (`#dc2626`). The current shadcn destructive button uses `text-white` on that fill, at 4.83:1. There is no `destructive-foreground` token. `text-link` aliases `primitive.color.brand.600` (`#2f7434`): 5.72:1 on `background` and 5.25:1 on `muted`, so the `link` button and link text clear AA at 14px where `primary` is 4.07:1 on white and 3.73:1 on `muted` ([ADR 0012](docs/adr/0012-button-link-contrast-token.md)). `text-foreground` uses `--color-foreground`.
 
 `bg-success` aliases `primitive.color.green.800` (`#166534`) with white text at 7.13:1. `bg-warning` aliases `primitive.color.amber.600` (`#d97706`) with black text at 6.59:1. `bg-info` aliases `primitive.color.blue.700` (`#1d4ed8`) with white text at 6.70:1. Those fills are not PDF Lime `#9AC23C`, Marigold `#ECC623`, or Cornflower `#5466AE`. `Tokens/Extension` paints the three fills.
 
@@ -413,6 +413,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 | `semantic.color.popover-foreground`         | `--popover-foreground`         | `text-popover-foreground`         |
 | `semantic.color.primary`                    | `--primary`                    | `bg-primary`                      |
 | `semantic.color.primary-foreground`         | `--primary-foreground`         | `text-primary-foreground`         |
+| `semantic.color.link`                       | `--link`                       | `text-link`                       |
 | `semantic.color.secondary`                  | `--secondary`                  | `bg-secondary`                    |
 | `semantic.color.secondary-foreground`       | `--secondary-foreground`       | `text-secondary-foreground`       |
 | `semantic.color.muted`                      | `--muted`                      | `bg-muted`                        |
@@ -465,6 +466,7 @@ Components, apps, and stories use the public contract below. Do not use `primiti
 | `foreground`         | `color`            | `#0a0a0a`           | `semantic.color.foreground`         |
 | `primary`            | `background-color` | `#3f8e44`           | `semantic.color.primary`            |
 | `primary-foreground` | `color`            | `#000000`           | `semantic.color.primary-foreground` |
+| `link`               | `color`            | `#2f7434`           | `semantic.color.link`               |
 | `border`             | `border-color`     | `#e5e5e5`           | `semantic.color.border`             |
 | `muted`              | `background-color` | `#f5f5f5`           | `semantic.color.muted`              |
 | `font.family`        | `font-family`      | `Arial, sans-serif` | `primitive.font.family.sans`        |
@@ -529,7 +531,7 @@ Not the public contract.
 
 Atoms:
 
-- `Button` in `packages/ui/src/components/atoms/button`. It triggers an action. `variant` is `default` (primary), `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. `asChild` renders the child element instead of a button, and the child keeps its role. The focus ring uses the `ring` token. On hover a button keeps its colour and changes shape: the base carries `hover:rounded-full`, so the corners become a pill for every variant and size, and the transition list includes `border-radius` with `motion-reduce:transition-none`, so the radius snaps when reduced motion is requested. The focus state never adopts the hover radius, and `link` keeps `hover:underline` instead of a shape change. No variant changes colour on hover; every variant keeps its resting pair. Destructive text is white, because there is no `destructive-foreground` token and white on the destructive fill clears 4.5:1. A caller-supplied `data-slot` replaces the atom's own `data-slot="button"`, the same way `Link` and `Image` let the caller name the element; without one the element carries `data-slot="button"`. The component does not accept `style`.
+- `Button` in `packages/ui/src/components/atoms/button`. It triggers an action. `variant` is `default` (primary), `destructive`, `outline`, `secondary`, `ghost`, or `link`. `size` is `default`, `sm`, `lg`, or `icon`. `asChild` renders the child element instead of a button, and the child keeps its role. The focus ring uses the `ring` token. On hover a button keeps its colour and changes shape: the base carries `hover:rounded-full`, so the corners become a pill for every variant and size, and the transition list includes `border-radius` with `motion-reduce:transition-none`, so the radius snaps when reduced motion is requested. The focus state never adopts the hover radius, and `link` keeps `hover:underline` instead of a shape change. No variant changes colour on hover; every variant keeps its resting pair. The `link` variant paints `text-link`, a darker green than `primary` so 14px link text clears AA on light surfaces. Destructive text is white, because there is no `destructive-foreground` token and white on the destructive fill clears 4.5:1. A caller-supplied `data-slot` replaces the atom's own `data-slot="button"`, the same way `Link` and `Image` let the caller name the element; without one the element carries `data-slot="button"`. The component does not accept `style`.
 
 ```tsx
 import { Button } from "@isc2-chapter-spain/ui";

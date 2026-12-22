@@ -229,7 +229,7 @@ Only what is shipped. Do not document unshipped work as ready.
 
 ### Button
 
-`Button` is the action atom: `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost` or `link`, `size` is `default`, `sm`, `lg` or `icon`, and `asChild` renders the child element with its own role. On hover a button keeps its colour and changes shape: the corner radius becomes a pill, with `border-radius` in the transition list and `motion-reduce:transition-none` so the radius snaps when reduced motion is requested. No variant changes colour on hover; `link` keeps its hover underline. The focus ring uses the `ring` token and never adopts the hover radius, and destructive text stays white.
+`Button` is the action atom: `variant` is `default`, `destructive`, `outline`, `secondary`, `ghost` or `link`, `size` is `default`, `sm`, `lg` or `icon`, and `asChild` renders the child element with its own role. On hover a button keeps its colour and changes shape: the corner radius becomes a pill, with `border-radius` in the transition list and `motion-reduce:transition-none` so the radius snaps when reduced motion is requested. No variant changes colour on hover; `link` keeps its hover underline. The `link` variant paints the `link` token, a darker green than `primary` so 14px link text clears AA on light surfaces. The focus ring uses the `ring` token and never adopts the hover radius, and destructive text stays white.
 
 ```tsx
 import { Button } from "@isc2-chapter-spain/ui";

@@ -42,7 +42,8 @@ const buttonVariantClass: Record<ButtonVariant, readonly string[]> = {
   outline: ["border", "border-border", "bg-background", "text-foreground"],
   secondary: ["bg-secondary", "text-secondary-foreground"],
   ghost: ["text-foreground"],
-  link: ["text-primary", "underline-offset-4", "hover:underline"],
+  /** Text link. It uses the `link` token, a darker green than `primary`, so small link text clears AA on light surfaces. */
+  link: ["text-link", "underline-offset-4", "hover:underline"],
 };
 
 const buttonSizeClass: Record<ButtonSize, readonly string[]> = {

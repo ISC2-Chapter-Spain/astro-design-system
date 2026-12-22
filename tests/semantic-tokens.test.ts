@@ -15,6 +15,7 @@ const colorAliases = {
   "popover-foreground": "primitive.color.neutral.950",
   primary: "primitive.color.brand.500",
   "primary-foreground": "primitive.color.black",
+  link: "primitive.color.brand.600",
   secondary: "primitive.color.neutral.100",
   "secondary-foreground": "primitive.color.neutral.900",
   muted: "primitive.color.neutral.100",
@@ -190,11 +191,13 @@ test("theme build maps the primary pair and leaves dark unset", () => {
   );
   expect(declaration(css, "--primary")).toBe("#3f8e44");
   expect(declaration(css, "--primary-foreground")).toBe("#000000");
+  expect(declaration(css, "--link")).toBe("#2f7434");
   expect(declaration(css, "--destructive")).toBe("#dc2626");
   expect(css).toContain("--color-primary: var(--primary);");
   expect(css).toContain(
     "--color-primary-foreground: var(--primary-foreground);",
   );
+  expect(css).toContain("--color-link: var(--link);");
   expect(css).toContain("--color-foreground: var(--foreground);");
   expect(css).toContain("--font-sans: var(--font-sans);");
   expect(css).toContain("--font-mono: var(--font-mono);");
@@ -210,6 +213,8 @@ test("theme build maps the primary pair and leaves dark unset", () => {
   expect(dark?.[1] ?? "").not.toMatch(/--[a-z0-9-]+\s*:/);
   expect(contrast("#3f8e44", "#000000")).toBeGreaterThanOrEqual(4.5);
   expect(contrast("#3f8e44", "#ffffff")).toBeLessThan(4.5);
+  expect(contrast("#2f7434", "#ffffff")).toBeGreaterThanOrEqual(4.5);
+  expect(contrast("#2f7434", "#f5f5f5")).toBeGreaterThanOrEqual(4.5);
   expect(contrast("#dc2626", "#ffffff")).toBeGreaterThanOrEqual(4.5);
 });
 
