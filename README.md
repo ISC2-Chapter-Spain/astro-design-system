@@ -150,6 +150,7 @@ pnpm release:check
 Moderate advisories do not fail `security`. The recurring dependency scan is separate and is described in Daily scan.
 
 This private repository cannot enable GitHub rulesets on the current plan, so the checks are reported on the pull request and are not a platform-enforced required status. Treat a red gate as a failed review.
+`tests/composition.test.ts` guards the tier direction inside `pnpm test`. It parses every component source under `packages/ui/src/components` and fails twice: when a component imports from its own tier or a higher tier (`particles < atoms < molecules < organisms < templates < pages`), and when a component outside the `atoms` and `particles` tiers renders a raw `<button>`, `<a>`, `<img>` or `<input>`. The exception table lives in that test next to the rules it relaxes, keyed by file path and either the raw element or the same-tier import specifier, with a one-line reason that names the ADR or the documented layout decision. A stale entry also fails, so a change that removes the deviation removes its exception too. Add an exception only after the ADR or the README paragraph that records the decision, and never loosen the rule itself. Install, test and deploy steps do not change.
 
 ## Daily scan
 
