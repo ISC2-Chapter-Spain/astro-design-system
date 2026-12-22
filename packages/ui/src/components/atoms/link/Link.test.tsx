@@ -185,6 +185,16 @@ test("the type refuses a non-boolean underline", () => {
   expect(renderToStaticMarkup(invalid)).toContain('data-slot="link"');
 });
 
+test("a caller data-slot replaces the default so a composed card keeps its own slot", () => {
+  const html = renderToStaticMarkup(
+    <Link href="/ds" data-slot="promo-bar">
+      Catalog
+    </Link>,
+  );
+  expect(html).toContain('data-slot="promo-bar"');
+  expect(html).not.toContain('data-slot="link"');
+});
+
 test("rejects a variant outside the set", () => {
   expect(() => linkVariants({ variant: "success" as "default" })).toThrow(
     /variant/,

@@ -1,3 +1,5 @@
+import { buttonVariants } from "../../atoms/button";
+
 export type PromoBarProps = {
   /** Destination of the card link. */
   href: string;
@@ -16,9 +18,15 @@ export type PromoBarProps = {
   className?: string;
 };
 
+/**
+ * Card anchor classes. The card is a `Link` without underline, so the leading
+ * `flex`, the radius and the transition property carry the important marker:
+ * they keep the published card look where the link base prefers `inline`,
+ * `rounded-sm` and `transition-colors`.
+ */
 const promoBarClass = [
   "relative",
-  "flex",
+  "flex!",
   "aspect-square",
   "flex-col",
   "justify-end",
@@ -30,8 +38,8 @@ const promoBarClass = [
   "bg-muted",
   "text-white",
   "shadow-md",
-  "rounded-none",
-  "transition-[transform,box-shadow]",
+  "rounded-none!",
+  "transition-[transform,box-shadow]!",
   "duration-500",
   "hover:scale-102",
   "hover:shadow-lg",
@@ -39,13 +47,13 @@ const promoBarClass = [
   "focus-visible:ring-2",
   "focus-visible:ring-ring",
   "focus-visible:ring-offset-2",
-  "motion-reduce:transition-none",
+  "motion-reduce:transition-none!",
   "motion-reduce:hover:scale-100",
   "motion-reduce:hover:shadow-md",
   "sm:flex-row",
   "sm:items-center",
   "sm:aspect-auto",
-  "sm:rounded-lg",
+  "sm:rounded-lg!",
   "sm:px-20",
   "sm:py-16",
   "lg:px-40",
@@ -58,4 +66,53 @@ export function promoBarVariants({
   return [...promoBarClass, className]
     .filter((entry): entry is string => Boolean(entry))
     .join(" ");
+}
+
+/**
+ * Layout of the presentational pill inside the card row.
+ */
+const promoBarCtaLayoutClass = [
+  "z-10",
+  "mt-10",
+  "shrink-0",
+  "sm:mt-0",
+  "sm:ml-4",
+  "lg:ml-10",
+] as const;
+
+/**
+ * Pill declarations that differ from the `outline` Button base: full radius,
+ * card surface, base-size text, auto height and the 6/2 spacing. The important
+ * marker keeps them independent of the utility order in the built stylesheet.
+ */
+const promoBarCtaOverrideClass = [
+  "rounded-full!",
+  "bg-card!",
+  "px-6!",
+  "py-2",
+  "h-auto!",
+  "text-base!",
+  "leading-none",
+  "font-semibold!",
+  "shadow-md",
+] as const;
+
+/**
+ * Class string for the presentational CTA pill.
+ * The base comes from `buttonVariants`, so the pill follows the Button contract.
+ */
+export function promoBarCtaVariants({
+  className,
+}: Pick<PromoBarProps, "className"> = {}): string {
+  return buttonVariants({
+    variant: "outline",
+    size: "lg",
+    className: [
+      ...promoBarCtaLayoutClass,
+      ...promoBarCtaOverrideClass,
+      className,
+    ]
+      .filter((entry): entry is string => Boolean(entry))
+      .join(" "),
+  });
 }

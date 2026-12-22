@@ -15,8 +15,8 @@ export function Image({
 }: ImageProps) {
   return (
     <img
-      {...rest}
       data-slot="image"
+      {...rest}
       src={src}
       alt={alt}
       loading={loading}

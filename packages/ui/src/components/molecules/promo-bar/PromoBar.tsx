@@ -1,8 +1,19 @@
 import { useId } from "react";
-import { type PromoBarProps, promoBarVariants } from "./types";
+import { Image } from "../../atoms/image";
+import { Link } from "../../atoms/link";
+import {
+  type PromoBarProps,
+  promoBarCtaVariants,
+  promoBarVariants,
+} from "./types";
 
 const layerRadiusClass = "rounded-none sm:rounded-lg";
 
+/**
+ * Shows one promotional card.
+ * The card anchor is the `Link` atom without underline, the background image is
+ * the `Image` atom and the CTA pill takes its classes from `buttonVariants`.
+ */
 export function PromoBar({
   href,
   title,
@@ -16,9 +27,10 @@ export function PromoBar({
   const titleId = useId();
 
   return (
-    <a
+    <Link
       id={id}
       href={href}
+      underline={false}
       data-slot="promo-bar"
       aria-labelledby={titleId}
       className={promoBarVariants({ className })}
@@ -28,12 +40,10 @@ export function PromoBar({
         data-slot="promo-bar-scrim"
         className={`absolute inset-0 z-10 ${layerRadiusClass} bg-gradient-to-t from-foreground via-foreground/80 to-foreground/60`}
       />
-      <img
+      <Image
         data-slot="promo-bar-image"
         src={imageSrc}
         alt={imageAlt}
-        loading="lazy"
-        decoding="async"
         className={`absolute inset-0 z-0 h-full w-full object-cover ${layerRadiusClass}`}
       />
       <div data-slot="promo-bar-content" className="z-10 min-w-0 sm:flex-1">
@@ -54,10 +64,10 @@ export function PromoBar({
       <span
         aria-hidden="true"
         data-slot="promo-bar-cta"
-        className="z-10 mt-10 inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-card px-6 py-2 text-base leading-none font-semibold whitespace-nowrap text-foreground shadow-md sm:mt-0 sm:ml-4 lg:ml-10"
+        className={promoBarCtaVariants()}
       >
         {ctaLabel}
       </span>
-    </a>
+    </Link>
   );
 }
