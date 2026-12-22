@@ -1,0 +1,57 @@
+/*
+ * Reference utilities the SiteHeaderImageCta markup asks for that Tailwind v4
+ * does not provide out of the box. Sizes use the reference pixel steps
+ * (246px and 214px), expressed in rem so they scale with the root font size.
+ */
+
+@layer utilities {
+  /* Override Tailwind's dynamic spacing calc() for these reference px steps. */
+  .max-w-246 {
+    max-width: 15.375rem;
+  }
+
+  .max-h-246 {
+    max-height: 15.375rem;
+  }
+
+  .w-214 {
+    width: 13.375rem;
+  }
+}
+
+@utility tracking-promo-banner-heading {
+  letter-spacing: -0.015em;
+}
+
+@utility tracking-promo-banner-link {
+  letter-spacing: 0.02em;
+}
+
+@utility cta {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@utility with-chevron {
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 0.5rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+}
+
+@utility focus-underline-dark-green {
+  text-decoration-color: var(--link);
+
+  &:focus,
+  &:focus-visible {
+    text-decoration-line: underline;
+  }
+}
