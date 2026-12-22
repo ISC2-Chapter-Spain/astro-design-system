@@ -1,6 +1,8 @@
+// @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { createRef } from "react";
+import { act, createRef } from "react";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { Button } from "./Button";
@@ -157,6 +159,80 @@ test("rejects a variant or size outside the shadcn set", () => {
     /variant/,
   );
   expect(() => buttonVariants({ size: "xl" as "default" })).toThrow(/size/);
+});
+
+test("siteHeaderMenuTrigger renders the label and a chevron hidden at rest", () => {
+  const html = renderToStaticMarkup(
+    <Button variant="siteHeaderMenuTrigger">Certification</Button>,
+  );
+  expect(html.startsWith("<button")).toBe(true);
+  expect(html).toContain('type="button"');
+  expect(html).toMatch(/>Certification<svg/);
+  expect(html).toContain('data-slot="button-chevron"');
+  expect(html).toContain('aria-hidden="true"');
+  expect(html).not.toContain("style=");
+  expect(html.match(/<svg/g)).toHaveLength(1);
+  const button = classes(html);
+  expect(button).toContain("group");
+  expect(button).toContain("w-full");
+  expect(button).toContain("justify-between!");
+  expect(button).toContain("hover:bg-accent");
+  expect(button).toContain("active:bg-accent");
+  expect(button).toContain("hover:text-foreground");
+  expect(button).toContain("focus-visible:ring-primary!");
+  expect(button).toContain("focus-visible:outline-none");
+  expect(button).toContain("hover:rounded-none!");
+  const chevron = html.match(/<svg[^>]*class="([^"]*)"/)?.[1]?.split(" ") ?? [];
+  expect(chevron).toContain("opacity-0");
+  expect(chevron).toContain("group-hover:opacity-100");
+  expect(chevron).toContain("group-aria-expanded:opacity-100");
+  expect(chevron).toContain("group-aria-expanded:rotate-180");
+  expect(chevron).toContain("pointer-events-none");
+  expect(renderToStaticMarkup(<Button>Save</Button>)).not.toContain("<svg");
+});
+
+test("siteHeaderMenuTrigger forwards aria-expanded and aria-controls and calls onClick once per click", async () => {
+  (
+    globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+  ).IS_REACT_ACT_ENVIRONMENT = true;
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  let clicks = 0;
+  try {
+    await act(async () => {
+      root.render(
+        <Button
+          variant="siteHeaderMenuTrigger"
+          aria-expanded="true"
+          aria-controls="site-header-menu-certification"
+          onClick={() => {
+            clicks += 1;
+          }}
+        >
+          Certification
+        </Button>,
+      );
+    });
+    const button = container.querySelector("button");
+    if (!button) {
+      throw new Error("Menu trigger did not render a button.");
+    }
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(button.getAttribute("aria-controls")).toBe(
+      "site-header-menu-certification",
+    );
+    expect(button.getAttribute("type")).toBe("button");
+    await act(async () => {
+      button.click();
+    });
+    expect(clicks).toBe(1);
+  } finally {
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+  }
 });
 
 test("button source does not use a raw length or a primitive color", () => {

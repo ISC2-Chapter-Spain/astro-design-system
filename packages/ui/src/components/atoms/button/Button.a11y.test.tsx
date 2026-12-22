@@ -54,3 +54,40 @@ test("asChild keeps the link role and name", async () => {
   expect(document.activeElement).toBe(link);
   await expectNoA11yViolations(link.outerHTML);
 });
+
+test("the site header menu trigger has no axe violations closed and open", async () => {
+  const root = mount(
+    <div>
+      <Button
+        variant="siteHeaderMenuTrigger"
+        aria-expanded="false"
+        aria-controls="site-header-menu-certification"
+      >
+        Certification
+      </Button>
+      <Button
+        variant="siteHeaderMenuTrigger"
+        aria-expanded="true"
+        aria-controls="site-header-menu-certification"
+      >
+        Certification
+      </Button>
+      <div id="site-header-menu-certification" hidden />
+    </div>,
+  );
+  const [closed, open] = [...root.querySelectorAll("button")];
+  if (!closed || !open) {
+    throw new Error("Menu trigger did not render two buttons.");
+  }
+  expect(closed.getAttribute("type")).toBe("button");
+  expect(closed.textContent).toBe("Certification");
+  expect(closed.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+  closed.focus();
+  expect(document.activeElement).toBe(closed);
+  expect(open.getAttribute("aria-expanded")).toBe("true");
+  expect(open.getAttribute("aria-controls")).toBe(
+    "site-header-menu-certification",
+  );
+  expect(open.textContent).toBe("Certification");
+  await expectNoA11yViolations(root.outerHTML);
+});
