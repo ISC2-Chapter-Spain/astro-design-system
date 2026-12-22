@@ -490,6 +490,8 @@ Unsupported in email fixtures: `box-shadow`, `var(`, and `calc(`. The web theme 
 | `EmailBrandedHeader` | organism | `packages/ui/src/components/organisms/email-branded-header` |
 | `EmailBrandedFooter` | organism | `packages/ui/src/components/organisms/email-branded-footer` |
 
+The whole email family is an explicit exception to atom composition: it keeps tables, inline styles and raw `<img>` elements because the target mail clients do not support the web atoms, and only `EmailButton` is composed. [ADR 0010](docs/adr/0010-email-components-keep-tables-inline-styles-and-raw-images.md) states the exception, lists the allowed raw elements per file and records why the `EmailNewsList` anchor stays raw. The email components are email-only: they never replace the web components.
+
 `emails/fixtures/valid-email-button.html`, `emails/fixtures/valid-email-branded-header.html`, `emails/fixtures/valid-email-branded-footer.html`, `emails/fixtures/valid-email-post-card.html`, `emails/fixtures/valid-email-news-list.html`, and `emails/fixtures/valid-email-share-row.html` are the static demos. Storybook shows `atoms/EmailButton`, `molecules/EmailNewsList`, `molecules/EmailPostCard`, `molecules/EmailShareRow`, `organisms/EmailBrandedHeader`, and `organisms/EmailBrandedFooter`.
 
 ## Non-goals
