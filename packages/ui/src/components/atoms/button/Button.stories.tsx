@@ -104,3 +104,47 @@ export const AsLink: Story = {
     </Button>
   ),
 };
+
+/** Closed, open, hover, and active states of the site header menu trigger. */
+export const SiteHeaderMenuTriggerStates: Story = {
+  render: () => (
+    <div className="flex w-56 flex-col gap-2">
+      <Button
+        variant="siteHeaderMenuTrigger"
+        aria-expanded="false"
+        aria-controls="site-header-menu-closed"
+      >
+        Certification
+      </Button>
+      <Button
+        variant="siteHeaderMenuTrigger"
+        aria-expanded="true"
+        aria-controls="site-header-menu-open"
+      >
+        Certification
+      </Button>
+      <div className="[&_button]:bg-accent [&_button]:text-foreground [&_svg]:opacity-100">
+        <Button
+          variant="siteHeaderMenuTrigger"
+          aria-expanded="false"
+          aria-controls="site-header-menu-hover"
+        >
+          Hover
+        </Button>
+      </div>
+      <div className="[&_button]:bg-accent [&_button]:text-foreground [&_svg]:opacity-100">
+        <Button
+          variant="siteHeaderMenuTrigger"
+          aria-expanded="false"
+          aria-controls="site-header-menu-active"
+        >
+          Active
+        </Button>
+      </div>
+      <div id="site-header-menu-closed" hidden />
+      <div id="site-header-menu-open" hidden />
+      <div id="site-header-menu-hover" hidden />
+      <div id="site-header-menu-active" hidden />
+    </div>
+  ),
+};

@@ -8,6 +8,7 @@ export const buttonVariantNames = [
   "secondary",
   "ghost",
   "link",
+  "siteHeaderMenuTrigger",
 ] as const;
 
 export type ButtonVariant = (typeof buttonVariantNames)[number];
@@ -44,6 +45,23 @@ const buttonVariantClass: Record<ButtonVariant, readonly string[]> = {
   ghost: ["text-foreground"],
   /** Text link. It uses the `link` token, a darker green than `primary`, so small link text clears AA on light surfaces. */
   link: ["text-link", "underline-offset-4", "hover:underline"],
+  /**
+   * Main navigation trigger of the rebuilt header: a full-width text row with a chevron that shows on hover and while open.
+   * Hover and active use the `accent` fill and `foreground` text; the focus ring uses the `primary` green instead of `ring`.
+   */
+  siteHeaderMenuTrigger: [
+    "group",
+    "w-full",
+    "justify-between!",
+    "rounded-none!",
+    "hover:rounded-none!",
+    "text-left",
+    "text-foreground",
+    "hover:bg-accent",
+    "hover:text-foreground",
+    "active:bg-accent",
+    "focus-visible:ring-primary!",
+  ],
 };
 
 const buttonSizeClass: Record<ButtonSize, readonly string[]> = {
