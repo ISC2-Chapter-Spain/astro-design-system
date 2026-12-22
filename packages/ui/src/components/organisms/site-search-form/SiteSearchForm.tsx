@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "../../atoms/button";
 import { SearchField } from "../../molecules/search-field";
 import { VisuallyHidden } from "../../particles/visually-hidden";
 import {
@@ -75,16 +76,18 @@ export function SiteSearchForm({
       data-slot="site-search-form"
       className={siteSearchFormVariants({ className })}
     >
-      <button
+      <Button
         ref={triggerRef}
         type="button"
+        variant="ghost"
+        size={triggerIcon ? "icon" : "default"}
         data-slot="site-search-form-trigger"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         className={
           triggerIcon
-            ? siteSearchFormIconTriggerVariants()
-            : siteSearchFormTriggerVariants()
+            ? `${siteSearchFormIconTriggerVariants()} hover:rounded-sm!`
+            : `${siteSearchFormTriggerVariants()} h-auto! px-0! py-0! hover:rounded-sm!`
         }
         onClick={() => {
           setOpen((current) => !current);
@@ -98,7 +101,7 @@ export function SiteSearchForm({
         ) : (
           triggerLabel
         )}
-      </button>
+      </Button>
       {open ? (
         <div
           ref={panelRef}
@@ -115,14 +118,15 @@ export function SiteSearchForm({
               onSearch?.(query.trim());
             }}
           />
-          <button
+          <Button
             type="button"
+            variant="ghost"
             data-slot="site-search-form-close"
-            className={siteSearchFormTriggerVariants()}
+            className={`${siteSearchFormTriggerVariants()} h-auto! px-0! py-0! hover:rounded-sm!`}
             onClick={close}
           >
             {closeLabel}
-          </button>
+          </Button>
         </div>
       ) : null}
     </div>

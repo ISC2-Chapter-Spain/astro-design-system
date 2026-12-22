@@ -7,6 +7,49 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { SiteSearchForm } from "./SiteSearchForm";
 
+test("renders both controls through Button and ships no raw button", () => {
+  const html = renderToStaticMarkup(<SiteSearchForm {...copy} />);
+  const trigger =
+    html.match(
+      /<button(?=[^>]*data-slot="site-search-form-trigger")[^>]*>/,
+    )?.[0] ?? "";
+  expect(trigger).toContain('type="button"');
+  for (const entry of [
+    "hover:rounded-full",
+    "hover:rounded-sm!",
+    "h-auto!",
+    "px-0!",
+    "py-0!",
+    "rounded-sm",
+    "text-foreground",
+    "focus-visible:ring-ring",
+  ]) {
+    expect(trigger).toContain(entry);
+  }
+  const iconHtml = renderToStaticMarkup(
+    <SiteSearchForm
+      {...copy}
+      triggerIcon={<svg data-slot="test-trigger-icon" aria-hidden="true" />}
+    />,
+  );
+  const iconTrigger =
+    iconHtml.match(
+      /<button(?=[^>]*data-slot="site-search-form-trigger")[^>]*>/,
+    )?.[0] ?? "";
+  for (const entry of ["hover:rounded-sm!", "size-9", "hover:bg-accent"]) {
+    expect(iconTrigger).toContain(entry);
+  }
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(
+    path.join(directory, "SiteSearchForm.tsx"),
+    "utf8",
+  );
+  expect(source).not.toContain("<button");
+  expect(source).not.toContain("<a");
+  expect(source).not.toContain("<img");
+  expect(source).toContain('from "../../atoms/button"');
+});
+
 const copy = {
   triggerLabel: "Buscar",
   closeLabel: "Cerrar",

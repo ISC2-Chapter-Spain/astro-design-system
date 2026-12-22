@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { Link } from "../../atoms/link";
 import { InsightCard } from "../../molecules/insight-card";
 import {
   type InsightsSectionProps,
@@ -62,14 +63,16 @@ export function InsightsSection({
           {title}
         </h2>
         {hasAction ? (
-          <a
+          <Link
             href={ctaHref}
+            variant="foreground"
+            underline={false}
             data-slot="insights-section-cta"
-            className={ctaClass}
+            className={`${ctaClass} rounded-none!`}
           >
             {ctaLabel}
             <ChevronRightMark />
-          </a>
+          </Link>
         ) : null}
       </div>
       {items.length > 0 ? (

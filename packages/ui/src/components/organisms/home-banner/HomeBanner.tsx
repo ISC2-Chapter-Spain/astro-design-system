@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Button } from "../../atoms/button";
+import { Image } from "../../atoms/image";
 import { Stack } from "../../particles/stack";
 import { type HomeBannerProps, homeBannerVariants } from "./types";
 
@@ -60,12 +61,10 @@ export function HomeBanner({
           data-slot="home-banner-media"
           className="relative aspect-square w-full overflow-hidden sm:aspect-auto sm:h-full sm:w-3/12 sm:shrink-0 sm:self-stretch md:aspect-3/4 md:w-auto"
         >
-          <img
+          <Image
             data-slot="home-banner-image"
             src={imageSrc}
             alt={imageAlt}
-            loading="lazy"
-            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
         </div>

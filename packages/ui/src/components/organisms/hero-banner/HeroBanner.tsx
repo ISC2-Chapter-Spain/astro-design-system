@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { Image } from "../../atoms/image";
 import { type HeroBannerProps, heroBannerVariants } from "./types";
 
 /**
@@ -37,12 +38,12 @@ export function HeroBanner({
         data-slot="hero-banner-media"
         className="relative aspect-4/3 w-full md:aspect-square md:w-148 md:shrink-0"
       >
-        <img
+        <Image
           data-slot="hero-banner-image"
           src={imageSrc}
           alt={imageAlt}
           fetchPriority="high"
-          decoding="async"
+          loading="eager"
           className="absolute inset-0 h-full w-full object-cover"
         />
       </div>

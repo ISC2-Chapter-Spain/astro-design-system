@@ -11,6 +11,48 @@ import { pdfCoverVariants } from "./types";
 const logoSrc = chapterSpainLockupLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
 
+test("renders the cover brand through Link and Image and ships no raw element", () => {
+  const html = renderToStaticMarkup(
+    <PdfCover
+      id="document"
+      bodyId="content"
+      homeHref="https://www.isc2chapter-spain.com"
+      logoSrc={logoSrc}
+      logoAlt={logoAlt}
+      title="Informe anual"
+      subtitle="Capítulo de España"
+      date="2026"
+    />,
+  );
+  const anchor =
+    html.match(/<a(?=[^>]*data-slot="pdf-cover-home")[^>]*>/)?.[0] ?? "";
+  expect(anchor).toContain("underline-offset-4");
+  const anchorTokens = anchor.match(/class="([^"]*)"/)?.[1].split(" ") ?? [];
+  expect(anchorTokens).not.toContain("underline");
+  expect(anchorTokens).toContain("inline-flex");
+  const image =
+    html.match(/<img(?=[^>]*data-slot="pdf-cover-logo")[^>]*>/)?.[0] ?? "";
+  for (const entry of [
+    "block",
+    "max-w-full",
+    "max-w-none!",
+    "h-10",
+    "w-auto",
+    'loading="eager"',
+    'alt="' + logoAlt + '"',
+  ]) {
+    expect(image).toContain(entry);
+  }
+  const source = readFileSync(
+    "packages/ui/src/components/organisms/pdf-cover/PdfCover.tsx",
+    "utf8",
+  );
+  expect(source).not.toMatch(/<a[\s>]/);
+  expect(source).not.toContain("<img");
+  expect(source).toContain('from "../../atoms/link"');
+  expect(source).toContain('from "../../atoms/image"');
+});
+
 test("renders the PDF page with cover brand slots", () => {
   const html = renderToStaticMarkup(
     <PdfCover
