@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -426,4 +428,43 @@ test("a grouped item lists its column links inline with the external attributes"
   expect(children[2]?.getAttribute("rel")).toBe("noopener noreferrer");
   expect(children[0]?.getAttribute("target")).toBeNull();
   restore();
+});
+
+test("the panel disclosure renders through the Button atom", () => {
+  const { host, restore } = mountInteractive(
+    <SiteHeader
+      {...chapter}
+      items={[
+        { label: "Inicio", href: "/" },
+        {
+          label: "Sobre ISC2",
+          title: "Sobre ISC2",
+          columns: [{ items: [{ label: "Quiénes somos", href: "/sobre" }] }],
+        },
+      ]}
+    />,
+  );
+  const dialog = openMenu(host);
+  const trigger = dialog.querySelector(
+    '[data-slot="site-header-mobile-trigger"]',
+  );
+  expect(tokens(trigger)).toEqual(
+    expect.arrayContaining([
+      "flex!",
+      "h-auto!",
+      "justify-between!",
+      "px-3!",
+      "hover:rounded-sm!",
+      "font-medium",
+      "whitespace-nowrap",
+    ]),
+  );
+  restore();
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  const source = readFileSync(
+    path.join(directory, "SiteHeaderMobilePanel.tsx"),
+    "utf8",
+  );
+  expect(source).not.toMatch(/<button[\s>]/);
+  expect(source).toContain('from "../../atoms/button"');
 });

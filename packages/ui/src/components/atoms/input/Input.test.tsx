@@ -85,6 +85,14 @@ test("forwards a class name", () => {
   expect(classes(html)).toContain("border-input");
 });
 
+test("keeps the caller's data-slot when the caller supplies one", () => {
+  const html = renderToStaticMarkup(
+    <Input data-slot="site-header-search-input" aria-label="Buscar" />,
+  );
+  expect(html).toContain('data-slot="site-header-search-input"');
+  expect(html).not.toContain('data-slot="input"');
+});
+
 test("input source does not use a raw length or a primitive color", () => {
   const directory = path.dirname(new URL(import.meta.url).pathname);
   for (const file of ["types.ts", "Input.tsx"]) {

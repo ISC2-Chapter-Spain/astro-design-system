@@ -242,6 +242,9 @@ test("the card keeps only a narrow search trigger and no inline search", () => {
   expect(searchTrigger).toContain("justify-center");
   expect(searchTrigger).toContain("focus-visible:ring-ring");
   expect(searchTrigger).toContain("md:hidden");
+  expect(searchTrigger).toContain("font-medium");
+  expect(searchTrigger).toContain("transition-none");
+  expect(searchTrigger).toContain("hover:rounded-sm!");
   expect(menuTrigger).toBeDefined();
   expect(menuTrigger).toContain('aria-haspopup="dialog"');
   expect(menuTrigger).toContain("md:hidden");
@@ -712,16 +715,29 @@ test("the open search panel replaces the card body and carries the guidance", ()
   expect(input?.className).toContain("pl-12");
   expect(input?.className).toContain("border-border");
   expect(input?.className).toContain("focus-visible:ring-ring");
+  expect(input?.className).toContain("border-border!");
+  expect(input?.className).toContain("bg-background!");
+  expect(input?.className).toContain("text-base!");
+  expect(input?.className).toContain("focus-visible:border-border!");
+  expect(input?.getAttribute("data-slot")).toBe("site-header-search-input");
+  expect(input?.className).toContain("transition-colors");
   const submit = form?.querySelector<HTMLButtonElement>(
     'button[type="submit"]',
   );
   expect(submit?.getAttribute("aria-label")).toBe("Buscar");
   expect(submit?.className).toContain("absolute");
+  expect(submit?.className).toContain("font-medium");
+  expect(submit?.className).toContain("size-12!");
+  expect(submit?.className).toContain("hover:rounded-md!");
   const close = section?.querySelector<HTMLButtonElement>(
     '[data-slot="site-header-search-close"]',
   );
   expect(close?.textContent).toBe("Cerrar búsqueda");
   expect(close?.getAttribute("type")).toBe("button");
+  expect(close?.className).toContain("font-medium");
+  expect(close?.className).toContain("font-normal");
+  expect(close?.className).toContain("px-3!");
+  expect(close?.className).toContain("hover:rounded-md!");
   expect(section?.textContent).not.toContain("Abrir búsqueda");
 
   const regions = [
@@ -943,4 +959,17 @@ test("the open panel is full-bleed below sm and capped from sm up", () => {
   }).split(" ");
   expect(stickyOpen).toContain("sticky");
   expect(stickyOpen).toContain("max-sm:h-dvh");
+});
+
+test("the header ships no raw button and no raw input", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  for (const file of [
+    "SiteHeader.tsx",
+    "SiteHeaderUtility.tsx",
+    "SiteHeaderMobilePanel.tsx",
+  ]) {
+    const text = readFileSync(path.join(directory, file), "utf8");
+    expect(text, file).not.toMatch(/<button[\s>]/);
+    expect(text, file).not.toMatch(/<input[\s>]/);
+  }
 });

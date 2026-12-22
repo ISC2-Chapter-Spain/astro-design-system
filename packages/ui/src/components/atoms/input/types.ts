@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 const inputBaseClass = [
   "flex",
@@ -36,7 +36,7 @@ const inputBaseClass = [
   "aria-invalid:ring-destructive",
 ] as const;
 
-export type InputProps = Omit<ComponentPropsWithoutRef<"input">, "style"> & {
+export type InputProps = Omit<ComponentProps<"input">, "style"> & {
   className?: string;
 };
 

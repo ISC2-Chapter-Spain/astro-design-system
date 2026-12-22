@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import { Button } from "../../atoms/button";
+import { Input } from "../../atoms/input";
 import { Link } from "../../atoms/link";
 import { externalLinkAttributes } from "../../atoms/link/types";
 import { navigationMenuItemLinkStyle } from "../../atoms/navigation-menu";
@@ -203,16 +204,18 @@ export function SiteHeader({
               gap={6}
               className={siteHeaderMobileControlsClass}
             >
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 data-slot="site-header-search-trigger"
                 aria-label={searchTriggerLabel ?? searchLabel}
                 aria-expanded={searchOpen}
                 onClick={(event) => openSearch(event.currentTarget)}
-                className={siteHeaderSearchTriggerClass}
+                className={`${siteHeaderSearchTriggerClass} transition-none hover:rounded-sm!`}
               >
                 <SearchIcon className={siteHeaderIconClass} />
-              </button>
+              </Button>
               <Sheet
                 open={mobilePanelOpen}
                 onOpenChange={(next) => {
@@ -263,7 +266,7 @@ export function SiteHeader({
                   onSubmit={handleSearchSubmit}
                   className={siteHeaderSearchFormClass}
                 >
-                  <input
+                  <Input
                     ref={searchInputRef}
                     data-slot="site-header-search-input"
                     type="text"
@@ -277,24 +280,27 @@ export function SiteHeader({
                     placeholder={searchPlaceholder}
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    className={siteHeaderSearchInputClass}
+                    className={`${siteHeaderSearchInputClass} border-border! bg-background! text-base! focus-visible:border-border!`}
                   />
-                  <button
+                  <Button
                     type="submit"
+                    variant="ghost"
+                    size="icon"
                     data-slot="site-header-search-submit"
                     aria-label={searchSubmitLabel}
-                    className={siteHeaderSearchSubmitClass}
+                    className={`${siteHeaderSearchSubmitClass} size-12! hover:rounded-md!`}
                   >
                     <SearchIcon className={siteHeaderIconClass} />
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="ghost"
                     data-slot="site-header-search-close"
                     onClick={closeSearch}
-                    className={siteHeaderSearchCloseClass}
+                    className={`${siteHeaderSearchCloseClass} font-normal px-3! hover:rounded-md!`}
                   >
                     {searchCloseLabel}
-                  </button>
+                  </Button>
                 </form>
               </section>
               <SearchGuidance {...searchGuidance} />
