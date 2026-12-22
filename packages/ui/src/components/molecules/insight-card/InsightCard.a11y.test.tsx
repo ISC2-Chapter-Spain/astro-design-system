@@ -1,3 +1,4 @@
+import axe from "axe-core";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { expectNoA11yViolations } from "../../../../../../tests/a11y/axe";
@@ -12,13 +13,33 @@ function mount(node: React.ReactNode): HTMLElement {
   return element as HTMLElement;
 }
 
-function labelledText(card: HTMLElement): string {
-  const ids = (card.getAttribute("aria-labelledby") ?? "").split(/\s+/);
-  return ids
-    .map((id) => document.getElementById(id)?.textContent ?? "")
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
+/** Accessible name computed from the element content, the way a browser does. */
+function accessibleName(card: HTMLElement): string {
+  axe.setup(document.body);
+  const name = axe.commons.text.accessibleText(card) ?? "";
+  axe.teardown();
+  return name.replace(/\s+/g, " ").trim();
+}
+
+/** Text a sighted reader sees, in reading order, without hidden nodes. */
+function visibleText(card: HTMLElement): string {
+  const parts: string[] = [];
+  const walk = (element: Element) => {
+    if (element.getAttribute("aria-hidden") === "true") return;
+    if (element.tagName === "IMG") return;
+    const children = [...element.children].filter(
+      (child) =>
+        child.getAttribute("aria-hidden") !== "true" && child.tagName !== "IMG",
+    );
+    if (children.length === 0) {
+      const text = (element.textContent ?? "").replace(/\s+/g, " ").trim();
+      if (text) parts.push(text);
+      return;
+    }
+    children.forEach(walk);
+  };
+  walk(card);
+  return parts.join(" ");
 }
 
 const insight = {
@@ -33,6 +54,8 @@ const insight = {
 test("a card has no heading, one focusable anchor, and a clean axe run", async () => {
   const card = mount(<InsightCard {...insight} category="Article" />);
   expect(card.tagName).toBe("A");
+  expect(card.getAttribute("aria-labelledby")).toBeNull();
+  expect(card.querySelector("[id]")).toBeNull();
   expect(card.querySelectorAll("h1,h2,h3,h4,h5,h6")).toHaveLength(0);
   expect(card.querySelectorAll("a,button,input,select,textarea")).toHaveLength(
     0,
@@ -45,20 +68,30 @@ test("a card has no heading, one focusable anchor, and a clean axe run", async (
   await expectNoA11yViolations(card.outerHTML);
 });
 
-test("the accessible name is the title, the date, and the category without the bullet", () => {
+test("the accessible name is the date, the category, and the title without the bullet or the image alt", () => {
   const card = mount(<InsightCard {...insight} category="Article" />);
   const bullet = card.querySelector('[data-slot="insight-card-bullet"]');
   expect(bullet?.getAttribute("aria-hidden")).toBe("true");
-  const name = labelledText(card);
-  expect(name).toBe(`${insight.title} ${insight.date} Article`);
+  const name = accessibleName(card);
+  expect(name).toBe(`${insight.date} Article ${insight.title}`);
   expect(name).not.toContain("•");
   expect(name).not.toContain(insight.imageAlt);
+});
+
+test("the accessible name contains the visible text in the order the card shows it", () => {
+  const card = mount(<InsightCard {...insight} category="Article" />);
+  const name = accessibleName(card);
+  const visible = visibleText(card);
+  expect(visible).toBe(`${insight.date} Article ${insight.title}`);
+  expect(name).toContain(visible);
+  expect(name.indexOf(insight.date)).toBeLessThan(name.indexOf("Article"));
+  expect(name.indexOf("Article")).toBeLessThan(name.indexOf(insight.title));
 });
 
 test("a decorative image keeps the same accessible name", async () => {
   const card = mount(<InsightCard {...insight} imageAlt="" />);
   expect(card.querySelector("img")?.getAttribute("alt")).toBe("");
-  expect(labelledText(card)).toBe(`${insight.title} ${insight.date}`);
+  expect(accessibleName(card)).toBe(`${insight.date} ${insight.title}`);
   await expectNoA11yViolations(card.outerHTML);
 });
 
@@ -69,5 +102,7 @@ test("a clamped long title stays in the accessible name in full", () => {
   expect(
     card.querySelector('[data-slot="insight-card-title"]')?.className,
   ).toContain("line-clamp-2");
-  expect(labelledText(card)).toContain(longTitle);
+  const name = accessibleName(card);
+  expect(name).toContain(longTitle);
+  expect(name.endsWith(longTitle)).toBe(true);
 });
