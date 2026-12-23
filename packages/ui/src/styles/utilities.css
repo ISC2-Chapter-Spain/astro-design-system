@@ -5,6 +5,11 @@
  */
 
 @layer utilities {
+  /* Reference 1px border width asked for by the SiteSearchForm input. */
+  .border-1 {
+    border-width: 1px;
+  }
+
   /* Override Tailwind's dynamic spacing calc() for these reference px steps. */
   .max-w-246 {
     max-width: 15.375rem;
