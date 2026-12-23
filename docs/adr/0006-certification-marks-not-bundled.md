@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by [ADR 0015](0015-certification-icon-atom.md): the package ships a generic
+traced rounded-square frame with a colored corner fragment, and bundles no certification mark.
 
 ## Context
 
