@@ -329,6 +329,27 @@ export {
   siteHeaderIconSubmenuVariants,
 } from "./components/molecules/site-header-icon-submenu";
 export type {
+  SiteHeaderImageCtaImage,
+  SiteHeaderImageCtaProps,
+  SiteHeaderImageCtaTitleTag,
+} from "./components/molecules/site-header-image-cta";
+export {
+  SiteHeaderImageCta,
+  siteHeaderImageCtaBodyClass,
+  siteHeaderImageCtaBodyVariants,
+  siteHeaderImageCtaClass,
+  siteHeaderImageCtaImageClass,
+  siteHeaderImageCtaImageVariants,
+  siteHeaderImageCtaLinkTextClass,
+  siteHeaderImageCtaLinkTextVariants,
+  siteHeaderImageCtaOverlayClass,
+  siteHeaderImageCtaOverlayVariants,
+  siteHeaderImageCtaTitleClass,
+  siteHeaderImageCtaTitleTags,
+  siteHeaderImageCtaTitleVariants,
+  siteHeaderImageCtaVariants,
+} from "./components/molecules/site-header-image-cta";
+export type {
   SiteHeaderMenuColumn,
   SiteHeaderMenuLink,
   SiteHeaderMenuProps,

@@ -530,6 +530,14 @@
           "hex": "#227cb4"
         },
         "$description": "Legacy chapter link hover blue from the SiteHeader reference markup. Not a Tailwind default; added for the SiteHeaderTextSubmenu hover (issue #477)."
+      },
+      "dark-blue": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.043137, 0.176471, 0.356863],
+          "hex": "#0b2d5b"
+        },
+        "$description": "Legacy chapter header navy from the SiteHeaderImageCta reference markup. Not a Tailwind default; added for the image CTA background (issue #479)."
       }
     }
   }

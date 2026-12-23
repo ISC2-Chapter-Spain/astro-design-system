@@ -61,6 +61,9 @@ pnpm tokens:check
 | `semantic.color.primary-foreground`    | `--semantic-color-primary-foreground` | `text-primary-foreground` |
 | `semantic.color.link`                  | `--semantic-color-link`        | `text-link`                |
 | `semantic.color.link-blue`             | `--semantic-color-link-blue`   | `text-link-blue`           |
+| `semantic.color.dark-blue`             | `--semantic-color-dark-blue`   | `bg-dark-blue`             |
+| `semantic.color.white-00`              | `--semantic-color-white-00`    | `text-white-00`            |
+| `semantic.color.black-100`             | `--semantic-color-black-100`   | `from-black-100`           |
 | `semantic.color.secondary`             | `--semantic-color-secondary`   | `bg-secondary`             |
 | `semantic.color.accent`                | `--semantic-color-accent`      | `bg-accent`                |
 | `semantic.color.destructive`           | `--semantic-color-destructive` | `bg-destructive`           |
@@ -109,6 +112,12 @@ token ([ADR 0012](docs/adr/0012-button-link-contrast-token.md)).
 `text-link-blue` is `primitive.color.link-blue`, <Hex value="#227cb4" />, the legacy
 chapter link hover blue. It clears AA for normal text on `background` and stays
 below AA on `muted`, so it is for a hover on a white surface (issue #477).
+
+`bg-dark-blue` is `primitive.color.dark-blue`, <Hex value="#0b2d5b" />, the
+SiteHeaderImageCta block fill, and `text-white-00` is `primitive.color.white`,
+<Hex value="#ffffff" />. `from-black-100` reads `--color-black-100`
+(<Hex value="#000000" />) so the bottom scrim starts opaque black at 0% and
+fades with Tailwind's default 0% and 100% gradient stops (issue #479).
 
 ## Contrast pairs the theme relies on
 
