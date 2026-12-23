@@ -1,5 +1,5 @@
 /**
- * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Image, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, EventCard, EventCategoryTabs, InputField, InsightCard, NavDropdown, PromoBar, Prose, QuizStep, RadioField, SearchGuidance, SearchField, SelectField, SiteHeaderMenuInfo, SiteSearchForm, and TextareaField molecules, the CertificationHeader, CertificationInterestQuiz, ContactForm, EmailBrandedFooter, EmailBrandedHeader, EventsSection, HeroBanner, HomeBanner, InsightsSection, LinkedInPostCarouselSlide, LinkedInPostSingleImage, MissionSection, PdfContentSection, PdfCover, SiteFooter, SiteHeader, SiteHeaderMenu, and SiteSearch organisms, the DocsCatalogShell, EmailNewsletterShell, InsightsArticleShell, InsightsIndexShell, LegalPageShell, and MarketingPageShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, InsightsArticleDemo, InsightsIndexDemo, LinkedInPostGallery, NewsletterWebPreview, PdfSampleDocument, and PrivacyPolicyDemo pages are the only components exported.
+ * Public entry. Particles, the Button, EmailButton, Link, Badge, Separator, Input, Label, Image, Card, Checkbox, DropdownMenu, NavigationMenu, RadioGroup, Select, Sheet, Tabs, and Textarea atoms, the ButtonGroup, CheckboxField, ContentCard, EmailNewsList, EmailPostCard, EmailShareRow, EventCard, EventCategoryTabs, InputField, InsightCard, NavDropdown, PromoBar, Prose, QuizStep, RadioField, SearchGuidance, SearchField, SelectField, SiteHeaderMenuInfo, SiteSearchForm, and TextareaField molecules, the CertificationHeader, CertificationInterestQuiz, ContactForm, EmailBrandedFooter, EmailBrandedHeader, EventsSection, HeroBanner, HomeBanner, InsightsSection, LinkedInPostCarouselSlide, LinkedInPostSingleImage, MissionSection, PdfContentSection, PdfCover, SiteFooter, SiteHeader, SiteHeaderMenu, SiteHeaderMiniCart, and SiteSearch organisms, the DocsCatalogShell, EmailNewsletterShell, InsightsArticleShell, InsightsIndexShell, LegalPageShell, and MarketingPageShell templates, and the CertificationQuizDemo, ContactPageDemo, DocsCatalogIndex, HomeDemo, InsightsArticleDemo, InsightsIndexDemo, LinkedInPostGallery, NewsletterWebPreview, PdfSampleDocument, and PrivacyPolicyDemo pages are the only components exported.
 
  * Token values stay in the generated theme, not in this module.
  */
@@ -525,6 +525,27 @@ export {
   siteHeaderMenuMaxColumns,
   siteHeaderMenuVariants,
 } from "./components/organisms/site-header-menu";
+export type {
+  SiteHeaderMiniCartCheckout,
+  SiteHeaderMiniCartImage,
+  SiteHeaderMiniCartItem,
+  SiteHeaderMiniCartProps,
+  SiteHeaderMiniCartVariantsInput,
+} from "./components/organisms/site-header-mini-cart";
+export {
+  SiteHeaderMiniCart,
+  siteHeaderMiniCartBadgeClass,
+  siteHeaderMiniCartBodyClass,
+  siteHeaderMiniCartClass,
+  siteHeaderMiniCartFooterClass,
+  siteHeaderMiniCartHeaderClass,
+  siteHeaderMiniCartListClass,
+  siteHeaderMiniCartMaxBadgeCount,
+  siteHeaderMiniCartPanelClasses,
+  siteHeaderMiniCartSheetClass,
+  siteHeaderMiniCartTriggerClass,
+  siteHeaderMiniCartVariants,
+} from "./components/organisms/site-header-mini-cart";
 export type {
   SiteSearchProps,
   SiteSearchTriggerRef,
