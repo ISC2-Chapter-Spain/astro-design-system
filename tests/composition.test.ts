@@ -186,6 +186,13 @@ const exceptions: readonly (
     reason:
       "README SiteHeader paragraph: the search trigger opens the SiteSearch organism at the same tier.",
   },
+  {
+    kind: "same-tier-import",
+    file: "packages/ui/src/components/organisms/site-header/SiteHeader.tsx",
+    specifier: "../site-header-utility-bar",
+    reason:
+      "README SiteHeader paragraph: the header renders the SiteHeaderUtilityBar organism at the same tier.",
+  },
 ];
 
 const rawElementPattern = /<(button|a|img|input)(?=[\s>])/g;

@@ -24,10 +24,6 @@ export const siteHeaderSkipLinkClass: string = [
   "focus:py-2",
 ].join(" ");
 
-/** Class string for the gray utility bar above the navigation. */
-export const siteHeaderUtilityClass: string =
-  "flex w-full items-center justify-between gap-3 bg-muted px-4 py-2 text-xs text-foreground";
-
 /** Class string for the navigation row that holds the brand slot and the menu triggers. */
 export const siteHeaderNavClass: string = "flex flex-col gap-2 p-8";
 
@@ -67,8 +63,10 @@ export type SiteHeaderProps = {
   skipLabel: string;
   /** Skip link destination, usually the main content id. */
   skipHref: string;
-  /** Optional left slot of the utility bar, next to the caller art. */
+  /** Optional first item of the utility bar, left of the search trigger. */
   utilityCta?: ReactNode;
+  /** Show the currency select and the mini cart trigger in the utility bar. Defaults to `true`. */
+  showCart?: boolean;
   /** Optional currency select of the utility bar. */
   currency?: SiteHeaderCurrency;
   /** Optional right slot of the utility bar, typically `SiteHeaderMiniCart`. */

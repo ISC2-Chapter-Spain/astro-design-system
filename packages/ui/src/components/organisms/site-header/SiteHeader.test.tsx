@@ -152,24 +152,31 @@ test("renders the sticky header with the utility bar, the nav and both panels", 
   const slots = [...body.children].map((child) =>
     child.getAttribute("data-slot"),
   );
-  expect(slots[0]).toBe("site-header-utility");
+  expect(slots[0]).toBe("site-header-utility-bar");
   expect(slots[1]).toBe("site-header-nav");
   expect(slots[2]).toBe("site-search");
   expect(slots.slice(3)).toEqual(["site-header-menu", "site-header-menu"]);
 
-  const utility = control(host, "site-header-utility");
-  expect(utility.getAttribute("class")).toContain("bg-muted");
-  expect(control(utility, "site-header-utility-cta").textContent).toBe(
+  const bar = control(host, "site-header-utility-bar");
+  expect(bar.getAttribute("class")).toContain("absolute");
+  expect(
+    control(bar, "site-header-utility-bar-surface").getAttribute("class"),
+  ).toContain("bg-foreground");
+  const row = control(bar, "site-header-utility-bar-row");
+  expect(
+    [...row.children].map((child) => child.getAttribute("data-slot")),
+  ).toEqual([
+    "site-header-utility-bar-cta",
+    "site-header-utility-bar-search",
+    "site-header-utility-bar-cart",
+  ]);
+  expect(control(bar, "site-header-utility-bar-cta").textContent).toBe(
     "Inscríbete al examen",
   );
-  const controls = control(utility, "site-header-utility-controls");
+  const cartGroup = control(bar, "site-header-utility-bar-cart");
   expect(
-    [...controls.children].map((child) => child.getAttribute("data-slot")),
-  ).toEqual([
-    "site-header-utility-search",
-    "site-header-utility-currency",
-    "site-header-utility-cart",
-  ]);
+    [...cartGroup.children].map((child) => child.getAttribute("data-slot")),
+  ).toEqual(["site-header-utility-currency", "site-header-utility-cart"]);
 
   const nav = control(host, "site-header-nav");
   expect(nav.tagName).toBe("NAV");
@@ -223,11 +230,41 @@ test("renders the currency select and the cart slot only when the caller passes 
       navLabel={undefined}
     />,
   );
-  expect(bare).not.toContain('data-slot="site-header-utility-cta"');
+  expect(bare).not.toContain('data-slot="site-header-utility-bar-cta"');
   expect(bare).not.toContain('data-slot="site-header-utility-currency"');
   expect(bare).not.toContain('data-slot="site-header-utility-cart"');
   expect(bare).not.toContain('aria-label="Principal"');
   expect(bare).toContain('data-slot="site-header-utility-search"');
+});
+
+test("showCart false forwards to the bar and drops the cart group only", () => {
+  const html = renderToStaticMarkup(
+    <SiteHeader {...baseProps} showCart={false} />,
+  );
+  expect(html).not.toContain('data-slot="site-header-utility-bar-cart"');
+  expect(html).not.toContain('data-slot="site-header-utility-currency"');
+  expect(html).not.toContain('data-slot="site-header-utility-cart"');
+  expect(html).toContain('data-slot="site-header-utility-search"');
+  expect(html).toContain("Inscríbete al examen");
+});
+
+test("showCart defaults to true and keeps the cart group", () => {
+  const html = renderToStaticMarkup(
+    <SiteHeader {...baseProps} cart={undefined} />,
+  );
+  expect(html).toContain('data-slot="site-header-utility-bar-cart"');
+  expect(html).toContain('data-slot="site-header-utility-currency"');
+});
+
+test("the utility bar trigger and the currency trigger read on the dark surface", () => {
+  const host = document.createElement("div");
+  host.innerHTML = renderToStaticMarkup(<SiteHeader {...baseProps} />);
+  expect(searchTrigger(host).getAttribute("class")).toContain("text-white-00");
+  const currencyTrigger = control(
+    host,
+    "site-header-utility-currency",
+  ).querySelector<HTMLElement>('[data-slot="select-trigger"]');
+  expect(currencyTrigger?.getAttribute("class")).toContain("text-white-00");
 });
 
 test("both panels start closed and keep the header box unchanged", () => {

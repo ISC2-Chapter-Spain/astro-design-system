@@ -61,7 +61,7 @@ const headerProps: SiteHeaderProps = {
   skipHref: "#content",
   navLabel: "Main",
   utilityCta: (
-    <Link href="#register" variant="foreground">
+    <Link href="#register" variant="foreground" className="text-white-00">
       Register for exam
     </Link>
   ),
@@ -74,7 +74,7 @@ const headerProps: SiteHeaderProps = {
     ],
   },
   cart: (
-    <Link href="#cart" variant="foreground">
+    <Link href="#cart" variant="foreground" className="text-white-00">
       Cart (2)
     </Link>
   ),

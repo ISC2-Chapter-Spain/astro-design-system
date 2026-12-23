@@ -8,6 +8,5 @@ export type {
 export {
   siteHeaderNavClass,
   siteHeaderSkipLinkClass,
-  siteHeaderUtilityClass,
   siteHeaderVariants,
 } from "./types";

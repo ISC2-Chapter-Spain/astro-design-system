@@ -8,16 +8,16 @@ import {
   SelectTrigger,
 } from "../../atoms/select";
 import { SiteHeaderMenu } from "../site-header-menu";
+import { SiteHeaderUtilityBar } from "../site-header-utility-bar";
 import { SiteSearch } from "../site-search";
 import {
   type SiteHeaderProps,
   siteHeaderNavClass,
   siteHeaderSkipLinkClass,
-  siteHeaderUtilityClass,
   siteHeaderVariants,
 } from "./types";
 
-/** Decorative magnifier of the utility bar search button. */
+/** Decorative magnifier of the utility bar search trigger. */
 function SearchIcon() {
   return (
     <svg
@@ -42,16 +42,17 @@ function SearchIcon() {
 
 /**
  * The chapter header. It is a header landmark that stays sticky at the top and
- * carries the border of the whole header. A gray utility bar holds the optional
- * caller CTA on the left and, on the right, the search button, the optional
- * currency select and the optional cart slot. Below it, the navigation row
- * holds the brand slot and one `Button` trigger per menu. The search panel and
- * one menu panel per menu hang inside the same wrapper, absolutely positioned
- * below the navigation row, so opening one overlays the page without growing
- * the header box. Only one panel is open at a time: opening search closes an
- * open menu, opening a menu closes search, and the trigger of the open menu
- * closes it on a second click. Every label, every destination and every menu
- * block come from the caller, so the same header shows Spanish or English.
+ * carries the border of the whole header. A dark utility tab floats at the top
+ * edge of the header, above the navigation row: it holds the optional caller
+ * CTA, the search trigger, and the cart group with the optional currency
+ * select and the optional cart slot. Below it, the navigation row holds the
+ * brand slot and one `Button` trigger per menu. The search panel and one menu
+ * panel per menu hang inside the same wrapper, absolutely positioned below the
+ * navigation row, so opening one overlays the page without growing the header
+ * box. Only one panel is open at a time: opening search closes an open menu,
+ * opening a menu closes search, and the trigger of the open menu closes it on a
+ * second click. Every label, every destination and every menu block come from
+ * the caller, so the same header shows Spanish or English.
  */
 export function SiteHeader({
   brand,
@@ -60,6 +61,7 @@ export function SiteHeader({
   skipLabel,
   skipHref,
   utilityCta,
+  showCart,
   currency,
   cart,
   searchLabel,
@@ -92,6 +94,59 @@ export function SiteHeader({
         ?.label ?? currency.value)
     : undefined;
 
+  const searchTrigger = (
+    <Button
+      ref={searchTriggerRef}
+      type="button"
+      variant="ghost"
+      size="icon"
+      className="text-white-00"
+      data-slot="site-header-utility-search"
+      aria-label={searchLabel}
+      aria-expanded={searchOpen}
+      onClick={toggleSearch}
+    >
+      <SearchIcon />
+    </Button>
+  );
+
+  const cartGroup =
+    currency == null && cart == null ? undefined : (
+      <>
+        {currency == null ? null : (
+          <div
+            data-slot="site-header-utility-currency"
+            className="flex items-center"
+          >
+            <Select value={currency.value} onValueChange={currency.onChange}>
+              <SelectTrigger
+                size="sm"
+                className="text-white-00"
+                aria-label={currency.label ?? "Currency"}
+              >
+                <span data-slot="select-value">{selectedCurrencyLabel}</span>
+              </SelectTrigger>
+              <SelectContent position="popper">
+                {currency.options.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+        {cart == null ? null : (
+          <div
+            data-slot="site-header-utility-cart"
+            className="flex items-center"
+          >
+            {cart}
+          </div>
+        )}
+      </>
+    );
+
   return (
     <header
       data-slot="site-header"
@@ -105,68 +160,12 @@ export function SiteHeader({
         {skipLabel}
       </Link>
       <div data-slot="site-header-body" className="relative">
-        <div data-slot="site-header-utility" className={siteHeaderUtilityClass}>
-          {utilityCta == null ? null : (
-            <div
-              data-slot="site-header-utility-cta"
-              className="flex min-w-0 items-center"
-            >
-              {utilityCta}
-            </div>
-          )}
-          <div
-            data-slot="site-header-utility-controls"
-            className="ml-auto flex items-center gap-2"
-          >
-            <Button
-              ref={searchTriggerRef}
-              type="button"
-              variant="ghost"
-              size="icon"
-              data-slot="site-header-utility-search"
-              aria-label={searchLabel}
-              aria-expanded={searchOpen}
-              onClick={toggleSearch}
-            >
-              <SearchIcon />
-            </Button>
-            {currency ? (
-              <div
-                data-slot="site-header-utility-currency"
-                className="flex items-center"
-              >
-                <Select
-                  value={currency.value}
-                  onValueChange={currency.onChange}
-                >
-                  <SelectTrigger
-                    size="sm"
-                    aria-label={currency.label ?? "Currency"}
-                  >
-                    <span data-slot="select-value">
-                      {selectedCurrencyLabel}
-                    </span>
-                  </SelectTrigger>
-                  <SelectContent position="popper">
-                    {currency.options.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            ) : null}
-            {cart == null ? null : (
-              <div
-                data-slot="site-header-utility-cart"
-                className="flex items-center"
-              >
-                {cart}
-              </div>
-            )}
-          </div>
-        </div>
+        <SiteHeaderUtilityBar
+          utilityCta={utilityCta}
+          showCart={showCart}
+          search={searchTrigger}
+          cart={cartGroup}
+        />
         <nav
           data-slot="site-header-nav"
           aria-label={navLabel}
