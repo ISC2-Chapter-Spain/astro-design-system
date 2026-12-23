@@ -1,3 +1,4 @@
+import type { SearchGuidanceProps } from "../../molecules/search-guidance";
 import type {
   CertificationInterestAnswer,
   CertificationInterestStep,
@@ -6,28 +7,32 @@ import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type {
-  SiteHeaderItem,
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
-} from "../../organisms/site-header";
+import type { SiteHeaderCurrencyOption } from "../../organisms/site-header";
 
 export type CertificationQuizDemoLocale = "es" | "en";
+
+/** One header menu of the fixture: its trigger label, panel title and links. */
+export type CertificationQuizDemoHeaderMenu = {
+  id: string;
+  label: string;
+  title: string;
+  links: readonly { label: string; href: string }[];
+};
 
 export type CertificationQuizDemoCopy = {
   wordmark: string;
   homeHref: string;
   skipLabel: string;
   navLabel: string;
-  items: readonly SiteHeaderItem[];
+  menus: readonly CertificationQuizDemoHeaderMenu[];
   searchLabel: string;
-  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
-  searchGuidance: SiteHeaderSearchGuidance;
-  menuLabel: string;
-  menuTitle: string;
-  utility: SiteHeaderUtility;
+  searchGuidance: SearchGuidanceProps;
+  utilityCta: { label: string; href: string };
+  currencyLabel: string;
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
   pageTitle: string;
   intro: string;
   quizTitle: string;
@@ -91,9 +96,15 @@ export const certificationQuizDemoCopy: Record<
     homeHref: "/ds/quiz",
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
-    items: [{ label: "Cuestionario", href: "#content" }],
-    searchLabel: "Buscar",
-    searchCloseLabel: "Cerrar búsqueda",
+    menus: [
+      {
+        id: "page",
+        label: "Cuestionario",
+        title: "Cuestionario",
+        links: [{ label: "Cuestionario", href: "#content" }],
+      },
+    ],
+    searchLabel: "Abrir búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Interés",
     searchGuidance: {
@@ -112,20 +123,13 @@ export const certificationQuizDemoCopy: Record<
       quickLabel: "Acceso rápido",
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
-    menuLabel: "Menú",
-    menuTitle: "Cuestionario",
-    utility: {
-      registerLink: { label: "Inscríbete al examen", href: "#register" },
-      searchLabel: "Abrir búsqueda",
-      signInLink: { label: "Acceder", href: "#sign-in" },
-      currencyLabel: "Moneda",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Carrito",
-    },
+    utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     pageTitle: "Cuestionario",
     intro: "Preguntas de ejemplo. No son un examen oficial.",
     quizTitle: "Tu interés",
@@ -160,9 +164,15 @@ export const certificationQuizDemoCopy: Record<
     homeHref: "/ds/quiz/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
-    items: [{ label: "Quiz", href: "#content" }],
-    searchLabel: "Search",
-    searchCloseLabel: "Close search",
+    menus: [
+      {
+        id: "page",
+        label: "Quiz",
+        title: "Quiz",
+        links: [{ label: "Quiz", href: "#content" }],
+      },
+    ],
+    searchLabel: "Open search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Interest",
     searchGuidance: {
@@ -181,20 +191,13 @@ export const certificationQuizDemoCopy: Record<
       quickLabel: "Quick access",
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
-    menuLabel: "Menu",
-    menuTitle: "Quiz",
-    utility: {
-      registerLink: { label: "Register for exam", href: "#register" },
-      searchLabel: "Open search",
-      signInLink: { label: "Sign in", href: "#sign-in" },
-      currencyLabel: "Currency",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Cart",
-    },
+    utilityCta: { label: "Register for exam", href: "#register" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     pageTitle: "Quiz",
     intro: "Sample questions. Not an official exam.",
     quizTitle: "Your interest",

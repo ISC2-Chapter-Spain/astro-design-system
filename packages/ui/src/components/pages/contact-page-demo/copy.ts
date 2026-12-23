@@ -1,13 +1,10 @@
+import type { SearchGuidanceProps } from "../../molecules/search-guidance";
 import type { ContactFormValues } from "../../organisms/contact-form";
 import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type {
-  SiteHeaderItem,
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
-} from "../../organisms/site-header";
+import type { SiteHeaderCurrencyOption } from "../../organisms/site-header";
 
 export type ContactPageDemoLocale = "es" | "en";
 
@@ -16,20 +13,28 @@ export type ContactPageDemoTopic = {
   label: string;
 };
 
+/** One header menu of the fixture: its trigger label, panel title and links. */
+export type ContactPageDemoHeaderMenu = {
+  id: string;
+  label: string;
+  title: string;
+  links: readonly { label: string; href: string }[];
+};
+
 export type ContactPageDemoCopy = {
   wordmark: string;
   homeHref: string;
   skipLabel: string;
   navLabel: string;
-  items: readonly SiteHeaderItem[];
+  menus: readonly ContactPageDemoHeaderMenu[];
   searchLabel: string;
-  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
-  searchGuidance: SiteHeaderSearchGuidance;
-  menuLabel: string;
-  menuTitle: string;
-  utility: SiteHeaderUtility;
+  searchGuidance: SearchGuidanceProps;
+  utilityCta: { label: string; href: string };
+  currencyLabel: string;
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
   pageTitle: string;
   intro: string;
   formTitle: string;
@@ -57,9 +62,15 @@ export const contactPageDemoCopy: Record<
     homeHref: "/ds/contact",
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
-    items: [{ label: "Contacto", href: "#content" }],
-    searchLabel: "Buscar",
-    searchCloseLabel: "Cerrar búsqueda",
+    menus: [
+      {
+        id: "page",
+        label: "Contacto",
+        title: "Contacto",
+        links: [{ label: "Contacto", href: "#content" }],
+      },
+    ],
+    searchLabel: "Abrir búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Mensaje",
     searchGuidance: {
@@ -78,20 +89,13 @@ export const contactPageDemoCopy: Record<
       quickLabel: "Acceso rápido",
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
-    menuLabel: "Menú",
-    menuTitle: "Contacto",
-    utility: {
-      registerLink: { label: "Inscríbete al examen", href: "#register" },
-      searchLabel: "Abrir búsqueda",
-      signInLink: { label: "Acceder", href: "#sign-in" },
-      currencyLabel: "Moneda",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Carrito",
-    },
+    utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     pageTitle: "Contacto",
     intro: "Escribe al capítulo.",
     formTitle: "Contacto",
@@ -131,9 +135,15 @@ export const contactPageDemoCopy: Record<
     homeHref: "/ds/contact/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
-    items: [{ label: "Contact", href: "#content" }],
-    searchLabel: "Search",
-    searchCloseLabel: "Close search",
+    menus: [
+      {
+        id: "page",
+        label: "Contact",
+        title: "Contact",
+        links: [{ label: "Contact", href: "#content" }],
+      },
+    ],
+    searchLabel: "Open search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Message",
     searchGuidance: {
@@ -152,20 +162,13 @@ export const contactPageDemoCopy: Record<
       quickLabel: "Quick access",
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
-    menuLabel: "Menu",
-    menuTitle: "Contact",
-    utility: {
-      registerLink: { label: "Register for exam", href: "#register" },
-      searchLabel: "Open search",
-      signInLink: { label: "Sign in", href: "#sign-in" },
-      currencyLabel: "Currency",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Cart",
-    },
+    utilityCta: { label: "Register for exam", href: "#register" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     pageTitle: "Contact",
     intro: "Write to the chapter.",
     formTitle: "Contact",

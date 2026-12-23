@@ -1,12 +1,9 @@
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useId, useRef, useState } from "react";
 import { dropdownMenuItemVariants } from "../../atoms/dropdown-menu/types";
 import { Link } from "../../atoms/link";
 import { externalLinkAttributes } from "../../atoms/link/types";
-import { SiteHeaderMenu } from "../site-header-menu";
 import {
   type NavDropdownProps,
-  navDropdownMegaPanelVariants,
   navDropdownPanelVariants,
   navDropdownTriggerVariants,
   navDropdownVariants,
@@ -19,24 +16,15 @@ import {
  * Escape returns focus to the trigger, an outside press closes without moving
  * focus, and ArrowDown/ArrowUp/Home/End move through the items. Tabbing closes
  * the panel. The trigger and each link come from the caller.
- *
- * With `title` and `columns` the panel is the grouped `SiteHeaderMenu` instead:
- * a labelled region with headings and plain links, not a menu widget. Tab walks
- * the links in DOM order and Escape closes and returns focus to the trigger;
- * the arrow keys and Home/End are left to the browser because there is no
- * roving focus in the grouped panel. `panelContainer` renders that grouped
- * panel into another element, outside this component's subtree; a press inside
- * the panel still counts as inside the disclosure.
  */
-export function NavDropdown(props: NavDropdownProps) {
-  const {
-    label,
-    open: controlledOpen,
-    defaultOpen = false,
-    onOpenChange,
-    className,
-  } = props;
-  const grouped = props.columns !== undefined;
+export function NavDropdown({
+  label,
+  items,
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  className,
+}: NavDropdownProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const open = controlledOpen ?? uncontrolledOpen;
   const triggerId = useId();
@@ -58,10 +46,7 @@ export function NavDropdown(props: NavDropdownProps) {
     }
     function handleOutside(event: PointerEvent) {
       const target = event.target as Node;
-      if (
-        rootRef.current?.contains(target) ||
-        panelRef.current?.contains(target)
-      ) {
+      if (rootRef.current?.contains(target)) {
         return;
       }
       setOpen(false);
@@ -69,25 +54,6 @@ export function NavDropdown(props: NavDropdownProps) {
     document.addEventListener("pointerdown", handleOutside);
     return () => {
       document.removeEventListener("pointerdown", handleOutside);
-    };
-  });
-
-  useEffect(() => {
-    if (!open || !grouped) {
-      return;
-    }
-    function handleMegaKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false);
-        triggerRef.current?.focus();
-      } else if (event.key === "Tab") {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("keydown", handleMegaKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleMegaKeyDown);
     };
   });
 
@@ -153,32 +119,10 @@ export function NavDropdown(props: NavDropdownProps) {
     }
   }
 
-  let groupedPanel: ReactNode = null;
-  if (open && props.columns !== undefined) {
-    const panel = (
-      <section
-        ref={panelRef}
-        id={panelId}
-        aria-labelledby={triggerId}
-        data-slot="nav-dropdown-panel"
-        data-variant="mega"
-        className={navDropdownMegaPanelVariants({
-          anchored: props.panelContainer == null,
-        })}
-      >
-        <SiteHeaderMenu title={props.title} columns={props.columns} />
-      </section>
-    );
-    groupedPanel =
-      props.panelContainer == null
-        ? panel
-        : createPortal(panel, props.panelContainer);
-  }
-
   return (
     <div
       data-slot="nav-dropdown"
-      className={navDropdownVariants({ className, grouped })}
+      className={navDropdownVariants({ className })}
       ref={rootRef}
     >
       <button
@@ -186,7 +130,7 @@ export function NavDropdown(props: NavDropdownProps) {
         id={triggerId}
         type="button"
         data-slot="nav-dropdown-trigger"
-        aria-haspopup={grouped ? undefined : "menu"}
+        aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={panelId}
         className={navDropdownTriggerVariants()}
@@ -198,8 +142,7 @@ export function NavDropdown(props: NavDropdownProps) {
         <span className="w-full">{label}</span>
         <Caret open={open} />
       </button>
-      {groupedPanel}
-      {open && props.items !== undefined ? (
+      {open ? (
         <div
           ref={panelRef}
           id={panelId}
@@ -210,7 +153,7 @@ export function NavDropdown(props: NavDropdownProps) {
           className={navDropdownPanelVariants()}
           onKeyDown={handlePanelKeyDown}
         >
-          {props.items.map((item, index) => (
+          {items.map((item, index) => (
             <Link
               key={`${item.href}-${index}`}
               role="menuitem"

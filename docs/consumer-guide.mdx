@@ -74,143 +74,88 @@ Consumers may use `semantic.*` and `extension.*` utilities from the theme. Brand
 Pass every label from the site. Spanish is the chapter default; English is a second fixture the site owns.
 
 ```tsx
-import { SiteHeader } from "@isc2-chapter-spain/ui";
+import { Link, SiteHeader, SiteHeaderTextSubmenu } from "@isc2-chapter-spain/ui";
 
 <SiteHeader
-  homeHref="/"
-  wordmark="ISC2 Chapter Spain"
+  brand={<Link href="/">ISC2 Chapter Spain</Link>}
+  menus={[
+    {
+      id: "eventos",
+      label: "Eventos",
+      content: (
+        <SiteHeaderTextSubmenu
+          title="Eventos"
+          links={[
+            { label: "Próximos", href: "/eventos" },
+            { label: "Archivo", href: "/eventos/archivo" },
+          ]}
+        />
+      ),
+    },
+  ]}
   skipLabel="Saltar al contenido"
   skipHref="#content"
   navLabel="Principal"
-  items={[
-    { label: "Inicio", href: "/" },
-    {
-      label: "Eventos",
-      title: "Eventos",
-      columns: [
-        {
-          heading: "Calendario",
-          items: [
-            { label: "Próximos", href: "/eventos" },
-            { label: "Archivo", href: "/eventos/archivo" },
-          ],
-        },
-      ],
-    },
-    { label: "Contacto", href: "/contacto" },
-  ]}
-  searchLabel="Buscar"
-  searchSubmitLabel="Buscar"
-  searchPlaceholder="Capítulo"
-  searchTriggerLabel="Abrir búsqueda"
-  searchCloseLabel="Cerrar búsqueda"
-  menuLabel="Menú"
-  menuTitle="Navegación"
-  utility={{
-    registerLink: { label: "Inscríbete al examen", href: "/examenes" },
-    searchLabel: "Abrir búsqueda",
-    onSearchOpen: () => openSearch(),
-    signInLink: { label: "Acceder", href: "/acceso" },
-    currencyLabel: "Moneda",
-    currency,
-    currencyOptions: [
+  utilityCta={<Link href="/examenes">Inscríbete al examen</Link>}
+  currency={{
+    label: "Moneda",
+    value: currency,
+    options: [
       { value: "usd", label: "USD $" },
       { value: "eur", label: "EUR €" },
     ],
-    onCurrencyChange: setCurrency,
-    cartLabel: "Carrito",
-    cartDisabled: cartBusy,
-    onCartOpen: () => openCart(),
+    onChange: setCurrency,
   }}
-  miniCart={{
-    title: "Tu mini carrito",
-    closeLabel: "Cerrar",
-    emptyLine: "Tu carrito está vacío.",
-    emptyHeadline: "Empieza tu recorrido con las recomendaciones de ISC2",
-    suggestedLabel: "Enlaces sugeridos",
-    suggestedLinks: [
-      { label: "Certified in Cybersecurity - CC", href: "/certifications/cc" },
-      {
-        label: "CISSP – The Worlds Premier Cybersecurity Certification",
-        href: "/certifications/cissp",
-      },
-      { label: "Get Help", href: "/contact-us" },
+  cart={<Link href="/carrito">Carrito</Link>}
+  searchLabel="Abrir búsqueda"
+  placeholder="Capítulo"
+  submitLabel="Buscar"
+  clearLabel="Limpiar"
+  guidanceItems={{
+    tipsLabel: "Prueba lo siguiente",
+    tips: [
+      "Revisa la ortografía e inténtalo de nuevo.",
+      "Busca términos más simples y cortos.",
+      "Busca algo menos específico.",
     ],
+    recommendedLabel: "ISC2 recomienda",
+    recommended: [
+      { label: "Formación en certificaciones ISC2", href: "/formacion" },
+      { label: "Certificaciones ISC2", href: "/certificaciones" },
+      { label: "Eventos y webinars de ISC2", href: "/eventos" },
+    ],
+    quickLabel: "Acceso rápido",
+    quickLinks: [{ label: "Mis cursos", href: "/cursos" }],
   }}
 />;
 ```
 
-The header is an inset floating card, 16 px from each viewport edge at every width;
-the reference markup widens that inset to 32 px from `sm` up, and this design keeps
-it at 16 px on purpose. Its default position is absolute, so the page
-must reserve a top offset for it: the marketing and docs catalog shells put
-`relative pt-28` on their header slot. Pass `sticky` to keep the card in flow, stuck
-to the viewport top and clear of the iOS safe area; no top offset is then needed.
-Search is the magnifier control that opens the header's own search panel; there is no
-inline search field in the bar, and the navigation toggle appears below `md`. The strip
-magnifier, and the card magnifier below `md`, both open that panel. The open panel
-replaces the card body: the brand row and the desktop navigation stay, and the panel
-adds a `role="search"` form with its input and its submit magnifier, a visible close
-control labelled by `searchCloseLabel`, and the `SearchGuidance` row. Below `sm` the
-panel is full-bleed and full height with its own vertical scroll; from `sm` up it stays
-at the card position with the same 16 px gutters, a rounded card edge and a maximum
-height of `calc(100vh - 3rem)` with vertical scroll. The utility strip stays visible
-in every state: from `sm` up it keeps its place above the card, and below `sm` it sits
-inside the top of the flush panel, with the search form and the guidance starting
-below it. Opening moves focus into the input.
-Enter and the magnifier submit: a trimmed-empty query calls nothing, and a non-empty
-query calls `onSearch` once while the panel stays open. Escape closes the panel and
-returns focus to the control that opened it, the close control closes it and returns
-focus to the trigger, and opening a navigation menu closes the search panel first, so
-two panels are never open at once. The visible close control is an addition over the
-reference markup, which closes only on Escape. `searchCloseLabel` is required: the
-close control prints that label only and never the open-search label, which stays the
-accessible name of the search trigger rather than visible copy, so a header without
-`searchCloseLabel` fails the type check. `searchGuidance` is required: it carries
-the three guidance groups, so the header ships no guidance copy and a header without it
-fails the type check. That toggle opens the navigation as a full-screen panel flush with the viewport edges below `sm`, and as the inset card from `sm` up; the panel carries its own close control and restores focus to the toggle.
-Every menu item carries `title` and `columns` and opens the grouped mega panel: the
-title in the first grid cell and one cell per link column, four columns from `md` up,
-each column on one line below its optional heading. The grouped shape is the only menu
-shape of a header item: `{ label, items }` is not part of `SiteHeaderItem`, and the
-flat form of `NavDropdown` stays available only to consumers outside the header. The
-panel is a `<section>` labelled by its trigger, with real headings and plain links,
-not a menu widget: Tab walks the links in column order, Escape closes and returns
-focus to the trigger, an outside press closes it without moving focus, and the arrow
-keys are left to the browser. Only one panel is open at a time. The mega panel is not
-positioned against its trigger: it renders inside the header card below the brand
-row, in the card's flow, so the card grows to hold it and returns to its closed
-height when it closes, and it shows only from `md` up, where the navigation row
-sits. A link marked
-`external: true` opens in a new browsing context with `rel="noopener noreferrer"`.
-Below `md` the mobile panel lists the column links inline under the item row, as a
-plain disclosure.
+The header is a sticky band at the viewport top with `z-index` 1001, the page
+background and a bottom border, so the page reserves no top offset for it. Composition
+is by slots. Inside the header, a relative wrapper holds the gray utility bar, the
+nav, the search panel and one menu panel per menu entry, in that order. The utility
+bar keeps `bg-muted`, shows the optional `utilityCta` on the left and, on the right,
+the search icon `Button` named by `searchLabel`, the optional currency `Select`
+(named by `currency.label`, with `value`, `options` and `onChange`) and the optional
+`cart` slot, typically `SiteHeaderMiniCart`. The nav keeps `p-8`, renders the `brand`
+slot followed by one `Button` with the `siteHeaderMenuTrigger` variant per entry of
+`menus` (`{ id, label, content }`), and names itself with `navLabel` when given.
 
-`utility` is required: the header always renders the dark strip above the card
-with the register link, the search trigger, sign-in, the currency picker and the
-cart, in the reference order. Every string and destination comes from the caller,
-so the component ships no default copy and a header without `utility` fails the
-type check. The strip renders inside the header
-landmark above the card's top edge, so it does not cover the skip link and takes no
-pointer events over the card. The currency control is the house `Select` atom: a
-named `role="combobox"` trigger showing the current option label, opening a listbox
-whose options move with the arrow keys and commit with Enter, and close with Escape.
-The strip magnifier is the only search control from `md` up and the card keeps its own
-magnifier trigger below `md`. `cartDisabled` disables the cart button and
-announces `aria-busy` while the cart is busy.
-
-Add `miniCart` to open a right-hand drawer from the cart button. The panel is the
-`Sheet` atom at its wide size: `w-[calc(100dvw-2.5rem)]` below `sm` and `sm:max-w-[34rem]`
-(544 px, the nearest whole rem to the reference 547-pixel panel) from `sm` up,
-at full viewport height. `title` names the dialog and heads the panel, `closeLabel`
-names its single close control, and `emptyLine` plus `emptyHeadline` fill the empty
-state. `suggestedLinks` renders as a `ul > li > a` list labelled by `suggestedLabel`
-and is left out when the list is empty or omitted. The header row and the empty
-state hold still while the links scroll inside the remaining height. The close
-button, Escape and a press outside the panel each close it, and focus returns to the
-cart button. The drawer opens from the strip's cart button; `onCartOpen` still
-fires alongside it. Every string and destination comes from the
-caller, and the drawer reports what the caller passes: it holds no cart state.
+Each trigger opens the `SiteHeaderMenu` of its entry, which shows the entry content
+and takes the entry label as the accessible name of the panel; a second click on the
+same trigger closes it, and `aria-expanded` follows the state on every trigger. The
+header owns the open state of every panel: `SiteSearch` receives the search props and
+the required `guidanceItems`, and only one panel is open at a time, so opening search
+closes an open menu and opening a menu closes search. Both panels are `display: none`
+when closed and absolutely positioned below the nav, so an open panel overlays the
+page and the header box keeps its height. An outside press, Escape, or a change of
+`routeKey` closes the open panel. The skip link comes first and stays visually hidden
+until it receives focus. Menu blocks are the molecules the caller puts inside
+`content`: `SiteHeaderMenuInfo`, `SiteHeaderTextSubmenu`, `SiteHeaderIconSubmenu` and
+`SiteHeaderImageCta`, each naming its block with an `h2` title. There is no mobile
+panel, so narrow viewports keep the same structure, and `NavDropdown` stays available
+for a flat menu of links outside the header. The header ships no logo file, cart or
+search results.
 
 English is the same component with English strings supplied by the chapter site. The package does not store locale tables for product UI.
 

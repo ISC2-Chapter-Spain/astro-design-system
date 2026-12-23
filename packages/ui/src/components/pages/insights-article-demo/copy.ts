@@ -1,12 +1,9 @@
+import type { SearchGuidanceProps } from "../../molecules/search-guidance";
 import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type {
-  SiteHeaderItem,
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
-} from "../../organisms/site-header";
+import type { SiteHeaderCurrencyOption } from "../../organisms/site-header";
 
 export type InsightsArticleDemoLocale = "es" | "en";
 
@@ -46,8 +43,17 @@ export type InsightsArticleDemoArticle = {
   coverAlt: string;
   sections: readonly InsightsArticleDemoSection[];
   navLabel: string;
+  menus: readonly InsightsArticleDemoHeaderMenu[];
   previous: InsightsArticleDemoLink;
   next: InsightsArticleDemoLink;
+};
+
+/** One header menu of the fixture: its trigger label, panel title and links. */
+export type InsightsArticleDemoHeaderMenu = {
+  id: string;
+  label: string;
+  title: string;
+  links: readonly { label: string; href: string }[];
 };
 
 export type InsightsArticleDemoCopy = {
@@ -55,15 +61,14 @@ export type InsightsArticleDemoCopy = {
   homeHref: string;
   skipLabel: string;
   navLabel: string;
-  items: readonly SiteHeaderItem[];
   searchLabel: string;
-  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
-  searchGuidance: SiteHeaderSearchGuidance;
-  menuLabel: string;
-  menuTitle: string;
-  utility: SiteHeaderUtility;
+  searchGuidance: SearchGuidanceProps;
+  utilityCta: { label: string; href: string };
+  currencyLabel: string;
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
   article: InsightsArticleDemoArticle;
   footerLabel: string;
   groups: readonly SiteFooterGroup[];
@@ -80,9 +85,15 @@ export const insightsArticleDemoCopy: Record<
     homeHref: "/ds/insights-article",
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
-    items: [{ label: "Artículo", href: "#content" }],
-    searchLabel: "Buscar",
-    searchCloseLabel: "Cerrar búsqueda",
+    menus: [
+      {
+        id: "page",
+        label: "Artículo",
+        title: "Artículo",
+        links: [{ label: "Artículo", href: "#content" }],
+      },
+    ],
+    searchLabel: "Abrir búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Buscar en el sitio",
     searchGuidance: {
@@ -101,20 +112,13 @@ export const insightsArticleDemoCopy: Record<
       quickLabel: "Acceso rápido",
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
-    menuLabel: "Menú",
-    menuTitle: "Artículo",
-    utility: {
-      registerLink: { label: "Inscríbete al examen", href: "#register" },
-      searchLabel: "Abrir búsqueda",
-      signInLink: { label: "Acceder", href: "#sign-in" },
-      currencyLabel: "Moneda",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Carrito",
-    },
+    utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     article: {
       category: "Certificación",
       title: "Guía para preparar tu primera certificación",
@@ -261,9 +265,15 @@ export const insightsArticleDemoCopy: Record<
     homeHref: "/ds/insights-article/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
-    items: [{ label: "Article", href: "#content" }],
-    searchLabel: "Search",
-    searchCloseLabel: "Close search",
+    menus: [
+      {
+        id: "page",
+        label: "Article",
+        title: "Article",
+        links: [{ label: "Article", href: "#content" }],
+      },
+    ],
+    searchLabel: "Open search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Search the site",
     searchGuidance: {
@@ -282,20 +292,13 @@ export const insightsArticleDemoCopy: Record<
       quickLabel: "Quick access",
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
-    menuLabel: "Menu",
-    menuTitle: "Article",
-    utility: {
-      registerLink: { label: "Register for exam", href: "#register" },
-      searchLabel: "Open search",
-      signInLink: { label: "Sign in", href: "#sign-in" },
-      currencyLabel: "Currency",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Cart",
-    },
+    utilityCta: { label: "Register for exam", href: "#register" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     article: {
       category: "Certification",
       title: "How to prepare for your first certification",

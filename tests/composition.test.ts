@@ -153,13 +153,6 @@ const exceptions: readonly (
   },
   {
     kind: "same-tier-import",
-    file: "packages/ui/src/components/molecules/nav-dropdown/NavDropdown.tsx",
-    specifier: "../site-header-menu",
-    reason:
-      "README NavDropdown paragraph: the grouped panel renders the SiteHeaderMenu molecule at the same tier.",
-  },
-  {
-    kind: "same-tier-import",
     file: "packages/ui/src/components/templates/legal-page-shell/LegalPageShell.tsx",
     specifier: "../marketing-page-shell",
     reason:
@@ -178,6 +171,20 @@ const exceptions: readonly (
     specifier: "../marketing-page-shell",
     reason:
       "README InsightsArticleShell paragraph: the article shell frames through the MarketingPageShell template at the same tier.",
+  },
+  {
+    kind: "same-tier-import",
+    file: "packages/ui/src/components/organisms/site-header/SiteHeader.tsx",
+    specifier: "../site-header-menu",
+    reason:
+      "README SiteHeader paragraph: each menu entry opens the SiteHeaderMenu organism at the same tier.",
+  },
+  {
+    kind: "same-tier-import",
+    file: "packages/ui/src/components/organisms/site-header/SiteHeader.tsx",
+    specifier: "../site-search",
+    reason:
+      "README SiteHeader paragraph: the search trigger opens the SiteSearch organism at the same tier.",
   },
 ];
 

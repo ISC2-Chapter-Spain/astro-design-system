@@ -119,7 +119,11 @@ test("both fixtures carry the body shapes the issue asks for", () => {
 test("each fixture renders one h1 and skips no heading level", () => {
   for (const locale of ["es", "en"] as const) {
     const html = renderToStaticMarkup(<InsightsArticleDemo locale={locale} />);
-    const levels = [...html.matchAll(/<h([1-6])\b/g)].map((match) =>
+    // The header keeps its closed menu panels in the DOM with their block titles,
+    // so the article heading structure is read from the main region.
+    const main = html.slice(html.indexOf("<main"), html.lastIndexOf("</main>"));
+    expect(main.length).toBeGreaterThan(0);
+    const levels = [...main.matchAll(/<h([1-6])\b/g)].map((match) =>
       Number(match[1]),
     );
     expect(levels.length).toBeGreaterThan(0);

@@ -1,31 +1,36 @@
 import type { InsightCardProps } from "../../molecules/insight-card";
+import type { SearchGuidanceProps } from "../../molecules/search-guidance";
 import type { MissionObjective } from "../../organisms/mission-section";
 import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type {
-  SiteHeaderItem,
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
-} from "../../organisms/site-header";
+import type { SiteHeaderCurrencyOption } from "../../organisms/site-header";
 
 export type HomeDemoLocale = "es" | "en";
+
+/** One header menu of the fixture: its trigger label, panel title and links. */
+export type HomeDemoHeaderMenu = {
+  id: string;
+  label: string;
+  title: string;
+  links: readonly { label: string; href: string }[];
+};
 
 export type HomeDemoCopy = {
   wordmark: string;
   homeHref: string;
   skipLabel: string;
   navLabel: string;
-  items: readonly SiteHeaderItem[];
+  menus: readonly HomeDemoHeaderMenu[];
   searchLabel: string;
-  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
-  searchGuidance: SiteHeaderSearchGuidance;
-  menuLabel: string;
-  menuTitle: string;
-  utility: SiteHeaderUtility;
+  searchGuidance: SearchGuidanceProps;
+  utilityCta: { label: string; href: string };
+  currencyLabel: string;
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
   heroEyebrow: string;
   heroTitle: string;
   heroDescription: string;
@@ -51,24 +56,24 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
     homeHref: "/ds/home",
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
-    items: [
-      { label: "Inicio", href: "#content" },
+    menus: [
       {
+        id: "chapter",
+        label: "Capítulo",
+        title: "Capítulo",
+        links: [{ label: "Inicio", href: "#content" }],
+      },
+      {
+        id: "events",
         label: "Eventos",
         title: "Eventos",
-        columns: [
-          {
-            heading: "Calendario",
-            items: [
-              { label: "Próximos", href: "#agenda" },
-              { label: "Archivo", href: "#archivo" },
-            ],
-          },
+        links: [
+          { label: "Próximos", href: "#agenda" },
+          { label: "Archivo", href: "#archivo" },
         ],
       },
     ],
-    searchLabel: "Buscar",
-    searchCloseLabel: "Cerrar búsqueda",
+    searchLabel: "Abrir búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Certificaciones",
     searchGuidance: {
@@ -87,20 +92,13 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       quickLabel: "Acceso rápido",
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
-    menuLabel: "Menú",
-    menuTitle: "Capítulo",
-    utility: {
-      registerLink: { label: "Inscríbete al examen", href: "#register" },
-      searchLabel: "Abrir búsqueda",
-      signInLink: { label: "Acceder", href: "#sign-in" },
-      currencyLabel: "Moneda",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Carrito",
-    },
+    utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     heroEyebrow: "ISC2 Chapter Spain",
     heroTitle: "Capítulo de España",
     heroDescription: "Formación y comunidad.",
@@ -167,24 +165,24 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
     homeHref: "/ds/home/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
-    items: [
-      { label: "Home", href: "#content" },
+    menus: [
       {
+        id: "chapter",
+        label: "Chapter",
+        title: "Chapter",
+        links: [{ label: "Home", href: "#content" }],
+      },
+      {
+        id: "events",
         label: "Events",
         title: "Events",
-        columns: [
-          {
-            heading: "Calendar",
-            items: [
-              { label: "Upcoming", href: "#agenda" },
-              { label: "Archive", href: "#archive" },
-            ],
-          },
+        links: [
+          { label: "Upcoming", href: "#agenda" },
+          { label: "Archive", href: "#archive" },
         ],
       },
     ],
-    searchLabel: "Search",
-    searchCloseLabel: "Close search",
+    searchLabel: "Open search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Certifications",
     searchGuidance: {
@@ -203,20 +201,13 @@ export const homeDemoCopy: Record<HomeDemoLocale, HomeDemoCopy> = {
       quickLabel: "Quick access",
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
-    menuLabel: "Menu",
-    menuTitle: "Chapter",
-    utility: {
-      registerLink: { label: "Register for exam", href: "#register" },
-      searchLabel: "Open search",
-      signInLink: { label: "Sign in", href: "#sign-in" },
-      currencyLabel: "Currency",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Cart",
-    },
+    utilityCta: { label: "Register for exam", href: "#register" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     heroEyebrow: "ISC2 Chapter Spain",
     heroTitle: "Meet the chapter",
     heroDescription: "Training and community.",
