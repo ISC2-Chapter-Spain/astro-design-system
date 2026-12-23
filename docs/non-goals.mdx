@@ -29,9 +29,10 @@ the last section are what keep it from drifting.
 - No general certification palette. The nine live isc2.org certification colors ship
   only for `CertificationHeader` (#96) and are never aliased from `semantic.*` or
   `extension.*`. PDF Lime, Marigold, and Cornflower are still not general UI colors.
-- No certification marks. The package ships no certification logo, badge, or traced
-  vector (#371, ADR 0006); the certification header names the certification in
-  text instead.
+- No certification marks. The package ships no certification logo, badge or traced
+  certification mark (#371, ADR 0006). `CertificationIcon` traces the generic
+  rounded-square frame with a colored bottom-right fragment and no acronym
+  (ADR 0015); the certification header still names the certification in text.
 - No dark values. Dark theme is deferred to post-0.1; `.dark` stays empty (#95).
 - No full web token dump into email. The email map is the subset in
   `emails/subset.json`, and `documentation-email-tokens--docs` explains why.
@@ -39,7 +40,7 @@ the last section are what keep it from drifting.
 ## What the catalog ships
 
 Seven demo pages, five shells, and a component inventory in four tiers — 20 organisms,
-24 molecules, 18 atoms, 4 particles — and nothing else. The demo routes
+24 molecules, 19 atoms, 4 particles — and nothing else. The demo routes
 are exactly:
 
 | Route | Demo |

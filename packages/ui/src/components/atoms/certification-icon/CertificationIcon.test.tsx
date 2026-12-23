@@ -1,0 +1,117 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test } from "vitest";
+import { CertificationIcon as BarrelIcon } from "../../..";
+import { certificationIds } from "../../organisms/certification-header/types";
+import { CertificationIcon } from "./CertificationIcon";
+import {
+  certificationIconFragmentFill,
+  certificationIconFragmentPath,
+  certificationIconFramePath,
+  certificationIconIds,
+} from "./types";
+
+function paths(markup: string): string[] {
+  return markup.match(/<path\b[^>]*>/g) ?? [];
+}
+
+function declaredId(markup: string): string {
+  return markup.match(/data-slot="([^"]*)"/)?.[1] ?? "";
+}
+
+test("renders one decorative svg with two paths", () => {
+  const html = renderToStaticMarkup(<CertificationIcon certification="cc" />);
+  expect(html.startsWith("<svg")).toBe(true);
+  expect(html).toContain('viewBox="0 0 225 225"');
+  expect(html).toContain('aria-hidden="true"');
+  expect(html).toContain('focusable="false"');
+  expect(declaredId(html)).toBe("certification-icon");
+  expect(html).not.toContain("<title");
+  expect(html).not.toContain('role="img"');
+  expect(html).not.toContain("style=");
+  expect(html).not.toMatch(/\swidth="/);
+  expect(html).not.toMatch(/\sheight="/);
+  expect(paths(html)).toHaveLength(2);
+});
+
+test("a caller-supplied data-slot and className replace the defaults", () => {
+  const html = renderToStaticMarkup(
+    <CertificationIcon
+      certification="cc"
+      data-slot="cert"
+      className="size-10"
+    />,
+  );
+  expect(declaredId(html)).toBe("cert");
+  expect(html).toContain('class="size-10"');
+  expect(html).not.toContain("size-6");
+});
+
+test("the geometry keeps the reference box, stroke and the two gaps", () => {
+  const html = renderToStaticMarkup(<CertificationIcon certification="cc" />);
+  const [frame, fragment] = paths(html);
+  expect(frame).toContain(`d="${certificationIconFramePath}"`);
+  expect(fragment).toContain(`d="${certificationIconFragmentPath}"`);
+  // Outer box x 45..177, y 45..174; stroke 13 wide, so inner x 58..164, y 58..161.
+  for (const marker of ["M116 174", "45 156", "63 45", "177 63", "V115"]) {
+    expect(certificationIconFramePath, marker).toContain(marker);
+  }
+  for (const marker of ["H164", "V63", "159 58", "58 63", "63 161", "H116"]) {
+    expect(certificationIconFramePath, marker).toContain(marker);
+  }
+  // The fragment is the bottom-right corner arc between y 122 and x 124.
+  for (const marker of ["M177 122", "159 174", "H124", "164 156", "V122"]) {
+    expect(certificationIconFragmentPath, marker).toContain(marker);
+  }
+  // Rounded corners: outer radius 18 and inner radius 5.
+  expect(certificationIconFramePath).toContain("A18 18");
+  expect(certificationIconFramePath).toContain("A5 5");
+  expect(certificationIconFragmentPath).toContain("A18 18");
+  expect(certificationIconFragmentPath).toContain("A5 5");
+});
+
+test("the frame follows currentColor and the fragment paints each id color", () => {
+  const frameShapes = new Set<string>();
+  const fills = new Set<string>();
+  for (const id of certificationIconIds) {
+    const html = renderToStaticMarkup(<CertificationIcon certification={id} />);
+    const [frame, fragment] = paths(html);
+    expect(frame, id).toContain('class="fill-current"');
+    const fill = fragment.match(/fill="([^"]*)"/)?.[1] ?? "";
+    expect(fill, id).toBe(`var(--certification-${id})`);
+    expect(certificationIconFragmentFill[id], id).toBe(fill);
+    expect(frame).not.toMatch(/fill="/);
+    frameShapes.add(frame);
+    fills.add(fill);
+  }
+  expect(frameShapes.size).toBe(1);
+  expect(fills.size).toBe(9);
+});
+
+test("the atom id list matches the header module and rejects a foreign id", () => {
+  expect([...certificationIconIds]).toEqual([...certificationIds]);
+  expect(() =>
+    renderToStaticMarkup(
+      <CertificationIcon certification={"hcissp" as "cc"} />,
+    ),
+  ).toThrow(/not supported/);
+});
+
+test("the barrel exports the same component", () => {
+  expect(BarrelIcon).toBe(CertificationIcon);
+});
+
+test("the atom source uses no raw color, no px step and no higher tier import", () => {
+  const directory = path.dirname(new URL(import.meta.url).pathname);
+  for (const file of ["types.ts", "CertificationIcon.tsx", "index.ts"]) {
+    const text = readFileSync(path.join(directory, file), "utf8");
+    expect(text, file).not.toMatch(/\d+px|#[0-9a-fA-F]{3,8}/);
+    expect(text, file).not.toMatch(
+      /primitive\.(color|space|font|radius|duration|easing)|semantic\.(color|font|radius|spacing)/,
+    );
+    expect(text, file).not.toMatch(
+      /from "\.\.\/\.\.\/(atoms|molecules|organisms|templates|pages)/,
+    );
+  }
+});
