@@ -2,7 +2,9 @@
 
 ## Status
 
-Accepted. Supersedes the outside-container ADR that PR #472 merged.
+Accepted. Supersedes the outside-container ADR that PR #472 merged. Superseded by
+[ADR 0014](0014-site-header-rebuild-and-overlay-panels.md): the rebuilt `SiteHeader`
+(#484) positions both panels below the nav and lets them overlay the page.
 
 ## Context
 

@@ -2,32 +2,37 @@ import {
   chapterSpainLockupLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
+import type { SearchGuidanceProps } from "../../molecules/search-guidance";
 import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type {
-  SiteHeaderItem,
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
-} from "../../organisms/site-header";
+import type { SiteHeaderCurrencyOption } from "../../organisms/site-header";
 
 export type PdfSampleDocumentLocale = "es" | "en";
+
+/** One header menu of the fixture: its trigger label, panel title and links. */
+export type PdfSampleDocumentHeaderMenu = {
+  id: string;
+  label: string;
+  title: string;
+  links: readonly { label: string; href: string }[];
+};
 
 export type PdfSampleDocumentCopy = {
   wordmark: string;
   homeHref: string;
   skipLabel: string;
   navLabel: string;
-  items: readonly SiteHeaderItem[];
+  menus: readonly PdfSampleDocumentHeaderMenu[];
   searchLabel: string;
-  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
-  searchGuidance: SiteHeaderSearchGuidance;
-  menuLabel: string;
-  menuTitle: string;
-  utility: SiteHeaderUtility;
+  searchGuidance: SearchGuidanceProps;
+  utilityCta: { label: string; href: string };
+  currencyLabel: string;
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
   pageTitle: string;
   intro: string;
   coverHeading: string;
@@ -61,12 +66,18 @@ export const pdfSampleDocumentCopy: Record<
     homeHref: "/ds/pdf",
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
-    items: [
-      { label: "Portada", href: "#cover" },
-      { label: "Contenido", href: "#content-section" },
+    menus: [
+      {
+        id: "page",
+        label: "PDF",
+        title: "PDF",
+        links: [
+          { label: "Portada", href: "#cover" },
+          { label: "Contenido", href: "#content-section" },
+        ],
+      },
     ],
-    searchLabel: "Buscar",
-    searchCloseLabel: "Cerrar búsqueda",
+    searchLabel: "Abrir búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Documento",
     searchGuidance: {
@@ -85,20 +96,13 @@ export const pdfSampleDocumentCopy: Record<
       quickLabel: "Acceso rápido",
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
-    menuLabel: "Menú",
-    menuTitle: "PDF",
-    utility: {
-      registerLink: { label: "Inscríbete al examen", href: "#register" },
-      searchLabel: "Abrir búsqueda",
-      signInLink: { label: "Acceder", href: "#sign-in" },
-      currencyLabel: "Moneda",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Carrito",
-    },
+    utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     pageTitle: "Documento PDF",
     intro: "Demo de plantillas. No se envía a una imprenta.",
     coverHeading: "Portada",
@@ -138,12 +142,18 @@ export const pdfSampleDocumentCopy: Record<
     homeHref: "/ds/pdf/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
-    items: [
-      { label: "Cover", href: "#cover" },
-      { label: "Content", href: "#content-section" },
+    menus: [
+      {
+        id: "page",
+        label: "PDF",
+        title: "PDF",
+        links: [
+          { label: "Cover", href: "#cover" },
+          { label: "Content", href: "#content-section" },
+        ],
+      },
     ],
-    searchLabel: "Search",
-    searchCloseLabel: "Close search",
+    searchLabel: "Open search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Document",
     searchGuidance: {
@@ -162,20 +172,13 @@ export const pdfSampleDocumentCopy: Record<
       quickLabel: "Quick access",
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
-    menuLabel: "Menu",
-    menuTitle: "PDF",
-    utility: {
-      registerLink: { label: "Register for exam", href: "#register" },
-      searchLabel: "Open search",
-      signInLink: { label: "Sign in", href: "#sign-in" },
-      currencyLabel: "Currency",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Cart",
-    },
+    utilityCta: { label: "Register for exam", href: "#register" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     pageTitle: "PDF document",
     intro: "Template demos. Nothing is sent to a print shop.",
     coverHeading: "Cover",

@@ -1,378 +1,224 @@
-import {
-  type FormEvent,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useRef, useState } from "react";
 import { Button } from "../../atoms/button";
-import { Input } from "../../atoms/input";
 import { Link } from "../../atoms/link";
-import { externalLinkAttributes } from "../../atoms/link/types";
-import { navigationMenuItemLinkStyle } from "../../atoms/navigation-menu";
-import { Sheet, SheetTrigger } from "../../atoms/sheet";
-import { NavDropdown } from "../../molecules/nav-dropdown";
-import { SearchGuidance } from "../../molecules/search-guidance";
-import { Stack } from "../../particles/stack";
-import { SiteHeaderBrand } from "./SiteHeaderBrand";
-import { CloseIcon, MenuIcon, SearchIcon } from "./SiteHeaderIcons";
-import { SiteHeaderMiniCartPanel } from "./SiteHeaderMiniCart";
-import { SiteHeaderMobilePanel } from "./SiteHeaderMobilePanel";
-import { SiteHeaderUtilityPanel } from "./SiteHeaderUtility";
 import {
-  type SiteHeaderItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from "../../atoms/select";
+import { SiteHeaderMenu } from "../site-header-menu";
+import { SiteSearch } from "../site-search";
+import {
   type SiteHeaderProps,
-  siteHeaderIconClass,
-  siteHeaderMenuSlotClass,
-  siteHeaderMobileControlsClass,
-  siteHeaderSearchBodyClass,
-  siteHeaderSearchCloseClass,
-  siteHeaderSearchFormClass,
-  siteHeaderSearchInputClass,
-  siteHeaderSearchPanelHeaderClass,
-  siteHeaderSearchSectionClass,
-  siteHeaderSearchSubmitClass,
-  siteHeaderSearchTriggerClass,
-  siteHeaderToggleIconClass,
-  siteHeaderUtilitySearchOpenClass,
+  siteHeaderNavClass,
+  siteHeaderSkipLinkClass,
+  siteHeaderUtilityClass,
   siteHeaderVariants,
 } from "./types";
 
-const skipLinkClass = [
-  "sr-only",
-  "focus:not-sr-only",
-  "focus:absolute",
-  "focus:left-4",
-  "focus:top-4",
-  "focus:z-50",
-  "focus:bg-background",
-  "focus:px-3",
-  "focus:py-2",
-].join(" ");
+/** Decorative magnifier of the utility bar search button. */
+function SearchIcon() {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      data-slot="site-header-utility-search-icon"
+    >
+      <circle cx="43" cy="43" r="25" stroke="currentColor" strokeWidth="8" />
+      <path
+        d="M61 61 82 82"
+        stroke="currentColor"
+        strokeWidth="8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 /**
- * Shows the chapter brand, the navigation, and the right-hand controls as an
- * inset floating card. Search opens as a panel in place of the card body: the
- * brand row stays, and the panel adds a labelled search form and the
- * `SearchGuidance` columns below it. Both the strip magnifier and, below `md`,
- * the card magnifier open it; there is no inline search in the bar. The open
- * state lives here, so opening a navigation menu closes the search panel and
- * two panels are never open at once. Opening moves focus into the field;
- * Escape or the visible close control closes the panel and returns focus to
- * the control that opened it, and submitting a non-empty query calls
- * `onSearch` once with the trimmed query while the panel stays open. The close
- * control prints `searchCloseLabel` only; the open-search label stays the
- * trigger's accessible name and is never visible copy. The logo
- * source, the wordmark, each label, the guidance copy, and the search text
- * come from the caller. A dark utility strip hangs above the card: the strip
- * magnifier is the only search control from `md` up and the card keeps its
- * trigger below `md`. The utility strip stays visible in every state: with the
- * search open it keeps its place above the card from `sm` up and moves inside
- * the flush panel below `sm`. The card floats over the page, so a consumer
- * whose layout does not reserve space adds a top offset to the content below
- * it.
- * An open grouped menu panel renders inside the card body below the brand row,
- * in the card's own flow, so the header contains the panel and grows to show
- * it, the same way the search panel does. The slot that holds the panel shows
- * from `md` up, where the navigation row lives. With `miniCart` the strip's
- * cart button opens the right-hand drawer. Below
- * `md` the navigation toggle opens a top panel that is flush with the viewport
- * edges and scrolls on a narrow screen, and returns to the card geometry from
- * `sm` up. The header does not score a page or send a query to a backend.
+ * The chapter header. It is a header landmark that stays sticky at the top and
+ * carries the border of the whole header. A gray utility bar holds the optional
+ * caller CTA on the left and, on the right, the search button, the optional
+ * currency select and the optional cart slot. Below it, the navigation row
+ * holds the brand slot and one `Button` trigger per menu. The search panel and
+ * one menu panel per menu hang inside the same wrapper, absolutely positioned
+ * below the navigation row, so opening one overlays the page without growing
+ * the header box. Only one panel is open at a time: opening search closes an
+ * open menu, opening a menu closes search, and the trigger of the open menu
+ * closes it on a second click. Every label, every destination and every menu
+ * block come from the caller, so the same header shows Spanish or English.
  */
 export function SiteHeader({
-  homeHref,
-  wordmark,
-  logoSrc,
-  logoAlt,
+  brand,
+  menus,
+  navLabel,
   skipLabel,
   skipHref,
-  navLabel,
-  items,
+  utilityCta,
+  currency,
+  cart,
   searchLabel,
-  searchSubmitLabel,
-  searchPlaceholder,
-  onSearch,
-  searchTriggerLabel,
-  searchCloseLabel,
-  searchGuidance,
-  sticky,
-  menuLabel,
-  menuTitle,
-  utility,
-  miniCart,
+  placeholder,
+  initialQuery,
+  submitLabel,
+  clearLabel,
+  action,
+  onSubmit,
+  guidanceItems,
+  routeKey,
   className,
 }: SiteHeaderProps) {
-  const [openMenu, setOpenMenu] = useState<number | null>(null);
-  const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [menuSlot, setMenuSlot] = useState<HTMLDivElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const searchOpenerRef = useRef<HTMLElement | null>(null);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!searchOpen) {
-      return;
-    }
-    searchInputRef.current?.focus();
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") {
-        return;
-      }
-      setSearchOpen(false);
-      searchOpenerRef.current?.focus();
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [searchOpen]);
+  function toggleSearch() {
+    setOpenMenuId(null);
+    setSearchOpen((current) => !current);
+  }
 
-  const openSearch = (opener: HTMLElement | null) => {
-    searchOpenerRef.current = opener;
-    setOpenMenu(null);
-    setSearchOpen(true);
-  };
-  const closeSearch = () => {
+  function toggleMenu(id: string) {
     setSearchOpen(false);
-    searchOpenerRef.current?.focus();
-  };
-  const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmed = query.trim();
-    if (!trimmed) {
-      return;
-    }
-    onSearch?.(trimmed);
-  };
+    setOpenMenuId((current) => (current === id ? null : id));
+  }
+
+  const selectedCurrencyLabel = currency
+    ? (currency.options.find((option) => option.value === currency.value)
+        ?.label ?? currency.value)
+    : undefined;
 
   return (
     <header
       data-slot="site-header"
-      className={siteHeaderVariants({ sticky, searchOpen, className })}
+      className={siteHeaderVariants({ className })}
     >
-      <Sheet>
-        <Link href={skipHref} variant="foreground" className={skipLinkClass}>
-          {skipLabel}
-        </Link>
-        <SiteHeaderUtilityPanel
-          utility={{
-            ...utility,
-            onSearchOpen: (opener) => {
-              utility.onSearchOpen?.(opener);
-              openSearch(opener ?? null);
-            },
-          }}
-          cartTrigger={Boolean(miniCart)}
-          className={searchOpen ? siteHeaderUtilitySearchOpenClass : undefined}
-        />
-        <SearchPanelBody open={searchOpen}>
-          <Stack
-            direction="row"
-            gap={4}
-            className={
-              searchOpen
-                ? `flex-wrap items-center ${siteHeaderSearchPanelHeaderClass}`
-                : "flex-wrap items-center"
-            }
-          >
-            <SiteHeaderBrand
-              homeHref={homeHref}
-              wordmark={wordmark}
-              logoSrc={logoSrc}
-              logoAlt={logoAlt}
-            />
-            <nav aria-label={navLabel} className="min-w-0 hidden md:block">
-              <Stack direction="row" gap={1} className="items-center">
-                {items.map((item, index) => (
-                  <DesktopEntry
-                    key={`${item.label}-${index}`}
-                    item={item}
-                    open={openMenu === index}
-                    panelContainer={menuSlot}
-                    onOpenChange={(next) => {
-                      if (next) {
-                        setSearchOpen(false);
-                      }
-                      setOpenMenu(next ? index : null);
-                    }}
-                  />
-                ))}
-              </Stack>
-            </nav>
-            <Stack
-              direction="row"
-              gap={6}
-              className={siteHeaderMobileControlsClass}
+      <Link
+        href={skipHref}
+        variant="foreground"
+        className={siteHeaderSkipLinkClass}
+      >
+        {skipLabel}
+      </Link>
+      <div data-slot="site-header-body" className="relative">
+        <div data-slot="site-header-utility" className={siteHeaderUtilityClass}>
+          {utilityCta == null ? null : (
+            <div
+              data-slot="site-header-utility-cta"
+              className="flex min-w-0 items-center"
             >
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                data-slot="site-header-search-trigger"
-                aria-label={searchTriggerLabel ?? searchLabel}
-                aria-expanded={searchOpen}
-                onClick={(event) => openSearch(event.currentTarget)}
-                className={`${siteHeaderSearchTriggerClass} transition-none hover:rounded-sm!`}
-              >
-                <SearchIcon className={siteHeaderIconClass} />
-              </Button>
-              <Sheet
-                open={mobilePanelOpen}
-                onOpenChange={(next) => {
-                  setMobilePanelOpen(next);
-                  if (next) {
-                    setSearchOpen(false);
-                  }
-                }}
-              >
-                <SheetTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    aria-label={menuLabel}
-                    className="md:hidden"
-                  >
-                    {mobilePanelOpen ? (
-                      <CloseIcon className={siteHeaderToggleIconClass} />
-                    ) : (
-                      <MenuIcon className={siteHeaderToggleIconClass} />
-                    )}
-                  </Button>
-                </SheetTrigger>
-                <SiteHeaderMobilePanel
-                  homeHref={homeHref}
-                  wordmark={wordmark}
-                  logoSrc={logoSrc}
-                  logoAlt={logoAlt}
-                  navLabel={navLabel}
-                  menuLabel={menuLabel}
-                  menuTitle={menuTitle}
-                  items={items}
-                />
-              </Sheet>
-            </Stack>
-          </Stack>
-          {searchOpen ? (
-            <>
-              <section
-                data-slot="site-header-search"
-                className={siteHeaderSearchSectionClass}
-              >
-                {/* biome-ignore lint/a11y/useSemanticElements: the labelled form is the search landmark, as in the reference markup */}
-                <form
-                  role="search"
-                  aria-label={searchLabel}
-                  onSubmit={handleSearchSubmit}
-                  className={siteHeaderSearchFormClass}
-                >
-                  <Input
-                    ref={searchInputRef}
-                    data-slot="site-header-search-input"
-                    type="text"
-                    aria-label={searchLabel}
-                    enterKeyHint="search"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    maxLength={512}
-                    placeholder={searchPlaceholder}
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    className={`${siteHeaderSearchInputClass} border-border! bg-background! text-base! focus-visible:border-border!`}
-                  />
-                  <Button
-                    type="submit"
-                    variant="ghost"
-                    size="icon"
-                    data-slot="site-header-search-submit"
-                    aria-label={searchSubmitLabel}
-                    className={`${siteHeaderSearchSubmitClass} size-12! hover:rounded-md!`}
-                  >
-                    <SearchIcon className={siteHeaderIconClass} />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    data-slot="site-header-search-close"
-                    onClick={closeSearch}
-                    className={`${siteHeaderSearchCloseClass} font-normal px-3! hover:rounded-md!`}
-                  >
-                    {searchCloseLabel}
-                  </Button>
-                </form>
-              </section>
-              <SearchGuidance {...searchGuidance} />
-            </>
-          ) : null}
+              {utilityCta}
+            </div>
+          )}
           <div
-            ref={setMenuSlot}
-            data-slot="site-header-menu-slot"
-            className={openMenu !== null ? siteHeaderMenuSlotClass : undefined}
-          />
-        </SearchPanelBody>
-        {miniCart ? <SiteHeaderMiniCartPanel miniCart={miniCart} /> : null}
-      </Sheet>
+            data-slot="site-header-utility-controls"
+            className="ml-auto flex items-center gap-2"
+          >
+            <Button
+              ref={searchTriggerRef}
+              type="button"
+              variant="ghost"
+              size="icon"
+              data-slot="site-header-utility-search"
+              aria-label={searchLabel}
+              aria-expanded={searchOpen}
+              onClick={toggleSearch}
+            >
+              <SearchIcon />
+            </Button>
+            {currency ? (
+              <div
+                data-slot="site-header-utility-currency"
+                className="flex items-center"
+              >
+                <Select
+                  value={currency.value}
+                  onValueChange={currency.onChange}
+                >
+                  <SelectTrigger
+                    size="sm"
+                    aria-label={currency.label ?? "Currency"}
+                  >
+                    <span data-slot="select-value">
+                      {selectedCurrencyLabel}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    {currency.options.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            ) : null}
+            {cart == null ? null : (
+              <div
+                data-slot="site-header-utility-cart"
+                className="flex items-center"
+              >
+                {cart}
+              </div>
+            )}
+          </div>
+        </div>
+        <nav
+          data-slot="site-header-nav"
+          aria-label={navLabel}
+          className={siteHeaderNavClass}
+        >
+          <div data-slot="site-header-brand" className="flex items-center">
+            {brand}
+          </div>
+          {menus.map((menu) => (
+            <Button
+              key={menu.id}
+              type="button"
+              variant="siteHeaderMenuTrigger"
+              data-slot="site-header-menu-trigger"
+              aria-expanded={openMenuId === menu.id}
+              onClick={() => {
+                toggleMenu(menu.id);
+              }}
+            >
+              {menu.label}
+            </Button>
+          ))}
+        </nav>
+        <SiteSearch
+          open={searchOpen}
+          onOpenChange={(next) => {
+            setSearchOpen(next);
+          }}
+          routeKey={routeKey}
+          triggerRef={searchTriggerRef}
+          placeholder={placeholder}
+          initialQuery={initialQuery}
+          submitLabel={submitLabel}
+          clearLabel={clearLabel}
+          action={action}
+          onSubmit={onSubmit}
+          guidanceItems={guidanceItems}
+        />
+        {menus.map((menu) => (
+          <SiteHeaderMenu
+            key={menu.id}
+            label={menu.label}
+            open={openMenuId === menu.id}
+            onOpenChange={(next) => {
+              setOpenMenuId(next ? menu.id : null);
+            }}
+            routeKey={routeKey}
+          >
+            {menu.content}
+          </SiteHeaderMenu>
+        ))}
+      </div>
     </header>
-  );
-}
-
-/**
- * Body of the header below the utility strip. It is always rendered so the
- * brand row and the search trigger keep their DOM identity across the open
- * transition, which focus restoration depends on; only the open state gives it
- * the panel's vertical scroll and height cap.
- */
-function SearchPanelBody({
-  open,
-  children,
-}: {
-  open: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      data-slot="site-header-search-body"
-      className={open ? siteHeaderSearchBodyClass : undefined}
-    >
-      {children}
-    </div>
-  );
-}
-
-function DesktopEntry({
-  item,
-  open,
-  panelContainer,
-  onOpenChange,
-}: {
-  item: SiteHeaderItem;
-  open: boolean;
-  panelContainer: HTMLElement | null;
-  onOpenChange: (open: boolean) => void;
-}) {
-  if ("columns" in item) {
-    return (
-      <NavDropdown
-        label={item.label}
-        title={item.title}
-        columns={item.columns}
-        open={open}
-        panelContainer={panelContainer}
-        onOpenChange={onOpenChange}
-      />
-    );
-  }
-  return (
-    <Link
-      data-slot="site-header-link"
-      href={item.href}
-      underline={false}
-      className={`${navigationMenuItemLinkStyle()} text-inherit!`}
-      {...externalLinkAttributes(item.external)}
-    >
-      {item.label}
-    </Link>
   );
 }

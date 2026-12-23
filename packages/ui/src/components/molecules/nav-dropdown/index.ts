@@ -1,6 +1,5 @@
 export { NavDropdown } from "./NavDropdown";
 export type {
-  NavDropdownColumn,
   NavDropdownItem,
   NavDropdownProps,
 } from "./types";

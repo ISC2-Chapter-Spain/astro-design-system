@@ -1,7 +1,5 @@
-import type {
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
-} from "../../organisms/site-header";
+import type { SearchGuidanceProps } from "../../molecules/search-guidance";
+import type { SiteHeaderCurrencyOption } from "../../organisms/site-header";
 
 export type DocsCatalogIndexLocale = "es" | "en";
 
@@ -10,19 +8,28 @@ export type DocsCatalogIndexSection = {
   href: string;
 };
 
+/** One header menu of the fixture: its trigger label, panel title and links. */
+export type DocsCatalogIndexHeaderMenu = {
+  id: string;
+  label: string;
+  title: string;
+  links: readonly { label: string; href: string }[];
+};
+
 export type DocsCatalogIndexCopy = {
   wordmark: string;
   homeHref: string;
   skipLabel: string;
   navLabel: string;
+  menus: readonly DocsCatalogIndexHeaderMenu[];
   searchLabel: string;
-  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
-  searchGuidance: SiteHeaderSearchGuidance;
-  menuLabel: string;
-  menuTitle: string;
-  utility: SiteHeaderUtility;
+  searchGuidance: SearchGuidanceProps;
+  utilityCta: { label: string; href: string };
+  currencyLabel: string;
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
   sidebarLabel: string;
   sections: readonly DocsCatalogIndexSection[];
   title: string;
@@ -44,8 +51,15 @@ export const docsCatalogIndexCopy: Record<
     homeHref: "/ds",
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
-    searchLabel: "Buscar",
-    searchCloseLabel: "Cerrar búsqueda",
+    menus: [
+      {
+        id: "page",
+        label: "Catálogo",
+        title: "Catálogo",
+        links: [{ label: "Índice", href: "#content" }],
+      },
+    ],
+    searchLabel: "Abrir búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Componentes",
     searchGuidance: {
@@ -64,20 +78,13 @@ export const docsCatalogIndexCopy: Record<
       quickLabel: "Acceso rápido",
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
-    menuLabel: "Menú",
-    menuTitle: "Catálogo",
-    utility: {
-      registerLink: { label: "Inscríbete al examen", href: "#register" },
-      searchLabel: "Abrir búsqueda",
-      signInLink: { label: "Acceder", href: "#sign-in" },
-      currencyLabel: "Moneda",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Carrito",
-    },
+    utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     sidebarLabel: "Secciones",
     sections: [
       { label: "Índice", href: "#content" },
@@ -97,8 +104,15 @@ export const docsCatalogIndexCopy: Record<
     homeHref: "/ds/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
-    searchLabel: "Search",
-    searchCloseLabel: "Close search",
+    menus: [
+      {
+        id: "page",
+        label: "Catalog",
+        title: "Catalog",
+        links: [{ label: "Index", href: "#content" }],
+      },
+    ],
+    searchLabel: "Open search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Components",
     searchGuidance: {
@@ -117,20 +131,13 @@ export const docsCatalogIndexCopy: Record<
       quickLabel: "Quick access",
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
-    menuLabel: "Menu",
-    menuTitle: "Catalog",
-    utility: {
-      registerLink: { label: "Register for exam", href: "#register" },
-      searchLabel: "Open search",
-      signInLink: { label: "Sign in", href: "#sign-in" },
-      currencyLabel: "Currency",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Cart",
-    },
+    utilityCta: { label: "Register for exam", href: "#register" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     sidebarLabel: "Sections",
     sections: [
       { label: "Index", href: "#content" },

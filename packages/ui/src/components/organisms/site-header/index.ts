@@ -1,14 +1,13 @@
 export { SiteHeader } from "./SiteHeader";
 export type {
+  SiteHeaderCurrency,
   SiteHeaderCurrencyOption,
-  SiteHeaderItem,
-  SiteHeaderLink,
-  SiteHeaderMenu,
-  SiteHeaderMenuItem,
-  SiteHeaderMenuItemColumn,
-  SiteHeaderMiniCart,
+  SiteHeaderMenuEntry,
   SiteHeaderProps,
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
 } from "./types";
-export { siteHeaderVariants } from "./types";
+export {
+  siteHeaderNavClass,
+  siteHeaderSkipLinkClass,
+  siteHeaderUtilityClass,
+  siteHeaderVariants,
+} from "./types";

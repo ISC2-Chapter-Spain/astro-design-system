@@ -7,6 +7,7 @@ import {
 } from "../../../assets/brand/logo-src";
 import { Image } from "../../atoms/image";
 import { Link } from "../../atoms/link";
+import { SiteHeaderTextSubmenu } from "../../molecules/site-header-text-submenu";
 import { SiteFooter } from "../../organisms/site-footer";
 import { SiteHeader } from "../../organisms/site-header";
 import { InsightsArticleShell } from "../../templates/insights-article-shell";
@@ -114,21 +115,35 @@ export function InsightsArticleDemo({
       navLabel={article.navLabel}
       header={
         <SiteHeader
-          homeHref={copy.homeHref}
-          wordmark={copy.wordmark}
+          brand={
+            <Link href={copy.homeHref} variant="foreground" underline={false}>
+              {copy.wordmark}
+            </Link>
+          }
+          menus={copy.menus.map((menu) => ({
+            id: menu.id,
+            label: menu.label,
+            content: (
+              <SiteHeaderTextSubmenu title={menu.title} links={menu.links} />
+            ),
+          }))}
           skipLabel={copy.skipLabel}
           skipHref="#content"
           navLabel={copy.navLabel}
-          items={copy.items}
           searchLabel={copy.searchLabel}
-          searchCloseLabel={copy.searchCloseLabel}
-          searchTriggerLabel={copy.utility.searchLabel}
-          searchSubmitLabel={copy.searchSubmitLabel}
           searchPlaceholder={copy.searchPlaceholder}
-          searchGuidance={copy.searchGuidance}
-          menuLabel={copy.menuLabel}
-          menuTitle={copy.menuTitle}
-          utility={copy.utility}
+          searchSubmitLabel={copy.searchSubmitLabel}
+          guidanceItems={copy.searchGuidance}
+          utilityCta={
+            <Link href={copy.utilityCta.href} variant="foreground">
+              {copy.utilityCta.label}
+            </Link>
+          }
+          currency={{
+            label: copy.currencyLabel,
+            value: copy.currency,
+            options: copy.currencyOptions,
+          }}
         />
       }
       footer={

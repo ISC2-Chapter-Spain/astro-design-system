@@ -1,12 +1,9 @@
+import type { SearchGuidanceProps } from "../../molecules/search-guidance";
 import type {
   SiteFooterGroup,
   SiteFooterSocialLink,
 } from "../../organisms/site-footer";
-import type {
-  SiteHeaderItem,
-  SiteHeaderSearchGuidance,
-  SiteHeaderUtility,
-} from "../../organisms/site-header";
+import type { SiteHeaderCurrencyOption } from "../../organisms/site-header";
 
 export type PrivacyPolicyDemoLocale = "es" | "en";
 
@@ -29,20 +26,28 @@ export type PrivacyPolicyDemoSection = {
   blocks: readonly PrivacyPolicyDemoBlock[];
 };
 
+/** One header menu of the fixture: its trigger label, panel title and links. */
+export type PrivacyPolicyDemoHeaderMenu = {
+  id: string;
+  label: string;
+  title: string;
+  links: readonly { label: string; href: string }[];
+};
+
 export type PrivacyPolicyDemoCopy = {
   wordmark: string;
   homeHref: string;
   skipLabel: string;
   navLabel: string;
-  items: readonly SiteHeaderItem[];
+  menus: readonly PrivacyPolicyDemoHeaderMenu[];
   searchLabel: string;
-  searchCloseLabel: string;
   searchSubmitLabel: string;
   searchPlaceholder: string;
-  searchGuidance: SiteHeaderSearchGuidance;
-  menuLabel: string;
-  menuTitle: string;
-  utility: SiteHeaderUtility;
+  searchGuidance: SearchGuidanceProps;
+  utilityCta: { label: string; href: string };
+  currencyLabel: string;
+  currency: string;
+  currencyOptions: readonly SiteHeaderCurrencyOption[];
   title: string;
   updatedLabel: string;
   updatedDate: string;
@@ -63,9 +68,15 @@ export const privacyPolicyDemoCopy: Record<
     homeHref: "/ds/privacy",
     skipLabel: "Saltar al contenido",
     navLabel: "Principal",
-    items: [{ label: "Privacidad", href: "#content" }],
-    searchLabel: "Buscar",
-    searchCloseLabel: "Cerrar búsqueda",
+    menus: [
+      {
+        id: "page",
+        label: "Privacidad",
+        title: "Privacidad",
+        links: [{ label: "Privacidad", href: "#content" }],
+      },
+    ],
+    searchLabel: "Abrir búsqueda",
     searchSubmitLabel: "Buscar",
     searchPlaceholder: "Buscar en el sitio",
     searchGuidance: {
@@ -84,20 +95,13 @@ export const privacyPolicyDemoCopy: Record<
       quickLabel: "Acceso rápido",
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
-    menuLabel: "Menú",
-    menuTitle: "Privacidad",
-    utility: {
-      registerLink: { label: "Inscríbete al examen", href: "#register" },
-      searchLabel: "Abrir búsqueda",
-      signInLink: { label: "Acceder", href: "#sign-in" },
-      currencyLabel: "Moneda",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Carrito",
-    },
+    utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    currencyLabel: "Moneda",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     title: "Política de privacidad",
     updatedLabel: "Última actualización:",
     updatedDate: "1 de enero de 2026",
@@ -225,9 +229,15 @@ export const privacyPolicyDemoCopy: Record<
     homeHref: "/ds/privacy/en",
     skipLabel: "Skip to content",
     navLabel: "Main",
-    items: [{ label: "Privacy", href: "#content" }],
-    searchLabel: "Search",
-    searchCloseLabel: "Close search",
+    menus: [
+      {
+        id: "page",
+        label: "Privacy",
+        title: "Privacy",
+        links: [{ label: "Privacy", href: "#content" }],
+      },
+    ],
+    searchLabel: "Open search",
     searchSubmitLabel: "Search",
     searchPlaceholder: "Search the site",
     searchGuidance: {
@@ -246,20 +256,13 @@ export const privacyPolicyDemoCopy: Record<
       quickLabel: "Quick access",
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
-    menuLabel: "Menu",
-    menuTitle: "Privacy",
-    utility: {
-      registerLink: { label: "Register for exam", href: "#register" },
-      searchLabel: "Open search",
-      signInLink: { label: "Sign in", href: "#sign-in" },
-      currencyLabel: "Currency",
-      currency: "usd",
-      currencyOptions: [
-        { value: "usd", label: "USD $" },
-        { value: "eur", label: "EUR €" },
-      ],
-      cartLabel: "Cart",
-    },
+    utilityCta: { label: "Register for exam", href: "#register" },
+    currencyLabel: "Currency",
+    currency: "usd",
+    currencyOptions: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
     title: "Privacy policy",
     updatedLabel: "Last updated:",
     updatedDate: "1 January 2026",

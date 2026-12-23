@@ -3,6 +3,8 @@ import {
   chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
+import { Link } from "../../atoms/link";
+import { SiteHeaderTextSubmenu } from "../../molecules/site-header-text-submenu";
 import type { ContactFormValues } from "../../organisms/contact-form";
 import { ContactForm } from "../../organisms/contact-form";
 import { SiteFooter } from "../../organisms/site-footer";
@@ -40,21 +42,35 @@ export function ContactPageDemo({ locale = "es" }: ContactPageDemoProps) {
       mainId="content"
       header={
         <SiteHeader
-          homeHref={copy.homeHref}
-          wordmark={copy.wordmark}
+          brand={
+            <Link href={copy.homeHref} variant="foreground" underline={false}>
+              {copy.wordmark}
+            </Link>
+          }
+          menus={copy.menus.map((menu) => ({
+            id: menu.id,
+            label: menu.label,
+            content: (
+              <SiteHeaderTextSubmenu title={menu.title} links={menu.links} />
+            ),
+          }))}
           skipLabel={copy.skipLabel}
           skipHref="#content"
           navLabel={copy.navLabel}
-          items={copy.items}
           searchLabel={copy.searchLabel}
-          searchCloseLabel={copy.searchCloseLabel}
-          searchTriggerLabel={copy.utility.searchLabel}
-          searchSubmitLabel={copy.searchSubmitLabel}
           searchPlaceholder={copy.searchPlaceholder}
-          searchGuidance={copy.searchGuidance}
-          menuLabel={copy.menuLabel}
-          menuTitle={copy.menuTitle}
-          utility={copy.utility}
+          searchSubmitLabel={copy.searchSubmitLabel}
+          guidanceItems={copy.searchGuidance}
+          utilityCta={
+            <Link href={copy.utilityCta.href} variant="foreground">
+              {copy.utilityCta.label}
+            </Link>
+          }
+          currency={{
+            label: copy.currencyLabel,
+            value: copy.currency,
+            options: copy.currencyOptions,
+          }}
         />
       }
       main={

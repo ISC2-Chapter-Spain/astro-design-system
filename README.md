@@ -511,7 +511,7 @@ The whole email family is an explicit exception to atom composition: it keeps ta
 - No certification marks. The package ships no certification logo, badge, or traced vector ([#371](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/371), [ADR 0006](docs/adr/0006-certification-marks-not-bundled.md)); the certification header names the certification in text instead.
 - No dark values. Dark theme is deferred to post-0.1; `.dark` stays empty ([#95](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/95)).
 - No full web token dump into email. The email map is the subset in `emails/subset.json`.
-- The only shipped pages are `HomeDemo`, at `/ds/home`, `DocsCatalogIndex`, at `/ds`, `NewsletterWebPreview`, at `/ds/newsletter`, `ContactPageDemo`, at `/ds/contact`, `CertificationQuizDemo`, at `/ds/quiz`, `LinkedInPostGallery`, at `/ds/linkedin`, and `PdfSampleDocument`, at `/ds/pdf`. The only shipped templates are `DocsCatalogShell`, `EmailNewsletterShell`, and `MarketingPageShell`, and templates have no automated tests by design. The only shipped organisms are `SiteHeader`, `SiteHeaderMenu`, `SiteHeaderMiniCart`, `SiteSearch`, `SiteFooter`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfContentSection`, and `PdfCover`. The only shipped molecules are `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `QuizStep`, `RadioField`, `SearchGuidance`, `SearchField`, `SelectField`, `SiteSearchForm`, and `TextareaField`. The only shipped atoms are `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Image`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, and `Checkbox`. The only shipped particles are `Stack`, `Spacer`, `VisuallyHidden`, and `Skeleton`.
+- The only shipped pages are `HomeDemo`, at `/ds/home`, `DocsCatalogIndex`, at `/ds`, `NewsletterWebPreview`, at `/ds/newsletter`, `ContactPageDemo`, at `/ds/contact`, `CertificationQuizDemo`, at `/ds/quiz`, `LinkedInPostGallery`, at `/ds/linkedin`, and `PdfSampleDocument`, at `/ds/pdf`. The only shipped templates are `DocsCatalogShell`, `EmailNewsletterShell`, and `MarketingPageShell`, and templates have no automated tests by design. The only shipped organisms are `SiteHeader`, `SiteHeaderMenu`, `SiteHeaderMiniCart`, `SiteSearch`, `SiteFooter`, `EventsSection`, `HeroBanner`, `HomeBanner`, `MissionSection`, `InsightsSection`, `ContactForm`, `CertificationHeader`, `CertificationInterestQuiz`, `EmailBrandedHeader`, `EmailBrandedFooter`, `LinkedInPostSingleImage`, `LinkedInPostCarouselSlide`, `PdfContentSection`, and `PdfCover`. The only shipped molecules are `ButtonGroup`, `CheckboxField`, `ContentCard`, `EmailNewsList`, `EmailPostCard`, `EmailShareRow`, `EventCard`, `EventCategoryTabs`, `InputField`, `InsightCard`, `NavDropdown`, `PromoBar`, `Prose`, `QuizStep`, `RadioField`, `SearchGuidance`, `SearchField`, `SelectField`, `SiteHeaderIconSubmenu`, `SiteHeaderImageCta`, `SiteHeaderMenuInfo`, `SiteHeaderTextSubmenu`, `SiteSearchForm`, and `TextareaField`. The only shipped atoms are `Button`, `EmailButton`, `Link`, `Badge`, `Separator`, `Input`, `Label`, `Image`, `Card`, `DropdownMenu`, `NavigationMenu`, `RadioGroup`, `Sheet`, `Tabs`, `Textarea`, `Select`, and `Checkbox`. The only shipped particles are `Stack`, `Spacer`, `VisuallyHidden`, and `Skeleton`.
 
 ## Source scales
 
@@ -919,7 +919,7 @@ import { InsightCard } from "@isc2-chapter-spain/ui";
 />;
 ```
 
-- `NavDropdown` in `packages/ui/src/components/molecules/nav-dropdown`. It is one chapter navigation item that opens a menu of links. The element is a navigation landmark around a dropdown. It composes `NavigationMenu` and `DropdownMenu`. The trigger and each link come from the caller, so the same item can show Spanish or English. The trigger uses the navigation trigger classes and the focus ring, and it shows the `DropdownMenu` caret; this molecule does not add a second one. `ArrowDown` moves into the links. `Escape` closes the menu. Each destination is a link with the menuitem role, rendered through the `Link` atom without underline, so a flat panel item exposes `data-slot="link"`; its row and colour carry the important marker so the item keeps its `flex` layout and inherited colour where the link base prefers `inline` and `text-primary`. The shared navigation viewport stays hidden because the open panel is the dropdown. The component does not accept `style`.
+- `NavDropdown` in `packages/ui/src/components/molecules/nav-dropdown`. It is one chapter navigation item that opens a flat disclosure panel of links. The outer element is a `relative` `w-fit` wrapper holding the trigger and the panel. The trigger is a native `button` with `aria-haspopup="menu"`, `aria-controls` and `aria-expanded`, labelled by the caller, and it paints its own caret as an inline SVG that points down when closed and flips when open. The panel renders only while open: a `menu` named by the trigger, holding each destination as a `Link` without underline with the `menuitem` role, so every item exposes `data-slot="link"`; its row and colour carry the important marker so the item keeps its `flex` layout and inherited colour where the link base prefers `inline` and `text-primary`. The trigger and each link come from the caller, so the same item can show Spanish or English. `Enter` and `Space` toggle the panel, `ArrowDown` and `ArrowUp` move between the items and wrap, `Home` and `End` jump to the first and last item, `Escape` closes the panel and returns focus to the trigger, and `Tab` closes it. An outside press closes the panel without moving focus. Without `open` the molecule keeps its own state and reports changes through `onOpenChange`; passing `open` makes it controlled, and `defaultOpen` starts it open. The grouped mega panel is not part of this molecule: `SiteHeaderMenu` renders it. The component does not accept `style`.
 
 ```tsx
 import { NavDropdown } from "@isc2-chapter-spain/ui";
@@ -1190,40 +1190,50 @@ const [open, setOpen] = useState(false);
 />;
 ```
 
-- `SiteHeader` in `packages/ui/src/components/organisms/site-header`. It is the chapter header. The element is a header landmark. It composes `NavDropdown`, `SearchGuidance`, and `Sheet`. The skip link and the menu-panel children keep the underlined `Link`; the brand link, the desktop and panel destinations, and the strip register and sign-in links are `Link` with the underline off, and the logo is `Image`, so each of those keeps its own `data-slot` and passes `text-inherit!` or `focus-visible:ring-background!` where the atom base would otherwise win. The logo image carries no caller slot, so it exposes `data-slot="image"`. Its controls are atoms: the card and strip magnifiers, the submit magnifier, the close control, the cart and the mobile disclosure are `Button`, and the search field is `Input`, each keeping its own `data-slot` and passing the atom base through important markers where the atom would otherwise win. The logo source, the logo alt text, the wordmark fallback, the skip link, each destination, the search text, the guidance groups, and the accessible names of the controls come from the caller, so the same header can show Spanish or English. The skip link stays visually hidden until it receives focus. The card is an inset floating card, 16 px from each viewport edge at every width. Wide viewports show the navigation row; a destination with `title` and `columns` opens the grouped mega panel, which renders inside the header card below the brand row, in the card's flow, so the card grows to hold it and returns to its closed height when it closes, and it shows only from `md` up, where the navigation row sits. Narrow viewports hide the navigation row and show a search icon and a menu icon. The search state lives in the header: the strip magnifier, and the card magnifier below `md`, open a panel that replaces the card body with a `role="search"` form, the visible close control, and the required `searchGuidance` row. `searchCloseLabel` is required: the close control prints that label and never the open-search label, which stays only the trigger's accessible name, so a header without `searchCloseLabel` fails the type check. Below `sm` that panel is full-bleed and full height with its own scroll; from `sm` up it stays at the card position with a maximum height of `calc(100vh - 3rem)` and vertical scroll. The utility strip stays visible in every state: from `sm` up it keeps its place above the card, and below `sm` it sits inside the top of the flush panel, with the form and the guidance below it. Opening moves focus into the input, Escape and the close control close the panel and return focus to the control that opened it, and submitting calls `onSearch` with the trimmed query and no navigation. The navigation panel is a dialog that keeps focus inside until Escape closes it. `utility` is required: the header always renders the dark strip above the card with the register link, the search trigger, sign-in, the currency picker and the cart, every string and destination coming from the caller, so a header without `utility` fails the type check. `miniCart` adds the cart drawer. The component does not accept `style`. It does not ship a logo file, a cart, or a cookie banner: `logoSrc` is an image slot, and without it the header falls back to the `wordmark` text.
+- `SiteHeader` in `packages/ui/src/components/organisms/site-header`. It is the chapter header. The element is a sticky header landmark at `top-0` with `z-index` 1001, the page background and the bottom border; the border lives on the header element, never on the panels. Composition is by slots. Inside the header, a relative wrapper holds, in this order, the gray utility bar, the nav, the search panel and one menu panel per menu entry. The utility bar keeps `bg-muted`, shows the optional `utilityCta` on the left and, on the right, the search icon `Button` named by `searchLabel`, the optional currency `Select` (`currency.label` as its accessible name, plus `currency.value`, `currency.options` and `currency.onChange`) and the optional `cart` slot, typically `SiteHeaderMiniCart`. The nav keeps `p-8`, renders the `brand` slot followed by one `Button` per entry of `menus` (`{ id, label, content }`) with the `siteHeaderMenuTrigger` variant, and names itself with `navLabel` when given. Each trigger opens the `SiteHeaderMenu` of its entry, which shows the entry content and takes the entry label as its accessible name; a second click on the same trigger closes it, and `aria-expanded` follows the state on every trigger. `SiteSearch` receives the search props (`placeholder`, `initialQuery`, `submitLabel`, `clearLabel`, `action`, `onSubmit` and the required `guidanceItems`), and the header owns the open state of all panels, so the panels stay controlled from inside. Only one panel is open at a time: opening search closes an open menu and opening a menu closes search. Both panels are `display: none` when closed and absolutely positioned below the nav, so an open panel overlays the page and the header box keeps its height. An outside press, Escape, or a change of `routeKey` closes the open panel, and the trigger state follows it. The skip link comes first, keeps the underlined `Link` and stays visually hidden until it receives focus. Every string, destination and slot comes from the caller, so the same header can show Spanish or English, and the header ships no logo file, cart or search results. The mobile panel is gone: narrow viewports keep the same structure. The component does not accept `style`.
 
 ```tsx
-import { SiteHeader } from "@isc2-chapter-spain/ui";
+import {
+  Link,
+  SiteHeader,
+  SiteHeaderTextSubmenu,
+} from "@isc2-chapter-spain/ui";
 
 <SiteHeader
-  homeHref="/"
-  logoSrc="/brand/chapter-lockup.svg"
-  logoAlt="ISC2 Chapter Spain"
+  brand={<Link href="/">ISC2 Chapter Spain</Link>}
+  menus={[
+    {
+      id: "events",
+      label: "Events",
+      content: (
+        <SiteHeaderTextSubmenu
+          title="Events"
+          links={[
+            { label: "Upcoming", href: "/events" },
+            { label: "Archive", href: "/events/archive" },
+          ]}
+        />
+      ),
+    },
+  ]}
   skipLabel="Skip to content"
   skipHref="#content"
   navLabel="Main"
-  items={[
-    { label: "Home", href: "/" },
-    {
-      label: "Events",
-      title: "Events",
-      columns: [
-        {
-          heading: "Calendar",
-          items: [
-            { label: "Upcoming", href: "/events" },
-            { label: "Archive", href: "/events/archive" },
-          ],
-        },
-      ],
-    },
-  ]}
-  searchLabel="Search"
-  searchSubmitLabel="Search"
-  searchPlaceholder="Certifications"
-  searchCloseLabel="Close search"
-  searchTriggerLabel="Open search"
-  searchGuidance={{
+  utilityCta={<Link href="/exams">Register for exam</Link>}
+  currency={{
+    label: "Currency",
+    value: "usd",
+    options: [
+      { value: "usd", label: "USD $" },
+      { value: "eur", label: "EUR €" },
+    ],
+  }}
+  cart={<Link href="/cart">Cart</Link>}
+  searchLabel="Open search"
+  placeholder="Certifications"
+  submitLabel="Search"
+  clearLabel="Clear"
+  guidanceItems={{
     tipsLabel: "Try The Following",
     tips: [
       "Check your spelling and try again.",
@@ -1241,20 +1251,6 @@ import { SiteHeader } from "@isc2-chapter-spain/ui";
     ],
     quickLabel: "Quick Access",
     quickLinks: [{ label: "My Courses", href: "/Dashboard/Courses-Exams" }],
-  }}
-  menuLabel="Open menu"
-  menuTitle="Chapter"
-  utility={{
-    registerLink: { label: "Register for exam", href: "/exams" },
-    searchLabel: "Open search",
-    signInLink: { label: "Sign in", href: "/sign-in" },
-    currencyLabel: "Currency",
-    currency: "usd",
-    currencyOptions: [
-      { value: "usd", label: "USD $" },
-      { value: "eur", label: "EUR €" },
-    ],
-    cartLabel: "Cart",
   }}
 />;
 ```
