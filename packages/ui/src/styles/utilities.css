@@ -1,7 +1,8 @@
 /*
- * Reference utilities the SiteHeaderImageCta markup asks for that Tailwind v4
- * does not provide out of the box. Sizes use the reference pixel steps
- * (246px and 214px), expressed in rem so they scale with the root font size.
+ * Reference utilities the SiteHeaderImageCta and SiteHeaderMiniCart markup asks
+ * for that Tailwind v4 does not provide out of the box. Sizes use the reference
+ * pixel steps (246px, 214px, 547px and 80rem), expressed in rem so they scale
+ * with the root font size.
  */
 
 @layer utilities {
@@ -22,6 +23,36 @@
   .w-214 {
     width: 13.375rem;
   }
+
+  /* Reference classes asked for by the SiteHeaderMiniCart panel. */
+  .max-w-8xl {
+    max-width: 80rem;
+  }
+
+  .h-dynamic-screen {
+    height: 100dvh;
+  }
+
+  .z-modal-overlay {
+    z-index: 50;
+  }
+
+  .shadow-mini-cart-footer {
+    box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+  }
+
+  .headline-s {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+}
+
+@utility w-547 {
+  /* Tailwind v4 also emits the dynamic w-547 spacing calc, so the reference
+     547px step needs to win over that generated declaration. */
+  /* biome-ignore lint/complexity/noImportantStyles: overrides Tailwind's dynamic spacing declaration for the reference 547px step */
+  width: 34.1875rem !important;
 }
 
 @utility tracking-promo-banner-heading {
