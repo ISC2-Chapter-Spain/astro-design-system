@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "../../atoms/button";
 import { Image } from "../../atoms/image";
 import { Link } from "../../atoms/link";
+import { TrashIcon } from "../../atoms/trash-icon";
 import {
   type SiteHeaderMiniCartProps,
   siteHeaderMiniCartBadgeClass,
@@ -40,7 +41,7 @@ function CartIcon() {
   );
 }
 
-function DeleteIcon() {
+function CloseIcon() {
   return (
     <svg
       width="20"
@@ -209,7 +210,7 @@ export function SiteHeaderMiniCart({
                 setOpen(false);
               }}
             >
-              <DeleteIcon />
+              <CloseIcon />
             </Button>
           </header>
           <section
@@ -264,7 +265,7 @@ export function SiteHeaderMiniCart({
                       onRemoveItem?.(item.id);
                     }}
                   >
-                    <DeleteIcon />
+                    <TrashIcon className="size-5 shrink-0" />
                   </Button>
                 </li>
               ))}

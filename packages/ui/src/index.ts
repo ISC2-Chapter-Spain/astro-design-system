@@ -162,6 +162,8 @@ export {
 } from "./components/atoms/tabs";
 export type { TextareaProps } from "./components/atoms/textarea";
 export { Textarea, textareaVariants } from "./components/atoms/textarea";
+export type { TrashIconProps } from "./components/atoms/trash-icon";
+export { TrashIcon, trashIconClass } from "./components/atoms/trash-icon";
 export type {
   ButtonGroupAction,
   ButtonGroupProps,
