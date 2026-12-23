@@ -48,7 +48,11 @@ const headerProps: SiteHeaderProps = {
   skipLabel: "Skip to content",
   skipHref: "#content",
   navLabel: "Main",
-  utilityCta: <Link href="#register">Register for exam</Link>,
+  utilityCta: (
+    <Link href="#register" variant="foreground" className="text-white-00">
+      Register for exam
+    </Link>
+  ),
   currency: {
     label: "Currency",
     value: "usd",
@@ -57,7 +61,11 @@ const headerProps: SiteHeaderProps = {
       { value: "eur", label: "EUR €" },
     ],
   },
-  cart: <Link href="#cart">Cart (2)</Link>,
+  cart: (
+    <Link href="#cart" variant="foreground" className="text-white-00">
+      Cart (2)
+    </Link>
+  ),
   searchLabel: "Open search",
   placeholder: "Search the site",
   submitLabel: "Search",

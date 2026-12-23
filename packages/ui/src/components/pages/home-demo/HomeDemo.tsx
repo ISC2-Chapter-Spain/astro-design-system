@@ -48,11 +48,16 @@ export function HomeDemo({ locale = "es" }: HomeDemoProps) {
           skipHref="#content"
           navLabel={copy.navLabel}
           searchLabel={copy.searchLabel}
-          searchPlaceholder={copy.searchPlaceholder}
-          searchSubmitLabel={copy.searchSubmitLabel}
+          placeholder={copy.searchPlaceholder}
+          submitLabel={copy.searchSubmitLabel}
           guidanceItems={copy.searchGuidance}
+          showCart={copy.showCart}
           utilityCta={
-            <Link href={copy.utilityCta.href} variant="foreground">
+            <Link
+              href={copy.utilityCta.href}
+              variant="foreground"
+              className="text-white-00"
+            >
               {copy.utilityCta.label}
             </Link>
           }

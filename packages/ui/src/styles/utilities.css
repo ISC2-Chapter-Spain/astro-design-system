@@ -1,8 +1,8 @@
 /*
- * Reference utilities the SiteHeaderImageCta and SiteHeaderMiniCart markup asks
- * for that Tailwind v4 does not provide out of the box. Sizes use the reference
- * pixel steps (246px, 214px, 547px and 80rem), expressed in rem so they scale
- * with the root font size.
+ * Reference utilities the SiteHeaderImageCta, SiteHeaderMiniCart and
+ * SiteHeaderUtilityBar markup asks for that Tailwind v4 does not provide out
+ * of the box. Sizes use the reference pixel steps (246px, 400px, 214px, 547px
+ * and 80rem), expressed in rem so they scale with the root font size.
  */
 
 @layer utilities {
@@ -53,6 +53,15 @@
      547px step needs to win over that generated declaration. */
   /* biome-ignore lint/complexity/noImportantStyles: overrides Tailwind's dynamic spacing declaration for the reference 547px step */
   width: 34.1875rem !important;
+}
+
+@utility max-w-400 {
+  /* Reference 400px cap of the SiteHeaderUtilityBar item row, also used with
+     the `max-sm:` variant, so it has to be a Tailwind utility rather than a
+     layer rule. Tailwind still emits its dynamic `400 * 0.25rem` spacing
+     declaration right after this one, so the reference step needs !important. */
+  /* biome-ignore lint/complexity/noImportantStyles: overrides Tailwind's dynamic spacing declaration for the reference 400px step */
+  max-width: 25rem !important;
 }
 
 @utility tracking-promo-banner-heading {

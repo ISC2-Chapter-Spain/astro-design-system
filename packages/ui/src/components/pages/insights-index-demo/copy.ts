@@ -42,6 +42,7 @@ export type InsightsIndexDemoCopy = {
   searchPlaceholder: string;
   searchGuidance: SearchGuidanceProps;
   utilityCta: { label: string; href: string };
+  showCart: boolean;
   currencyLabel: string;
   currency: string;
   currencyOptions: readonly SiteHeaderCurrencyOption[];
@@ -92,6 +93,7 @@ export const insightsIndexDemoCopy: Record<
       quickLinks: [{ label: "Mis cursos", href: "#cursos" }],
     },
     utilityCta: { label: "Inscríbete al examen", href: "#register" },
+    showCart: true,
     currencyLabel: "Moneda",
     currency: "usd",
     currencyOptions: [
@@ -213,6 +215,7 @@ export const insightsIndexDemoCopy: Record<
       quickLinks: [{ label: "My Courses", href: "#courses" }],
     },
     utilityCta: { label: "Register for exam", href: "#register" },
+    showCart: true,
     currencyLabel: "Currency",
     currency: "usd",
     currencyOptions: [

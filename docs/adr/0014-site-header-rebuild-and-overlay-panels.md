@@ -20,11 +20,22 @@ header that changes height whenever a panel opens.
 
 ## Decision
 
-The rebuilt structure is `header > div > [div (gray utility bar), nav, SiteSearch,
+The rebuilt structure is `header > div > [SiteHeaderUtilityBar, nav, SiteSearch,
 SiteHeaderMenu]`. The border sits on `header`, the `p-8` padding on the `nav`, and the
 `SiteHeaderMenu` panel uses `p-8 pt-0` so the panels read as part of the header spacing.
-The header is sticky at the top with `z-index` 1001; the utility bar is a sibling of the
-nav inside the outer `div`, and the mobile panel is gone.
+The header is sticky at the top with `z-index` 1001, and the mobile panel is gone.
+
+The utility bar is its own exported organism, `SiteHeaderUtilityBar`, rendered as a
+dark rounded tab that the header places absolute at the top edge of the outer `div`,
+so it paints over the nav instead of taking a row of its own. Its caller-facing props
+are `utilityCta` and `showCart` (default `true`); the header injects the search
+button and the cart group (currency select plus `cart` slot) as slots, and keeps the
+open state of the panels. The surface uses the semantic `foreground` fill with
+`text-white-00`, rounds only its bottom corners, and carries no border; the wrapper
+hugs the gutters below `sm` and right-aligns from `sm` up (`sm:right-12`,
+`md:right-16`), and the row caps at the `max-w-400` utility (25rem) below `sm`. A
+caller node placed in `utilityCta` or `cart` paints no color of its own, so a node
+with its own text color has to read on that dark surface.
 
 Both panels are absolutely positioned at `top-full` inside a `relative` wrapper in the
 header, so they render below the navigation row, overlay the page, and leave the

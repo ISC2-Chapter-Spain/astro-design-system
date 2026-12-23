@@ -96,7 +96,12 @@ import { Link, SiteHeader, SiteHeaderTextSubmenu } from "@isc2-chapter-spain/ui"
   skipLabel="Saltar al contenido"
   skipHref="#content"
   navLabel="Principal"
-  utilityCta={<Link href="/examenes">Inscríbete al examen</Link>}
+  showCart
+  utilityCta={
+    <Link href="/examenes" variant="foreground" className="text-white-00">
+      Inscríbete al examen
+    </Link>
+  }
   currency={{
     label: "Moneda",
     value: currency,
@@ -106,7 +111,11 @@ import { Link, SiteHeader, SiteHeaderTextSubmenu } from "@isc2-chapter-spain/ui"
     ],
     onChange: setCurrency,
   }}
-  cart={<Link href="/carrito">Carrito</Link>}
+  cart={
+    <Link href="/carrito" variant="foreground" className="text-white-00">
+      Carrito
+    </Link>
+  }
   searchLabel="Abrir búsqueda"
   placeholder="Capítulo"
   submitLabel="Buscar"
@@ -132,12 +141,15 @@ import { Link, SiteHeader, SiteHeaderTextSubmenu } from "@isc2-chapter-spain/ui"
 
 The header is a sticky band at the viewport top with `z-index` 1001, the page
 background and a bottom border, so the page reserves no top offset for it. Composition
-is by slots. Inside the header, a relative wrapper holds the gray utility bar, the
-nav, the search panel and one menu panel per menu entry, in that order. The utility
-bar keeps `bg-muted`, shows the optional `utilityCta` on the left and, on the right,
-the search icon `Button` named by `searchLabel`, the optional currency `Select`
-(named by `currency.label`, with `value`, `options` and `onChange`) and the optional
-`cart` slot, typically `SiteHeaderMiniCart`. The nav keeps `p-8`, renders the `brand`
+is by slots. Inside the header, a relative wrapper holds the dark `SiteHeaderUtilityBar`,
+the nav, the search panel and one menu panel per menu entry, in that order. The bar
+floats at the top edge of the header and paints over the nav instead of pushing it
+down: the header injects its search icon `Button` named by `searchLabel` and the cart
+group holding the optional currency `Select` (named by `currency.label`, with `value`,
+`options` and `onChange`) and the optional `cart` slot, typically `SiteHeaderMiniCart`.
+`utilityCta` and `showCart` are forwarded to the bar, and `showCart` false drops the
+whole cart group. The bar surface is dark, so a CTA or cart node that sets its own
+text color passes `className="text-white-00"`. The nav keeps `p-8`, renders the `brand`
 slot followed by one `Button` with the `siteHeaderMenuTrigger` variant per entry of
 `menus` (`{ id, label, content }`), and names itself with `navLabel` when given.
 
