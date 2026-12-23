@@ -15,8 +15,9 @@ const label: CSSProperties = {
 };
 
 /**
- * CertificationIcon paints the generic certification frame with one colored
- * bottom-right fragment per certification.
+ * CertificationIcon paints the generic certification frame in white with its
+ * traced inner rim and under-edge shadow, plus one colored bottom-right
+ * fragment per certification.
  * It is decorative and takes no accessible name; name the certification in
  * text next to it.
  */
@@ -60,6 +61,35 @@ export const AllCertifications: Story = {
         <li key={id} className="flex flex-col items-center gap-2">
           <CertificationIcon certification={id} className="size-16 shrink-0" />
           <p style={label}>{id.toUpperCase()}</p>
+        </li>
+      ))}
+    </ul>
+  ),
+};
+
+const surfaces: { label: string; style: CSSProperties }[] = [
+  { label: "White surface", style: { background: "var(--background)" } },
+  { label: "Dark surface", style: { background: "var(--foreground)" } },
+  { label: "Lime band", style: { background: "var(--certification-cc)" } },
+  { label: "Blue band", style: { background: "var(--certification-issap)" } },
+];
+
+/** The white frame with its rim and shadow on white, dark and colored surfaces. */
+export const OnSurfaces: Story = {
+  render: () => (
+    <ul className="flex list-none flex-wrap gap-4 p-0">
+      {surfaces.map((surface) => (
+        <li key={surface.label} className="flex flex-col items-center gap-2">
+          <div
+            className="flex items-center justify-center p-3"
+            style={surface.style}
+          >
+            <CertificationIcon
+              certification="cissp"
+              className="size-16 shrink-0"
+            />
+          </div>
+          <p style={label}>{surface.label}</p>
         </li>
       ))}
     </ul>

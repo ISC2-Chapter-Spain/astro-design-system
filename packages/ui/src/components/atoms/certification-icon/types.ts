@@ -37,6 +37,12 @@ export const certificationIconFragmentFill: Record<
   issmp: "var(--certification-issmp)",
 };
 
+/**
+ * The frame paints white, fixed on the path, so a caller-supplied `className`
+ * cannot change its color; it only sets size or layout.
+ */
+export const certificationIconFrameFill = "fill-white-00";
+
 /** Default utility pair. A caller-supplied `className` replaces it. */
 export const certificationIconClass = "size-6 shrink-0";
 
@@ -48,7 +54,9 @@ export const certificationIconDefaultSlot = "certification-icon";
  * radius 18 and inner radius 5 (concentric corners). The ring is cut twice
  * around the bottom-right corner: the right edge breaks at y 115..122 and the
  * bottom edge breaks at x 116..124, which leaves the corner band as the
- * fragment the variants paint.
+ * fragment the variants paint. The asset also shades the body toward that same
+ * inner contour and drops one soft shadow under the bottom stroke; both are
+ * traced below.
  */
 export const certificationIconFramePath = [
   "M116 174",
@@ -81,6 +89,49 @@ export const certificationIconFragmentPath = [
   "V122",
   "Z",
 ].join(" ");
+
+/**
+ * Inner contour of the frame and the fragment. The reference asset shades the
+ * body darker toward this edge, which is the border that keeps the frame
+ * readable on a light surface once the fill is white.
+ */
+export const certificationIconRimPath = [
+  "M164 115",
+  "V63",
+  "A5 5 0 0 0 159 58",
+  "H63",
+  "A5 5 0 0 0 58 63",
+  "V156",
+  "A5 5 0 0 0 63 161",
+  "H116",
+  "M164 122",
+  "V156",
+  "A5 5 0 0 0 159 161",
+  "H124",
+].join(" ");
+
+export const certificationIconRimClass = "fill-none stroke-foreground/15";
+
+export const certificationIconRimWidth = 2.5;
+
+export type CertificationIconShadowLayer = {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+  className: string;
+};
+
+/**
+ * Soft shadow traced from the asset: a thin dark under-edge right below the
+ * bottom stroke plus a wide faint tail. The top edge and the vertical edges
+ * carry no shadow beyond their anti-aliased boundary, and the faint
+ * full-canvas band of the raster export is not reproduced.
+ */
+export const certificationIconShadowLayers: CertificationIconShadowLayer[] = [
+  { cx: 114, cy: 175.2, rx: 92, ry: 0.8, className: "fill-foreground/40" },
+  { cx: 114, cy: 177.5, rx: 88, ry: 4, className: "fill-foreground/5" },
+];
 
 export type CertificationIconProps = {
   /** Which certification the fragment paints. Required; there is no default. */

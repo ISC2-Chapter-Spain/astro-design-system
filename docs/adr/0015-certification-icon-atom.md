@@ -34,11 +34,17 @@ ADR 0005 already ships for the certification band.
 2. **ADR 0006's ban stays in force.** No certification mark, logo or badge, traced or raster, enters
    `packages/ui/src/assets/` or any component, story or demo, and no certification name artwork is drawn. The
    rule that a written grant from ISC2 is the only route back is unchanged.
-3. **The frame takes `currentColor`; the fragment takes the certification color.** The frame path carries
-   `fill-current`, so the caller sets it through the surrounding text color. The fragment path reads
-   `var(--certification-<id>)`, the custom property the token build already emits for the nine values in
-   `tokens/certification/color.json`. No token value changes, no new token group appears, and nothing is
-   aliased into `semantic.*` or `extension.*`.
+3. **The frame paints white and keeps the asset's rim and shadow.** The frame path carries
+   `fill-white-00`, fixed on the path, so a caller-supplied `className` only sets size or layout and can no
+   longer change the frame color. The fragment path reads `var(--certification-<id>)`, the custom property the
+   token build already emits for the nine values in `tokens/certification/color.json`. Measured on the
+   asset, the body is light gray with no dark outline on the top or the vertical edges, the body darkens
+   toward its inner contour, and one soft shadow sits under the bottom stroke: a thin dark under-edge right
+   below the stroke that decays within a few rows and a wide faint tail. The atom traces those two cues as a
+   stroked inner rim (`stroke-foreground/15`, `stroke-width` 2.5) and two shadow ellipses
+   (`fill-foreground/40` for the under-edge and `fill-foreground/5` for the tail); the faint full-canvas
+   band of the raster export is not reproduced. No token value changes, no new token group appears, and
+   nothing is aliased into `semantic.*` or `extension.*`.
 4. **The atom owns its id union and stays in the atoms tier.** `CertificationIconId` is declared inside the
    atom so it does not import from an organism; `CertificationIcon.test.tsx` asserts its list equals
    `certificationIds` from the certification header module, so the two cannot drift. No tier exception is
@@ -55,6 +61,8 @@ ADR 0005 already ships for the certification band.
   composition exception; the atom count moves from 18 to 19 in `docs/non-goals.mdx`.
 - The non-goal on certification marks is narrowed in wording rather than removed: the package ships a generic
   traced frame with a colored corner fragment, and still ships no certification mark.
+- The frame reads on any surface: white on dark and colored backgrounds, and its rim plus under-edge
+  shadow on white, so a caller no longer picks the frame color through the text color.
 - Callers must supply the certification name in text, because the icon is hidden from assistive technology.
 - A future change that adds an acronym, a glyph or any identifier to the frame would leave this ADR and
   re-enter the ADR 0006 analysis.
