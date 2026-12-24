@@ -28,6 +28,8 @@ export {
   cardTitleVariants,
   cardVariants,
 } from "./components/atoms/card";
+export type { CartIconProps } from "./components/atoms/cart-icon";
+export { CartIcon, cartIconClass } from "./components/atoms/cart-icon";
 export type {
   CertificationIconId,
   CertificationIconProps,
