@@ -1,23 +1,26 @@
 import {
   type CertificationIconProps,
+  certificationIconBorderClass,
+  certificationIconBorderWidth,
   certificationIconClass,
   certificationIconDefaultSlot,
+  certificationIconFaceShadowClass,
+  certificationIconFaceShadowPaths,
   certificationIconFragmentFill,
   certificationIconFragmentPath,
   certificationIconFrameFill,
   certificationIconFramePath,
-  certificationIconRimClass,
-  certificationIconRimPath,
-  certificationIconRimWidth,
   certificationIconShadowLayers,
 } from "./types";
 
 /**
  * Paints the generic certification frame with one colored bottom-right
- * fragment per certification. The frame paints white and keeps its shaded
- * inner rim and under-edge shadow, so the mark reads on white, dark and
- * colored surfaces; the fragment reads `--certification-<id>`. The mark is
- * decorative: the certification name belongs in text next to it.
+ * fragment per certification. Every edge of the silhouette carries a black
+ * rule that stays one CSS pixel at any icon size, the frame paints white with
+ * an inner-face shadow and a base shadow, and the fragment reads
+ * `--certification-<id>`, so the mark reads on white, dark and colored
+ * surfaces. The icon is decorative: the certification name belongs in text
+ * next to it.
  */
 export function CertificationIcon({
   certification,
@@ -47,15 +50,21 @@ export function CertificationIcon({
         />
       ))}
       <path
-        className={certificationIconFrameFill}
+        className={`${certificationIconFrameFill} ${certificationIconBorderClass}`}
+        strokeWidth={certificationIconBorderWidth}
+        vectorEffect="non-scaling-stroke"
         d={certificationIconFramePath}
       />
-      <path fill={fragmentFill} d={certificationIconFragmentPath} />
       <path
-        className={certificationIconRimClass}
-        strokeWidth={certificationIconRimWidth}
-        d={certificationIconRimPath}
+        fill={fragmentFill}
+        className={certificationIconBorderClass}
+        strokeWidth={certificationIconBorderWidth}
+        vectorEffect="non-scaling-stroke"
+        d={certificationIconFragmentPath}
       />
+      {certificationIconFaceShadowPaths.map((d) => (
+        <path key={d} className={certificationIconFaceShadowClass} d={d} />
+      ))}
     </svg>
   );
 }

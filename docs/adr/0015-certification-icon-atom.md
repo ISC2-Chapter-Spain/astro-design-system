@@ -18,6 +18,12 @@ outline frame with a stroke of about 13 px, cut twice around the bottom-right co
 right edge at y 115..122 and a vertical gap on the bottom edge at x 116..124. The corner arc between those
 two gaps is the only region a variant colors.
 
+Issue #524 re-measured the same file before redoing the trace, and the first reading was too tight: the
+sub-pixel edges of the export put the outer box at x 45..178, y 45..175 with a corner radius of 27 (not 18),
+the inner window at x 58..166, y 57..163 with a corner radius of 16 (not 5), the right gap at y 115..123
+and the bottom gap at x 116..125. The same reading found a 1 px dark outline along every edge of the
+silhouette and two shadows the first trace did not carry.
+
 The two facts that matter are what the asset does not contain and where it comes from. It is a generic
 rounded-square frame, not one of the nine registered certification marks: it carries no ISC2 mark, no
 certification logo, no acronym glyph and no artwork that distinguishes one certification from another. The
@@ -34,17 +40,23 @@ ADR 0005 already ships for the certification band.
 2. **ADR 0006's ban stays in force.** No certification mark, logo or badge, traced or raster, enters
    `packages/ui/src/assets/` or any component, story or demo, and no certification name artwork is drawn. The
    rule that a written grant from ISC2 is the only route back is unchanged.
-3. **The frame paints white and keeps the asset's rim and shadow.** The frame path carries
-   `fill-white-00`, fixed on the path, so a caller-supplied `className` only sets size or layout and can no
-   longer change the frame color. The fragment path reads `var(--certification-<id>)`, the custom property the
+3. **The frame paints white inside a one-pixel black border, with the asset's two shadows.** The frame path
+   carries `fill-white-00`, fixed on the path, so a caller-supplied `className` only sets size or layout and
+   can no longer change the frame color. Every edge of the silhouette, the outer contour, the inner window
+   and both sides of each gap, carries `stroke-black-100` at `stroke-width` 1 with
+   `vector-effect="non-scaling-stroke"`, so the rule stays one CSS pixel at any icon size instead of
+   shrinking with the 225 grid. The fragment path reads `var(--certification-<id>)`, the custom property the
    token build already emits for the nine values in `tokens/certification/color.json`. Measured on the
-   asset, the body is light gray with no dark outline on the top or the vertical edges, the body darkens
-   toward its inner contour, and one soft shadow sits under the bottom stroke: a thin dark under-edge right
-   below the stroke that decays within a few rows and a wide faint tail. The atom traces those two cues as a
-   stroked inner rim (`stroke-foreground/15`, `stroke-width` 2.5) and two shadow ellipses
-   (`fill-foreground/40` for the under-edge and `fill-foreground/5` for the tail); the faint full-canvas
-   band of the raster export is not reproduced. No token value changes, no new token group appears, and
-   nothing is aliased into `semantic.*` or `extension.*`.
+   asset, the frame darkens toward its inner contour within about three units on the top band, both side
+   bands and the inner edge of the fragment's vertical leg, the bottom band under the window stays clean, and
+   one soft shadow sits below the bottom stroke, reaching about x 12..216 and fading within about five rows
+   with nothing above the top edge or beside the vertical edges. The atom traces the inner-face shadow as
+   three stacked bands (`fill-foreground/5` each, one unit further from the contour than the last) and the
+   base shadow as two ellipses (`fill-foreground/40` for the under-edge and `fill-foreground/8` for the
+   tail), which replaces the stroked inner rim and the two ellipses of #522 with plain geometry that needs no
+   filter, no clip path and no element id. The faint full-canvas band of the raster export is not reproduced.
+   No token value changes, no new token group appears, and nothing is aliased into `semantic.*` or
+   `extension.*`.
 4. **The atom owns its id union and stays in the atoms tier.** `CertificationIconId` is declared inside the
    atom so it does not import from an organism; `CertificationIcon.test.tsx` asserts its list equals
    `certificationIds` from the certification header module, so the two cannot drift. No tier exception is
@@ -61,8 +73,9 @@ ADR 0005 already ships for the certification band.
   composition exception; the atom count moves from 18 to 19 in `docs/non-goals.mdx`.
 - The non-goal on certification marks is narrowed in wording rather than removed: the package ships a generic
   traced frame with a colored corner fragment, and still ships no certification mark.
-- The frame reads on any surface: white on dark and colored backgrounds, and its rim plus under-edge
-  shadow on white, so a caller no longer picks the frame color through the text color.
+- The frame reads on any surface: white on dark and colored backgrounds, and its black border, inner-face
+  shadow and base shadow on white, so a caller no longer picks the frame color through the text color. The
+  border keeps its one-pixel weight at `size-6`, so the outline stays visible at the default icon size.
 - Callers must supply the certification name in text, because the icon is hidden from assistive technology.
 - A future change that adds an acronym, a glyph or any identifier to the frame would leave this ADR and
   re-enter the ADR 0006 analysis.

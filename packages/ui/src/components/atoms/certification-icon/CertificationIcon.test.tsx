@@ -6,14 +6,15 @@ import { CertificationIcon as BarrelIcon } from "../../..";
 import { certificationIds } from "../../organisms/certification-header/types";
 import { CertificationIcon } from "./CertificationIcon";
 import {
+  certificationIconBorderClass,
+  certificationIconBorderWidth,
+  certificationIconFaceShadowClass,
+  certificationIconFaceShadowPaths,
   certificationIconFragmentFill,
   certificationIconFragmentPath,
   certificationIconFrameFill,
   certificationIconFramePath,
   certificationIconIds,
-  certificationIconRimClass,
-  certificationIconRimPath,
-  certificationIconRimWidth,
   certificationIconShadowLayers,
 } from "./types";
 
@@ -29,7 +30,7 @@ function declaredId(markup: string): string {
   return markup.match(/data-slot="([^"]*)"/)?.[1] ?? "";
 }
 
-test("renders one decorative svg with the frame, the fragment, the rim and the shadow", () => {
+test("renders one decorative svg with the frame, the fragment, the border and both shadows", () => {
   const html = renderToStaticMarkup(<CertificationIcon certification="cc" />);
   expect(html.startsWith("<svg")).toBe(true);
   expect(html).toContain('viewBox="0 0 225 225"');
@@ -41,8 +42,14 @@ test("renders one decorative svg with the frame, the fragment, the rim and the s
   expect(html).not.toContain("style=");
   expect(html).not.toMatch(/\swidth="/);
   expect(html).not.toMatch(/\sheight="/);
-  expect(paths(html)).toHaveLength(3);
+  // Frame, fragment and the three inner-face shadow bands.
+  expect(paths(html)).toHaveLength(2 + certificationIconFaceShadowPaths.length);
   expect(ellipses(html)).toHaveLength(2);
+  // The shadows are plain geometry: no filter, clip path, mask or gradient id.
+  expect(html).not.toMatch(
+    /<(filter|clipPath|mask|linearGradient|radialGradient)/,
+  );
+  expect(html).not.toContain("url(#");
 });
 
 test("a caller-supplied data-slot and className replace the defaults", () => {
@@ -58,28 +65,58 @@ test("a caller-supplied data-slot and className replace the defaults", () => {
   expect(html).not.toContain("size-6");
 });
 
-test("the geometry keeps the reference box, stroke and the two gaps", () => {
+test("the geometry traces the reference box, band, window and both gaps", () => {
   const html = renderToStaticMarkup(<CertificationIcon certification="cc" />);
-  const [frame, fragment, rim] = paths(html);
-  expect(rim).toContain(`d="${certificationIconRimPath}"`);
+  const [frame, fragment] = paths(html);
   expect(frame).toContain(`d="${certificationIconFramePath}"`);
   expect(fragment).toContain(`d="${certificationIconFragmentPath}"`);
-  // Outer box x 45..177, y 45..174; stroke 13 wide, so inner x 58..164, y 58..161.
-  for (const marker of ["M116 174", "45 156", "63 45", "177 63", "V115"]) {
+  // Outer box x 45..178, y 45..175; inner window x 58..166, y 57..163.
+  for (const marker of [
+    "M116 175",
+    "H72",
+    "A27 27 0 0 1 45 148",
+    "V72",
+    "A27 27 0 0 1 72 45",
+    "H151",
+    "A27 27 0 0 1 178 72",
+    "V115",
+    "H166",
+    "V73",
+    "A16 16 0 0 0 150 57",
+    "H74",
+    "A16 16 0 0 0 58 73",
+    "V147",
+    "A16 16 0 0 0 74 163",
+    "H116",
+  ]) {
     expect(certificationIconFramePath, marker).toContain(marker);
   }
-  for (const marker of ["H164", "V63", "159 58", "58 63", "63 161", "H116"]) {
-    expect(certificationIconFramePath, marker).toContain(marker);
-  }
-  // The fragment is the bottom-right corner arc between y 122 and x 124.
-  for (const marker of ["M177 122", "159 174", "H124", "164 156", "V122"]) {
+  // The fragment is the corner piece between the right gap at y 115..123 and
+  // the bottom gap at x 116..125.
+  for (const marker of [
+    "M178 123",
+    "V148",
+    "A27 27 0 0 1 151 175",
+    "H125",
+    "V163",
+    "H150",
+    "A16 16 0 0 0 166 147",
+    "V123",
+  ]) {
     expect(certificationIconFragmentPath, marker).toContain(marker);
   }
-  // Rounded corners: outer radius 18 and inner radius 5.
-  expect(certificationIconFramePath).toContain("A18 18");
-  expect(certificationIconFramePath).toContain("A5 5");
-  expect(certificationIconFragmentPath).toContain("A18 18");
-  expect(certificationIconFragmentPath).toContain("A5 5");
+  // Outer radius 27 and inner radius 16 on both filled shapes.
+  for (const traced of [
+    certificationIconFramePath,
+    certificationIconFragmentPath,
+  ]) {
+    expect(traced).toContain("A27 27");
+    expect(traced).toContain("A16 16");
+  }
+  // The measured corner arc crosses the diagonal at 45 + 27 * (1 - 1/sqrt 2),
+  // which is 52.9 on the raster and deeper than the 50.3 of a radius of 18.
+  expect(45 + 27 * (1 - Math.SQRT1_2)).toBeCloseTo(52.9, 1);
+  expect(58 + 16 * (1 - Math.SQRT1_2)).toBeCloseTo(62.7, 1);
 });
 
 test("the frame paints white fixed on the path and the fragment paints each id color", () => {
@@ -89,7 +126,9 @@ test("the frame paints white fixed on the path and the fragment paints each id c
   for (const id of certificationIconIds) {
     const html = renderToStaticMarkup(<CertificationIcon certification={id} />);
     const [frame, fragment] = paths(html);
-    expect(frame, id).toContain(`class="${certificationIconFrameFill}"`);
+    expect(frame, id).toContain(
+      `class="${certificationIconFrameFill} ${certificationIconBorderClass}"`,
+    );
     expect(frame, id).not.toContain("fill-current");
     const fill = fragment.match(/fill="([^"]*)"/)?.[1] ?? "";
     expect(fill, id).toBe(`var(--certification-${id})`);
@@ -102,43 +141,78 @@ test("the frame paints white fixed on the path and the fragment paints each id c
   expect(fills.size).toBe(9);
 });
 
-test("the inner rim and the under-edge shadow are traced from the asset", () => {
+test("both filled shapes carry a one-pixel black border on every edge", () => {
   const html = renderToStaticMarkup(<CertificationIcon certification="cc" />);
-  const [frame, fragment, rim] = paths(html);
+  const [frame, fragment] = paths(html);
+  expect(certificationIconBorderClass).toBe("stroke-black-100");
+  expect(certificationIconBorderWidth).toBe(1);
+  for (const shape of [frame, fragment]) {
+    expect(shape).toContain(`stroke-width="${certificationIconBorderWidth}"`);
+    expect(shape).toContain('vector-effect="non-scaling-stroke"');
+    expect(shape).toContain(certificationIconBorderClass);
+  }
+  // The border follows the whole silhouette: the frame closes around the
+  // window and the top of the right gap and the left of the bottom gap, and
+  // the fragment closes around the other two gap edges.
+  expect(certificationIconFramePath).toContain("V115 H166");
+  expect(certificationIconFramePath).toContain("A16 16 0 0 0 58 73");
+  expect(certificationIconFramePath).toContain("H116 Z");
+  expect(certificationIconFragmentPath).toContain("V123 Z");
+  expect(certificationIconFragmentPath).toContain("H125 V163");
+});
+
+test("the inner-face shadow sits on the top and side bands and the fragment leg, not under the window", () => {
+  const html = renderToStaticMarkup(<CertificationIcon certification="cc" />);
+  const bands = paths(html).slice(2);
+  expect(certificationIconFaceShadowClass).toBe("fill-foreground/5");
+  expect(bands).toHaveLength(3);
+  for (const [index, band] of bands.entries()) {
+    const grow = index + 1;
+    expect(band).toContain(`class="${certificationIconFaceShadowClass}"`);
+    // Each band reaches one unit further from the inner contour than the last:
+    // left 58-grow, right 166+grow, top 57-grow.
+    expect(band).toContain(`M${166 + grow} 115`);
+    expect(band).toContain(`A${16 + grow} ${16 + grow} 0 0 0 150 ${57 - grow}`);
+    expect(band).toContain(`A${16 + grow} ${16 + grow} 0 0 0 ${58 - grow} 73`);
+    // Inner boundary back along the window contour, so nothing spills into it.
+    expect(band).toContain("H58 V73 A16 16 0 0 1 74 57 H150");
+    expect(band).toContain("V115 Z");
+    // The fragment leg contributes its own band between the two gaps.
+    expect(band).toContain(`M${166 + grow} 123 V147 H166 V123 Z`);
+    // Nothing on the bottom band under the window.
+    expect(band).not.toContain("163");
+  }
+  expect(certificationIconFaceShadowPaths).toHaveLength(3);
+});
+
+test("the base shadow is a thin ellipse pair below the bottom stroke only", () => {
+  const html = renderToStaticMarkup(<CertificationIcon certification="cc" />);
   const [edge, tail] = ellipses(html);
-  expect(rim).toContain(`class="${certificationIconRimClass}"`);
-  expect(rim).toContain(`stroke-width="${certificationIconRimWidth}"`);
-  // The rim runs the inner contour of the frame and the fragment, which is the
-  // inner rounded square between x 58..164, y 58..161 and the corner piece.
-  for (const marker of [
-    "M164 115",
-    "A5 5 0 0 0 159 58",
-    "H63",
-    "63 161",
-    "H116",
-  ]) {
-    expect(certificationIconRimPath, marker).toContain(marker);
-  }
-  for (const marker of ["M164 122", "159 161", "H124"]) {
-    expect(certificationIconRimPath, marker).toContain(marker);
-  }
-  // The shadow sits under the bottom stroke only: one thin dark under-edge and
-  // one wide faint tail, both behind the frame and inside the 225 canvas.
-  expect(certificationIconShadowLayers).toHaveLength(2);
   expect(edge).toContain('cx="114"');
-  expect(edge).toContain('cy="175.2"');
-  expect(edge).toContain('ry="0.8"');
+  expect(edge).toContain('cy="175.5"');
+  expect(edge).toContain('rx="102"');
+  expect(edge).toContain('ry="0.5"');
   expect(edge).toContain('class="fill-foreground/40"');
-  expect(tail).toContain('rx="88"');
-  expect(tail).toContain('cy="177.5"');
-  expect(tail).toContain('class="fill-foreground/5"');
+  expect(tail).toContain('rx="94"');
+  expect(tail).toContain('cy="176.9"');
+  expect(tail).toContain('ry="1.5"');
+  expect(tail).toContain('class="fill-foreground/8"');
+  expect(certificationIconShadowLayers).toHaveLength(2);
   for (const layer of certificationIconShadowLayers) {
+    // Widest reach x 12..216, below the bottom stroke at y 175 and inside canvas.
+    expect(layer.cx - layer.rx, layer.className).toBeGreaterThanOrEqual(12);
+    expect(layer.cx + layer.rx, layer.className).toBeLessThanOrEqual(216);
+    expect(layer.cy - layer.ry, layer.className).toBeGreaterThanOrEqual(175);
     expect(layer.cy + layer.ry, layer.className).toBeLessThan(225);
   }
-  // Painting order: shadow, frame fill, fragment, rim.
-  expect(html.indexOf("<ellipse")).toBeLessThan(html.indexOf(frame));
-  expect(html.indexOf(frame)).toBeLessThan(html.indexOf(fragment));
-  expect(html.indexOf(fragment)).toBeLessThan(html.indexOf(rim));
+  // Painting order: base shadow, frame, fragment, inner-face shadow.
+  expect(html.indexOf("<ellipse")).toBeLessThan(html.indexOf(paths(html)[0]));
+  expect(html.indexOf(paths(html)[0])).toBeLessThan(
+    html.indexOf(paths(html)[1]),
+  );
+  expect(html.indexOf(paths(html)[1])).toBeLessThan(
+    html.indexOf(paths(html)[2]),
+  );
 });
 
 test("a caller className changes the size and never the frame color", () => {
@@ -148,7 +222,9 @@ test("a caller className changes the size and never the frame color", () => {
   const [frame] = paths(html);
   expect(html).toContain('class="size-10 text-red-500"');
   expect(frame).not.toContain("text-red-500");
-  expect(frame).toContain('class="fill-white-00"');
+  expect(frame).toContain(
+    `class="${certificationIconFrameFill} ${certificationIconBorderClass}"`,
+  );
   expect(frame).not.toMatch(/\bfill="|fill-current/);
 });
 

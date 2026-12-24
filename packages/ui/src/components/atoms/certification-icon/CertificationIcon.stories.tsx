@@ -15,9 +15,9 @@ const label: CSSProperties = {
 };
 
 /**
- * CertificationIcon paints the generic certification frame in white with its
- * traced inner rim and under-edge shadow, plus one colored bottom-right
- * fragment per certification.
+ * CertificationIcon paints the generic certification frame in white with a
+ * one-pixel black border on every edge, an inner-face shadow and a base
+ * shadow, plus one colored bottom-right fragment per certification.
  * It is decorative and takes no accessible name; name the certification in
  * text next to it.
  */
@@ -74,7 +74,7 @@ const surfaces: { label: string; style: CSSProperties }[] = [
   { label: "Blue band", style: { background: "var(--certification-issap)" } },
 ];
 
-/** The white frame with its rim and shadow on white, dark and colored surfaces. */
+/** The white frame with its border and shadows on white, dark and colored surfaces. */
 export const OnSurfaces: Story = {
   render: () => (
     <ul className="flex list-none flex-wrap gap-4 p-0">
