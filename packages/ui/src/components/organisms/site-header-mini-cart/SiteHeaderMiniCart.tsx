@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../atoms/button";
+import { CartIcon } from "../../atoms/cart-icon";
 import { Image } from "../../atoms/image";
 import { Link } from "../../atoms/link";
 import { TrashIcon } from "../../atoms/trash-icon";
@@ -16,30 +17,6 @@ import {
   siteHeaderMiniCartTriggerClass,
   siteHeaderMiniCartVariants,
 } from "./types";
-
-function CartIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 100 100"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-      className="size-5 shrink-0"
-    >
-      <path
-        d="M20 35h10l8 30h35l10-22H34"
-        stroke="currentColor"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="40" cy="78" r="5" stroke="currentColor" strokeWidth="4" />
-      <circle cx="66" cy="78" r="5" stroke="currentColor" strokeWidth="4" />
-    </svg>
-  );
-}
 
 function CloseIcon() {
   return (
