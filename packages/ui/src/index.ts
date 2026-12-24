@@ -35,16 +35,17 @@ export type {
 } from "./components/atoms/certification-icon";
 export {
   CertificationIcon,
+  certificationIconBorderClass,
+  certificationIconBorderWidth,
   certificationIconClass,
   certificationIconDefaultSlot,
+  certificationIconFaceShadowClass,
+  certificationIconFaceShadowPaths,
   certificationIconFragmentFill,
   certificationIconFragmentPath,
   certificationIconFrameFill,
   certificationIconFramePath,
   certificationIconIds,
-  certificationIconRimClass,
-  certificationIconRimPath,
-  certificationIconRimWidth,
   certificationIconShadowLayers,
 } from "./components/atoms/certification-icon";
 export type { CheckboxProps } from "./components/atoms/checkbox";

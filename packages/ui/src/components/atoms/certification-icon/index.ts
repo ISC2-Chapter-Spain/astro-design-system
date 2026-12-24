@@ -5,15 +5,16 @@ export type {
   CertificationIconShadowLayer,
 } from "./types";
 export {
+  certificationIconBorderClass,
+  certificationIconBorderWidth,
   certificationIconClass,
   certificationIconDefaultSlot,
+  certificationIconFaceShadowClass,
+  certificationIconFaceShadowPaths,
   certificationIconFragmentFill,
   certificationIconFragmentPath,
   certificationIconFrameFill,
   certificationIconFramePath,
   certificationIconIds,
-  certificationIconRimClass,
-  certificationIconRimPath,
-  certificationIconRimWidth,
   certificationIconShadowLayers,
 } from "./types";
