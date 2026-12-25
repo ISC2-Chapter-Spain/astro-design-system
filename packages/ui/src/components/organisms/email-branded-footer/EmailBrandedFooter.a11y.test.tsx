@@ -1,17 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
-import {
-  axeViolations,
-  expectNoA11yViolations,
-} from "../../../../../../tests/a11y/axe";
-import {
-  chapterSpainLockupLogoSrc,
-  chapterSpainLogoAlt,
-} from "../../../assets/brand/logo-src";
+import { expectNoA11yViolations } from "../../../../../../tests/a11y/axe";
 import { EmailBrandedFooter } from "./EmailBrandedFooter";
-
-const logoSrc = chapterSpainLockupLogoSrc;
-const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
@@ -27,9 +17,6 @@ function mount(node: React.ReactNode): HTMLElement {
 test("named links and logo can receive focus and have no axe violations", async () => {
   const table = mount(
     <EmailBrandedFooter
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt={logoAlt}
       unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
       unsubscribeLabel="Cancelar suscripción"
       webVersionHref="https://www.isc2chapter-spain.com/newsletter"
@@ -53,20 +40,15 @@ test("named links and logo can receive focus and have no axe violations", async 
   await expectNoA11yViolations(table.outerHTML);
 });
 
-test("a logo with no accessible name is reported", async () => {
-  mount(
-    <EmailBrandedFooter
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt=""
-      unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
-      unsubscribeLabel="Unsubscribe"
-      webVersionHref="https://www.isc2chapter-spain.com/newsletter"
-      webVersionLabel="View in browser"
-    />,
+test("the legal-only footer keeps the named logo and has no axe violations", async () => {
+  const table = mount(
+    <EmailBrandedFooter legal="ISC2 Chapter Spain. Madrid." />,
   );
-  const image = document.querySelector("img");
-  expect(image?.getAttribute("alt")).toBe("");
-  const violations = await axeViolations(document.body.innerHTML);
-  expect(violations.map((violation) => violation.id)).toContain("link-name");
+  const links = table.querySelectorAll("a");
+  expect(links.length).toBe(1);
+  const image = table.querySelector("img");
+  expect(image?.getAttribute("alt")).toBe("ISC2 Chapter Spain");
+  links[0]?.focus();
+  expect(document.activeElement).toBe(links[0]);
+  await expectNoA11yViolations(table.outerHTML);
 });

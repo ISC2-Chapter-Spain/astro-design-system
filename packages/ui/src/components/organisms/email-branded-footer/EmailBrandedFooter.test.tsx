@@ -10,6 +10,7 @@ import {
 import { EmailBrandedFooter } from "./EmailBrandedFooter";
 import {
   emailBrandedFooterCellStyle,
+  emailBrandedFooterHomeHref,
   emailBrandedFooterLegalStyle,
   emailBrandedFooterLinkStyle,
 } from "./types";
@@ -19,8 +20,7 @@ const root = path.resolve(
   "../../../../../../",
 );
 
-const logoSrc = chapterSpainLockupLogoSrc;
-const logoAlt = chapterSpainLogoAlt;
+const homeHref = "https://www.isc2chapter-spain.com";
 
 type EmailSubset = {
   color: Record<string, { value: string }>;
@@ -41,9 +41,6 @@ test("renders a table-safe footer with logo, unsubscribe, and web version slots"
   const html = renderToStaticMarkup(
     <EmailBrandedFooter
       id="foot"
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt={logoAlt}
       unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
       unsubscribeLabel="Cancelar suscripción"
       webVersionHref="https://www.isc2chapter-spain.com/newsletter"
@@ -55,8 +52,10 @@ test("renders a table-safe footer with logo, unsubscribe, and web version slots"
   expect(html).toContain('role="presentation"');
   expect(html).toContain('data-slot="email-branded-footer"');
   expect(html).toContain('id="foot"');
-  expect(html).toContain('href="https://www.isc2chapter-spain.com"');
-  expect(html).toContain(`src="${logoSrc}"`);
+  expect(emailBrandedFooterHomeHref).toBe(homeHref);
+  expect(chapterSpainLogoAlt).toBe("ISC2 Chapter Spain");
+  expect(html).toContain(`href="${homeHref}"`);
+  expect(html).toContain(`src="${chapterSpainLockupLogoSrc}"`);
   expect(html).toContain('alt="ISC2 Chapter Spain"');
   expect(html).toContain(
     'href="https://www.isc2chapter-spain.com/unsubscribe"',
@@ -80,22 +79,100 @@ test("renders a table-safe footer with logo, unsubscribe, and web version slots"
   expect(html).not.toContain(`bgcolor="${map.color.primary.value}"`);
 });
 
-test("omits the legal row when legal is absent", () => {
+test("renders only the logo and legal rows when both link pairs are absent", () => {
   const html = renderToStaticMarkup(
+    <EmailBrandedFooter legal="ISC2 Chapter Spain. Madrid." />,
+  );
+  const anchors = html.match(/<a /g) ?? [];
+  expect(anchors).toHaveLength(1);
+  expect(html).toContain(`href="${homeHref}"`);
+  expect(html).toContain(">ISC2 Chapter Spain. Madrid.<");
+  expect(html).not.toContain("Unsubscribe");
+  expect(html).not.toContain("View in browser");
+  expect(html).not.toContain("text-decoration:underline");
+  const logoRow = html.indexOf('alt="ISC2 Chapter Spain"');
+  const legalRow = html.indexOf(">ISC2 Chapter Spain. Madrid.<");
+  expect(logoRow).toBeGreaterThan(-1);
+  expect(legalRow).toBeGreaterThan(logoRow);
+});
+
+test("renders only the link row whose pair is present", () => {
+  const unsubscribeOnly = renderToStaticMarkup(
     <EmailBrandedFooter
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt={logoAlt}
       unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
       unsubscribeLabel="Unsubscribe"
+      legal="ISC2 Chapter Spain. Madrid."
+    />,
+  );
+  expect(unsubscribeOnly.match(/<a /g) ?? []).toHaveLength(2);
+  expect(unsubscribeOnly).toContain(">Unsubscribe<");
+  expect(unsubscribeOnly).not.toContain("View in browser");
+
+  const webVersionOnly = renderToStaticMarkup(
+    <EmailBrandedFooter
       webVersionHref="https://www.isc2chapter-spain.com/newsletter"
+      webVersionLabel="View in browser"
+      legal="ISC2 Chapter Spain. Madrid."
+    />,
+  );
+  expect(webVersionOnly.match(/<a /g) ?? []).toHaveLength(2);
+  expect(webVersionOnly).toContain(">View in browser<");
+  expect(webVersionOnly).not.toContain(">Unsubscribe<");
+});
+
+test("pins the fixed brand values and the coupled optional pairs", () => {
+  const directory = path.dirname(fileURLToPath(import.meta.url));
+  const types = readFileSync(path.join(directory, "types.ts"), "utf8");
+  const propsBlock =
+    types.match(/export type EmailBrandedFooterProps = \{[\s\S]*?\};/)?.[0] ??
+    "";
+  expect(propsBlock).toContain("id?: string;");
+  expect(propsBlock).toContain("legal: string;");
+  expect(propsBlock).not.toMatch(/homeHref|logoSrc|logoAlt/);
+  expect(propsBlock).not.toContain("legal?:");
+  for (const member of [
+    "unsubscribeHref?: never",
+    "unsubscribeLabel?: never",
+    "webVersionHref?: never",
+    "webVersionLabel?: never",
+  ]) {
+    expect(types).toContain(member);
+  }
+  expect(types).toMatch(
+    /\{ unsubscribeHref: string; unsubscribeLabel: string \}/,
+  );
+  expect(types).toMatch(
+    /\{ webVersionHref: string; webVersionLabel: string \}/,
+  );
+});
+
+test("a lone pair member renders no row and a removed brand prop renders nothing", () => {
+  const loneUnsubscribe = renderToStaticMarkup(
+    <EmailBrandedFooter
+      legal="ISC2 Chapter Spain. Madrid."
+      unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
+    />,
+  );
+  expect(loneUnsubscribe.match(/<a /g) ?? []).toHaveLength(1);
+  expect(loneUnsubscribe).not.toContain("unsubscribe");
+
+  const loneWebVersion = renderToStaticMarkup(
+    <EmailBrandedFooter
+      legal="ISC2 Chapter Spain. Madrid."
       webVersionLabel="View in browser"
     />,
   );
-  expect(html).toContain(">Unsubscribe<");
-  expect(html).toContain(">View in browser<");
-  expect(html).not.toContain("Madrid");
-  expect(html).not.toContain("ISC2 Chapter Spain. Madrid.");
+  expect(loneWebVersion.match(/<a /g) ?? []).toHaveLength(1);
+  expect(loneWebVersion).not.toContain("View in browser");
+
+  const withBrand = renderToStaticMarkup(
+    <EmailBrandedFooter
+      legal="ISC2 Chapter Spain. Madrid."
+      homeHref="https://example.com"
+    />,
+  );
+  expect(withBrand).not.toContain("example.com");
+  expect(withBrand).toContain(`href="${homeHref}"`);
 });
 
 test("style helpers match the email subset", () => {

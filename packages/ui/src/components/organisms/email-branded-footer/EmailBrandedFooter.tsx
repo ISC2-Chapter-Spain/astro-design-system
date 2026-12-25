@@ -1,6 +1,11 @@
 import {
+  chapterSpainLockupLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
+import {
   type EmailBrandedFooterProps,
   emailBrandedFooterCellStyle,
+  emailBrandedFooterHomeHref,
   emailBrandedFooterLegalStyle,
   emailBrandedFooterLinkRowStyle,
   emailBrandedFooterLinkStyle,
@@ -10,19 +15,17 @@ import {
 } from "./types";
 
 /**
- * Renders a table-safe newsletter footer with logo, unsubscribe, and web version slots.
+ * Renders a table-safe newsletter footer with the fixed chapter logo, the
+ * required legal line, and the optional unsubscribe and web version rows.
  * Colors come from the email token subset. The footer does not send mail.
  */
 export function EmailBrandedFooter({
   id,
-  homeHref,
-  logoSrc,
-  logoAlt,
+  legal,
   unsubscribeHref,
   unsubscribeLabel,
   webVersionHref,
   webVersionLabel,
-  legal,
 }: EmailBrandedFooterProps) {
   return (
     <table
@@ -51,42 +54,44 @@ export function EmailBrandedFooter({
                 <tr>
                   <td>
                     <a
-                      href={homeHref}
+                      href={emailBrandedFooterHomeHref}
                       style={emailBrandedFooterLogoLinkStyle()}
                     >
                       <img
-                        src={logoSrc}
-                        alt={logoAlt}
+                        src={chapterSpainLockupLogoSrc}
+                        alt={chapterSpainLogoAlt}
                         style={emailBrandedFooterLogoStyle()}
                       />
                     </a>
                   </td>
                 </tr>
-                {legal ? (
+                <tr>
+                  <td style={emailBrandedFooterLegalStyle()}>{legal}</td>
+                </tr>
+                {unsubscribeHref && unsubscribeLabel ? (
                   <tr>
-                    <td style={emailBrandedFooterLegalStyle()}>{legal}</td>
+                    <td style={emailBrandedFooterLinkRowStyle()}>
+                      <a
+                        href={unsubscribeHref}
+                        style={emailBrandedFooterLinkStyle()}
+                      >
+                        {unsubscribeLabel}
+                      </a>
+                    </td>
                   </tr>
                 ) : null}
-                <tr>
-                  <td style={emailBrandedFooterLinkRowStyle()}>
-                    <a
-                      href={unsubscribeHref}
-                      style={emailBrandedFooterLinkStyle()}
-                    >
-                      {unsubscribeLabel}
-                    </a>
-                  </td>
-                </tr>
-                <tr>
-                  <td style={emailBrandedFooterLinkRowStyle()}>
-                    <a
-                      href={webVersionHref}
-                      style={emailBrandedFooterLinkStyle()}
-                    >
-                      {webVersionLabel}
-                    </a>
-                  </td>
-                </tr>
+                {webVersionHref && webVersionLabel ? (
+                  <tr>
+                    <td style={emailBrandedFooterLinkRowStyle()}>
+                      <a
+                        href={webVersionHref}
+                        style={emailBrandedFooterLinkStyle()}
+                      >
+                        {webVersionLabel}
+                      </a>
+                    </td>
+                  </tr>
+                ) : null}
               </tbody>
             </table>
           </td>

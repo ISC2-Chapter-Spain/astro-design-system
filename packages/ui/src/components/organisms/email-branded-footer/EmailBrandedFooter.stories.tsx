@@ -1,25 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  chapterSpainLockupLogoSrc,
-  chapterSpainLogoAlt,
-} from "../../../assets/brand/logo-src";
 import { EmailBrandedFooter } from "./EmailBrandedFooter";
 
-const logoSrc = chapterSpainLockupLogoSrc;
-const logoAlt = chapterSpainLogoAlt;
-
 /**
- * EmailBrandedFooter is a table-safe newsletter footer with logo, unsubscribe, and web version slots.
- * Colors come from the email token subset. The footer does not send mail.
+ * EmailBrandedFooter is a table-safe newsletter footer with the fixed chapter
+ * logo, the required legal line and the optional unsubscribe and web version
+ * rows. Colors come from the email token subset. The footer does not send mail.
  */
 const meta = {
   title: "organisms/EmailBrandedFooter",
   component: EmailBrandedFooter,
   tags: ["autodocs"],
   args: {
-    homeHref: "https://www.isc2chapter-spain.com",
-    logoSrc,
-    logoAlt,
     unsubscribeHref: "https://www.isc2chapter-spain.com/unsubscribe",
     unsubscribeLabel: "Cancelar suscripción",
     webVersionHref: "https://www.isc2chapter-spain.com/newsletter",
@@ -27,46 +18,31 @@ const meta = {
     legal: "ISC2 Chapter Spain. Madrid.",
   },
   argTypes: {
-    homeHref: {
-      control: "text",
-      description: "Home destination for the logo",
-    },
-    logoSrc: {
-      control: "text",
-      description: "Logo image source URL",
-    },
-    logoAlt: {
-      control: "text",
-      description: "Meaningful alt for the logo",
-    },
     unsubscribeHref: {
       control: "text",
-      description: "Unsubscribe destination",
+      description: "Unsubscribe destination; empty hides the row",
     },
     unsubscribeLabel: {
       control: "text",
-      description: "Unsubscribe link text",
+      description: "Unsubscribe link text; empty hides the row",
     },
     webVersionHref: {
       control: "text",
-      description: "Browser (web version) destination",
+      description: "Browser (web version) destination; empty hides the row",
     },
     webVersionLabel: {
       control: "text",
-      description: "Web version link text",
+      description: "Web version link text; empty hides the row",
     },
     legal: {
       control: "text",
-      description: "Optional legal line (empty hides it)",
+      description: "Required legal line under the logo",
     },
     id: { table: { disable: true } },
   },
   parameters: {
     controls: {
       include: [
-        "homeHref",
-        "logoSrc",
-        "logoAlt",
         "unsubscribeHref",
         "unsubscribeLabel",
         "webVersionHref",
@@ -81,50 +57,39 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Args-driven playground for Controls. Galleries below keep their own fixtures. */
+/** Args-driven playground for Controls; an emptied pair disappears entirely. */
 export const Playground: Story = {
-  render: ({ legal, ...args }) => (
-    <EmailBrandedFooter {...args} legal={legal || undefined} />
+  render: ({
+    legal,
+    unsubscribeHref,
+    unsubscribeLabel,
+    webVersionHref,
+    webVersionLabel,
+  }) => (
+    <EmailBrandedFooter
+      legal={legal ?? ""}
+      {...(unsubscribeHref && unsubscribeLabel
+        ? { unsubscribeHref, unsubscribeLabel }
+        : {})}
+      {...(webVersionHref && webVersionLabel
+        ? { webVersionHref, webVersionLabel }
+        : {})}
+    />
   ),
 };
 
-/** Spanish footer with legal line, unsubscribe, and web version. */
-export const Default: Story = {
-  args: {
-    homeHref: "https://www.isc2chapter-spain.com",
-    logoSrc,
-    logoAlt,
-    unsubscribeHref: "https://www.isc2chapter-spain.com/unsubscribe",
-    unsubscribeLabel: "Cancelar suscripción",
-    webVersionHref: "https://www.isc2chapter-spain.com/newsletter",
-    webVersionLabel: "Ver en el navegador",
-    legal: "ISC2 Chapter Spain. Madrid.",
-  },
-};
+/** Spanish footer with legal line, unsubscribe and web version. */
+export const Default: Story = {};
 
 /** English labels with the same subset colors. */
 export const English: Story = {
   args: {
-    homeHref: "https://www.isc2chapter-spain.com",
-    logoSrc,
-    logoAlt,
-    unsubscribeHref: "https://www.isc2chapter-spain.com/unsubscribe",
     unsubscribeLabel: "Unsubscribe",
-    webVersionHref: "https://www.isc2chapter-spain.com/newsletter",
     webVersionLabel: "View in browser",
-    legal: "ISC2 Chapter Spain. Madrid.",
   },
 };
 
-/** Logo and link slots without a legal line. */
-export const WithoutLegal: Story = {
-  args: {
-    homeHref: "https://www.isc2chapter-spain.com",
-    logoSrc,
-    logoAlt,
-    unsubscribeHref: "https://www.isc2chapter-spain.com/unsubscribe",
-    unsubscribeLabel: "Cancelar suscripción",
-    webVersionHref: "https://www.isc2chapter-spain.com/newsletter",
-    webVersionLabel: "Ver en el navegador",
-  },
+/** Logo and legal line only: no unsubscribe form and no browser view link. */
+export const LegalOnly: Story = {
+  render: () => <EmailBrandedFooter legal="ISC2 Chapter Spain. Madrid." />,
 };
