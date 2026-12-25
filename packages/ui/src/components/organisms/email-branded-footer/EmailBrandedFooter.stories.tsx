@@ -3,8 +3,10 @@ import { EmailBrandedFooter } from "./EmailBrandedFooter";
 
 /**
  * EmailBrandedFooter is a table-safe newsletter footer with the fixed chapter
- * logo, the required legal line and the optional unsubscribe and web version
- * rows. Colors come from the email token subset. The footer does not send mail.
+ * logo on the dark band, the required legal line and the optional unsubscribe
+ * and web version rows. The band is the email subset foreground `#0a0a0a`, the
+ * text is background `#ffffff` at 19.8:1, and the logo is the on-dark lockup.
+ * The footer does not send mail.
  */
 const meta = {
   title: "organisms/EmailBrandedFooter",
@@ -81,7 +83,7 @@ export const Playground: Story = {
 /** Spanish footer with legal line, unsubscribe and web version. */
 export const Default: Story = {};
 
-/** English labels with the same subset colors. */
+/** English labels on the same dark band. */
 export const English: Story = {
   args: {
     unsubscribeLabel: "Unsubscribe",

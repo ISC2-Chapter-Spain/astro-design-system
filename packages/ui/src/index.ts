@@ -438,18 +438,18 @@ export {
 export type { EmailBrandedFooterProps } from "./components/organisms/email-branded-footer";
 export {
   EmailBrandedFooter,
+  emailBrandedFooterBand,
   emailBrandedFooterCellStyle,
   emailBrandedFooterFontFamily,
-  emailBrandedFooterForeground,
   emailBrandedFooterLegalStyle,
   emailBrandedFooterLinkRowStyle,
   emailBrandedFooterLinkStyle,
   emailBrandedFooterLogoLinkStyle,
   emailBrandedFooterLogoStyle,
-  emailBrandedFooterMuted,
   emailBrandedFooterPad,
   emailBrandedFooterRadius,
   emailBrandedFooterRowGap,
+  emailBrandedFooterText,
 } from "./components/organisms/email-branded-footer";
 export type { EmailBrandedHeaderProps } from "./components/organisms/email-branded-header";
 export {

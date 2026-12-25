@@ -4,15 +4,17 @@ import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import {
-  chapterSpainLockupLogoSrc,
+  chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import { EmailBrandedFooter } from "./EmailBrandedFooter";
 import {
+  emailBrandedFooterBand,
   emailBrandedFooterCellStyle,
   emailBrandedFooterHomeHref,
   emailBrandedFooterLegalStyle,
   emailBrandedFooterLinkStyle,
+  emailBrandedFooterText,
 } from "./types";
 
 const root = path.resolve(
@@ -55,7 +57,7 @@ test("renders a table-safe footer with logo, unsubscribe, and web version slots"
   expect(emailBrandedFooterHomeHref).toBe(homeHref);
   expect(chapterSpainLogoAlt).toBe("ISC2 Chapter Spain");
   expect(html).toContain(`href="${homeHref}"`);
-  expect(html).toContain(`src="${chapterSpainLockupLogoSrc}"`);
+  expect(html).toContain(`src="${chapterSpainLockupOnDarkLogoSrc}"`);
   expect(html).toContain('alt="ISC2 Chapter Spain"');
   expect(html).toContain(
     'href="https://www.isc2chapter-spain.com/unsubscribe"',
@@ -64,9 +66,11 @@ test("renders a table-safe footer with logo, unsubscribe, and web version slots"
   expect(html).toContain('href="https://www.isc2chapter-spain.com/newsletter"');
   expect(html).toContain(">Ver en el navegador<");
   expect(html).toContain(">ISC2 Chapter Spain. Madrid.<");
-  expect(html).toContain(`bgcolor="${map.color.muted.value}"`);
-  expect(html).toContain(`background-color:${map.color.muted.value}`);
-  expect(html).toContain(`color:${map.color.foreground.value}`);
+  expect(emailBrandedFooterBand).toBe(map.color.foreground.value);
+  expect(emailBrandedFooterText).toBe(map.color.background.value);
+  expect(html).toContain(`bgcolor="${map.color.foreground.value}"`);
+  expect(html).toContain(`background-color:${map.color.foreground.value}`);
+  expect(html).toContain(`color:${map.color.background.value}`);
   expect(html).toContain(`font-family:${map.font.family.value}`);
   expect(html).toContain(`padding:${map.spacing["6"].value}`);
   expect(html).toContain(`border-radius:${map.radius.base.value}`);
@@ -178,7 +182,7 @@ test("a lone pair member renders no row and a removed brand prop renders nothing
 test("style helpers match the email subset", () => {
   const map = subset();
   expect(emailBrandedFooterCellStyle()).toEqual({
-    backgroundColor: map.color.muted.value,
+    backgroundColor: map.color.foreground.value,
     padding: map.spacing["6"].value,
     borderRadius: map.radius.base.value,
   });
@@ -188,7 +192,7 @@ test("style helpers match the email subset", () => {
     fontSize: "16px",
     fontWeight: 400,
     lineHeight: "1.5",
-    color: map.color.foreground.value,
+    color: map.color.background.value,
     textDecoration: "underline",
     borderRadius: map.radius.base.value,
   });
@@ -199,7 +203,7 @@ test("style helpers match the email subset", () => {
     fontSize: "16px",
     fontWeight: 400,
     lineHeight: "1.5",
-    color: map.color.foreground.value,
+    color: map.color.background.value,
   });
 });
 
@@ -208,14 +212,15 @@ test("email branded footer source stays on the subset and bans web-only css", ()
   const map = subset();
   const deferred = [
     map.unresolved.primary.alternate,
+    map.color.muted.value,
     "#274e13",
     "#468145",
     "#14652b",
     "#ebebeb",
   ];
   const types = readFileSync(path.join(directory, "types.ts"), "utf8");
-  expect(types).toContain(map.color.muted.value);
   expect(types).toContain(map.color.foreground.value);
+  expect(types).toContain(map.color.background.value);
   expect(types).toContain(map.font.family.value);
   expect(types).toContain(map.spacing["6"].value);
   expect(types).toContain(map.spacing["2"].value);
@@ -230,4 +235,28 @@ test("email branded footer source stays on the subset and bans web-only css", ()
       expect(text.toLowerCase(), file).not.toContain(hex.toLowerCase());
     }
   }
+});
+
+function channel(value: number): number {
+  const ratio = value / 255;
+  return ratio <= 0.03928 ? ratio / 12.92 : ((ratio + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance(hex: string): number {
+  const digits = hex.replace("#", "");
+  const red = channel(Number.parseInt(digits.slice(0, 2), 16));
+  const green = channel(Number.parseInt(digits.slice(2, 4), 16));
+  const blue = channel(Number.parseInt(digits.slice(4, 6), 16));
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+test("the dark band and the light text clear 4.5:1", () => {
+  const map = subset();
+  const band = luminance(map.color.foreground.value);
+  const text = luminance(map.color.background.value);
+  const ratio = (Math.max(band, text) + 0.05) / (Math.min(band, text) + 0.05);
+  expect(emailBrandedFooterBand).toBe("#0a0a0a");
+  expect(emailBrandedFooterText).toBe("#ffffff");
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
+  expect(Number(ratio.toFixed(1))).toBe(19.8);
 });

@@ -15,6 +15,10 @@ light-surface lockup on the dark `#3f8e44` band, or a mistyped alt.
 The masthead carries exactly one piece of content that changes per language: the optional title. The
 brand mark, its destination and its accessible name are the same for Spanish and English newsletters.
 
+Issue #497 completes the footer. Its light `#f5f5f5` band with `#0a0a0a` text put the closing block
+in a different scheme from the web `SiteFooter`, which already runs a dark band with light text; the
+email footer now mirrors that pairing.
+
 Issue #496 brings `EmailBrandedFooter` under the same rule. The footer is the other half of every
 newsletter: it carried the same three required brand props, plus `unsubscribeHref`, `unsubscribeLabel`,
 `webVersionHref`, `webVersionLabel` and an optional `legal`. A newsletter may ship without an unsubscribe
@@ -41,13 +45,20 @@ form, without a browser view link, or without both; its legal line is never opti
 5. **The footer owns the same brand values.** `EmailBrandedFooter` imports
    `chapterSpainLockupLogoSrc` and `chapterSpainLogoAlt` from `../../../assets/brand/logo-src` and links
    the logo to `emailBrandedFooterHomeHref`, the exported constant `https://www.isc2chapter-spain.com` in
-   its own `types.ts`. The footer cell is `#f5f5f5`, so it renders the light-surface lockup, not the
-   on-dark one the masthead uses.
+   its own `types.ts`. The footer band is dark, so it renders the on-dark lockup
+   (`chapterSpainLockupOnDarkLogoSrc`), the same asset the masthead uses.
 6. **The footer's link pairs are optional and coupled, and `legal` is required.** `unsubscribeHref` with
    `unsubscribeLabel` and `webVersionHref` with `webVersionLabel` are typed as two unions of a complete
    pair or neither member (`?: never`), so passing one member alone is a type error; each row renders
    only when its pair is present. `legal: string` is required and its row always renders, between the
    logo and the link rows.
+
+7. **The footer band is dark with light text.** The band fill is the email subset `color.foreground`
+   `#0a0a0a` and the legal line and link text is `color.background` `#ffffff`; the constants carry the
+   names `emailBrandedFooterBand` and `emailBrandedFooterText` so neither says `muted` nor claims to be
+   a foreground color while it fills the band. White on `#0a0a0a` measures 19.8:1, so the pair clears
+   the 4.5:1 threshold with wide margin. No new email token is added to `emails/subset.json`; the footer
+   keeps its padding, row gap, radius, type stack and row order.
 
 ## Consequences
 
@@ -58,5 +69,7 @@ form, without a browser view link, or without both; its legal line is never opti
   keep their own contracts until a later issue decides them.
 - A newsletter can now ship with the masthead and a legal-only footer, or with one link row; the footer
   stops forcing an ESP unsubscribe link or a browser view link that the sender does not have.
+- The email footer now shares the dark band of the web `SiteFooter`, so a reader who opens the web
+  version sees the same closing scheme in the browser and in the mail.
 - The logo is shipped by the brand asset module as a data URI inside the built component, so an email
   client that blocks data URIs shows the alt text and the link.

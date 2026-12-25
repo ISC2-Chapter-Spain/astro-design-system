@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 
-/** Fill for the email footer. Matches emails/subset.json muted. */
-export const emailBrandedFooterMuted = "#f5f5f5";
+/** Band fill for the email footer. Matches emails/subset.json foreground. */
+export const emailBrandedFooterBand = "#0a0a0a";
 
-/** Text and link color. Matches emails/subset.json foreground. */
-export const emailBrandedFooterForeground = "#0a0a0a";
+/** Legal and link text color. Matches emails/subset.json background. */
+export const emailBrandedFooterText = "#ffffff";
 
 /** Type stack for the email footer. Matches emails/subset.json font.family. */
 export const emailBrandedFooterFontFamily = "Arial, sans-serif";
@@ -39,10 +39,10 @@ export type EmailBrandedFooterProps = {
 } & EmailBrandedFooterUnsubscribePair &
   EmailBrandedFooterWebVersionPair;
 
-/** Inline styles for the muted footer cell. */
+/** Inline styles for the dark footer band. */
 export function emailBrandedFooterCellStyle(): CSSProperties {
   return {
-    backgroundColor: emailBrandedFooterMuted,
+    backgroundColor: emailBrandedFooterBand,
     padding: emailBrandedFooterPad,
     borderRadius: emailBrandedFooterRadius,
   };
@@ -77,7 +77,7 @@ export function emailBrandedFooterLegalStyle(): CSSProperties {
     fontSize: "16px",
     fontWeight: 400,
     lineHeight: "1.5",
-    color: emailBrandedFooterForeground,
+    color: emailBrandedFooterText,
   };
 }
 
@@ -89,7 +89,7 @@ export function emailBrandedFooterLinkStyle(): CSSProperties {
     fontSize: "16px",
     fontWeight: 400,
     lineHeight: "1.5",
-    color: emailBrandedFooterForeground,
+    color: emailBrandedFooterText,
     textDecoration: "underline",
     borderRadius: emailBrandedFooterRadius,
   };
