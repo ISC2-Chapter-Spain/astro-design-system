@@ -47,7 +47,7 @@ export function EmailBrandedHeader({ id, title }: EmailBrandedHeaderProps) {
             >
               <tbody>
                 <tr>
-                  <td style={emailBrandedHeaderLogoCellStyle()}>
+                  <td align="center" style={emailBrandedHeaderLogoCellStyle()}>
                     <a
                       href={emailBrandedHeaderHomeHref}
                       style={emailBrandedHeaderLinkStyle()}

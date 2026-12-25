@@ -16,7 +16,7 @@ export const emailBrandedHeaderPrimaryForeground = "#000000";
 /** Type stack for the newsletter masthead. Matches emails/subset.json font.family. */
 export const emailBrandedHeaderFontFamily = "Arial, sans-serif";
 
-/** Left inset for the logo cell. Matches emails/subset.json spacing.1. */
+/** Inset on every side of the centered logo cell. Matches emails/subset.json spacing.1. */
 export const emailBrandedHeaderLogoInset = "4px";
 
 /** Space above the title. Matches emails/subset.json spacing.2. */
@@ -43,10 +43,11 @@ export function emailBrandedHeaderCellStyle(): CSSProperties {
   };
 }
 
-/** Inline styles for the logo cell inside the band. */
+/** Inline styles for the centered logo cell inside the band. */
 export function emailBrandedHeaderLogoCellStyle(): CSSProperties {
   return {
     paddingLeft: emailBrandedHeaderLogoInset,
+    paddingRight: emailBrandedHeaderLogoInset,
     paddingTop: emailBrandedHeaderLogoInset,
     paddingBottom: emailBrandedHeaderLogoInset,
   };
@@ -76,10 +77,11 @@ export function emailBrandedHeaderTitleStyle(): CSSProperties {
   };
 }
 
-/** Inline styles for the logo image. */
+/** Inline styles for the centered logo image. */
 export function emailBrandedHeaderLogoStyle(): CSSProperties {
   return {
     display: "block",
+    margin: "0 auto",
     border: "0",
     outline: "none",
     textDecoration: "none",
