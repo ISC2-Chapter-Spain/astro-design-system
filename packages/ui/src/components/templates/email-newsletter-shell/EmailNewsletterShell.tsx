@@ -1,18 +1,25 @@
+import { EmailBrandedFooter } from "../../organisms/email-branded-footer";
+import { EmailBrandedHeader } from "../../organisms/email-branded-header";
 import {
   type EmailNewsletterShellProps,
   emailNewsletterShellVariants,
 } from "./types";
 
 /**
- * Frames a newsletter as header, main, and footer table rows.
- * The caller supplies every region. The shell does not send the message.
+ * Frames a newsletter as masthead, main, and footer table rows.
+ * The shell renders the two email brand components in the outer rows and the
+ * caller supplies the body. The shell does not send the message.
  */
 export function EmailNewsletterShell({
   id,
   mainId,
-  header,
+  title,
   main,
-  footer,
+  legal,
+  unsubscribeHref,
+  unsubscribeLabel,
+  webVersionHref,
+  webVersionLabel,
   className,
 }: EmailNewsletterShellProps) {
   return (
@@ -36,21 +43,27 @@ export function EmailNewsletterShell({
               className="w-full max-w-xl border-collapse"
             >
               <tbody>
-                {header != null ? (
-                  <tr>
-                    <td data-slot="email-newsletter-shell-header">{header}</td>
-                  </tr>
-                ) : null}
+                <tr>
+                  <td data-slot="email-newsletter-shell-header">
+                    <EmailBrandedHeader title={title} />
+                  </td>
+                </tr>
                 <tr>
                   <td id={mainId} data-slot="email-newsletter-shell-main">
                     {main}
                   </td>
                 </tr>
-                {footer != null ? (
-                  <tr>
-                    <td data-slot="email-newsletter-shell-footer">{footer}</td>
-                  </tr>
-                ) : null}
+                <tr>
+                  <td data-slot="email-newsletter-shell-footer">
+                    <EmailBrandedFooter
+                      legal={legal}
+                      unsubscribeHref={unsubscribeHref}
+                      unsubscribeLabel={unsubscribeLabel}
+                      webVersionHref={webVersionHref}
+                      webVersionLabel={webVersionLabel}
+                    />
+                  </td>
+                </tr>
               </tbody>
             </table>
           </td>

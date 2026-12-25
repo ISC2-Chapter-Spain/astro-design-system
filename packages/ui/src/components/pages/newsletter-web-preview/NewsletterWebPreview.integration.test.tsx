@@ -9,7 +9,10 @@ test("the spanish newsletter preview is one page with a story", () => {
   expect(html.match(/<main\b/g)?.length).toBe(1);
   expect(html.match(/<h1\b/g)?.length).toBe(1);
   expect(html).toContain('id="content"');
-  expect(html).toContain('data-slot="email-newsletter-shell"');
+  expect(html).toContain('data-slot="newsletter-web-preview"');
+  expect(html).not.toContain("email-newsletter-shell");
+  expect(html).not.toContain("email-branded-header");
+  expect(html).not.toContain("email-branded-footer");
   expect(html).toContain('data-slot="newsletter-web-preview-header"');
   expect(html).toContain('data-slot="content-card"');
   expect(html).toContain('data-slot="newsletter-web-preview-footer"');

@@ -1,4 +1,10 @@
 import type { ReactNode } from "react";
+import type {
+  EmailBrandedFooterProps,
+  EmailBrandedFooterUnsubscribePair,
+  EmailBrandedFooterWebVersionPair,
+} from "../../organisms/email-branded-footer/types";
+import type { EmailBrandedHeaderProps } from "../../organisms/email-branded-header";
 
 const emailNewsletterShellClass = [
   "w-full",
@@ -12,14 +18,15 @@ export type EmailNewsletterShellProps = {
   id?: string;
   /** Id of the body cell, so a skip link can target it. */
   mainId?: string;
-  /** Masthead region. The caller supplies the email header. */
-  header?: ReactNode;
+  /** Masthead title. Omitted when the newsletter needs no title row. */
+  title?: EmailBrandedHeaderProps["title"];
   /** Story region. The caller supplies the newsletter body. */
   main?: ReactNode;
-  /** Closing region. The caller supplies the email footer. */
-  footer?: ReactNode;
   className?: string;
-};
+  /** Required legal line the footer renders under the logo. */
+  legal: EmailBrandedFooterProps["legal"];
+} & EmailBrandedFooterUnsubscribePair &
+  EmailBrandedFooterWebVersionPair;
 
 /** Class string for the email newsletter frame. */
 export function emailNewsletterShellVariants({

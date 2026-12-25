@@ -68,7 +68,8 @@ export const InNewsletterShell: Story = {
     <EmailNewsletterShell
       id="newsletter"
       mainId="content"
-      header={<EmailBrandedHeader title="Boletín" />}
+      title="Boletín"
+      legal="ISC2 Chapter Spain. Madrid."
       main={<div className="min-h-16 w-full bg-muted" />}
     />
   ),

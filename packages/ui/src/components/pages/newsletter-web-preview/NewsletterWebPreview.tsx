@@ -1,6 +1,5 @@
 import { Link } from "../../atoms/link";
 import { ContentCard } from "../../molecules/content-card";
-import { EmailNewsletterShell } from "../../templates/email-newsletter-shell";
 import {
   type NewsletterWebPreviewLocale,
   newsletterWebPreviewCopy,
@@ -13,6 +12,8 @@ export type NewsletterWebPreviewProps = {
 
 /**
  * Shows one newsletter in the browser.
+ * The page keeps its own web header, main and footer markup instead of the
+ * email newsletter shell, because the browser preview is not an email.
  * Spanish and English copy live in the fixtures. The page does not send the message.
  */
 export function NewsletterWebPreview({
@@ -23,9 +24,12 @@ export function NewsletterWebPreview({
     throw new Error(`NewsletterWebPreview locale ${locale} is not supported.`);
   }
   return (
-    <EmailNewsletterShell
+    <div
       id="newsletter"
-      header={
+      data-slot="newsletter-web-preview"
+      className="w-full bg-background font-sans"
+    >
+      <div className="mx-auto w-full max-w-xl">
         <header
           data-slot="newsletter-web-preview-header"
           className="flex w-full flex-col gap-2 p-6"
@@ -41,8 +45,6 @@ export function NewsletterWebPreview({
             {copy.wordmark}
           </Link>
         </header>
-      }
-      main={
         <main id="content" className="flex w-full flex-col gap-6 p-6">
           <h1 className="font-sans text-2xl text-foreground">{copy.title}</h1>
           <p className="max-w-prose font-sans text-foreground">
@@ -56,8 +58,6 @@ export function NewsletterWebPreview({
             linkLabel={copy.storyLinkLabel}
           />
         </main>
-      }
-      footer={
         <footer
           role="contentinfo"
           aria-label={copy.footerLabel}
@@ -69,7 +69,7 @@ export function NewsletterWebPreview({
             {copy.catalogLabel}
           </Link>
         </footer>
-      }
-    />
+      </div>
+    </div>
   );
 }

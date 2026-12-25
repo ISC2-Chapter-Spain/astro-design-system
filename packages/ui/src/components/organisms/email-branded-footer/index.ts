@@ -1,5 +1,9 @@
 export { EmailBrandedFooter } from "./EmailBrandedFooter";
-export type { EmailBrandedFooterProps } from "./types";
+export type {
+  EmailBrandedFooterProps,
+  EmailBrandedFooterUnsubscribePair,
+  EmailBrandedFooterWebVersionPair,
+} from "./types";
 export {
   emailBrandedFooterBand,
   emailBrandedFooterCellStyle,
