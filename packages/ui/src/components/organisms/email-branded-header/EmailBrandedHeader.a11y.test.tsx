@@ -1,17 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
-import {
-  axeViolations,
-  expectNoA11yViolations,
-} from "../../../../../../tests/a11y/axe";
-import {
-  chapterSpainLockupOnDarkLogoSrc,
-  chapterSpainLogoAlt,
-} from "../../../assets/brand/logo-src";
+import { expectNoA11yViolations } from "../../../../../../tests/a11y/axe";
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
-
-const logoSrc = chapterSpainLockupOnDarkLogoSrc;
-const logoAlt = chapterSpainLogoAlt;
 
 function mount(node: React.ReactNode): HTMLElement {
   document.body.innerHTML = renderToStaticMarkup(node);
@@ -25,14 +15,7 @@ function mount(node: React.ReactNode): HTMLElement {
 }
 
 test("a named logo can receive focus and has no axe violations", async () => {
-  const table = mount(
-    <EmailBrandedHeader
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt={logoAlt}
-      title="Boletín"
-    />,
-  );
+  const table = mount(<EmailBrandedHeader title="Boletín" />);
   expect(table.tagName).toBe("TABLE");
   expect(table.getAttribute("role")).toBe("presentation");
   expect(table.getAttribute("data-slot")).toBe("email-branded-header");
@@ -45,16 +28,13 @@ test("a named logo can receive focus and has no axe violations", async () => {
   await expectNoA11yViolations(table.outerHTML);
 });
 
-test("a logo with no accessible name is reported", async () => {
-  mount(
-    <EmailBrandedHeader
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt=""
-    />,
+test("the fixed logo alt names the image and the link keeps the chapter home", async () => {
+  const table = mount(<EmailBrandedHeader />);
+  expect(table.querySelector("img")?.getAttribute("alt")).toBe(
+    "ISC2 Chapter Spain",
   );
-  const image = document.querySelector("img");
-  expect(image?.getAttribute("alt")).toBe("");
-  const violations = await axeViolations(document.body.innerHTML);
-  expect(violations.map((violation) => violation.id)).toContain("link-name");
+  expect(table.querySelector("a")?.getAttribute("href")).toBe(
+    "https://www.isc2chapter-spain.com",
+  );
+  await expectNoA11yViolations(table.outerHTML);
 });

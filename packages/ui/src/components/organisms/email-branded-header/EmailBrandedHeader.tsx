@@ -1,6 +1,11 @@
 import {
+  chapterSpainLockupOnDarkLogoSrc,
+  chapterSpainLogoAlt,
+} from "../../../assets/brand/logo-src";
+import {
   type EmailBrandedHeaderProps,
   emailBrandedHeaderCellStyle,
+  emailBrandedHeaderHomeHref,
   emailBrandedHeaderLinkStyle,
   emailBrandedHeaderLogoCellStyle,
   emailBrandedHeaderLogoStyle,
@@ -16,13 +21,7 @@ import {
  * form receipts, account mail, and one-off announcements do not use it.
  * The fill and title color come from the email token subset. The header does not send mail.
  */
-export function EmailBrandedHeader({
-  id,
-  homeHref,
-  logoSrc,
-  logoAlt,
-  title,
-}: EmailBrandedHeaderProps) {
+export function EmailBrandedHeader({ id, title }: EmailBrandedHeaderProps) {
   return (
     <table
       id={id}
@@ -49,10 +48,13 @@ export function EmailBrandedHeader({
               <tbody>
                 <tr>
                   <td style={emailBrandedHeaderLogoCellStyle()}>
-                    <a href={homeHref} style={emailBrandedHeaderLinkStyle()}>
+                    <a
+                      href={emailBrandedHeaderHomeHref}
+                      style={emailBrandedHeaderLinkStyle()}
+                    >
                       <img
-                        src={logoSrc}
-                        alt={logoAlt}
+                        src={chapterSpainLockupOnDarkLogoSrc}
+                        alt={chapterSpainLogoAlt}
                         style={emailBrandedHeaderLogoStyle()}
                       />
                     </a>
