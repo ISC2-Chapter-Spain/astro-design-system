@@ -9,25 +9,17 @@ import { EmailBrandedHeader } from "./EmailBrandedHeader";
  * component; `title` is the only content parameter, supplied by the caller
  * because it carries the language. The fill and title color come from the email
  * token subset. The header does not send mail.
+ *
+ * The component has exactly one presentation: the masthead inside the
+ * newsletter shell, shown by the single `InNewsletterShell` story below.
  */
 const meta = {
   title: "organisms/EmailBrandedHeader",
   component: EmailBrandedHeader,
   tags: ["autodocs"],
-  args: {
-    title: "Boletín",
-  },
-  argTypes: {
-    title: {
-      control: "text",
-      description: "Optional chapter title under the logo (empty hides it)",
-    },
-    id: { table: { disable: true } },
-  },
   parameters: {
-    controls: {
-      include: ["title"],
-    },
+    layout: "fullscreen",
+    controls: { disable: true },
   },
 } satisfies Meta<typeof EmailBrandedHeader>;
 
@@ -35,40 +27,21 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Args-driven playground for Controls. Galleries below keep their own fixtures. */
-export const Playground: Story = {
-  render: ({ title, ...args }) => (
-    <EmailBrandedHeader {...args} title={title || undefined} />
-  ),
-};
-
-/** Spanish masthead with the fixed brand logo and a title. */
-export const Default: Story = {
-  args: {
-    title: "Boletín",
-  },
-};
-
-/** English title with the same subset colors and the same fixed logo. */
-export const English: Story = {
-  args: {
-    title: "Newsletter",
-  },
-};
-
-/** Logo only, without a title row. */
-export const LogoOnly: Story = {
-  args: {},
-};
-
-/** Masthead inside the newsletter column rendered by EmailNewsletterShell. */
+/**
+ * The only variant of EmailBrandedHeader: the masthead inside the newsletter
+ * column rendered by EmailNewsletterShell, with the configured title and the
+ * shell's dark footer under the body.
+ */
 export const InNewsletterShell: Story = {
-  parameters: { layout: "fullscreen" },
   render: () => (
     <EmailNewsletterShell
       id="newsletter"
       mainId="content"
       title="Boletín"
+      unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
+      unsubscribeLabel="Cancelar suscripción"
+      webVersionHref="https://www.isc2chapter-spain.com/newsletter"
+      webVersionLabel="Ver en el navegador"
       legal="ISC2 Chapter Spain. Madrid."
       main={<div className="min-h-16 w-full bg-muted" />}
     />
