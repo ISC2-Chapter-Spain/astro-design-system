@@ -1,9 +1,10 @@
 import {
-  chapterSpainLockupLogoSrc,
+  chapterSpainLockupOnDarkLogoSrc,
   chapterSpainLogoAlt,
 } from "../../../assets/brand/logo-src";
 import {
   type EmailBrandedFooterProps,
+  emailBrandedFooterBand,
   emailBrandedFooterCellStyle,
   emailBrandedFooterHomeHref,
   emailBrandedFooterLegalStyle,
@@ -11,13 +12,13 @@ import {
   emailBrandedFooterLinkStyle,
   emailBrandedFooterLogoLinkStyle,
   emailBrandedFooterLogoStyle,
-  emailBrandedFooterMuted,
 } from "./types";
 
 /**
- * Renders a table-safe newsletter footer with the fixed chapter logo, the
- * required legal line, and the optional unsubscribe and web version rows.
- * Colors come from the email token subset. The footer does not send mail.
+ * Renders a table-safe newsletter footer with the fixed chapter logo on its
+ * on-dark lockup, the required legal line, and the optional unsubscribe and web
+ * version rows. Colors come from the email token subset: the dark band is
+ * foreground and the text is background. The footer does not send mail.
  */
 export function EmailBrandedFooter({
   id,
@@ -40,7 +41,7 @@ export function EmailBrandedFooter({
       <tbody>
         <tr>
           <td
-            bgcolor={emailBrandedFooterMuted}
+            bgcolor={emailBrandedFooterBand}
             style={emailBrandedFooterCellStyle()}
           >
             <table
@@ -58,7 +59,7 @@ export function EmailBrandedFooter({
                       style={emailBrandedFooterLogoLinkStyle()}
                     >
                       <img
-                        src={chapterSpainLockupLogoSrc}
+                        src={chapterSpainLockupOnDarkLogoSrc}
                         alt={chapterSpainLogoAlt}
                         style={emailBrandedFooterLogoStyle()}
                       />
