@@ -18,26 +18,26 @@ export const emailBrandedFooterRowGap = "8px";
 /** Corner for the email footer. Matches emails/subset.json radius.base. */
 export const emailBrandedFooterRadius = "0";
 
+/** Home destination the footer logo links to. */
+export const emailBrandedFooterHomeHref = "https://www.isc2chapter-spain.com";
+
+/** Coupled unsubscribe pair: a destination and its link text arrive together or not at all. */
+type EmailBrandedFooterUnsubscribePair =
+  | { unsubscribeHref: string; unsubscribeLabel: string }
+  | { unsubscribeHref?: never; unsubscribeLabel?: never };
+
+/** Coupled web version pair: a destination and its link text arrive together or not at all. */
+type EmailBrandedFooterWebVersionPair =
+  | { webVersionHref: string; webVersionLabel: string }
+  | { webVersionHref?: never; webVersionLabel?: never };
+
 export type EmailBrandedFooterProps = {
   /** Id of the root table. Omitted when the caller does not need one. */
   id?: string;
-  /** Home destination for the logo. */
-  homeHref: string;
-  /** Logo image source. The caller hosts the asset. */
-  logoSrc: string;
-  /** Meaningful alt for the logo. The caller supplies the language. */
-  logoAlt: string;
-  /** Unsubscribe destination. The caller hosts the ESP or form. */
-  unsubscribeHref: string;
-  /** Unsubscribe link text. The caller supplies the language. */
-  unsubscribeLabel: string;
-  /** Browser (web version) destination. */
-  webVersionHref: string;
-  /** Web version link text. The caller supplies the language. */
-  webVersionLabel: string;
-  /** Optional legal line under the logo. The caller supplies the language. */
-  legal?: string;
-};
+  /** Required legal line under the logo. The caller supplies the language. */
+  legal: string;
+} & EmailBrandedFooterUnsubscribePair &
+  EmailBrandedFooterWebVersionPair;
 
 /** Inline styles for the muted footer cell. */
 export function emailBrandedFooterCellStyle(): CSSProperties {
@@ -68,7 +68,7 @@ export function emailBrandedFooterLogoStyle(): CSSProperties {
   };
 }
 
-/** Inline styles for the optional legal line. */
+/** Inline styles for the legal line. */
 export function emailBrandedFooterLegalStyle(): CSSProperties {
   return {
     margin: "0",

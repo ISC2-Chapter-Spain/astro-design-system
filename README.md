@@ -1446,15 +1446,12 @@ import { EmailBrandedHeader } from "@isc2-chapter-spain/ui";
 <EmailBrandedHeader title="Boletín" />;
 ```
 
-- `EmailBrandedFooter` in `packages/ui/src/components/organisms/email-branded-footer`. It is a table-safe newsletter footer. The root is a presentation table with one cell. The cell fill is the email subset muted `#f5f5f5`, and the legal line and links use foreground `#0a0a0a`, so the pair clears 4.5:1. The type is `Arial, sans-serif`. Padding is `24px` from the email spacing steps. The corner is `0`. The logo `src`, meaningful `alt`, home `href`, unsubscribe and web version slots, and optional legal line come from the caller, so the same footer can show Spanish or English. The logo image is a slot; this package does not ship a logo file. Unsubscribe and web version are plain links; this component does not talk to an ESP and does not send mail. The component does not accept `style` or `className`. Legacy chapter newsletters used `#006852`; that green stays under [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) and is not an EmailBrandedFooter color.
+- `EmailBrandedFooter` in `packages/ui/src/components/organisms/email-branded-footer`. It is a table-safe newsletter footer. The root is a presentation table with one cell. The cell fill is the email subset muted `#f5f5f5`, and the legal line and links use foreground `#0a0a0a`, so the pair clears 4.5:1. The type is `Arial, sans-serif`. Padding is `24px` from the email spacing steps. The corner is `0`. The logo `src`, meaningful `alt` and home `href` are fixed inside the component: the logo points at `https://www.isc2chapter-spain.com` and renders the chapter lockup with the alt `ISC2 Chapter Spain`, the same brand the masthead carries ([ADR 0016](docs/adr/0016-email-branded-header-fixed-brand.md)). The legal line is required and comes from the caller, because it carries the language. The unsubscribe and web version rows are optional: each pairs a destination with its link text, the two members arrive together or not at all, and an absent pair omits its row. Unsubscribe and web version are plain links; this component does not talk to an ESP and does not send mail. The component does not accept `style` or `className`. Legacy chapter newsletters used `#006852`; that green stays under [#94](https://github.com/ISC2-Chapter-Spain/astro-design-system/issues/94) and is not an EmailBrandedFooter color.
 
 ```tsx
 import { EmailBrandedFooter } from "@isc2-chapter-spain/ui";
 
 <EmailBrandedFooter
-  homeHref="https://www.isc2chapter-spain.com"
-  logoSrc="https://www.isc2chapter-spain.com/logo.png"
-  logoAlt="ISC2 Chapter Spain"
   unsubscribeHref="https://www.isc2chapter-spain.com/unsubscribe"
   unsubscribeLabel="Cancelar suscripción"
   webVersionHref="https://www.isc2chapter-spain.com/newsletter"
