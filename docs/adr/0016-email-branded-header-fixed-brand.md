@@ -60,6 +60,13 @@ form, without a browser view link, or without both; its legal line is never opti
    the 4.5:1 threshold with wide margin. No new email token is added to `emails/subset.json`; the footer
    keeps its padding, row gap, radius, type stack and row order.
 
+8. **The newsletter shell owns the masthead and footer composition.** `EmailNewsletterShell` no longer
+   takes `header` or `footer` as arbitrary nodes: it renders `EmailBrandedHeader` in the header row and
+   `EmailBrandedFooter` in the footer row and forwards `title`, `legal` and the two optional footer
+   pairs, so a newsletter cannot render a frame without the brand header and footer. `NewsletterWebPreview`
+   stops using the shell: the browser preview is not an email and keeps its own `<header>`, `<main>` and
+   `<footer>` markup, unchanged.
+
 ## Consequences
 
 - A newsletter masthead can no longer point at another host, show the light-surface lockup, or ship a
@@ -71,5 +78,9 @@ form, without a browser view link, or without both; its legal line is never opti
   stops forcing an ESP unsubscribe link or a browser view link that the sender does not have.
 - The email footer now shares the dark band of the web `SiteFooter`, so a reader who opens the web
   version sees the same closing scheme in the browser and in the mail.
+- A newsletter frame always opens with the chapter masthead and closes with the dark footer; a caller
+  can still omit the title and both footer link pairs, but not the brand components themselves.
+- The browser preview of a newsletter no longer shares the email frame, so the page owns its own
+  landmarks and the shell stays an email-only table.
 - The logo is shipped by the brand asset module as a data URI inside the built component, so an email
   client that blocks data URIs shows the alt text and the link.

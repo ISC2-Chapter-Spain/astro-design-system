@@ -22,12 +22,12 @@ export const emailBrandedFooterRadius = "0";
 export const emailBrandedFooterHomeHref = "https://www.isc2chapter-spain.com";
 
 /** Coupled unsubscribe pair: a destination and its link text arrive together or not at all. */
-type EmailBrandedFooterUnsubscribePair =
+export type EmailBrandedFooterUnsubscribePair =
   | { unsubscribeHref: string; unsubscribeLabel: string }
   | { unsubscribeHref?: never; unsubscribeLabel?: never };
 
 /** Coupled web version pair: a destination and its link text arrive together or not at all. */
-type EmailBrandedFooterWebVersionPair =
+export type EmailBrandedFooterWebVersionPair =
   | { webVersionHref: string; webVersionLabel: string }
   | { webVersionHref?: never; webVersionLabel?: never };
 
