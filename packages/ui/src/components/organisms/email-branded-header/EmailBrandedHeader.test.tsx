@@ -13,6 +13,7 @@ import {
   emailBrandedHeaderHomeHref,
   emailBrandedHeaderLinkStyle,
   emailBrandedHeaderLogoCellStyle,
+  emailBrandedHeaderLogoStyle,
   emailBrandedHeaderTitleStyle,
 } from "./types";
 
@@ -78,11 +79,18 @@ test("pins the full-width band, logo inset, and centered title geometry", () => 
   expect(bandCell).toContain(`bgcolor="${map.color.primary.value}"`);
   expect(bandCell).toContain(`background-color:${map.color.primary.value}`);
   expect(bandCell).not.toMatch(/padding(?:-(?:left|right|top|bottom))?:/);
-  const logoCellStyle = html.match(/<td style="([^"]*)">\s*<a /)?.[1] ?? "";
-  expect(logoCellStyle).toContain(`padding-left:${map.spacing["1"].value}`);
-  expect(logoCellStyle).not.toContain("padding-right");
+  const logoCellTag = html.match(/<td[^>]*>\s*<a /)?.[0] ?? "";
+  expect(logoCellTag).toContain('align="center"');
+  expect(logoCellTag).not.toContain("bgcolor");
+  const logoCellStyle = logoCellTag.match(/style="([^"]*)"/)?.[1] ?? "";
+  for (const side of ["left", "right", "top", "bottom"]) {
+    expect(logoCellStyle).toContain(
+      `padding-${side}:${map.spacing["1"].value}`,
+    );
+  }
   const imageTag = html.match(/<img[^>]*>/)?.[0] ?? "";
   expect(imageTag).toContain("display:block");
+  expect(imageTag).toContain("margin:0 auto");
   expect(imageTag).toContain("border:0");
   const titleCell = html.match(
     /<td align="center" style="([^"]*)">([^<]*)<\/td>/,
@@ -102,7 +110,7 @@ test("omits the title row when the title is absent", () => {
   expect(html).toContain('alt="ISC2 Chapter Spain"');
   expect(html).not.toContain("Boletín");
   expect(html).not.toContain("Newsletter");
-  expect(html).not.toContain('align="center"');
+  expect([...html.matchAll(/<td align="center"[^>]*>/g)]).toHaveLength(1);
   expect(html).not.toContain('width="25%"');
   expect(html).not.toContain("text-align:center");
 });
@@ -142,8 +150,16 @@ test("style helpers match the email subset", () => {
   });
   expect(emailBrandedHeaderLogoCellStyle()).toEqual({
     paddingLeft: map.spacing["1"].value,
+    paddingRight: map.spacing["1"].value,
     paddingTop: map.spacing["1"].value,
     paddingBottom: map.spacing["1"].value,
+  });
+  expect(emailBrandedHeaderLogoStyle()).toEqual({
+    display: "block",
+    margin: "0 auto",
+    border: "0",
+    outline: "none",
+    textDecoration: "none",
   });
   expect(emailBrandedHeaderLinkStyle()).toEqual({
     display: "block",
