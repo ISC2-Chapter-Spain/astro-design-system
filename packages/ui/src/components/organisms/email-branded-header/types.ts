@@ -1,5 +1,12 @@
 import type { CSSProperties } from "react";
 
+/**
+ * Home destination for the masthead logo. Every chapter newsletter points at
+ * the same chapter site, so the component fixes the value instead of taking it
+ * from the caller.
+ */
+export const emailBrandedHeaderHomeHref = "https://www.isc2chapter-spain.com";
+
 /** Fill for the newsletter masthead. Matches emails/subset.json primary. */
 export const emailBrandedHeaderPrimary = "#3f8e44";
 
@@ -24,12 +31,6 @@ export const emailBrandedHeaderRadius = "0";
 export type EmailBrandedHeaderProps = {
   /** Id of the root table. Omitted when the caller does not need one. */
   id?: string;
-  /** Home destination for the logo. */
-  homeHref: string;
-  /** Logo image source. The caller hosts the asset. */
-  logoSrc: string;
-  /** Meaningful alt for the logo. The caller supplies the language. */
-  logoAlt: string;
   /** Optional chapter title under the logo. The caller supplies the language. */
   title?: string;
 };

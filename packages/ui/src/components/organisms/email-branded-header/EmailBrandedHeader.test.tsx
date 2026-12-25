@@ -10,6 +10,7 @@ import {
 import { EmailBrandedHeader } from "./EmailBrandedHeader";
 import {
   emailBrandedHeaderCellStyle,
+  emailBrandedHeaderHomeHref,
   emailBrandedHeaderLinkStyle,
   emailBrandedHeaderLogoCellStyle,
   emailBrandedHeaderTitleStyle,
@@ -22,6 +23,7 @@ const root = path.resolve(
 
 const logoSrc = chapterSpainLockupOnDarkLogoSrc;
 const logoAlt = chapterSpainLogoAlt;
+const homeHref = "https://www.isc2chapter-spain.com";
 
 type EmailSubset = {
   color: Record<string, { value: string }>;
@@ -40,21 +42,17 @@ function subset(): EmailSubset {
 test("renders a table-safe masthead with a named logo", () => {
   const map = subset();
   const html = renderToStaticMarkup(
-    <EmailBrandedHeader
-      id="masthead"
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt={logoAlt}
-      title="Boletín"
-    />,
+    <EmailBrandedHeader id="masthead" title="Boletín" />,
   );
   expect(html).toContain("<table");
   expect(html).toContain('role="presentation"');
   expect(html).toContain('data-slot="email-branded-header"');
   expect(html).toContain('id="masthead"');
-  expect(html).toContain('href="https://www.isc2chapter-spain.com"');
+  expect(html).toContain(`href="${homeHref}"`);
   expect(html).toContain(`src="${logoSrc}"`);
-  expect(html).toContain('alt="ISC2 Chapter Spain"');
+  expect(html).toContain(`alt="${logoAlt}"`);
+  expect(logoAlt).toBe("ISC2 Chapter Spain");
+  expect(emailBrandedHeaderHomeHref).toBe(homeHref);
   expect(html).toContain(">Boletín<");
   expect(html).toContain(`bgcolor="${map.color.primary.value}"`);
   expect(html).toContain(`background-color:${map.color.primary.value}`);
@@ -72,14 +70,7 @@ test("renders a table-safe masthead with a named logo", () => {
 
 test("pins the full-width band, logo inset, and centered title geometry", () => {
   const map = subset();
-  const html = renderToStaticMarkup(
-    <EmailBrandedHeader
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt={logoAlt}
-      title="Boletín"
-    />,
-  );
+  const html = renderToStaticMarkup(<EmailBrandedHeader title="Boletín" />);
   const rootTag = html.match(/^<table[^>]*>/)?.[0] ?? "";
   expect(rootTag).toContain('width="100%"');
   expect(rootTag).not.toMatch(/max-width|margin|border-radius/);
@@ -107,19 +98,40 @@ test("pins the full-width band, logo inset, and centered title geometry", () => 
 });
 
 test("omits the title row when the title is absent", () => {
-  const html = renderToStaticMarkup(
-    <EmailBrandedHeader
-      homeHref="https://www.isc2chapter-spain.com"
-      logoSrc={logoSrc}
-      logoAlt={logoAlt}
-    />,
-  );
+  const html = renderToStaticMarkup(<EmailBrandedHeader />);
   expect(html).toContain('alt="ISC2 Chapter Spain"');
   expect(html).not.toContain("Boletín");
   expect(html).not.toContain("Newsletter");
   expect(html).not.toContain('align="center"');
   expect(html).not.toContain('width="25%"');
   expect(html).not.toContain("text-align:center");
+});
+
+test("fixes the brand values and removes the three brand props", () => {
+  const directory = path.dirname(fileURLToPath(import.meta.url));
+  const html = renderToStaticMarkup(<EmailBrandedHeader title="Boletín" />);
+  expect(html).toContain('href="https://www.isc2chapter-spain.com"');
+  expect(html).toContain(`src="${chapterSpainLockupOnDarkLogoSrc}"`);
+  expect(html).toContain('alt="ISC2 Chapter Spain"');
+  const types = readFileSync(path.join(directory, "types.ts"), "utf8");
+  const propsBlock = types.match(
+    /export type EmailBrandedHeaderProps = \{[\s\S]*?\};/,
+  )?.[0];
+  expect(propsBlock).toBeDefined();
+  expect(propsBlock).toContain("id?: string;");
+  expect(propsBlock).toContain("title?: string;");
+  for (const removed of ["homeHref", "logoSrc", "logoAlt"]) {
+    expect(propsBlock, removed).not.toContain(removed);
+  }
+});
+
+test("the removed brand props are a type error for callers", () => {
+  const markup = renderToStaticMarkup(
+    // @ts-expect-error homeHref, logoSrc and logoAlt are no longer props.
+    <EmailBrandedHeader homeHref="https://example.com" logoAlt="Other" />,
+  );
+  expect(markup).toContain('href="https://www.isc2chapter-spain.com"');
+  expect(markup).toContain('alt="ISC2 Chapter Spain"');
 });
 
 test("style helpers match the email subset", () => {
