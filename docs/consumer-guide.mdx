@@ -162,9 +162,11 @@ the optional currency `Select` (named by `currency.label`, default `Currency`, w
 `value`, `options` and `onChange`) followed by the `SiteHeaderMiniCart` it composes from
 the `cart` mini cart props. `showCart` false drops the currency select and the mini cart
 together. The bar surface is dark, so a CTA node that sets its own text color passes
-`className="text-white-00"`. The nav keeps `p-8`, renders the `brand`
-slot followed by one `Button` with the `siteHeaderMenuTrigger` variant per entry of
-`menus` (`{ id, label, content }`), and names itself with `navLabel` when given.
+`className="text-white-00"`. The nav keeps `p-8` and stacks the brand slot and the menu
+triggers in a column below `md`, then lays them out in one horizontal row from `md` up
+with vertical centring and a column gap. It renders the `brand` slot followed by one
+`Button` with the `siteHeaderMenuTrigger` variant per entry of `menus`
+(`{ id, label, content }`), and names itself with `navLabel` when given.
 
 Each trigger opens the `SiteHeaderMenu` of its entry, which shows the entry content
 and takes the entry label as the accessible name of the panel; a second click on the

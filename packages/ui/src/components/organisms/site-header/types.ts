@@ -34,7 +34,8 @@ export const siteHeaderSkipLinkClass: string = [
 ].join(" ");
 
 /** Class string for the navigation row that holds the brand slot and the menu triggers. */
-export const siteHeaderNavClass: string = "flex flex-col gap-2 p-8";
+export const siteHeaderNavClass: string =
+  "flex flex-col gap-2 p-8 md:flex-row md:items-center md:gap-6";
 
 /** One navigation menu: its identity, trigger label and panel blocks. */
 export type SiteHeaderMenuEntry = {
