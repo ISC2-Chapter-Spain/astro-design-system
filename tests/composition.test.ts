@@ -193,6 +193,27 @@ const exceptions: readonly (
     reason:
       "README SiteHeader paragraph: the header renders the SiteHeaderUtilityBar organism at the same tier.",
   },
+  {
+    kind: "same-tier-import",
+    file: "packages/ui/src/components/organisms/site-header-utility-bar/SiteHeaderUtilityBar.tsx",
+    specifier: "../site-header-mini-cart",
+    reason:
+      "README SiteHeaderUtilityBar paragraph: the bar composes the SiteHeaderMiniCart organism at the same tier from the mini cart props.",
+  },
+  {
+    kind: "same-tier-import",
+    file: "packages/ui/src/components/organisms/site-header-utility-bar/types.ts",
+    specifier: "../site-header-mini-cart",
+    reason:
+      "README SiteHeaderUtilityBar paragraph: the bar cart props reuse the SiteHeaderMiniCartProps type the mini cart organism owns.",
+  },
+  {
+    kind: "same-tier-import",
+    file: "packages/ui/src/components/organisms/site-header/types.ts",
+    specifier: "../site-header-utility-bar/types",
+    reason:
+      "README SiteHeader paragraph: the header reuses the currency and mini cart props types the utility bar owns.",
+  },
 ];
 
 const rawElementPattern = /<(button|a|img|input)(?=[\s>])/g;

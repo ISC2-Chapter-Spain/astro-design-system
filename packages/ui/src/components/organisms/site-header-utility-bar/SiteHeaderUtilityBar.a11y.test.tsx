@@ -21,11 +21,32 @@ const search = (
   </Button>
 );
 
-const cart = (
-  <Link href="#cart" variant="foreground" className="text-white-00">
-    Cart (2)
-  </Link>
-);
+const currency = {
+  label: "Currency",
+  value: "usd",
+  options: [
+    { value: "usd", label: "USD $" },
+    { value: "eur", label: "EUR €" },
+  ],
+};
+
+const cart = {
+  count: 2,
+  items: [
+    {
+      id: "cc",
+      href: "#cc",
+      name: "CC training kit",
+      price: "$ 249.00",
+      image: { src: "https://placehold.org/160x160", alt: "CC training kit" },
+    },
+  ],
+  subtotal: "$ 249.00",
+  taxes: "$ 0.00",
+  total: "$ 249.00",
+  onRemoveItem: () => {},
+  checkout: { href: "#cart" },
+};
 
 const barProps: SiteHeaderUtilityBarProps = {
   utilityCta: (
@@ -34,6 +55,7 @@ const barProps: SiteHeaderUtilityBarProps = {
     </Link>
   ),
   search,
+  currency,
   cart,
 };
 
@@ -62,7 +84,9 @@ test("the utility bar has no axe violations", async () => {
 
 test("the utility bar without a CTA has no axe violations", async () => {
   await expectNoA11yViolations(
-    page(<SiteHeaderUtilityBar search={search} cart={cart} />),
+    page(
+      <SiteHeaderUtilityBar search={search} currency={currency} cart={cart} />,
+    ),
   );
 });
 

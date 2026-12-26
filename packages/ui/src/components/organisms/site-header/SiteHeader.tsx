@@ -1,12 +1,6 @@
 import { useRef, useState } from "react";
 import { Button } from "../../atoms/button";
 import { Link } from "../../atoms/link";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from "../../atoms/select";
 import { SiteHeaderMenu } from "../site-header-menu";
 import { SiteHeaderUtilityBar } from "../site-header-utility-bar";
 import { SiteSearch } from "../site-search";
@@ -44,15 +38,16 @@ function SearchIcon() {
  * The chapter header. It is a header landmark that stays sticky at the top and
  * carries the border of the whole header. A dark utility tab floats at the top
  * edge of the header, above the navigation row: it holds the optional caller
- * CTA, the search trigger, and the cart group with the optional currency
- * select and the optional cart slot. Below it, the navigation row holds the
- * brand slot and one `Button` trigger per menu. The search panel and one menu
- * panel per menu hang inside the same wrapper, absolutely positioned below the
- * navigation row, so opening one overlays the page without growing the header
- * box. Only one panel is open at a time: opening search closes an open menu,
- * opening a menu closes search, and the trigger of the open menu closes it on a
- * second click. Every label, every destination and every menu block come from
- * the caller, so the same header shows Spanish or English.
+ * CTA, the search trigger, and the cart group the bar composes from the
+ * optional currency select and the forwarded mini cart props. Below it, the
+ * navigation row holds the brand slot and one `Button` trigger per menu. The
+ * search panel and one menu panel per menu hang inside the same wrapper,
+ * absolutely positioned below the navigation row, so opening one overlays the
+ * page without growing the header box. Only one panel is open at a time:
+ * opening search closes an open menu, opening a menu closes search, and the
+ * trigger of the open menu closes it on a second click. Every label, every
+ * destination and every menu block come from the caller, so the same header
+ * shows Spanish or English.
  */
 export function SiteHeader({
   brand,
@@ -89,11 +84,6 @@ export function SiteHeader({
     setOpenMenuId((current) => (current === id ? null : id));
   }
 
-  const selectedCurrencyLabel = currency
-    ? (currency.options.find((option) => option.value === currency.value)
-        ?.label ?? currency.value)
-    : undefined;
-
   const searchTrigger = (
     <Button
       ref={searchTriggerRef}
@@ -109,43 +99,6 @@ export function SiteHeader({
       <SearchIcon />
     </Button>
   );
-
-  const cartGroup =
-    currency == null && cart == null ? undefined : (
-      <>
-        {currency == null ? null : (
-          <div
-            data-slot="site-header-utility-currency"
-            className="flex items-center"
-          >
-            <Select value={currency.value} onValueChange={currency.onChange}>
-              <SelectTrigger
-                size="sm"
-                className="text-white-00"
-                aria-label={currency.label ?? "Currency"}
-              >
-                <span data-slot="select-value">{selectedCurrencyLabel}</span>
-              </SelectTrigger>
-              <SelectContent position="popper">
-                {currency.options.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        )}
-        {cart == null ? null : (
-          <div
-            data-slot="site-header-utility-cart"
-            className="flex items-center"
-          >
-            {cart}
-          </div>
-        )}
-      </>
-    );
 
   return (
     <header
@@ -164,7 +117,8 @@ export function SiteHeader({
           utilityCta={utilityCta}
           showCart={showCart}
           search={searchTrigger}
-          cart={cartGroup}
+          currency={currency}
+          cart={cart}
         />
         <nav
           data-slot="site-header-nav"

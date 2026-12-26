@@ -1,5 +1,14 @@
 import type { ReactNode } from "react";
 import type { SearchGuidanceProps } from "../../molecules/search-guidance/types";
+import type {
+  SiteHeaderCurrency,
+  SiteHeaderUtilityBarCartProps,
+} from "../site-header-utility-bar/types";
+
+export type {
+  SiteHeaderCurrency,
+  SiteHeaderCurrencyOption,
+} from "../site-header-utility-bar/types";
 
 const siteHeaderClass = [
   "sticky",
@@ -37,21 +46,6 @@ export type SiteHeaderMenuEntry = {
   content: ReactNode;
 };
 
-/** One option of the currency select in the utility bar. */
-export type SiteHeaderCurrencyOption = {
-  value: string;
-  label: string;
-};
-
-/** Optional currency select of the utility bar. */
-export type SiteHeaderCurrency = {
-  /** Accessible name of the select. Defaults to `Currency`. */
-  label?: string;
-  value: string;
-  options: readonly SiteHeaderCurrencyOption[];
-  onChange?: (value: string) => void;
-};
-
 export type SiteHeaderProps = {
   /** Brand slot rendered first in the navigation row. */
   brand: ReactNode;
@@ -65,12 +59,12 @@ export type SiteHeaderProps = {
   skipHref: string;
   /** Optional first item of the utility bar, left of the search trigger. */
   utilityCta?: ReactNode;
-  /** Show the currency select and the mini cart trigger in the utility bar. Defaults to `true`. */
+  /** Show the currency select and the mini cart in the utility bar. Defaults to `true`. */
   showCart?: boolean;
   /** Optional currency select of the utility bar. */
   currency?: SiteHeaderCurrency;
-  /** Optional right slot of the utility bar, typically `SiteHeaderMiniCart`. */
-  cart?: ReactNode;
+  /** Mini cart props the header forwards to the utility bar, which composes `SiteHeaderMiniCart`. */
+  cart?: SiteHeaderUtilityBarCartProps;
   /** Accessible name of the search button in the utility bar. */
   searchLabel: string;
   /** Search input placeholder and accessible name. */

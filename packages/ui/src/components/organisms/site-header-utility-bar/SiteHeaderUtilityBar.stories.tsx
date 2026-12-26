@@ -57,16 +57,34 @@ const searchFixture = (
   </Button>
 );
 
-/** Cart group fixture: the currency select and the mini cart trigger sit here. */
-const cartFixture = (
-  <Link
-    href="#cart"
-    variant="foreground"
-    className="px-2 text-xs text-white-00"
-  >
-    Cart (2)
-  </Link>
-);
+/** Currency select fixture: the bar renders the select from these props. */
+const currencyFixture = {
+  label: "Currency",
+  value: "usd",
+  options: [
+    { value: "usd", label: "USD $" },
+    { value: "eur", label: "EUR €" },
+  ],
+};
+
+/** Mini cart fixture: the bar composes `SiteHeaderMiniCart` from these props. */
+const miniCartFixture = {
+  count: 2,
+  items: [
+    {
+      id: "cc",
+      href: "#cc",
+      name: "CC training kit",
+      price: "$ 249.00",
+      image: { src: "https://placehold.org/160x160", alt: "CC training kit" },
+    },
+  ],
+  subtotal: "$ 249.00",
+  taxes: "$ 0.00",
+  total: "$ 249.00",
+  onRemoveItem: () => {},
+  checkout: { href: "#cart" },
+};
 
 function utilityCtaNode(fixture: UtilityCtaFixture): ReactNode {
   const entry = utilityCtaFixtures[fixture];
@@ -102,10 +120,11 @@ function BarFrame({ children }: { children: ReactNode }) {
 
 /**
  * SiteHeaderUtilityBar is the dark utility tab of the header: the optional
- * caller CTA, the search trigger the header injects and the cart group with the
- * currency select and the mini cart trigger. It is absolutely positioned at the
- * top edge of the header and paints over the navigation row instead of pushing
- * it down. `showCart` false drops the whole cart group.
+ * caller CTA, the search trigger the header injects and the cart group the bar
+ * owns: the currency select and the composed `SiteHeaderMiniCart`, currency
+ * first. It is absolutely positioned at the top edge of the header and paints
+ * over the navigation row instead of pushing it down. `showCart` false drops
+ * the currency select and the mini cart together.
  */
 const meta = {
   title: "organisms/SiteHeaderUtilityBar",
@@ -124,10 +143,10 @@ const meta = {
     },
     showCart: {
       control: "boolean",
-      description:
-        "Show the cart group (currency select and mini cart trigger)",
+      description: "Show the cart group (currency select and mini cart)",
     },
     search: { table: { disable: true } },
+    currency: { table: { disable: true } },
     cart: { table: { disable: true } },
     className: { table: { disable: true } },
   },
@@ -151,7 +170,8 @@ export const Playground: Story = {
         utilityCta={utilityCtaNode(utilityCta)}
         showCart={showCart}
         search={searchFixture}
-        cart={cartFixture}
+        currency={currencyFixture}
+        cart={miniCartFixture}
       />
     </BarFrame>
   ),
@@ -164,7 +184,8 @@ export const Default: Story = {
       <SiteHeaderUtilityBar
         utilityCta={utilityCtaNode("registerExam")}
         search={searchFixture}
-        cart={cartFixture}
+        currency={currencyFixture}
+        cart={miniCartFixture}
       />
     </BarFrame>
   ),
@@ -177,13 +198,14 @@ export const WithUtilityCta: Story = {
       <SiteHeaderUtilityBar
         utilityCta={utilityCtaNode("joinChapter")}
         search={searchFixture}
-        cart={cartFixture}
+        currency={currencyFixture}
+        cart={miniCartFixture}
       />
     </BarFrame>
   ),
 };
 
-/** `showCart` false drops the currency select and the mini cart trigger. */
+/** `showCart` false drops the currency select and the mini cart. */
 export const WithoutCart: Story = {
   render: () => (
     <BarFrame>
@@ -191,7 +213,8 @@ export const WithoutCart: Story = {
         utilityCta={utilityCtaNode("registerExam")}
         showCart={false}
         search={searchFixture}
-        cart={cartFixture}
+        currency={currencyFixture}
+        cart={miniCartFixture}
       />
     </BarFrame>
   ),

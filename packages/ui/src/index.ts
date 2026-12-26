@@ -568,9 +568,13 @@ export {
   siteHeaderMiniCartTriggerClass,
   siteHeaderMiniCartVariants,
 } from "./components/organisms/site-header-mini-cart";
-export type { SiteHeaderUtilityBarProps } from "./components/organisms/site-header-utility-bar";
+export type {
+  SiteHeaderUtilityBarCartProps,
+  SiteHeaderUtilityBarProps,
+} from "./components/organisms/site-header-utility-bar";
 export {
   SiteHeaderUtilityBar,
+  siteHeaderCurrencyDefaultLabel,
   siteHeaderUtilityBarClass,
   siteHeaderUtilityBarItemClass,
   siteHeaderUtilityBarRowClass,
