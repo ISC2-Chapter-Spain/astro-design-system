@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { expectNoA11yViolations } from "../../../../../../tests/a11y/axe";
+import { CertificationIcon } from "../../atoms/certification-icon";
 import { SiteHeaderIconSubmenu } from "../../molecules/site-header-icon-submenu";
 import { SiteHeaderImageCta } from "../../molecules/site-header-image-cta";
 import { SiteHeaderMenuInfo } from "../../molecules/site-header-menu-info";
@@ -32,20 +33,10 @@ function menuBlocks() {
         items={[
           {
             icon: (
-              <svg
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  fill="none"
-                  stroke="currentColor"
-                />
-              </svg>
+              <CertificationIcon
+                certification="cc"
+                className="size-6 shrink-0"
+              />
             ),
             title: "CC",
             description: "Cybersecurity Foundations",
