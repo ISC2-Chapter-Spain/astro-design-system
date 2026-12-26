@@ -3,6 +3,7 @@ import path from "node:path";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import { CertificationIcon } from "../../atoms/certification-icon";
 import { SiteHeaderIconSubmenu } from "./SiteHeaderIconSubmenu";
 import {
   siteHeaderIconSubmenuDescriptionVariants,
@@ -14,10 +15,8 @@ import {
   siteHeaderIconSubmenuVariants,
 } from "./types";
 
-const svgIcon: ReactNode = (
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" />
-  </svg>
+const certificationIcon: ReactNode = (
+  <CertificationIcon certification="cc" className="size-6 shrink-0" />
 );
 
 const items = [
@@ -92,15 +91,20 @@ test("renders one anchored grid item per entry in the given order", () => {
   expect(html).not.toContain("rel=");
 });
 
-test("renders inline SVG and image icons with their required classes", () => {
+test("renders a shipped icon atom and image icons with their required classes", () => {
   const inline = renderToStaticMarkup(
     <SiteHeaderIconSubmenu
       title="Online Self-Paced Courses"
-      items={[{ ...items[0], icon: svgIcon }]}
+      items={[{ ...items[0], icon: certificationIcon }]}
     />,
   );
-  expect(inline).toContain('<svg viewBox="0 0 24 24"');
-  expect(inline).toContain('<circle cx="12" cy="12" r="10"');
+  const anchor = inline.match(
+    /<a\b[^>]*href="[^"]*"[^>]*>([\s\S]*?)<\/a>/,
+  )?.[0];
+  expect(anchor).toContain('data-slot="certification-icon"');
+  expect(anchor).toContain('class="size-6 shrink-0"');
+  expect(anchor).toContain('fill="var(--certification-cc)"');
+  expect(inline.match(/data-slot="certification-icon"/g)).toHaveLength(1);
   expect(inline).not.toContain("<img");
 
   const image = renderToStaticMarkup(

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CertificationIcon } from "../../atoms/certification-icon";
 import { SiteHeaderIconSubmenu } from "./SiteHeaderIconSubmenu";
 import type { SiteHeaderIconSubmenuProps } from "./types";
 
@@ -7,16 +8,16 @@ const imageIcon = (name: string) => ({
   alt: "",
 });
 
-const svgIcon = (
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" />
-  </svg>
+const certificationIcon = (id: "cc" | "cissp") => (
+  <CertificationIcon certification={id} className="size-6 shrink-0" />
 );
 
 /**
  * SiteHeaderIconSubmenu is a grid of icon links inside a SiteHeaderMenu: an
- * optional uppercase level-two heading over items that wrap an inline SVG or
- * image icon, a title, and a description.
+ * optional uppercase level-two heading over items that wrap a shipped icon
+ * atom or an image icon, a title, and a description. Icon items take the
+ * shipped icon atoms (`CertificationIcon`, `CartIcon` or `TrashIcon`); ad-hoc
+ * inline SVG placeholders are not the documented usage.
  */
 const meta = {
   title: "molecules/SiteHeaderIconSubmenu",
@@ -52,18 +53,18 @@ type Story = StoryObj<typeof meta>;
 /** Titled icon grid with image icons. */
 export const Default: Story = {};
 
-/** Titled icon grid with inline SVG icons. */
-export const InlineSvgIcons: Story = {
+/** Titled icon grid with shipped certification icon atoms. */
+export const CertificationIcons: Story = {
   args: {
     items: [
       {
-        icon: svgIcon,
+        icon: certificationIcon("cc"),
         title: "CC",
         description: "Cybersecurity Foundations",
         href: "/training/online-self-paced/cc-online-self-paced",
       },
       {
-        icon: svgIcon,
+        icon: certificationIcon("cissp"),
         title: "CISSP",
         description: "Certified Information Systems Security Professional",
         href: "/training/online-self-paced/cissp",

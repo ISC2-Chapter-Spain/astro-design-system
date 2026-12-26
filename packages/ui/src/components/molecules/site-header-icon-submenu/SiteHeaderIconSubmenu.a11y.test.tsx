@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { expectNoA11yViolations } from "../../../../../../tests/a11y/axe";
+import { CertificationIcon } from "../../atoms/certification-icon";
 import { SiteHeaderIconSubmenu } from "./SiteHeaderIconSubmenu";
 
 function mount(node: React.ReactNode): HTMLElement {
@@ -21,9 +22,7 @@ const items = [
   },
   {
     icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" />
-      </svg>
+      <CertificationIcon certification="cissp" className="size-6 shrink-0" />
     ),
     title: "CISSP",
     description: "Certified Information Systems Security Professional",
