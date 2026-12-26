@@ -9,6 +9,7 @@ import { Link } from "../../atoms/link";
 import { SiteHeaderTextSubmenu } from "../../molecules/site-header-text-submenu";
 import { SiteHeader } from "./SiteHeader";
 import type { SiteHeaderProps } from "./types";
+import { siteHeaderNavClass } from "./types";
 
 const guidance = {
   tipsLabel: "Prueba lo siguiente",
@@ -197,7 +198,10 @@ test("renders the sticky header with the utility bar, the nav and both panels", 
   const nav = control(host, "site-header-nav");
   expect(nav.tagName).toBe("NAV");
   expect(nav.getAttribute("aria-label")).toBe("Principal");
-  expect(nav.getAttribute("class")).toBe("flex flex-col gap-2 p-8");
+  expect(nav.getAttribute("class")).toBe(siteHeaderNavClass);
+  expect(nav.getAttribute("class")).toBe(
+    "flex flex-col gap-2 p-8 md:flex-row md:items-center md:gap-6",
+  );
   expect(control(nav, "site-header-brand").textContent).toBe(
     "ISC2 Chapter Spain",
   );
