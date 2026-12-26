@@ -55,7 +55,23 @@ const baseProps: SiteHeaderProps = {
       { value: "eur", label: "EUR €" },
     ],
   },
-  cart: <span data-slot="test-cart">Carrito</span>,
+  cart: {
+    count: 2,
+    items: [
+      {
+        id: "cc",
+        href: "#cc",
+        name: "Kit CC",
+        price: "$ 249.00",
+        image: { src: "https://placehold.org/160x160", alt: "Kit CC" },
+      },
+    ],
+    subtotal: "$ 249.00",
+    taxes: "$ 0.00",
+    total: "$ 249.00",
+    onRemoveItem: () => {},
+    checkout: { href: "#cart" },
+  },
   searchLabel: "Abrir búsqueda",
   placeholder: "Buscar en el sitio",
   submitLabel: "Buscar",
@@ -210,7 +226,7 @@ test("renders the skip link first, hidden until it takes focus", () => {
   expect(className).toContain("focus:not-sr-only");
 });
 
-test("renders the currency select and the cart slot only when the caller passes them", () => {
+test("renders the currency select and the mini cart only when the caller passes them", () => {
   const html = renderToStaticMarkup(<SiteHeader {...baseProps} />);
   const host = document.createElement("div");
   host.innerHTML = html;
@@ -219,7 +235,16 @@ test("renders the currency select and the cart slot only when the caller passes 
   );
   expect(trigger?.getAttribute("aria-label")).toBe("Moneda");
   expect(trigger?.textContent).toBe("USD $");
-  expect(control(host, "site-header-utility-cart").textContent).toBe("Carrito");
+  const cartItem = control(host, "site-header-utility-cart");
+  expect(
+    cartItem.querySelector('[data-slot="site-header-mini-cart"]'),
+  ).toBeTruthy();
+  expect(
+    cartItem
+      .querySelector('[data-slot="site-header-mini-cart-trigger"]')
+      ?.getAttribute("aria-label"),
+  ).toBe("cart 2");
+  expect(cartItem.textContent).toContain("Kit CC");
 
   const bare = renderToStaticMarkup(
     <SiteHeader
@@ -265,6 +290,11 @@ test("the utility bar trigger and the currency trigger read on the dark surface"
     "site-header-utility-currency",
   ).querySelector<HTMLElement>('[data-slot="select-trigger"]');
   expect(currencyTrigger?.getAttribute("class")).toContain("text-white-00");
+  expect(
+    control(host, "site-header-utility-cart")
+      .querySelector('[data-slot="site-header-mini-cart-trigger"]')
+      ?.getAttribute("class"),
+  ).toContain("text-inherit");
 });
 
 test("both panels start closed and keep the header box unchanged", () => {

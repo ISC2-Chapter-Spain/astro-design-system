@@ -61,11 +61,23 @@ const headerProps: SiteHeaderProps = {
       { value: "eur", label: "EUR €" },
     ],
   },
-  cart: (
-    <Link href="#cart" variant="foreground" className="text-white-00">
-      Cart (2)
-    </Link>
-  ),
+  cart: {
+    count: 2,
+    items: [
+      {
+        id: "cc",
+        href: "#cc",
+        name: "CC training kit",
+        price: "$ 249.00",
+        image: { src: "https://placehold.org/160x160", alt: "CC training kit" },
+      },
+    ],
+    subtotal: "$ 249.00",
+    taxes: "$ 0.00",
+    total: "$ 249.00",
+    onRemoveItem: () => {},
+    checkout: { href: "#cart" },
+  },
   searchLabel: "Open search",
   placeholder: "Search the site",
   submitLabel: "Search",

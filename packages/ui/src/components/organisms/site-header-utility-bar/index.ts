@@ -1,6 +1,12 @@
 export { SiteHeaderUtilityBar } from "./SiteHeaderUtilityBar";
-export type { SiteHeaderUtilityBarProps } from "./types";
+export type {
+  SiteHeaderCurrency,
+  SiteHeaderCurrencyOption,
+  SiteHeaderUtilityBarCartProps,
+  SiteHeaderUtilityBarProps,
+} from "./types";
 export {
+  siteHeaderCurrencyDefaultLabel,
   siteHeaderUtilityBarClass,
   siteHeaderUtilityBarItemClass,
   siteHeaderUtilityBarRowClass,

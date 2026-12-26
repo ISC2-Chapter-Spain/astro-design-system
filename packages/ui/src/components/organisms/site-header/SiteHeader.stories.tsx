@@ -73,11 +73,23 @@ const headerProps: SiteHeaderProps = {
       { value: "eur", label: "EUR €" },
     ],
   },
-  cart: (
-    <Link href="#cart" variant="foreground" className="text-white-00">
-      Cart (2)
-    </Link>
-  ),
+  cart: {
+    count: 2,
+    items: [
+      {
+        id: "cc",
+        href: "#cc",
+        name: "CC training kit",
+        price: "$ 249.00",
+        image: { src: "https://placehold.org/160x160", alt: "CC training kit" },
+      },
+    ],
+    subtotal: "$ 249.00",
+    taxes: "$ 0.00",
+    total: "$ 249.00",
+    onRemoveItem: () => {},
+    checkout: { href: "#cart" },
+  },
   searchLabel: "Open search",
   placeholder: "Search the site",
   submitLabel: "Search",
@@ -87,7 +99,13 @@ const headerProps: SiteHeaderProps = {
 
 type HeaderPanel = "none" | "search" | "menu";
 
-function HeaderDemo({ panel }: { panel: HeaderPanel }) {
+function HeaderDemo({
+  panel,
+  showCart = true,
+}: {
+  panel: HeaderPanel;
+  showCart?: boolean;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const host = containerRef.current;
@@ -105,7 +123,7 @@ function HeaderDemo({ panel }: { panel: HeaderPanel }) {
       ref={containerRef}
       className="min-h-screen bg-background text-foreground"
     >
-      <SiteHeader {...headerProps} />
+      <SiteHeader {...headerProps} showCart={showCart} />
       <main id="content" className="px-8 py-10">
         <h1 className="text-2xl font-semibold">Page content</h1>
         <p className="mt-4 max-w-prose text-sm">
@@ -124,7 +142,8 @@ function HeaderDemo({ panel }: { panel: HeaderPanel }) {
 
 /**
  * SiteHeader is the sticky chapter header: a gray utility bar with the
- * optional CTA, search trigger, currency select and cart slot, then the nav
+ * optional CTA, search trigger, currency select and the composed mini cart,
+ * then the nav
  * with the brand and one trigger per menu, followed by the overlay panels
  * for search and each menu.
  */
@@ -162,4 +181,9 @@ export const SearchOpen: Story = {
 /** The first menu panel open below the nav, overlaying the page content. */
 export const MenuOpen: Story = {
   render: () => <HeaderDemo panel="menu" />,
+};
+
+/** `showCart` false drops the currency select and the mini cart from the bar. */
+export const WithoutCart: Story = {
+  render: () => <HeaderDemo panel="none" showCart={false} />,
 };

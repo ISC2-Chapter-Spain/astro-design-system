@@ -1,15 +1,42 @@
 import type { ReactNode } from "react";
+import type { SiteHeaderMiniCartProps } from "../site-header-mini-cart";
+
+/** One option of the currency select in the utility bar. */
+export type SiteHeaderCurrencyOption = {
+  value: string;
+  label: string;
+};
+
+/** Optional currency select of the utility bar. */
+export type SiteHeaderCurrency = {
+  /** Accessible name of the select. Defaults to `Currency`. */
+  label?: string;
+  value: string;
+  options: readonly SiteHeaderCurrencyOption[];
+  onChange?: (value: string) => void;
+};
+
+/** Accessible name the currency select falls back to when `currency.label` is omitted. */
+export const siteHeaderCurrencyDefaultLabel = "Currency";
+
+/** Props of the mini cart the bar composes: the mini cart props without its `className`. */
+export type SiteHeaderUtilityBarCartProps = Omit<
+  SiteHeaderMiniCartProps,
+  "className"
+>;
 
 /** Props of the dark utility tab the header paints above its navigation row. */
 export type SiteHeaderUtilityBarProps = {
   /** Optional first item: a design-system `Button` or `Link` that reads on the dark surface. */
   utilityCta?: ReactNode;
-  /** Render the currency select and the mini cart trigger. Defaults to `true`. */
+  /** Render the currency select and the mini cart. Defaults to `true`. */
   showCart?: boolean;
   /** Search trigger the header injects. It stays hidden below `sm`. */
   search: ReactNode;
-  /** Currency select and mini cart trigger as one group. */
-  cart?: ReactNode;
+  /** Optional currency select, left of the mini cart. */
+  currency?: SiteHeaderCurrency;
+  /** Mini cart props the bar forwards to the composed `SiteHeaderMiniCart`. */
+  cart?: SiteHeaderUtilityBarCartProps;
 };
 
 /**

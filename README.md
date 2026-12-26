@@ -1193,8 +1193,8 @@ const [open, setOpen] = useState(false);
 />;
 ```
 
-- `SiteHeaderUtilityBar` in `packages/ui/src/components/organisms/site-header-utility-bar`. It is the dark utility tab the header paints over its navigation row. The wrapper is absolute at the top edge of the header (`top-0`, `z-10`) and right aligned from `sm` (`sm:right-12`, `md:right-16`), spanning the gutters below `sm` (`max-sm:left-4`, `max-sm:right-4`). The tab paints the dark surface token (`bg-foreground`) with `text-white-00`, rounds only its bottom corners (`rounded-b-lg`), carries no border and is `max-sm:w-full`. Inside, one row (`flex`, `items-center`, `justify-around` capped at `max-sm:max-w-400` and centred below `sm`, `sm:justify-normal`) holds the items in order: the optional `utilityCta` slot, the injected `search` slot (hidden below `sm`) and the cart group with the injected `cart` slot. `showCart` defaults to `true`; `false` drops that whole group. The first item carries `first:rounded-bl-lg`. The CTA slot paints no color of its own, so a caller node that sets its own text color has to read on the dark surface, for example `Link` with `className="text-white-00"`. The bar owns no state: the header owns the open state of the panels. The component does not accept `style`.
-- `SiteHeader` in `packages/ui/src/components/organisms/site-header`. It is the chapter header. The element is a sticky header landmark at `top-0` with `z-index` 1001, the page background and the bottom border; the border lives on the header element, never on the panels. Composition is by slots. Inside the header, a relative wrapper holds, in this order, the `SiteHeaderUtilityBar`, the nav, the search panel and one menu panel per menu entry. The header injects the bar slots: the search icon `Button` named by `searchLabel` and the cart group holding the optional currency `Select` (`currency.label` as its accessible name, plus `currency.value`, `currency.options` and `currency.onChange`) and the optional `cart` slot, typically `SiteHeaderMiniCart`. `utilityCta` and `showCart` are forwarded to the bar. The nav keeps `p-8`, renders the `brand` slot followed by one `Button` per entry of `menus` (`{ id, label, content }`) with the `siteHeaderMenuTrigger` variant, and names itself with `navLabel` when given. Each trigger opens the `SiteHeaderMenu` of its entry, which shows the entry content and takes the entry label as its accessible name; a second click on the same trigger closes it, and `aria-expanded` follows the state on every trigger. `SiteSearch` receives the search props (`placeholder`, `initialQuery`, `submitLabel`, `clearLabel`, `action`, `onSubmit` and the required `guidanceItems`), and the header owns the open state of all panels, so the panels stay controlled from inside. Only one panel is open at a time: opening search closes an open menu and opening a menu closes search. Both panels are `display: none` when closed and absolutely positioned below the nav, so an open panel overlays the page and the header box keeps its height. An outside press, Escape, or a change of `routeKey` closes the open panel, and the trigger state follows it. The skip link comes first, keeps the underlined `Link` and stays visually hidden until it receives focus. Every string, destination and slot comes from the caller, so the same header can show Spanish or English, and the header ships no logo file, cart or search results. The mobile panel is gone: narrow viewports keep the same structure. The component does not accept `style`.
+- `SiteHeaderUtilityBar` in `packages/ui/src/components/organisms/site-header-utility-bar`. It is the dark utility tab the header paints over its navigation row. The wrapper is absolute at the top edge of the header (`top-0`, `z-10`) and right aligned from `sm` (`sm:right-12`, `md:right-16`), spanning the gutters below `sm` (`max-sm:left-4`, `max-sm:right-4`). The tab paints the dark surface token (`bg-foreground`) with `text-white-00`, rounds only its bottom corners (`rounded-b-lg`), carries no border and is `max-sm:w-full`. Inside, one row (`flex`, `items-center`, `justify-around` capped at `max-sm:max-w-400` and centred below `sm`, `sm:justify-normal`) holds the items in order: the optional `utilityCta` slot, the injected `search` slot (hidden below `sm`) and the cart group the bar owns. The bar renders that group itself: the optional currency `Select` (`currency.label` as its accessible name, default `Currency`, plus `currency.value`, `currency.options` and `currency.onChange`) and the `SiteHeaderMiniCart` it composes from the `cart` mini cart props, typically `count`, `items`, `subtotal`, `taxes`, `total`, `onRemoveItem` and `checkout`. Currency comes first. `showCart` defaults to `true`; `false` drops the currency select and the mini cart together. The first item carries `first:rounded-bl-lg`. The CTA slot paints no color of its own, so a caller node that sets its own text color has to read on the dark surface, for example `Link` with `className="text-white-00"`. The bar owns no state: the header owns the open state of the panels. The component does not accept `style`.
+- `SiteHeader` in `packages/ui/src/components/organisms/site-header`. It is the chapter header. The element is a sticky header landmark at `top-0` with `z-index` 1001, the page background and the bottom border; the border lives on the header element, never on the panels. Composition is by slots. Inside the header, a relative wrapper holds, in this order, the `SiteHeaderUtilityBar`, the nav, the search panel and one menu panel per menu entry. The header injects the search icon `Button` named by `searchLabel` and forwards `currency`, `cart`, `utilityCta` and `showCart` to the bar, which owns the cart group. `cart` takes the mini cart props, not a node, and the header never builds the currency select itself. The nav keeps `p-8`, renders the `brand` slot followed by one `Button` per entry of `menus` (`{ id, label, content }`) with the `siteHeaderMenuTrigger` variant, and names itself with `navLabel` when given. Each trigger opens the `SiteHeaderMenu` of its entry, which shows the entry content and takes the entry label as its accessible name; a second click on the same trigger closes it, and `aria-expanded` follows the state on every trigger. `SiteSearch` receives the search props (`placeholder`, `initialQuery`, `submitLabel`, `clearLabel`, `action`, `onSubmit` and the required `guidanceItems`), and the header owns the open state of all panels, so the panels stay controlled from inside. Only one panel is open at a time: opening search closes an open menu and opening a menu closes search. Both panels are `display: none` when closed and absolutely positioned below the nav, so an open panel overlays the page and the header box keeps its height. An outside press, Escape, or a change of `routeKey` closes the open panel, and the trigger state follows it. The skip link comes first, keeps the underlined `Link` and stays visually hidden until it receives focus. Every string, destination and slot comes from the caller, so the same header can show Spanish or English, and the header ships no logo file, cart or search results. The mobile panel is gone: narrow viewports keep the same structure. The component does not accept `style`.
 
 ```tsx
 import {
@@ -1237,11 +1237,23 @@ import {
       { value: "eur", label: "EUR €" },
     ],
   }}
-  cart={
-    <Link href="/cart" variant="foreground" className="text-white-00">
-      Cart
-    </Link>
-  }
+  cart={{
+    count: 2,
+    items: [
+      {
+        id: "cc",
+        href: "/courses/cc",
+        name: "CC training kit",
+        price: "$ 249.00",
+        image: { src: "/brand/cc-training-kit.svg", alt: "CC training kit" },
+      },
+    ],
+    subtotal: "$ 249.00",
+    taxes: "$ 0.00",
+    total: "$ 249.00",
+    onRemoveItem: () => {},
+    checkout: { href: "/cart" },
+  }}
   searchLabel="Open search"
   placeholder="Certifications"
   submitLabel="Search"
