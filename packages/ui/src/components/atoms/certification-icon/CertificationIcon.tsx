@@ -1,26 +1,39 @@
+import { useId } from "react";
 import {
+  type CertificationIconGradientStop,
   type CertificationIconProps,
-  certificationIconBorderClass,
-  certificationIconBorderWidth,
   certificationIconClass,
   certificationIconDefaultSlot,
+  certificationIconEdgeGradientStops,
   certificationIconFaceShadowClass,
   certificationIconFaceShadowPaths,
   certificationIconFragmentFill,
   certificationIconFragmentPath,
-  certificationIconFrameFill,
+  certificationIconFrameGradientStops,
   certificationIconFramePath,
   certificationIconShadowLayers,
+  certificationIconStrokeWidth,
 } from "./types";
 
+function GradientStops({ stops }: { stops: CertificationIconGradientStop[] }) {
+  return (
+    <>
+      {stops.map((stop) => (
+        <stop key={stop.offset} offset={stop.offset} stopColor={stop.color} />
+      ))}
+    </>
+  );
+}
+
 /**
- * Paints the generic certification frame with one colored bottom-right
- * fragment per certification. Every edge of the silhouette carries a black
- * rule that stays one CSS pixel at any icon size, the frame paints white with
- * an inner-face shadow and a base shadow, and the fragment reads
- * `--certification-<id>`, so the mark reads on white, dark and colored
- * surfaces. The icon is decorative: the certification name belongs in text
- * next to it.
+ * Paints the generic certification frame from the base asset geometry with one
+ * colored bottom-right fragment per certification. The frame fills with the
+ * asset's top-to-bottom gradient and every edge of the silhouette strokes with
+ * its diagonal edge gradient at the asset's width, plus an inner-face shadow
+ * and a base shadow as plain shapes with no filter, clip path or mask. The
+ * fragment reads `--certification-<id>`, so the mark reads on white, dark and
+ * colored surfaces. The two gradient ids are unique per rendered instance. The
+ * icon is decorative: the certification name belongs in text next to it.
  */
 export function CertificationIcon({
   certification,
@@ -31,6 +44,9 @@ export function CertificationIcon({
   if (!fragmentFill) {
     throw new Error(`Certification icon ${certification} is not supported.`);
   }
+  const instanceId = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const frameGradientId = `certification-icon-frame-${instanceId}`;
+  const edgeGradientId = `certification-icon-edge-${instanceId}`;
   return (
     <svg
       viewBox="0 0 225 225"
@@ -39,6 +55,14 @@ export function CertificationIcon({
       data-slot={rest["data-slot"] ?? certificationIconDefaultSlot}
       className={className ?? certificationIconClass}
     >
+      <defs>
+        <linearGradient id={frameGradientId} x1="0" y1="0" x2="0" y2="1">
+          <GradientStops stops={certificationIconFrameGradientStops} />
+        </linearGradient>
+        <linearGradient id={edgeGradientId} x1="0" y1="0" x2="1" y2="1">
+          <GradientStops stops={certificationIconEdgeGradientStops} />
+        </linearGradient>
+      </defs>
       {certificationIconShadowLayers.map((layer) => (
         <ellipse
           key={layer.className}
@@ -50,16 +74,15 @@ export function CertificationIcon({
         />
       ))}
       <path
-        className={`${certificationIconFrameFill} ${certificationIconBorderClass}`}
-        strokeWidth={certificationIconBorderWidth}
-        vectorEffect="non-scaling-stroke"
+        fill={`url(#${frameGradientId})`}
+        stroke={`url(#${edgeGradientId})`}
+        strokeWidth={certificationIconStrokeWidth}
         d={certificationIconFramePath}
       />
       <path
         fill={fragmentFill}
-        className={certificationIconBorderClass}
-        strokeWidth={certificationIconBorderWidth}
-        vectorEffect="non-scaling-stroke"
+        stroke={`url(#${edgeGradientId})`}
+        strokeWidth={certificationIconStrokeWidth}
         d={certificationIconFragmentPath}
       />
       {certificationIconFaceShadowPaths.map((d) => (

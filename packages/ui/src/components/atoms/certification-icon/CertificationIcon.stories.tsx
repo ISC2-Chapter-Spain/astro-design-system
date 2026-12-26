@@ -15,11 +15,11 @@ const label: CSSProperties = {
 };
 
 /**
- * CertificationIcon paints the generic certification frame in white with a
- * one-pixel black border on every edge, an inner-face shadow and a base
- * shadow, plus one colored bottom-right fragment per certification.
- * It is decorative and takes no accessible name; name the certification in
- * text next to it.
+ * CertificationIcon paints the generic certification frame from the base asset
+ * geometry: a top-to-bottom face gradient, a diagonal edge gradient on every
+ * edge, an inner-face shadow and a base shadow as plain shapes, plus one
+ * colored bottom-right fragment per certification. It is decorative and takes
+ * no accessible name; name the certification in text next to it.
  */
 const meta = {
   title: "atoms/CertificationIcon",
@@ -74,7 +74,7 @@ const surfaces: { label: string; style: CSSProperties }[] = [
   { label: "Blue band", style: { background: "var(--certification-issap)" } },
 ];
 
-/** The white frame with its border and shadows on white, dark and colored surfaces. */
+/** The graded frame with its edge and shadows on white, dark and colored surfaces. */
 export const OnSurfaces: Story = {
   render: () => (
     <ul className="flex list-none flex-wrap gap-4 p-0">

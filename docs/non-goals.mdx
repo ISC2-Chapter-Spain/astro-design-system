@@ -31,7 +31,8 @@ the last section are what keep it from drifting.
   `extension.*`. PDF Lime, Marigold, and Cornflower are still not general UI colors.
 - No certification marks. The package ships no certification logo, badge or traced
   certification mark (#371, ADR 0006). `CertificationIcon` traces the generic
-  rounded-square frame with a colored bottom-right fragment and no acronym
+  rounded-square frame from the base asset, with its face and edge gradients and
+  its scaling edge stroke, over a colored bottom-right fragment, and no acronym
   (ADR 0015); the certification header still names the certification in text.
 - No dark values. Dark theme is deferred to post-0.1; `.dark` stays empty (#95).
 - No full web token dump into email. The email map is the subset in

@@ -1,20 +1,21 @@
 export { CertificationIcon } from "./CertificationIcon";
 export type {
+  CertificationIconGradientStop,
   CertificationIconId,
   CertificationIconProps,
   CertificationIconShadowLayer,
 } from "./types";
 export {
-  certificationIconBorderClass,
-  certificationIconBorderWidth,
   certificationIconClass,
   certificationIconDefaultSlot,
+  certificationIconEdgeGradientStops,
   certificationIconFaceShadowClass,
   certificationIconFaceShadowPaths,
   certificationIconFragmentFill,
   certificationIconFragmentPath,
-  certificationIconFrameFill,
+  certificationIconFrameGradientStops,
   certificationIconFramePath,
   certificationIconIds,
   certificationIconShadowLayers,
+  certificationIconStrokeWidth,
 } from "./types";

@@ -37,21 +37,46 @@ export const certificationIconFragmentFill: Record<
   issmp: "var(--certification-issmp)",
 };
 
-/**
- * The frame paints white, fixed on the path, so a caller-supplied `className`
- * cannot change its color; it only sets size or layout.
- */
-export const certificationIconFrameFill = "fill-white-00";
+/** One stop of a gradient: a token read and its fractional offset. */
+export type CertificationIconGradientStop = {
+  offset: number;
+  color: string;
+};
 
 /**
- * Every edge of the silhouette carries a black rule: the outer contour, the
- * inner window and both sides of each gap. The stroke also sets
- * `vector-effect="non-scaling-stroke"`, so it draws one CSS pixel at any icon
- * size instead of scaling with the 225 grid.
+ * Face paint of the base asset: a top-to-bottom gradient that starts and ends
+ * white and cools to the muted neutral in the middle. The stops read the
+ * custom properties the token build emits instead of carrying raw values, and
+ * they stay token reads so a caller-supplied `className` cannot change the
+ * face color; it only sets size or layout.
  */
-export const certificationIconBorderClass = "stroke-black-100";
+export const certificationIconFrameGradientStops: CertificationIconGradientStop[] =
+  [
+    { offset: 0, color: "var(--white-00)" },
+    { offset: 0.48, color: "var(--muted)" },
+    { offset: 1, color: "var(--white-00)" },
+  ];
 
-export const certificationIconBorderWidth = 1;
+/**
+ * Edge paint of the base asset: a diagonal gradient from the light border
+ * neutral over white in the middle to the darker ring neutral. Every edge of
+ * the silhouette, the outer contour, the inner window and both sides of each
+ * gap, strokes with this gradient at `certificationIconStrokeWidth`; the stroke
+ * is not `non-scaling`, so it scales with the 225 grid.
+ */
+export const certificationIconEdgeGradientStops: CertificationIconGradientStop[] =
+  [
+    { offset: 0, color: "var(--border)" },
+    { offset: 0.42, color: "var(--white-00)" },
+    { offset: 1, color: "var(--ring)" },
+  ];
+
+/**
+ * Stroke width in the 225 grid units of the base asset. It scales with the
+ * grid, so at the default `size-6` pair the rule draws a sub-pixel hairline and
+ * only reaches its full weight on a large render.
+ */
+export const certificationIconStrokeWidth = 1.2;
 
 /** Default utility pair. A caller-supplied `className` replaces it. */
 export const certificationIconClass = "size-6 shrink-0";
@@ -59,71 +84,46 @@ export const certificationIconClass = "size-6 shrink-0";
 export const certificationIconDefaultSlot = "certification-icon";
 
 /**
- * Geometry traced from the shared CDN reference asset (225 x 225) as measured
- * on the 3D export: outer box x 45..178, y 45..175 with corner radius 27; band
- * 13 units on the left and 12 on the top, right and bottom; inner window
- * x 58..166, y 57..163 with corner radius 16. The ring breaks twice: the right
- * edge at y 115..123 and the bottom edge at x 116..125. The corner piece
- * between both gaps is the fragment the variants paint.
+ * Geometry copied verbatim from the base asset `base-cert.svg` (225 x 225):
+ * outer box x 43.5..181.5, y 42.5..176 with corner radius 24.5; band about
+ * 12.5 units on the left, 13.5 on the top and 12.5 on the right; inner window
+ * x 56..169, y 56.5..164 with corner radius 13. The ring breaks twice: the
+ * right edge at y 112.5..122 and the bottom edge at x 112.5..122. The corner
+ * piece between both gaps, marked `lower-right-quarter` in the asset, is the
+ * fragment the variants paint.
  */
-export const certificationIconFramePath = [
-  "M116 175",
-  "H72",
-  "A27 27 0 0 1 45 148",
-  "V72",
-  "A27 27 0 0 1 72 45",
-  "H151",
-  "A27 27 0 0 1 178 72",
-  "V115",
-  "H166",
-  "V73",
-  "A16 16 0 0 0 150 57",
-  "H74",
-  "A16 16 0 0 0 58 73",
-  "V147",
-  "A16 16 0 0 0 74 163",
-  "H116",
-  "Z",
-].join(" ");
+export const certificationIconFramePath =
+  "M68 42.5 H157 C171.6 42.5 181.5 52.6 181.5 67 V112.5 H169 V69.5 C169 61.4 164.5 56.5 156 56.5 H69 C60.6 56.5 56 61.5 56 69.5 V151.5 C56 159.2 60.8 164 69 164 H112.5 V176 H68 C53.5 176 43.5 166.2 43.5 151.5 V67 C43.5 52.3 53.5 42.5 68 42.5Z";
 
-export const certificationIconFragmentPath = [
-  "M178 123",
-  "V148",
-  "A27 27 0 0 1 151 175",
-  "H125",
-  "V163",
-  "H150",
-  "A16 16 0 0 0 166 147",
-  "V123",
-  "Z",
-].join(" ");
+export const certificationIconFragmentPath =
+  "M122 164 H156 C164.2 164 169 159.2 169 151.5 V122 H181.5 V153 C181.5 167.5 171.4 176 157 176 H122 Z";
 
 /** One step of the inner-face shadow: the band reaching `grow` units out. */
 function certificationIconFaceShadowPath(grow: number): string {
-  const radius = 16 + grow;
-  const top = 57 - grow;
-  const left = 58 - grow;
-  const right = 166 + grow;
+  const radius = 13 + grow;
+  const top = 56.5 - grow;
+  const left = 56 - grow;
+  const right = 169 + grow;
   return [
     // Frame: from the right gap, over the top, to the end of the left edge.
-    `M${right} 115`,
-    "V73",
-    `A${radius} ${radius} 0 0 0 150 ${top}`,
-    "H74",
-    `A${radius} ${radius} 0 0 0 ${left} 73`,
-    "V147",
-    "H58",
-    "V73",
-    "A16 16 0 0 1 74 57",
-    "H150",
-    "A16 16 0 0 1 166 73",
-    "V115",
+    `M${right} 112.5`,
+    "V69.5",
+    `A${radius} ${radius} 0 0 0 156 ${top}`,
+    "H69",
+    `A${radius} ${radius} 0 0 0 ${left} 69.5`,
+    "V151",
+    "H56",
+    "V69.5",
+    "A13 13 0 0 1 69 56.5",
+    "H156",
+    "A13 13 0 0 1 169 69.5",
+    "V112.5",
     "Z",
     // Fragment: the inner edge of its vertical leg, between the two gaps.
-    `M${right} 123`,
-    "V147",
-    "H166",
-    "V123",
+    `M${right} 122`,
+    "V151",
+    "H169",
+    "V122",
     "Z",
   ].join(" ");
 }
@@ -151,15 +151,16 @@ export type CertificationIconShadowLayer = {
 };
 
 /**
- * Base shadow traced from the asset: it reaches about x 12..216 at its widest,
- * sits only below the bottom stroke, is strongest in the first row under the
- * silhouette and fades within about five rows. The top edge and the vertical
- * edges carry no shadow, and the faint full-canvas band of the raster export
- * is not reproduced.
+ * Base shadow traced from the asset: it reaches about x 12.5..212.5 at its
+ * widest, sits only below the bottom stroke at y 176, is strongest in the
+ * first row under the silhouette and fades within about five rows. The top edge
+ * and the vertical edges carry no shadow, and the asset's blurred ground
+ * ellipse is not reproduced as a filter: these two flat ellipses stand in for
+ * it.
  */
 export const certificationIconShadowLayers: CertificationIconShadowLayer[] = [
-  { cx: 114, cy: 175.5, rx: 102, ry: 0.5, className: "fill-foreground/40" },
-  { cx: 114, cy: 176.9, rx: 94, ry: 1.5, className: "fill-foreground/8" },
+  { cx: 112.5, cy: 176.5, rx: 100, ry: 0.5, className: "fill-foreground/40" },
+  { cx: 112.5, cy: 178.2, rx: 92, ry: 1.6, className: "fill-foreground/8" },
 ];
 
 export type CertificationIconProps = {
