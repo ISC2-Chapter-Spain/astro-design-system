@@ -31,24 +31,25 @@ export {
 export type { CartIconProps } from "./components/atoms/cart-icon";
 export { CartIcon, cartIconClass } from "./components/atoms/cart-icon";
 export type {
+  CertificationIconGradientStop,
   CertificationIconId,
   CertificationIconProps,
   CertificationIconShadowLayer,
 } from "./components/atoms/certification-icon";
 export {
   CertificationIcon,
-  certificationIconBorderClass,
-  certificationIconBorderWidth,
   certificationIconClass,
   certificationIconDefaultSlot,
+  certificationIconEdgeGradientStops,
   certificationIconFaceShadowClass,
   certificationIconFaceShadowPaths,
   certificationIconFragmentFill,
   certificationIconFragmentPath,
-  certificationIconFrameFill,
+  certificationIconFrameGradientStops,
   certificationIconFramePath,
   certificationIconIds,
   certificationIconShadowLayers,
+  certificationIconStrokeWidth,
 } from "./components/atoms/certification-icon";
 export type { CheckboxProps } from "./components/atoms/checkbox";
 export {

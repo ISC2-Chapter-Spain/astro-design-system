@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted. Amends [ADR 0006](0006-certification-marks-not-bundled.md).
+Accepted. Amends [ADR 0006](0006-certification-marks-not-bundled.md). Amended by the
+#539 delta below.
 
 ## Context
 
@@ -24,6 +25,16 @@ the inner window at x 58..166, y 57..163 with a corner radius of 16 (not 5), the
 and the bottom gap at x 116..125. The same reading found a 1 px dark outline along every edge of the
 silhouette and two shadows the first trace did not carry.
 
+Issue #539 replaced that reading: the human supplied the base asset `base-cert.svg`, a 225 x 225 svg with two
+`path` elements, the frame and a second path marked `lower-right-quarter`. Its geometry is outer box
+x 43.5..181.5, y 42.5..176 with corner radius 24.5, inner window x 56..169, y 56.5..164 with corner radius
+13, the right gap at y 112.5..122 and the bottom gap at x 112.5..122, and the corner piece between both gaps
+is exactly the fragment the atom already colored. The asset also carries two `linearGradient` definitions, a
+top-to-bottom face gradient that starts and ends white and cools in the middle, a diagonal edge gradient from
+light grey over white to a slightly darker grey, and a 1.2-unit edge stroke. It additionally carries two
+`filter` elements, a blurred ground ellipse and a soft shadow on the frame group, which this ADR keeps out of
+the atom.
+
 The two facts that matter are what the asset does not contain and where it comes from. It is a generic
 rounded-square frame, not one of the nine registered certification marks: it carries no ISC2 mark, no
 certification logo, no acronym glyph and no artwork that distinguishes one certification from another. The
@@ -40,7 +51,9 @@ ADR 0005 already ships for the certification band.
 2. **ADR 0006's ban stays in force.** No certification mark, logo or badge, traced or raster, enters
    `packages/ui/src/assets/` or any component, story or demo, and no certification name artwork is drawn. The
    rule that a written grant from ISC2 is the only route back is unchanged.
-3. **The frame paints white inside a one-pixel black border, with the asset's two shadows.** The frame path
+3. **The frame paints with the base asset's gradients and edge stroke, with the flat shadows.** (The
+   white-fill and one-pixel non-scaling black-border clauses below were superseded by the #539 delta at the
+   end of this ADR.) The frame path
    carries `fill-white-00`, fixed on the path, so a caller-supplied `className` only sets size or layout and
    can no longer change the frame color. Every edge of the silhouette, the outer contour, the inner window
    and both sides of each gap, carries `stroke-black-100` at `stroke-width` 1 with
@@ -54,7 +67,9 @@ ADR 0005 already ships for the certification band.
    three stacked bands (`fill-foreground/5` each, one unit further from the contour than the last) and the
    base shadow as two ellipses (`fill-foreground/40` for the under-edge and `fill-foreground/8` for the
    tail), which replaces the stroked inner rim and the two ellipses of #522 with plain geometry that needs no
-   filter, no clip path and no element id. The faint full-canvas band of the raster export is not reproduced.
+   filter, no clip path and no element id (superseded by the #539 delta: the atom now renders two gradient
+   `defs` whose ids are unique per rendered instance). The faint full-canvas band of the raster export is not
+   reproduced.
    No token value changes, no new token group appears, and nothing is aliased into `semantic.*` or
    `extension.*`.
 4. **The atom owns its id union and stays in the atoms tier.** `CertificationIconId` is declared inside the
@@ -79,6 +94,30 @@ ADR 0005 already ships for the certification band.
 - Callers must supply the certification name in text, because the icon is hidden from assistive technology.
 - A future change that adds an acronym, a glyph or any identifier to the frame would leave this ADR and
   re-enter the ADR 0006 analysis.
+
+## Delta — issue #539: geometry from the base asset, gradients and a scaling edge
+
+Accepted. This delta supersedes the frame-fill clause, the border clause and the no-element-id clause of
+decision 3; decisions 1, 2, 4, 5 and 6 stand.
+
+- **Geometry.** The frame and fragment paths are copied verbatim from `base-cert.svg`, so the outer box is
+  x 43.5..181.5, y 42.5..176 with corner radius 24.5, the inner window is x 56..169, y 56.5..164 with corner
+  radius 13, and the gaps are y 112.5..122 and x 112.5..122. The inner-face shadow bands and the two base
+  shadow ellipses are recomputed for that silhouette.
+- **Face and edge paint.** The flat white fill and the `stroke-black-100` rule at `stroke-width` 1 with
+  `vector-effect="non-scaling-stroke"` give way to two `linearGradient` definitions: a face gradient
+  top-to-bottom with stops at offsets 0, 0.48 and 1, white at both ends and the muted neutral in the middle,
+  and an edge gradient diagonally with stops at offsets 0, 0.42 and 1, from the light border neutral over
+  white to the darker ring neutral. Both frame paths stroke with the edge gradient at `stroke-width` 1.2.
+  The stops read token custom properties, so no raw value enters the atom and no token changes.
+- **Consequence of the stroke.** The edge now scales with the 225 grid rather than staying one CSS pixel: it
+  draws its full 1.2 units on a large render and a sub-pixel hairline at the default `size-6` pair.
+- **Gradient ids.** The atom renders two `linearGradient` ids per instance through React's `useId`, so
+  several icons in one document, such as the nine in the `AllCertifications` story, keep valid references.
+  These two ids per instance are the only element ids the atom introduces.
+- **No filters.** The asset's `feGaussianBlur` ground ellipse and its `softShadow` filter group are not
+  ported; the inner-face shadow and the base shadow stay plain shapes, and the fragment keeps painting
+  `var(--certification-<id>)` on the lower-right quarter alone.
 
 ## Rejected alternative
 
